@@ -56,7 +56,7 @@
     <slot name="before-table" />
     <div
       v-if="$slots['table-actions']"
-      class="shrink-0 border-b border-default px-4 py-2"
+      class="shrink-0 border-y border-default px-4 py-2"
       :class="{ hidden: mergeTable() }"
     >
       <Teleport :to="mergeTarget ?? 'body'" :disabled="!mergeTable()">

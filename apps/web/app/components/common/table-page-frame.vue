@@ -1,7 +1,7 @@
 <template>
   <section v-if="embedded" class="@container flex min-h-0 min-w-0 flex-1 flex-col" :aria-label="title">
     <slot name="before-table" />
-    <div class="shrink-0 border-b border-default px-4 py-2">
+    <div class="shrink-0 border-y border-default px-4 py-2">
       <CommonTableToolbar :title="title">
         <slot name="actions" />
       </CommonTableToolbar>

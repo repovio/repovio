@@ -1,7 +1,7 @@
 <template>
   <Transition
-    enter-active-class="transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none"
-    leave-active-class="transition-[grid-template-rows,opacity] duration-200 ease-in motion-reduce:transition-none"
+    enter-active-class="transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none [&>div]:overflow-hidden"
+    leave-active-class="transition-[grid-template-rows,opacity] duration-200 ease-in motion-reduce:transition-none [&>div]:overflow-hidden"
     enter-from-class="grid-rows-[0fr] opacity-0"
     leave-to-class="grid-rows-[0fr] opacity-0"
     enter-to-class="grid-rows-[1fr] opacity-100"

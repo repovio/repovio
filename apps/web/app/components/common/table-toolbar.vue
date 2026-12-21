@@ -3,7 +3,7 @@
     <template #layout>
       <div
         ref="controls"
-        class="flex w-max max-w-[calc(100cqi-2rem)] flex-wrap items-center gap-2 max-sm:w-full"
+        class="ms-auto flex w-max max-w-[calc(100cqi-2rem)] flex-wrap items-center justify-end gap-2"
         data-table-toolbar
         role="toolbar"
         :aria-label="title"

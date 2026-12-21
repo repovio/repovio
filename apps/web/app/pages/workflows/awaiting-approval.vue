@@ -43,7 +43,7 @@
       class="min-h-0 flex-1 overflow-x-auto"
       data-awaiting-approval-table
       :columns="columns"
-      :data="filteredRuns"
+      :data="visibleRuns"
       :empty="$t('awaitingApproval.empty')"
       :loading="loading"
       :ui="{
@@ -96,13 +96,31 @@
           </UTooltip>
         </div>
       </template>
+      <template #body-bottom>
+        <CommonTableLoadSentinel
+          v-if="loadingMode === 'infinite' && visibleRuns.length < filteredRuns.length && !loading"
+          :key="visibleRuns.length"
+          @load-more="page++"
+        />
+      </template>
     </UTable>
+    <CommonTablePagination
+      v-model:items-per-page="itemsPerPage"
+      v-model:loading-mode="loadingMode"
+      v-model:page="page"
+      :total-items="filteredRuns.length"
+      :loaded-items="visibleRuns.length"
+      :has-more="visibleRuns.length < filteredRuns.length"
+      :loading="loading"
+      @load-more="page++"
+    />
   </LayoutPage>
 </template>
 
 <script setup lang="ts">
 import type { TableColumn } from '#ui/types';
-import { computed, onMounted, onScopeDispose, ref } from 'vue';
+import { useLocalStorage } from '@vueuse/core';
+import { computed, onMounted, onScopeDispose, ref, watch } from 'vue';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 
 import { useRepovioApi } from '~/composables/api/repovio-api';
@@ -125,6 +143,9 @@ onScopeDispose(
 const { refresh: refreshView, loading: refreshLoading } = useAutoRefresh(loadRuns, loading);
 const runs = ref<DashboardWorkflowRun[]>([]);
 const search = ref('');
+const page = ref(1);
+const itemsPerPage = useLocalStorage('table:awaiting-approval:items-per-page', 25);
+const loadingMode = useLocalStorage<'pagination' | 'infinite'>('table:awaiting-approval:loading-mode', 'pagination');
 const columns = computed<TableColumn<DashboardWorkflowRun>[]>(
   /** Derives columns from the current reactive dependencies. */ () => [
     { accessorKey: 'displayTitle', header: t('dashboard.workflow'), id: 'displayTitle' },
@@ -157,6 +178,26 @@ const filteredRuns = computed(
           .toLocaleLowerCase()
           .includes(value),
     );
+  },
+);
+
+const visibleRuns = computed(
+  /** Page or progressively reveal the already authorized approval list. */ () =>
+    filteredRuns.value.slice(
+      loadingMode.value === 'infinite' ? 0 : (page.value - 1) * itemsPerPage.value,
+      page.value * itemsPerPage.value,
+    ),
+);
+watch(
+  [search, loadingMode, itemsPerPage],
+  /** Restart the visible window when its criteria change. */ () => {
+    page.value = 1;
+  },
+);
+watch(
+  filteredRuns,
+  /** Keep the current page reachable after background refresh. */ (rows) => {
+    page.value = Math.min(page.value, Math.max(1, Math.ceil(rows.length / itemsPerPage.value)));
   },
 );
 

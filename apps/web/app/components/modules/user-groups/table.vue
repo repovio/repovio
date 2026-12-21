@@ -56,13 +56,25 @@
           />
         </div>
       </template>
+      <template #body-bottom>
+        <CommonTableLoadSentinel
+          v-if="loadingMode === 'infinite' && hasMore && !loading && !error"
+          :key="items.length"
+          @load-more="loadMore"
+        />
+      </template>
     </UTable>
-    <QTablePagination
+    <CommonTablePagination
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
+      v-model:loading-mode="loadingMode"
       class="border-t border-default"
+      :loaded-items="items.length"
+      :has-more="hasMore"
+      :loading="loading"
+      :error="error"
       :total-items="totalItems"
-      shortcuts
+      @load-more="loadMore"
     />
     <ModulesUserGroupsEditDialog v-model:open="editOpen" :group="selectedGroup" :refresh="table.refresh" />
     <ModulesUserGroupsMembersDialog v-model:open="membersOpen" :group="selectedGroup" />
@@ -107,7 +119,8 @@ const table = useTable({
   columnDefinition,
   staticFields: ['id', 'name', 'createdAt', 'updatedAt'],
 });
-const { columns, items, loading, error, sorting, page, itemsPerPage, totalItems } = table;
+const { columns, items, loading, error, sorting, page, itemsPerPage, totalItems, loadingMode, hasMore, loadMore } =
+  table;
 const selectedGroup = ref<UserGroup | null>(null);
 const editOpen = ref(false);
 const membersOpen = ref(false);

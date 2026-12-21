@@ -22,10 +22,12 @@
 ## Requirements
 
 - Apply the same placement rule to all application pages with Querry-Kit table controls, including embedded views.
-- All summary metric sections below a breadcrumb can collapse, including those on pages without a table.
+- Summary metric sections on list pages can collapse without showing scrollbars during the transition.
+  The dashboard always shows its metrics and has no disclosure control.
 - Label the toggle and search accessibly in the active language. Expose the current expanded state.
 - Every table toolbar includes a working search across the table's dataset, including paginated results.
 - Only merge adjacent toolbars where their actual content fits without clipping.
+- Right-align search and actions, use a top border on standalone toolbars, and show both loading modes in list footers.
 
 ## Success Criteria
 

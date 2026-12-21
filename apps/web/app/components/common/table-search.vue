@@ -2,7 +2,7 @@
   <UInput
     ref="field"
     v-model="search"
-    class="w-full sm:w-56"
+    class="w-36 max-w-full @md:w-56"
     icon="i-lucide-search"
     aria-keyshortcuts="Control+F Meta+F"
     :aria-label="label ?? placeholder ?? $t('querrykit.table.search.placeholder')"

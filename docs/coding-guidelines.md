@@ -44,7 +44,11 @@ against implementation and tests. Documentation fixtures embedded in strings are
   typed props/events/models, composables, stores, API contracts, and utility locations documented in `AGENTS.md`.
 - Put Querry-Kit controls in the shared table toolbar directly above results. Each toolbar has a working search field
   focusable with Ctrl+F. Use the page summary slot for KPI sections so the rightmost breadcrumb chevron can collapse
-  them. The layout merges adjacent toolbars only when their controls fit.
+  them without flashing scrollbars. Dashboard KPIs stay visible. Right-align search and buttons, use top and bottom
+  borders on standalone table toolbars, and merge adjacent toolbars only when their controls fit. Tables with list
+  results expose pagination and infinite scrolling as labeled icon-only buttons at the start of the footer. Use the
+  component library's default control sizes on mobile; wrap controls only when they do not fit. Keep the footer
+  at the bottom of the visible table area in both modes. Trigger infinite loading at the end of the rows.
 - Attribute groups: definition, list rendering, conditionals, render modifiers, identity, two-way binding, remaining
   directives, global attributes, static attributes, dynamic attributes, events, content. Preserve within-group order.
 - Short tags may remain on one line when they fit within 120 characters. Multiline tags close with `>` or `/>` on a

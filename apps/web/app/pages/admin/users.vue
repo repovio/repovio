@@ -125,13 +125,25 @@
           </UTooltip>
         </div>
       </template>
+      <template #body-bottom>
+        <CommonTableLoadSentinel
+          v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
+          :key="items.length"
+          @load-more="loadMore"
+        />
+      </template>
     </UTable>
-    <QTablePagination
+    <CommonTablePagination
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
+      v-model:loading-mode="loadingMode"
       class="border-t border-default"
+      :loaded-items="items.length"
+      :has-more="hasMore"
+      :loading="loading"
+      :error="tableError"
       :total-items="totalItems"
-      shortcuts
+      @load-more="loadMore"
     />
   </LayoutPage>
 
@@ -220,6 +232,9 @@ const {
   columnVisibility,
   columns,
   search,
+  loadingMode,
+  hasMore,
+  loadMore,
   error: tableError,
   filtering,
   items,

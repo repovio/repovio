@@ -44,11 +44,6 @@ h4 {
 }
 
 @media (width < 640px) {
-  :is([data-page-toolbar], [data-table-toolbar], [data-page-navigation]) :is(button, input, a) {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
   .qk-table-filtering-popover li {
     flex-wrap: wrap;
   }

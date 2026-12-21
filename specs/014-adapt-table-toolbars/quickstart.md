@@ -9,7 +9,8 @@ Use local authenticated Playwright fixtures in `apps/web/tests/e2e`. Run the aff
    controls remain reachable. Repeat in German and English.
 3. Verify Ctrl+F after route changes and on an embedded repository table. Assert focus on the visible input and verify
    actual results. On a page without a table, verify the shortcut event is not canceled.
-4. Run the KPI toggle on a page without a table; check reduced motion and that hidden content is outside the tab order.
+4. Verify dashboard metrics are always visible without a toggle. On a list page, check reduced motion, no scrollbar
+   during disclosure, and that hidden content is outside the tab order.
 5. Check existing search, filters, grouping, pagination, empty/error states, and repository constraints across the
    route inventory. Inspect representative rendered screens, then run affected web lint, type, and unit checks.
 

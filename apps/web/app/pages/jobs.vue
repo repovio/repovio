@@ -142,14 +142,26 @@
           />
         </div>
       </template>
+      <template #body-bottom>
+        <CommonTableLoadSentinel
+          v-if="loadingMode === 'infinite' && hasMore && !loading && !loadError"
+          :key="jobs.length"
+          @load-more="loadMore"
+        />
+      </template>
     </UTable>
 
-    <QTablePagination
+    <CommonTablePagination
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
+      v-model:loading-mode="loadingMode"
       class="border-t border-default"
+      :loaded-items="jobs.length"
+      :has-more="hasMore"
+      :loading="loading"
+      :error="loadError"
       :total-items="totalItems"
-      shortcuts
+      @load-more="loadMore"
     />
   </LayoutPage>
 </template>
@@ -187,6 +199,9 @@ const queryText = refDebounced(search, 250);
 let requestVersion = 0;
 const itemsPerPage = useLocalStorage('table:jobs:items-per-page', 10);
 const totalItems = ref(0);
+const loadingMode = useLocalStorage<'pagination' | 'infinite'>('table:jobs:loading-mode', 'pagination');
+const loadedPages = ref(0);
+const hasMore = ref(false);
 let refreshTimer: ReturnType<typeof setInterval> | undefined;
 
 const columns = computed<TableColumn<RepositorySyncJob>[]>(
@@ -218,17 +233,29 @@ definePageMeta({ fullWidth: true });
 useHead({ title: computed(/** Derives title from the current reactive dependencies. */ () => t('jobs.title')) });
 
 /** Load the current queue summary and requested repository page. */
-async function load(showLoading = false): Promise<void> {
+async function load(showLoading = false, append = false): Promise<void> {
   const version = ++requestVersion;
   if (showLoading) loading.value = true;
   try {
-    const [jobsResponse, summaryResponse] = await Promise.all([
-      jobsApi.query({ page: page.value, perPage: itemsPerPage.value, search: queryText.value.trim() || undefined }),
-      api.jobs.summary(),
-    ]);
+    const infinite = loadingMode.value === 'infinite';
+    const first = infinite ? (append ? loadedPages.value + 1 : 1) : page.value;
+    const last = infinite && !append ? Math.max(1, loadedPages.value) : first;
+    const rows = new Map(
+      (append ? jobs.value : []).map(/** Retain already fetched identities. */ (job) => [job.id, job]),
+    );
+    const [initial, summaryResponse] = await Promise.all([readPage(first), api.jobs.summary()]);
+    let result = initial;
+    let current = first;
+    while (version === requestVersion) {
+      for (const job of result.data.items) rows.set(job.id, job);
+      if (current >= last || current >= result.data.meta.pageCount) break;
+      result = await readPage(++current);
+    }
     if (version !== requestVersion) return;
-    jobs.value = jobsResponse.data.items;
-    totalItems.value = jobsResponse.data.meta.itemCount;
+    jobs.value = [...rows.values()];
+    totalItems.value = result.data.meta.itemCount;
+    loadedPages.value = current;
+    hasMore.value = current < result.data.meta.pageCount;
     summary.value = summaryResponse.data;
     loadError.value = false;
   } catch {
@@ -236,6 +263,16 @@ async function load(showLoading = false): Promise<void> {
   } finally {
     if (version === requestVersion) loading.value = false;
   }
+}
+
+/** Request one bounded batch; polling re-reads the visible batches without resetting the scroll position. */
+function readPage(batch: number) {
+  return jobsApi.query({ page: batch, perPage: itemsPerPage.value, search: queryText.value.trim() || undefined });
+}
+
+/** Append the next jobs batch or retry the initial failed request. */
+function loadMore(): void {
+  if (!loading.value) void load(true, loadedPages.value > 0);
 }
 
 /** Queue every currently idle or failed repository synchronization. */
@@ -287,17 +324,27 @@ function formatTimestamp(value: string | null): string {
 }
 
 watch(
-  queryText,
+  [queryText, loadingMode, itemsPerPage],
   /** Reset pagination before the filtered jobs query runs. */ () => {
     page.value = 1;
+    loadedPages.value = 0;
+    hasMore.value = false;
   },
   { flush: 'sync' },
 );
-watch([page, itemsPerPage, queryText], /** Synchronizes jobs when the observed state changes. */ () => void load(true));
+watch(
+  [page, itemsPerPage, queryText, loadingMode],
+  /** Synchronizes jobs when the observed state changes. */ () => void load(true),
+);
 onMounted(
   /** Initializes component subscriptions and data after mounting. */ () => {
     void load(true);
-    refreshTimer = setInterval(/** Refreshes jobs on the configured interval. */ () => void load(), refreshIntervalMs);
+    refreshTimer = setInterval(
+      /** Do not supersede an explicit load-more request with polling. */ () => {
+        if (!loading.value) void load();
+      },
+      refreshIntervalMs,
+    );
   },
 );
 onBeforeUnmount(

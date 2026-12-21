@@ -11,14 +11,12 @@
     :title="pageTitle"
   >
     <template #actions>
-      <UInput
+      <CommonTableSearch
         v-model="search"
-        class="w-full sm:w-56"
-        icon="i-lucide-search"
-        :aria-label="$t('securityAlerts.search')"
+        :label="$t('securityAlerts.search')"
         :placeholder="$t('securityAlerts.search')"
       />
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center justify-end gap-2">
         <CommonRefreshButton :loading="refreshLoading" @refresh="refreshView" />
         <QTableGrouping
           v-model:grouping="grouping"
@@ -69,37 +67,42 @@
       </div>
     </template>
 
-    <div class="space-y-4 p-4 sm:p-6">
-      <UAlert
-        v-if="unavailableCount > 0"
-        color="warning"
-        icon="i-lucide-triangle-alert"
-        variant="subtle"
-        :description="$t('securityAlerts.unavailableDescription', { count: unavailableCount })"
-        :title="$t('securityAlerts.unavailable')"
-      />
-      <UAlert
-        v-if="unknownAvailability"
-        color="neutral"
-        variant="subtle"
-        :title="$t('securityAlerts.unknownAvailability')"
-      />
-      <ModulesWorkItemsSummaryCards
-        v-if="!repositoryId"
-        :loading="supportingLoading"
-        :metrics="summaryMetrics"
-        :title="$t('securityAlerts.openSummary')"
-      />
-    </div>
+    <template v-if="!repositoryId" #summary>
+      <div class="p-4 sm:p-6">
+        <ModulesWorkItemsSummaryCards
+          :loading="supportingLoading"
+          :metrics="summaryMetrics"
+          :title="$t('securityAlerts.openSummary')"
+        />
+      </div>
+    </template>
+    <template v-if="unavailableCount > 0 || unknownAvailability || tableError || supportingError" #before-table>
+      <div v-if="unavailableCount > 0 || unknownAvailability" class="space-y-4 p-4 sm:p-6">
+        <UAlert
+          v-if="unavailableCount > 0"
+          color="warning"
+          icon="i-lucide-triangle-alert"
+          variant="subtle"
+          :description="$t('securityAlerts.unavailableDescription', { count: unavailableCount })"
+          :title="$t('securityAlerts.unavailable')"
+        />
+        <UAlert
+          v-if="unknownAvailability"
+          color="neutral"
+          variant="subtle"
+          :title="$t('securityAlerts.unknownAvailability')"
+        />
+      </div>
 
-    <UAlert
-      v-if="tableError || supportingError"
-      class="mx-4 mb-4 sm:mx-6"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('securityAlerts.loadError')"
-    />
+      <UAlert
+        v-if="tableError || supportingError"
+        class="mx-4 mb-4 sm:mx-6"
+        color="error"
+        icon="i-lucide-circle-alert"
+        variant="subtle"
+        :title="$t('securityAlerts.loadError')"
+      />
+    </template>
     <CommonTableGroups
       label-prefix="securityAlerts.severities"
       :failed="groupsFailed"
@@ -110,78 +113,83 @@
       @retry="refreshGroups"
       @toggle="toggleGroup"
     >
-      <div :class="loadingMode === 'infinite' ? 'min-h-0 flex-1 overflow-auto' : 'contents'">
-        <UTable
-          v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
-          sticky
-          v-model:column-pinning="columnPinning"
-          class="min-h-0 flex-1 overflow-x-auto"
-          :columns="columns"
-          :data="items"
-          :empty="scopedEmpty"
-          :loading="loading"
-          :ui="{
-            tr: 'data-[selected]:cursor-pointer',
-            th: 'first:pl-6 whitespace-nowrap bg-neutral-100 dark:bg-neutral-950/20',
-            td: 'first:pl-6 align-top',
-          }"
-          @select="selectRow"
-        >
-          <template #title-cell="{ row }">
-            <NuxtLink class="font-medium hover:underline" :to="`/alerts/${row.original.id}`">
-              {{ row.original.title }}
-            </NuxtLink>
-          </template>
-          <template #repositoryName-cell="{ row }">
-            {{ row.original.repositoryOwner }}/{{ row.original.repositoryName }}
-          </template>
-          <template #providerType-cell="{ row }">
-            <EnumsProviderTypeBadge variant="subtle" :value="row.original.providerType" />
-          </template>
-          <template #severity-cell="{ row }">
-            <UBadge variant="subtle" :color="severityColor(row.original.severity)">
-              {{ $t(`securityAlerts.severities.${row.original.severity}`) }}
-            </UBadge>
-          </template>
-          <template #state-cell="{ row }">
-            <UBadge color="neutral" variant="subtle">
-              {{ $t(`securityAlerts.states.${row.original.state}`) }}
-            </UBadge>
-          </template>
-          <template #providerUpdatedAt-cell="{ row }">
-            <span class="whitespace-nowrap text-sm text-muted">
-              {{ formatDateTime(row.original.providerUpdatedAt) }}
-            </span>
-          </template>
-          <template #actions-cell="{ row }">
-            <div class="flex justify-end" data-row-navigation-ignore>
-              <UButton
-                color="neutral"
-                icon="i-tabler-external-link"
-                rel="noreferrer"
-                target="_blank"
-                variant="ghost"
-                :aria-label="$t('dashboard.openProvider')"
-                :to="row.original.providerUrl"
-              />
-            </div>
-          </template>
-        </UTable>
-        <QTablePagination
-          v-model:items-per-page="itemsPerPage"
-          v-model:loading-mode="loadingMode"
-          v-model:page="page"
-          class="border-t border-default"
-          :total-items="totalItems"
-          :loaded-items="items.length"
-          :has-more="hasMore"
-          :loading="loading"
-          :error="tableError"
-          @load-more="loadMore"
-          shortcuts
-        />
-      </div>
+      <UTable
+        v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
+        sticky
+        v-model:column-pinning="columnPinning"
+        class="min-h-0 flex-1 overflow-x-auto"
+        :columns="columns"
+        :data="items"
+        :empty="scopedEmpty"
+        :loading="loading"
+        :ui="{
+          tr: 'data-[selected]:cursor-pointer',
+          th: 'first:pl-6 whitespace-nowrap bg-neutral-100 dark:bg-neutral-950/20',
+          td: 'first:pl-6 align-top',
+        }"
+        @select="selectRow"
+      >
+        <template #title-cell="{ row }">
+          <NuxtLink class="font-medium hover:underline" :to="`/alerts/${row.original.id}`">
+            {{ row.original.title }}
+          </NuxtLink>
+        </template>
+        <template #repositoryName-cell="{ row }">
+          {{ row.original.repositoryOwner }}/{{ row.original.repositoryName }}
+        </template>
+        <template #providerType-cell="{ row }">
+          <EnumsProviderTypeBadge variant="subtle" :value="row.original.providerType" />
+        </template>
+        <template #severity-cell="{ row }">
+          <UBadge variant="subtle" :color="severityColor(row.original.severity)">
+            {{ $t(`securityAlerts.severities.${row.original.severity}`) }}
+          </UBadge>
+        </template>
+        <template #state-cell="{ row }">
+          <UBadge color="neutral" variant="subtle">
+            {{ $t(`securityAlerts.states.${row.original.state}`) }}
+          </UBadge>
+        </template>
+        <template #providerUpdatedAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">
+            {{ formatDateTime(row.original.providerUpdatedAt) }}
+          </span>
+        </template>
+        <template #actions-cell="{ row }">
+          <div class="flex justify-end" data-row-navigation-ignore>
+            <UButton
+              color="neutral"
+              icon="i-tabler-external-link"
+              rel="noreferrer"
+              target="_blank"
+              variant="ghost"
+              :aria-label="$t('dashboard.openProvider')"
+              :to="row.original.providerUrl"
+            />
+          </div>
+        </template>
+        <template #body-bottom>
+          <CommonTableLoadSentinel
+            v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
+            :key="items.length"
+            @load-more="loadMore"
+          />
+        </template>
+      </UTable>
     </CommonTableGroups>
+    <CommonTablePagination
+      v-if="!grouped || selected"
+      v-model:items-per-page="itemsPerPage"
+      v-model:loading-mode="loadingMode"
+      v-model:page="page"
+      class="border-t border-default"
+      :total-items="totalItems"
+      :loaded-items="items.length"
+      :has-more="hasMore"
+      :loading="loading"
+      :error="tableError"
+      @load-more="loadMore"
+    />
   </CommonTablePageFrame>
 </template>
 

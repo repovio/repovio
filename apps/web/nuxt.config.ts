@@ -46,6 +46,9 @@ export default defineNuxtConfig({
     clientBundle: {
       icons: [
         'tabler:adjustments',
+        'tabler:list-tree',
+        'tabler:list-numbers',
+        'tabler:infinity',
         'tabler:arrows-sort',
         'tabler:cancel',
         'tabler:device-desktop',

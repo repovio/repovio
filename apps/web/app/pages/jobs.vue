@@ -7,58 +7,53 @@
     :padded="false"
     :title="$t('jobs.title')"
   >
-    <div class="space-y-4 border-b border-default p-4 sm:p-6">
-      <UAlert
-        v-if="loadError"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('jobs.loadError')"
+    <template v-if="isAdmin" #actions>
+      <UButton
+        icon="i-lucide-play"
+        :disabled="!summary || summary.idle + summary.failed + summary.warning === 0"
+        :label="$t('jobs.runAll')"
+        :loading="isPending('all')"
+        @click="startAll"
       />
-
-      <UCard :ui="{ body: 'p-0 sm:p-0' }">
-        <div class="flex flex-col md:flex-row">
-          <div class="min-w-0 flex-1 space-y-5 p-5 sm:p-7">
-            <div class="flex items-start gap-3">
-              <UIcon class="mt-0.5 size-6 shrink-0 text-primary" name="i-lucide-refresh-cw" aria-hidden="true" />
-              <div class="min-w-0">
-                <h2 class="text-lg font-semibold">
-                  {{ $t('jobs.repositorySync') }}
-                </h2>
-                <p class="mt-1 text-sm text-muted">
-                  {{ $t('jobs.description') }}
-                </p>
+    </template>
+    <template #summary>
+      <div class="space-y-4 border-b border-default p-4 sm:p-6">
+        <UCard :ui="{ body: 'p-0 sm:p-0' }">
+          <div class="flex flex-col md:flex-row">
+            <div class="min-w-0 flex-1 space-y-5 p-5 sm:p-7">
+              <div class="flex items-start gap-3">
+                <UIcon class="mt-0.5 size-6 shrink-0 text-primary" name="i-lucide-refresh-cw" aria-hidden="true" />
+                <div class="min-w-0">
+                  <h2 class="text-lg font-semibold">
+                    {{ $t('jobs.repositorySync') }}
+                  </h2>
+                  <p class="mt-1 text-sm text-muted">
+                    {{ $t('jobs.description') }}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <div class="grid grid-cols-2 overflow-hidden rounded-lg sm:grid-cols-5" :aria-label="$t('jobs.summary')">
-              <div v-for="metric in summaryMetrics" :key="metric.key" class="bg-elevated px-4 py-3">
-                <p class="text-xs uppercase tracking-wide text-muted">
-                  {{ metric.label }}
-                </p>
-                <p class="mt-1 text-2xl font-semibold tabular-nums">
-                  {{ metric.value }}
-                </p>
+              <div class="grid grid-cols-2 overflow-hidden rounded-lg sm:grid-cols-5" :aria-label="$t('jobs.summary')">
+                <div v-for="metric in summaryMetrics" :key="metric.key" class="bg-elevated px-4 py-3">
+                  <p class="text-xs uppercase tracking-wide text-muted">
+                    {{ metric.label }}
+                  </p>
+                  <p class="mt-1 text-2xl font-semibold tabular-nums">
+                    {{ metric.value }}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-
-          <div v-if="isAdmin" class="flex border-t border-default md:w-36 md:border-l md:border-t-0">
-            <UButton
-              block
-              class="min-h-24 rounded-none"
-              icon="i-lucide-play"
-              size="lg"
-              :disabled="!summary || summary.idle + summary.failed + summary.warning === 0"
-              :label="$t('jobs.runAll')"
-              :loading="isPending('all')"
-              @click="startAll"
-            />
-          </div>
-        </div>
-      </UCard>
-    </div>
-
+        </UCard>
+      </div>
+    </template>
+    <template v-if="loadError" #before-table>
+      <UAlert color="error" icon="i-lucide-circle-alert" variant="subtle" :title="$t('jobs.loadError')" />
+    </template>
+    <template #table-actions>
+      <CommonTableSearch v-model="search" />
+    </template>
     <UTable
       sticky
       class="min-h-0 flex-1"
@@ -147,21 +142,33 @@
           />
         </div>
       </template>
+      <template #body-bottom>
+        <CommonTableLoadSentinel
+          v-if="loadingMode === 'infinite' && hasMore && !loading && !loadError"
+          :key="jobs.length"
+          @load-more="loadMore"
+        />
+      </template>
     </UTable>
 
-    <QTablePagination
+    <CommonTablePagination
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
+      v-model:loading-mode="loadingMode"
       class="border-t border-default"
+      :loaded-items="jobs.length"
+      :has-more="hasMore"
+      :loading="loading"
+      :error="loadError"
       :total-items="totalItems"
-      shortcuts
+      @load-more="loadMore"
     />
   </LayoutPage>
 </template>
 
 <script setup lang="ts">
 import type { TableColumn } from '#ui/types';
-import { useLocalStorage } from '@vueuse/core';
+import { refDebounced, useLocalStorage } from '@vueuse/core';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 import { useModuleApi } from '~/composables/api/module-api';
@@ -187,8 +194,14 @@ const summary = ref<RepositorySyncJobSummary | null>(null);
 const loading = ref(true);
 const loadError = ref(false);
 const page = ref(1);
+const search = ref('');
+const queryText = refDebounced(search, 250);
+let requestVersion = 0;
 const itemsPerPage = useLocalStorage('table:jobs:items-per-page', 10);
 const totalItems = ref(0);
+const loadingMode = useLocalStorage<'pagination' | 'infinite'>('table:jobs:loading-mode', 'pagination');
+const loadedPages = ref(0);
+const hasMore = ref(false);
 let refreshTimer: ReturnType<typeof setInterval> | undefined;
 
 const columns = computed<TableColumn<RepositorySyncJob>[]>(
@@ -220,22 +233,46 @@ definePageMeta({ fullWidth: true });
 useHead({ title: computed(/** Derives title from the current reactive dependencies. */ () => t('jobs.title')) });
 
 /** Load the current queue summary and requested repository page. */
-async function load(showLoading = false): Promise<void> {
+async function load(showLoading = false, append = false): Promise<void> {
+  const version = ++requestVersion;
   if (showLoading) loading.value = true;
   try {
-    const [jobsResponse, summaryResponse] = await Promise.all([
-      jobsApi.query({ page: page.value, perPage: itemsPerPage.value }),
-      api.jobs.summary(),
-    ]);
-    jobs.value = jobsResponse.data.items;
-    totalItems.value = jobsResponse.data.meta.itemCount;
+    const infinite = loadingMode.value === 'infinite';
+    const first = infinite ? (append ? loadedPages.value + 1 : 1) : page.value;
+    const last = infinite && !append ? Math.max(1, loadedPages.value) : first;
+    const rows = new Map(
+      (append ? jobs.value : []).map(/** Retain already fetched identities. */ (job) => [job.id, job]),
+    );
+    const [initial, summaryResponse] = await Promise.all([readPage(first), api.jobs.summary()]);
+    let result = initial;
+    let current = first;
+    while (version === requestVersion) {
+      for (const job of result.data.items) rows.set(job.id, job);
+      if (current >= last || current >= result.data.meta.pageCount) break;
+      result = await readPage(++current);
+    }
+    if (version !== requestVersion) return;
+    jobs.value = [...rows.values()];
+    totalItems.value = result.data.meta.itemCount;
+    loadedPages.value = current;
+    hasMore.value = current < result.data.meta.pageCount;
     summary.value = summaryResponse.data;
     loadError.value = false;
   } catch {
-    loadError.value = true;
+    if (version === requestVersion) loadError.value = true;
   } finally {
-    loading.value = false;
+    if (version === requestVersion) loading.value = false;
   }
+}
+
+/** Request one bounded batch; polling re-reads the visible batches without resetting the scroll position. */
+function readPage(batch: number) {
+  return jobsApi.query({ page: batch, perPage: itemsPerPage.value, search: queryText.value.trim() || undefined });
+}
+
+/** Append the next jobs batch or retry the initial failed request. */
+function loadMore(): void {
+  if (!loading.value) void load(true, loadedPages.value > 0);
 }
 
 /** Queue every currently idle or failed repository synchronization. */
@@ -286,11 +323,28 @@ function formatTimestamp(value: string | null): string {
   return value ? formatDateTime(value) : '—';
 }
 
-watch([page, itemsPerPage], /** Synchronizes jobs when the observed state changes. */ () => void load(true));
+watch(
+  [queryText, loadingMode, itemsPerPage],
+  /** Reset pagination before the filtered jobs query runs. */ () => {
+    page.value = 1;
+    loadedPages.value = 0;
+    hasMore.value = false;
+  },
+  { flush: 'sync' },
+);
+watch(
+  [page, itemsPerPage, queryText, loadingMode],
+  /** Synchronizes jobs when the observed state changes. */ () => void load(true),
+);
 onMounted(
   /** Initializes component subscriptions and data after mounting. */ () => {
     void load(true);
-    refreshTimer = setInterval(/** Refreshes jobs on the configured interval. */ () => void load(), refreshIntervalMs);
+    refreshTimer = setInterval(
+      /** Do not supersede an explicit load-more request with polling. */ () => {
+        if (!loading.value) void load();
+      },
+      refreshIntervalMs,
+    );
   },
 );
 onBeforeUnmount(

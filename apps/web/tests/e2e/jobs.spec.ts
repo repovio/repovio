@@ -126,6 +126,27 @@ async function mockJobsPage(
   );
 }
 
+test('appends jobs in infinite mode and restores the first page in paginated mode', /** Exercise the real jobs page loader using two server pages. */ async ({
+  page,
+}) => {
+  await mockJobsPage(page);
+  await page.route(
+    /\/api\/v1\/jobs\/repository-sync(?:\?.*)?$/,
+    /** Supply distinct rows in each requested batch. */ (route) => {
+      const batch = Number(new URL(route.request().url()).searchParams.get('page'));
+      return route.fulfill({ json: { items: [jobs[batch - 1]], meta: { itemCount: 2, pageCount: 2 } } });
+    },
+  );
+  await page.goto('/jobs');
+  const later = page.getByText('team/idle-repository', { exact: true });
+  await expect(later).toHaveCount(0);
+  await page.getByRole('button', { name: 'Infinite scroll', exact: true }).click();
+  await expect(later).toBeVisible();
+  await expect(page.getByText('tobiaswaelde/repovio', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Pagination', exact: true }).click();
+  await expect(later).toHaveCount(0);
+});
+
 test('shows available jobs, progress, start actions, and root navigation sections', /** Verifies shows available jobs, progress, start actions, and root navigation sections. */ async ({
   page,
 }) => {
@@ -270,9 +291,10 @@ for (const locale of ['en', 'de'] as const) {
     test(`explains ${providerType} warnings in ${locale} with accessible responsive details`, /** Verifies diagnostic content, navigation permissions, responsive layout and focus restoration. */ async ({
       page,
       context,
+      baseURL,
     }) => {
       const isAdmin = providerType === 'GITHUB';
-      await context.addCookies([{ name: 'repovio-locale', value: locale, url: 'http://localhost' }]);
+      await context.addCookies([{ name: 'repovio-locale', value: locale, url: baseURL! }]);
       await mockJobsPage(page, undefined, { providerType, role: isAdmin ? 'SYSTEM_ADMIN' : 'MANAGER' });
       await page.setViewportSize({ width: 1073, height: 1194 });
       await page.goto('/jobs');

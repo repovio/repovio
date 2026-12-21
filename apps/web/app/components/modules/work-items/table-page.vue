@@ -10,14 +10,12 @@
     :title="pageTitle"
   >
     <template #actions>
-      <UInput
+      <CommonTableSearch
         v-model="search"
-        class="w-full sm:w-56"
-        icon="i-lucide-search"
-        :aria-label="$t('workItems.search')"
+        :label="$t('workItems.search')"
         :placeholder="$t('workItems.searchPlaceholder')"
       />
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center justify-end gap-2">
         <CommonRefreshButton :loading="refreshLoading" @refresh="refreshView" />
         <QTableGrouping
           v-model:grouping="grouping"
@@ -68,32 +66,37 @@
       </div>
     </template>
 
-    <div v-if="!repositoryId" class="p-4 sm:p-6">
-      <UButton
-        v-if="activeDashboardPreset"
-        class="mb-4"
-        color="primary"
-        icon="i-tabler-filter"
-        trailing-icon="i-lucide-x"
-        variant="soft"
-        :aria-label="activeDashboardPresetLabel"
-        :label="activeDashboardPresetLabel"
-        @click="clearDashboardPreset"
+    <template v-if="!repositoryId" #summary>
+      <div class="p-4 sm:p-6">
+        <ModulesWorkItemsSummaryCards
+          :loading="summaryLoading"
+          :metrics="summaryMetrics"
+          :title="$t('workItems.summary')"
+        />
+      </div>
+    </template>
+    <template v-if="(!repositoryId && activeDashboardPreset) || tableError || summaryError" #before-table>
+      <div v-if="!repositoryId && activeDashboardPreset" class="p-4 sm:p-6">
+        <UButton
+          class="mb-4"
+          color="primary"
+          icon="i-tabler-filter"
+          trailing-icon="i-lucide-x"
+          variant="soft"
+          :aria-label="activeDashboardPresetLabel"
+          :label="activeDashboardPresetLabel"
+          @click="clearDashboardPreset"
+        />
+      </div>
+      <UAlert
+        v-if="tableError || summaryError"
+        class="mx-4 mb-4 sm:mx-6"
+        color="error"
+        icon="i-lucide-circle-alert"
+        variant="subtle"
+        :title="$t('workItems.loadError')"
       />
-      <ModulesWorkItemsSummaryCards
-        :loading="summaryLoading"
-        :metrics="summaryMetrics"
-        :title="$t('workItems.summary')"
-      />
-    </div>
-    <UAlert
-      v-if="tableError || summaryError"
-      class="mx-4 mb-4 sm:mx-6"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('workItems.loadError')"
-    />
+    </template>
     <CommonTableGroups
       label-prefix="workItems.states"
       :failed="groupsFailed"
@@ -104,101 +107,106 @@
       @retry="refreshGroups"
       @toggle="toggleGroup"
     >
-      <div :class="loadingMode === 'infinite' ? 'min-h-0 flex-1 overflow-auto' : 'contents'">
-        <UTable
-          v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
-          sticky
-          v-model:column-pinning="columnPinning"
-          class="min-h-0 flex-1 overflow-x-auto"
-          :columns="columns"
-          :data="items"
-          :empty="$t('workItems.empty')"
-          :loading="loading"
-          :ui="{
-            tr: 'data-[selected]:cursor-pointer',
-            th: 'first:pl-6 whitespace-nowrap bg-neutral-100 dark:bg-neutral-950/20',
-            td: 'first:pl-6 align-top',
-          }"
-          @select="selectRow"
-        >
-          <template #number-cell="{ row }">
-            <span class="font-mono text-xs">#{{ row.original.number }}</span>
-          </template>
-          <template #title-cell="{ row }">
-            <NuxtLink class="font-medium hover:underline" :to="`/${endpoint}/${row.original.id}`">
-              {{ row.original.title }}
-            </NuxtLink>
-          </template>
-          <template #repositoryName-cell="{ row }">
-            {{ row.original.repositoryOwner }}/{{ row.original.repositoryName }}
-          </template>
-          <template #providerType-cell="{ row }">
-            <EnumsProviderTypeBadge variant="subtle" :value="row.original.providerType" />
-          </template>
-          <template #state-cell="{ row }">
-            <UBadge color="neutral" variant="subtle">
-              {{ $t(`workItems.states.${row.original.state}`) }}
-            </UBadge>
-          </template>
-          <template #author-cell="{ row }">
-            {{ row.original.author?.username ?? '—' }}
-          </template>
-          <template #labels-cell="{ row }">
-            <ModulesWorkItemsLabels :labels="row.original.labels" />
-          </template>
-          <template #providerUpdatedAt-cell="{ row }">
-            <span class="whitespace-nowrap text-sm text-muted">
-              {{ formatDateTime(row.original.providerUpdatedAt) }}
-            </span>
-          </template>
-          <template #workflowStatus-cell="{ row }">
-            <UBadge
-              v-if="'workflowStatus' in row.original"
-              variant="subtle"
-              :color="row.original.workflowStatus === 'FAILED' ? 'error' : 'neutral'"
-            >
-              {{ $t(`workItems.workflowStatuses.${row.original.workflowStatus}`) }}
-            </UBadge>
-          </template>
-          <template #workflowApprovalRequired-cell="{ row }">
-            <UBadge
-              v-if="'workflowApprovalRequired' in row.original && row.original.workflowApprovalRequired"
-              color="warning"
-              variant="subtle"
-            >
-              {{ $t('pullRequests.approvalRequired') }}
-            </UBadge>
-            <span v-else>—</span>
-          </template>
-          <template #actions-cell="{ row }">
-            <div class="flex justify-end" data-row-navigation-ignore>
-              <UButton
-                color="neutral"
-                icon="i-tabler-external-link"
-                rel="noreferrer"
-                target="_blank"
-                variant="ghost"
-                :aria-label="$t('dashboard.openProvider')"
-                :to="row.original.url"
-              />
-            </div>
-          </template>
-        </UTable>
-        <QTablePagination
-          v-model:items-per-page="itemsPerPage"
-          v-model:loading-mode="loadingMode"
-          v-model:page="page"
-          class="border-t border-default"
-          :total-items="totalItems"
-          :loaded-items="items.length"
-          :has-more="hasMore"
-          :loading="loading"
-          :error="tableError"
-          @load-more="loadMore"
-          shortcuts
-        />
-      </div>
+      <UTable
+        v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
+        sticky
+        v-model:column-pinning="columnPinning"
+        class="min-h-0 flex-1 overflow-x-auto"
+        :columns="columns"
+        :data="items"
+        :empty="$t('workItems.empty')"
+        :loading="loading"
+        :ui="{
+          tr: 'data-[selected]:cursor-pointer',
+          th: 'first:pl-6 whitespace-nowrap bg-neutral-100 dark:bg-neutral-950/20',
+          td: 'first:pl-6 align-top',
+        }"
+        @select="selectRow"
+      >
+        <template #number-cell="{ row }">
+          <span class="font-mono text-xs">#{{ row.original.number }}</span>
+        </template>
+        <template #title-cell="{ row }">
+          <NuxtLink class="font-medium hover:underline" :to="`/${endpoint}/${row.original.id}`">
+            {{ row.original.title }}
+          </NuxtLink>
+        </template>
+        <template #repositoryName-cell="{ row }">
+          {{ row.original.repositoryOwner }}/{{ row.original.repositoryName }}
+        </template>
+        <template #providerType-cell="{ row }">
+          <EnumsProviderTypeBadge variant="subtle" :value="row.original.providerType" />
+        </template>
+        <template #state-cell="{ row }">
+          <UBadge color="neutral" variant="subtle">
+            {{ $t(`workItems.states.${row.original.state}`) }}
+          </UBadge>
+        </template>
+        <template #author-cell="{ row }">
+          {{ row.original.author?.username ?? '—' }}
+        </template>
+        <template #labels-cell="{ row }">
+          <ModulesWorkItemsLabels :labels="row.original.labels" />
+        </template>
+        <template #providerUpdatedAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">
+            {{ formatDateTime(row.original.providerUpdatedAt) }}
+          </span>
+        </template>
+        <template #workflowStatus-cell="{ row }">
+          <UBadge
+            v-if="'workflowStatus' in row.original"
+            variant="subtle"
+            :color="row.original.workflowStatus === 'FAILED' ? 'error' : 'neutral'"
+          >
+            {{ $t(`workItems.workflowStatuses.${row.original.workflowStatus}`) }}
+          </UBadge>
+        </template>
+        <template #workflowApprovalRequired-cell="{ row }">
+          <UBadge
+            v-if="'workflowApprovalRequired' in row.original && row.original.workflowApprovalRequired"
+            color="warning"
+            variant="subtle"
+          >
+            {{ $t('pullRequests.approvalRequired') }}
+          </UBadge>
+          <span v-else>—</span>
+        </template>
+        <template #actions-cell="{ row }">
+          <div class="flex justify-end" data-row-navigation-ignore>
+            <UButton
+              color="neutral"
+              icon="i-tabler-external-link"
+              rel="noreferrer"
+              target="_blank"
+              variant="ghost"
+              :aria-label="$t('dashboard.openProvider')"
+              :to="row.original.url"
+            />
+          </div>
+        </template>
+        <template #body-bottom>
+          <CommonTableLoadSentinel
+            v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
+            :key="items.length"
+            @load-more="loadMore"
+          />
+        </template>
+      </UTable>
     </CommonTableGroups>
+    <CommonTablePagination
+      v-if="!grouped || selected"
+      v-model:items-per-page="itemsPerPage"
+      v-model:loading-mode="loadingMode"
+      v-model:page="page"
+      class="border-t border-default"
+      :total-items="totalItems"
+      :loaded-items="items.length"
+      :has-more="hasMore"
+      :loading="loading"
+      :error="tableError"
+      @load-more="loadMore"
+    />
   </CommonTablePageFrame>
 </template>
 

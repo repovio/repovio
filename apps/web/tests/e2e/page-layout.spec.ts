@@ -446,7 +446,7 @@ async function mockToolbarPages(page: Page): Promise<void> {
 }
 
 /** Assert each control fits its toolbar, rather than only checking the container. */
-async function expectToolbarControls(page: Page, width: number): Promise<void> {
+async function expectToolbarControls(page: Page): Promise<void> {
   const toolbars = page.locator('[data-page-toolbar], [data-table-toolbar], [data-page-navigation]');
   for (const toolbar of await toolbars.all()) {
     await expect(toolbar).toBeVisible();
@@ -467,10 +467,6 @@ async function expectToolbarControls(page: Page, width: number): Promise<void> {
       expect(box!.x).toBeGreaterThanOrEqual(bounds!.x - 1);
       expect(box!.x + box!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1);
       expect(box!.y + box!.height).toBeLessThanOrEqual(bounds!.y + bounds!.height + 1);
-      if (width < 640) {
-        expect(box!.width).toBeGreaterThanOrEqual(44);
-        expect(box!.height).toBeGreaterThanOrEqual(44);
-      }
     }
   }
   await expect
@@ -511,15 +507,9 @@ for (const locale of ['en', 'de']) {
       ]) {
         await page.goto(path);
         await expect(page.locator('[data-page-toolbar]')).toBeVisible({ timeout: 15_000 });
-        await expectToolbarControls(page, width);
+        await expectToolbarControls(page);
         if (path === '/issues') {
-          const actions = page.locator('[data-page-toolbar] [data-slot="right"]');
-          const search = actions.locator('input').first();
-          if (width < 640) {
-            expect((await search.boundingBox())!.width).toBeGreaterThanOrEqual(
-              (await actions.boundingBox())!.width - 2,
-            );
-          }
+          const actions = page.locator('[data-table-toolbar]');
           for (const theme of ['light', 'dark']) {
             await page.evaluate(
               /** Reads or updates browser state for the page layout scenario. */ (theme) =>
@@ -568,7 +558,7 @@ test('operates wrapped filters and preserves refresh loading until every request
     },
   );
   await page.goto('/issues');
-  const toolbar = page.locator('[data-page-toolbar]');
+  const toolbar = page.locator('[data-table-toolbar]');
   const refresh = toolbar.getByRole('button', { name: 'Refresh', exact: true });
   await expect(refresh).toBeEnabled();
   await toolbar.getByRole('textbox', { name: 'Search work items' }).fill('mobile');
@@ -630,10 +620,10 @@ test('operates wrapped filters and preserves refresh loading until every request
   await expect(combinedFilters.getByRole('button', { name: 'Remove filter' })).toHaveCount(0);
   await expect(combinedFilters.getByLabel('Updated from', { exact: true })).toHaveValue('');
   await expect(combinedFilters.getByLabel('Updated to', { exact: true })).toHaveValue('');
-  await expect(toolbar.getByRole('textbox', { name: 'Search work items' })).toHaveValue('mobile');
   await combinedFilters.getByRole('button', { name: 'Toggle filter mode', exact: true }).focus();
   await page.keyboard.press('Escape');
   await expect(combinedFilters).toBeHidden();
+  await expect(toolbar.getByRole('textbox', { name: 'Search work items' })).toHaveValue('mobile');
   await expect(toolbar.getByRole('button', { name: 'Filter', exact: true })).toBeFocused();
   holdSummary = true;
   await refresh.click();
@@ -654,7 +644,7 @@ for (const width of [320, 1440]) {
     await mockApplication(page);
     await page.setViewportSize({ height: 900, width });
     await page.goto('/workflow-runs/needs-attention');
-    const toolbar = page.locator('[data-page-toolbar]');
+    const toolbar = page.locator('[data-table-toolbar]');
     const refresh = toolbar.getByRole('button', { name: 'Refresh', exact: true });
     await expect(refresh).toBeEnabled();
     const outside = toolbar.getByRole('textbox', { name: 'Search workflow runs', exact: true });
@@ -668,16 +658,21 @@ for (const width of [320, 1440]) {
       await page.keyboard.press(shortcut!);
       const popover = page.getByRole('dialog', { name, exact: true });
       await expect(popover).toBeVisible();
-      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      if (width < 640) {
+        await expect(popover).toHaveAttribute('aria-modal', 'true');
+      } else {
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      }
       await page.keyboard.press('Escape');
       await expect(popover).toBeHidden();
       await expect(trigger).toBeFocused();
       await expect(trigger).toHaveAttribute('aria-expanded', 'false');
       await trigger.click();
       await expect(popover).toBeVisible();
-      await outside.click();
+      if (width < 640) await popover.getByRole('button', { name: 'Close' }).click();
+      else await outside.click();
       await expect(popover).toBeHidden();
-      await expect(outside).toBeFocused();
+      await expect(width < 640 ? trigger : outside).toBeFocused();
     }
 
     const filter = toolbar.getByRole('button', { name: 'Filter', exact: true });
@@ -690,9 +685,10 @@ for (const width of [320, 1440]) {
     await expect(page.getByRole('listbox')).toBeHidden();
     await expect(popover).toBeVisible();
     await expect(field).toBeFocused();
-    await outside.click();
+    if (width < 640) await popover.getByRole('button', { name: 'Close' }).click();
+    else await outside.click();
     await expect(popover).toBeHidden();
-    await expect(outside).toBeFocused();
+    await expect(width < 640 ? filter : outside).toBeFocused();
   });
 }
 
@@ -880,11 +876,11 @@ for (const locale of ['en', 'de']) {
           '/admin/user-groups',
         ]) {
           await page.goto(path);
-          const toolbar = page.locator('[data-page-toolbar]');
+          const toolbar = page.locator('[data-table-toolbar]');
           await expect(toolbar).toBeVisible({ timeout: 15_000 });
           await expect(toolbar).toHaveCount(1);
           await expect(page.locator('html')).toHaveClass(new RegExp(theme));
-          await expectToolbarControls(page, width);
+          await expectToolbarControls(page);
           await expect(toolbar.locator('input[type="date"]')).toHaveCount(0);
           await expect(toolbar.getByRole('textbox')).toHaveCount(1);
           await expect(page.locator('.qk-table-toolbar-search')).toHaveCount(0);
@@ -927,3 +923,214 @@ for (const locale of ['en', 'de']) {
     });
   }
 }
+
+test('collapses and restores Issues metrics from the breadcrumb without losing the query', /** Check the annotated desktop layout and keyboard disclosure. */ async ({
+  page,
+}) => {
+  await mockToolbarPages(page);
+  await page.setViewportSize({ width: 1118, height: 1273 });
+  await page.goto('/issues');
+  const toggle = page.locator('[data-page-toolbar]').getByRole('button', { name: 'Toggle summary metrics' });
+  const metrics = page.locator('[data-page-summary]');
+  const search = page.locator('[data-table-toolbar]').getByRole('textbox');
+  await expect(metrics).toBeVisible();
+  expect((await metrics.boundingBox())!.y).toBeLessThan((await search.boundingBox())!.y);
+  await search.fill('example');
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(metrics).toBeHidden();
+  await page.keyboard.press('Space');
+  await expect(metrics).toBeVisible();
+  await expect(toggle).toBeFocused();
+  await expect(search).toHaveValue('example');
+});
+
+test('Ctrl+F searches the current resource on the server from page one', /** Check active focus and paginated search on an administrative table. */ async ({
+  page,
+}) => {
+  await mockToolbarPages(page);
+  await page.route(
+    /\/api\/v1\/repositories(?:\?.*)?$/,
+    /** Return a distinct match only when the server receives the expected search. */ (route) => {
+      const matching = new URL(route.request().url()).searchParams.get('search') === 'example';
+      return route.fulfill({
+        json: {
+          items: matching ? [{ ...testRepository(), name: 'example-match' }] : [],
+          meta: { ...emptyPage.meta, itemCount: Number(matching), pageCount: Number(matching) },
+        },
+      });
+    },
+  );
+  await page.goto('/repositories?page=3');
+  const input = page.locator('[data-table-toolbar]').getByRole('textbox');
+  await expect(input).toBeVisible();
+  await page.keyboard.press('Control+f');
+  await expect(input).toBeFocused();
+  const request = page.waitForRequest(
+    /** Match the actual resource search before checking its page. */ (request) => {
+      const url = new URL(request.url());
+      return url.pathname.endsWith('/api/v1/repositories') && url.searchParams.get('search') === 'example';
+    },
+  );
+  await input.fill('example');
+  expect(new URL((await request).url()).searchParams.get('page')).toBe('1');
+  await expect(page.getByRole('table').getByText('example-match', { exact: false })).toBeVisible();
+  await input.clear();
+  await expect(page.getByRole('table').getByText('example-match', { exact: false })).toHaveCount(0);
+});
+
+test('keeps browser find available outside the active table', /** Follow client navigation and verify listener cleanup. */ async ({
+  page,
+}) => {
+  await mockToolbarPages(page);
+  await page.goto('/issues');
+  const header = page.locator('[data-page-toolbar]');
+  await header.getByRole('link', { name: 'Dashboard' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('[data-table-toolbar]')).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      /** Check whether any inactive table consumed native browser find. */ () =>
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', ctrlKey: true, cancelable: true })),
+    ),
+  ).toBe(true);
+  await expect(header.getByRole('button', { name: 'Toggle summary metrics' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Workflow health summary' })).toBeVisible();
+});
+
+test('uses default control sizes on mobile and icon-only loading modes at the start of the footer', /** Compare the same controls at the two annotated widths. */ async ({
+  page,
+}, testInfo) => {
+  await mockToolbarPages(page);
+  await page.goto('/issues');
+  const controls = page.locator('[data-table-toolbar]');
+  const input = controls.getByRole('textbox');
+  const refresh = controls.getByRole('button', { name: 'Refresh', exact: true });
+  const footer = page
+    .locator('footer')
+    .filter({ has: page.getByRole('button', { name: 'Infinite scroll', exact: true }) });
+  let defaultHeight = 0;
+  for (const width of [907, 532]) {
+    await page.setViewportSize({ width, height: 1273 });
+    await expect(refresh).toBeVisible();
+    const buttonBox = (await refresh.boundingBox())!;
+    const inputBox = (await input.boundingBox())!;
+    if (width === 907) defaultHeight = buttonBox.height;
+    expect(buttonBox.height).toBe(defaultHeight);
+    expect(Math.abs(buttonBox.y + buttonBox.height / 2 - inputBox.y - inputBox.height / 2)).toBeLessThan(2);
+    const modes = footer.getByRole('group', { name: 'Row loading mode' });
+    await expect(modes).toHaveText('');
+    expect((await modes.boundingBox())!.x).toBeLessThan((await footer.getByRole('combobox').boundingBox())!.x);
+    for (const button of await modes.getByRole('button').all()) {
+      await expect(button.locator('[data-slot="leadingIcon"]')).not.toHaveCSS('mask-image', 'none');
+    }
+    await page.screenshot({ path: testInfo.outputPath(`issues-compact-${width}.png`) });
+  }
+});
+
+test('clips the metrics scroll area throughout both disclosure transitions', /** Sample the actual animated element before each transition completes. */ async ({
+  page,
+}) => {
+  await mockToolbarPages(page);
+  await page.goto('/issues');
+  const summary = page.locator('[data-page-summary]');
+  const toggle = page.getByRole('button', { name: 'Toggle summary metrics' });
+  await expect(summary).toBeVisible();
+  for (const expanded of [false, true]) {
+    const overflow = summary.evaluate(
+      /** Observe the first frame of the next height transition. */ (element) =>
+        new Promise<string>(
+          /** Resolve with the inner scroll area's effective overflow. */ (resolve) =>
+            element.addEventListener(
+              'transitionrun',
+              /** Read the computed overflow while the grid is moving. */ () =>
+                resolve(getComputedStyle(element.firstElementChild!).overflowY),
+              { once: true },
+            ),
+        ),
+    );
+    await toggle.click();
+    expect(await overflow).toBe('hidden');
+    if (expanded) await expect(summary).toBeVisible();
+    else await expect(summary).toBeHidden();
+  }
+});
+
+test('shows both loading modes on every standalone resource table', /** Check the shared footer contract for each distinct list owner. */ async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await mockToolbarPages(page);
+  for (const path of [
+    '/issues',
+    '/pull-requests',
+    '/workflow-runs',
+    '/workflow-runs/needs-attention',
+    '/workflows/awaiting-approval',
+    '/alerts/dependencies',
+    '/alerts/code',
+    '/alerts/secrets',
+    '/repositories',
+    '/jobs',
+    '/notifications',
+    '/notifications/history',
+    '/admin/providers',
+    '/admin/users',
+    '/admin/user-groups',
+  ]) {
+    await page.goto(path);
+    const modes = page.getByRole('group', { name: 'Row loading mode' });
+    const pagination = modes.getByRole('button', { name: 'Pagination', exact: true });
+    const infinite = modes.getByRole('button', { name: 'Infinite scroll', exact: true });
+    await expect(pagination).toBeVisible();
+    await infinite.click();
+    await expect(infinite).toHaveAttribute('aria-pressed', 'true');
+    const footer = page.locator('footer').filter({ has: modes });
+    await expect(footer).toBeInViewport({ ratio: 1 });
+    const footerBox = (await footer.boundingBox())!;
+    const contentBox = (await page.locator('[data-page-content]').boundingBox())!;
+    expect(footerBox.y + footerBox.height, path).toBeCloseTo(contentBox.y + contentBox.height, 0);
+    await pagination.click();
+    await expect(pagination).toHaveAttribute('aria-pressed', 'true');
+  }
+});
+
+test('merges only adjacent toolbars that fit without replacing the active input', /** Check geometry and DOM identity across disclosure and resize. */ async ({
+  page,
+}, testInfo) => {
+  await mockToolbarPages(page);
+  await page.setViewportSize({ width: 1118, height: 1273 });
+  await page.goto('/issues');
+  const header = page.locator('[data-page-toolbar]');
+  const controls = page.locator('[data-table-toolbar]');
+  const search = controls.getByRole('textbox');
+  const toggle = header.getByRole('button', { name: 'Toggle summary metrics' });
+  await expect(search).toBeVisible();
+  await expect(header.getByRole('textbox')).toHaveCount(0);
+  const row = controls.locator('..');
+  await expect(row).toHaveCSS('border-top-width', '1px');
+  const rowBox = (await row.boundingBox())!;
+  const controlsBox = (await controls.boundingBox())!;
+  expect(rowBox.x + rowBox.width - controlsBox.x - controlsBox.width).toBeCloseTo(16, 0);
+  const grouping = controls.getByRole('button', { name: 'Group by' });
+  await expect(grouping.locator('[data-slot="leadingIcon"]')).toBeVisible();
+  await expect(grouping.locator('[data-slot="leadingIcon"]')).not.toHaveCSS('mask-image', 'none');
+  await page.screenshot({ path: testInfo.outputPath('issues-expanded.png') });
+  await search.fill('retained');
+  await toggle.click();
+  await expect(header.getByRole('textbox')).toHaveValue('retained');
+  await expect(page.locator('[data-page-summary]')).toBeHidden();
+  expect((await toggle.boundingBox())!.x).toBeGreaterThan((await search.boundingBox())!.x);
+  await page.screenshot({ path: testInfo.outputPath('issues-merged.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(header.getByRole('textbox')).toHaveCount(0);
+  await expect(search).toHaveValue('retained');
+  await page.keyboard.press('Control+f');
+  await expect(search).toBeFocused();
+  await page.screenshot({ path: testInfo.outputPath('issues-narrow.png') });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/workflows/awaiting-approval');
+  await expect(controls).toBeVisible();
+  await expect(header.getByRole('textbox')).toHaveCount(0);
+});

@@ -28,8 +28,7 @@ for (const [path, resource, field, value] of [
     await page.keyboard.press('Escape');
     const group = page.getByRole('button', { name: /3 items/ });
     await group.click();
-    const mode = page.getByRole('combobox', { name: 'Row loading mode' });
-    await mode.click();
+    const mode = page.getByRole('button', { name: 'Infinite scroll', exact: true });
     const firstBatch = page.waitForRequest(
       /** Require both the original endpoint and its leaf constraint. */ (request) => {
         const url = new URL(request.url());
@@ -39,11 +38,11 @@ for (const [path, resource, field, value] of [
         );
       },
     );
-    await page.getByRole('option', { name: 'Infinite scroll' }).click();
+    await mode.click();
     const batch = new URL((await firstBatch).url()).searchParams;
     expect(batch.get('page')).toBe('1');
     expect(batch.get('orderBy')).toBeNull();
-    await expect(mode).toContainText('Infinite scroll');
+    await expect(mode).toHaveAttribute('aria-pressed', 'true');
     await group.click();
     await expect(mode).toHaveCount(0);
   });

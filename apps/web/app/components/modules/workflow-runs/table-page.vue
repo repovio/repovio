@@ -1,15 +1,12 @@
 <template>
   <CommonTablePageFrame :embedded="embedded" :breadcrumbs="breadcrumbs" :padded="false" :title="title">
     <template #actions>
-      <UInput
-        v-if="searchable"
+      <CommonTableSearch
         v-model="search"
-        class="w-full sm:w-56"
-        icon="i-lucide-search"
-        :aria-label="$t('workflowRuns.search')"
+        :label="$t('workflowRuns.search')"
         :placeholder="$t('workflowRuns.searchPlaceholder')"
       />
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center justify-end gap-2">
         <CommonRefreshButton :loading="refreshLoading" @refresh="refreshView" />
         <QTableGrouping
           v-model:grouping="grouping"
@@ -39,25 +36,27 @@
       </div>
     </template>
 
-    <UAlert
-      v-if="tableError"
-      class="m-4"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="loadError"
-    />
-    <div v-if="activeDashboardPreset" class="mx-4 mb-4">
-      <UButton
-        color="primary"
-        icon="i-tabler-filter"
-        trailing-icon="i-lucide-x"
-        variant="soft"
-        :aria-label="$t('dashboard.activeRuns')"
-        :label="$t('dashboard.activeRuns')"
-        @click="clearDashboardPreset"
+    <template v-if="tableError || activeDashboardPreset" #before-table>
+      <UAlert
+        v-if="tableError"
+        class="m-4"
+        color="error"
+        icon="i-lucide-circle-alert"
+        variant="subtle"
+        :title="loadError"
       />
-    </div>
+      <div v-if="activeDashboardPreset" class="mx-4 mb-4">
+        <UButton
+          color="primary"
+          icon="i-tabler-filter"
+          trailing-icon="i-lucide-x"
+          variant="soft"
+          :aria-label="$t('dashboard.activeRuns')"
+          :label="$t('dashboard.activeRuns')"
+          @click="clearDashboardPreset"
+        />
+      </div>
+    </template>
     <CommonTableGroups
       label-prefix="workflowStatus"
       :failed="groupsFailed"
@@ -68,100 +67,105 @@
       @retry="refreshGroups"
       @toggle="toggleGroup"
     >
-      <div :class="loadingMode === 'infinite' ? 'min-h-0 flex-1 overflow-auto' : 'contents'">
-        <UTable
-          v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
-          sticky
-          v-model:column-pinning="columnPinning"
-          class="min-h-0 flex-1 overflow-x-auto"
-          :columns="columns"
-          :data="items"
-          :empty="empty"
-          :loading="loading"
-          :ui="{
-            th: 'first:ps-6 whitespace-nowrap bg-neutral-100 data-[pinned=right]:bg-neutral-100 dark:bg-neutral-950/20 dark:data-[pinned=right]:bg-neutral-950',
-            td: 'first:ps-6 whitespace-nowrap',
-          }"
-        >
-          <template #displayTitle-cell="{ row }">
-            <bdi class="font-medium" dir="auto">
-              {{ row.original.displayTitle }}
-            </bdi>
-          </template>
-          <template #workflowName-cell="{ row }">
-            <bdi class="text-sm text-muted" dir="auto">
-              {{ row.original.workflowName }}
-            </bdi>
-            <ModulesWorkflowRunsLifecycleBadge
-              :checked-at="row.original.workflowLifecycleCheckedAt"
-              :state="row.original.workflowLifecycleState"
-            />
-          </template>
-          <template #repositoryName-cell="{ row }">
-            <bdi dir="ltr">
-              {{ row.original.repositoryOwner }}/{{ row.original.repositoryName }}
-            </bdi>
-          </template>
-          <template #providerType-cell="{ row }">
-            <EnumsProviderTypeBadge variant="subtle" :value="row.original.providerType" />
-          </template>
-          <template #status-cell="{ row }">
-            <UBadge variant="subtle" :color="statusColor(row.original.status)">
-              {{ $t(`workflowStatus.${row.original.status}`) }}
-            </UBadge>
-          </template>
-          <template #providerCreatedAt-cell="{ row }">
-            <span class="whitespace-nowrap text-sm text-muted">
-              {{ formatTimestamp(row.original.providerCreatedAt) }}
-            </span>
-          </template>
-          <template #startedAt-cell="{ row }">
-            <span class="whitespace-nowrap text-sm text-muted">{{ formatTimestamp(row.original.startedAt) }}</span>
-          </template>
-          <template #completedAt-cell="{ row }">
-            <span class="whitespace-nowrap text-sm text-muted">
-              {{ formatTimestamp(workflowRunTiming(row.original).completedAt) }}
-            </span>
-          </template>
-          <template #durationMs-cell="{ row }">
-            <span class="whitespace-nowrap text-sm text-muted">
-              {{ formatDuration(workflowRunTiming(row.original).durationMs) }}
-            </span>
-          </template>
-          <template #actions-header="{ column }">
-            <span class="flex justify-end">{{ column.columnDef.header }}</span>
-          </template>
-          <template #actions-cell="{ row }">
-            <div class="flex justify-end">
-              <UTooltip :text="$t('dashboard.openProvider')">
-                <UButton
-                  color="neutral"
-                  icon="i-tabler-external-link"
-                  rel="noreferrer"
-                  target="_blank"
-                  variant="ghost"
-                  :aria-label="$t('dashboard.openProvider')"
-                  :to="row.original.url"
-                />
-              </UTooltip>
-            </div>
-          </template>
-        </UTable>
-        <QTablePagination
-          v-model:items-per-page="itemsPerPage"
-          v-model:loading-mode="loadingMode"
-          v-model:page="page"
-          class="border-t border-default"
-          :total-items="totalItems"
-          :loaded-items="items.length"
-          :has-more="hasMore"
-          :loading="loading"
-          :error="tableError"
-          @load-more="loadMore"
-          shortcuts
-        />
-      </div>
+      <UTable
+        v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
+        sticky
+        v-model:column-pinning="columnPinning"
+        class="min-h-0 flex-1 overflow-x-auto"
+        :columns="columns"
+        :data="items"
+        :empty="empty"
+        :loading="loading"
+        :ui="{
+          th: 'first:ps-6 whitespace-nowrap bg-neutral-100 data-[pinned=right]:bg-neutral-100 dark:bg-neutral-950/20 dark:data-[pinned=right]:bg-neutral-950',
+          td: 'first:ps-6 whitespace-nowrap',
+        }"
+      >
+        <template #displayTitle-cell="{ row }">
+          <bdi class="font-medium" dir="auto">
+            {{ row.original.displayTitle }}
+          </bdi>
+        </template>
+        <template #workflowName-cell="{ row }">
+          <bdi class="text-sm text-muted" dir="auto">
+            {{ row.original.workflowName }}
+          </bdi>
+          <ModulesWorkflowRunsLifecycleBadge
+            :checked-at="row.original.workflowLifecycleCheckedAt"
+            :state="row.original.workflowLifecycleState"
+          />
+        </template>
+        <template #repositoryName-cell="{ row }">
+          <bdi dir="ltr">
+            {{ row.original.repositoryOwner }}/{{ row.original.repositoryName }}
+          </bdi>
+        </template>
+        <template #providerType-cell="{ row }">
+          <EnumsProviderTypeBadge variant="subtle" :value="row.original.providerType" />
+        </template>
+        <template #status-cell="{ row }">
+          <UBadge variant="subtle" :color="statusColor(row.original.status)">
+            {{ $t(`workflowStatus.${row.original.status}`) }}
+          </UBadge>
+        </template>
+        <template #providerCreatedAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">
+            {{ formatTimestamp(row.original.providerCreatedAt) }}
+          </span>
+        </template>
+        <template #startedAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">{{ formatTimestamp(row.original.startedAt) }}</span>
+        </template>
+        <template #completedAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">
+            {{ formatTimestamp(workflowRunTiming(row.original).completedAt) }}
+          </span>
+        </template>
+        <template #durationMs-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">
+            {{ formatDuration(workflowRunTiming(row.original).durationMs) }}
+          </span>
+        </template>
+        <template #actions-header="{ column }">
+          <span class="flex justify-end">{{ column.columnDef.header }}</span>
+        </template>
+        <template #actions-cell="{ row }">
+          <div class="flex justify-end">
+            <UTooltip :text="$t('dashboard.openProvider')">
+              <UButton
+                color="neutral"
+                icon="i-tabler-external-link"
+                rel="noreferrer"
+                target="_blank"
+                variant="ghost"
+                :aria-label="$t('dashboard.openProvider')"
+                :to="row.original.url"
+              />
+            </UTooltip>
+          </div>
+        </template>
+        <template #body-bottom>
+          <CommonTableLoadSentinel
+            v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
+            :key="items.length"
+            @load-more="loadMore"
+          />
+        </template>
+      </UTable>
     </CommonTableGroups>
+    <CommonTablePagination
+      v-if="!grouped || selected"
+      v-model:items-per-page="itemsPerPage"
+      v-model:loading-mode="loadingMode"
+      v-model:page="page"
+      class="border-t border-default"
+      :total-items="totalItems"
+      :loaded-items="items.length"
+      :has-more="hasMore"
+      :loading="loading"
+      :error="tableError"
+      @load-more="loadMore"
+    />
   </CommonTablePageFrame>
 </template>
 
@@ -210,7 +214,6 @@ const props = defineProps<{
   endpoint: 'workflow-runs' | 'workflow-runs/needs-attention';
   loadError: string;
   name: string;
-  searchable?: boolean;
   title: string;
 }>();
 
@@ -317,7 +320,7 @@ const visibleFilterFields = computed(
 const staticFilter = computed(
   /** Derives static filter from the current reactive dependencies. */ () => {
     const value = debouncedSearch.value.trim();
-    if (!props.searchable || !value) return undefined;
+    if (!value) return undefined;
     const contains = { contains: value, mode: 'insensitive' };
     return {
       OR: [

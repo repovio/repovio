@@ -8,11 +8,9 @@
     :title="$t('userGroups.title')"
   >
     <template #actions>
-      <UInput
+      <CommonTableSearch
         v-model="search"
-        class="w-full sm:w-56"
-        icon="i-lucide-search"
-        :aria-label="$t('querrykit.table.search.placeholder')"
+        :label="$t('querrykit.table.search.placeholder')"
         :placeholder="$t('querrykit.table.search.placeholder')"
       />
       <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
@@ -22,12 +20,9 @@
       </QTableSorting>
       <UButton icon="i-lucide-plus" :label="$t('userGroups.create')" @click="edit(null)" />
     </template>
-    <UAlert
-      v-if="error || actionError"
-      class="m-4"
-      color="error"
-      :title="$t(actionError ? 'userGroups.saveError' : 'userGroups.loadError')"
-    />
+    <template v-if="error || actionError" #before-table>
+      <UAlert class="m-4" color="error" :title="$t(actionError ? 'userGroups.saveError' : 'userGroups.loadError')" />
+    </template>
     <UTable class="min-h-0 flex-1" :columns="columns" :data="items" :loading="loading" :empty="$t('userGroups.empty')">
       <template #createdAt-cell="{ row }">
         {{ formatDateTime(row.original.createdAt) }}
@@ -61,13 +56,25 @@
           />
         </div>
       </template>
+      <template #body-bottom>
+        <CommonTableLoadSentinel
+          v-if="loadingMode === 'infinite' && hasMore && !loading && !error"
+          :key="items.length"
+          @load-more="loadMore"
+        />
+      </template>
     </UTable>
-    <QTablePagination
+    <CommonTablePagination
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
+      v-model:loading-mode="loadingMode"
       class="border-t border-default"
+      :loaded-items="items.length"
+      :has-more="hasMore"
+      :loading="loading"
+      :error="error"
       :total-items="totalItems"
-      shortcuts
+      @load-more="loadMore"
     />
     <ModulesUserGroupsEditDialog v-model:open="editOpen" :group="selectedGroup" :refresh="table.refresh" />
     <ModulesUserGroupsMembersDialog v-model:open="membersOpen" :group="selectedGroup" />
@@ -112,7 +119,8 @@ const table = useTable({
   columnDefinition,
   staticFields: ['id', 'name', 'createdAt', 'updatedAt'],
 });
-const { columns, items, loading, error, sorting, page, itemsPerPage, totalItems } = table;
+const { columns, items, loading, error, sorting, page, itemsPerPage, totalItems, loadingMode, hasMore, loadMore } =
+  table;
 const selectedGroup = ref<UserGroup | null>(null);
 const editOpen = ref(false);
 const membersOpen = ref(false);

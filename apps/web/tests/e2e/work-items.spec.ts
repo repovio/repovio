@@ -160,21 +160,27 @@ for (const locale of ['en', 'de'] as const) {
       },
     );
     await page.goto('/issues');
-    const mode = page.getByRole('combobox', { name: german ? 'Lademodus' : 'Row loading mode' });
+    const mode = page.getByRole('button', { name: german ? 'Endloses Scrollen' : 'Infinite scroll', exact: true });
     await mode.click();
-    await page.getByRole('option', { name: german ? 'Endloses Scrollen' : 'Infinite scroll' }).click();
-    await expect(mode).toContainText(german ? 'Endloses Scrollen' : 'Infinite scroll');
-    await page
-      .locator('footer')
-      .filter({ has: mode })
-      .locator(':scope > span[aria-hidden="true"]')
-      .scrollIntoViewIfNeeded();
+    await expect(mode).toHaveAttribute('aria-pressed', 'true');
+    const footer = page.locator('footer').filter({ has: mode });
+    const content = page.locator('[data-page-content]');
+    await expect(page.getByRole('link', { name: 'Fixture 0', exact: true })).toBeVisible();
+    await expect(footer).toBeInViewport({ ratio: 1 });
+    const footerBox = (await footer.boundingBox())!;
+    const contentBox = (await content.boundingBox())!;
+    expect(footerBox.y + footerBox.height).toBeCloseTo(contentBox.y + contentBox.height, 0);
+    expect(attempts).toBe(0);
+    await page.locator('tbody [data-load-sentinel]').scrollIntoViewIfNeeded();
     const retry = page.getByRole('button', { name: german ? 'Erneut versuchen' : 'Retry', exact: true });
+    await expect(retry).toBeInViewport();
     await retry.click();
     await expect(page.getByRole('link', { name: 'Fixture 25', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Fixture 24', exact: true })).toHaveCount(1);
-    await mode.click();
-    await page.getByRole('option', { name: german ? 'Seitennavigation' : 'Pagination' }).click();
+    await expect(footer).toBeInViewport({ ratio: 1 });
+    const afterAppend = (await footer.boundingBox())!;
+    expect(afterAppend.y + afterAppend.height).toBeCloseTo(contentBox.y + contentBox.height, 0);
+    await page.getByRole('button', { name: german ? 'Seitennavigation' : 'Pagination', exact: true }).click();
     await expect(page.getByRole('link', { name: 'Fixture 25', exact: true })).toHaveCount(0);
   });
 }
@@ -221,8 +227,8 @@ test('filters issues by every selected label and updated range, then renders san
   await expect(page.getByRole('heading', { name: 'Issues' })).toBeVisible();
   await expect(page.getByText('Track provider issues')).toBeVisible();
   await expectTableHover(page, page.getByRole('table'));
-  await expect(issueBreadcrumbs.getByRole('button', { name: 'Labels' })).toHaveCount(0);
-  await issueBreadcrumbs.getByRole('button', { name: 'Filter', exact: true }).click();
+  await expect(page.locator('[data-table-toolbar]').getByRole('button', { name: 'Labels' })).toHaveCount(0);
+  await page.locator('[data-table-toolbar]').getByRole('button', { name: 'Filter', exact: true }).click();
   await page.getByRole('button', { name: 'Labels' }).click();
   await page.getByRole('option', { name: 'Bug' }).click();
   await page.getByRole('option', { name: 'Priority: High' }).click();
@@ -241,7 +247,7 @@ test('filters issues by every selected label and updated range, then renders san
   expect(where).toContain('2026-09-01T00:00:00.000Z');
   expect(where).toContain('2026-09-13T23:59:59.999Z');
 
-  const filterTrigger = issueBreadcrumbs.getByRole('button', { name: 'Filter', exact: true });
+  const filterTrigger = page.locator('[data-table-toolbar]').getByRole('button', { name: 'Filter', exact: true });
   await page.keyboard.press('Escape');
   await expect(filterTrigger).toBeFocused();
   await expect(filterTrigger).toHaveClass(/text-primary/);

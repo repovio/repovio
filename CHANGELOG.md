@@ -1,5 +1,35 @@
 # Changelog
 
+## 3.0.0
+
+### Major Changes
+
+- 9e609d1: Upgrade the bundled Compose database to PostgreSQL 19. Restore an existing PostgreSQL 17 or 18 dump into a separate
+  PostgreSQL 19 volume before starting the new application. The entrypoint refuses to initialize an empty cluster over
+  an older cluster volume.
+
+### Minor Changes
+
+- 51b7142: Group Workflow Runs by status, Issues and Pull Requests by state, and Security Alerts by severity. Switch between
+  pagination and infinite scrolling in each table. Update Querry-Kit and patch a high-severity Effect dependency in Prisma.
+- 2088eb0: Search tables with Ctrl+F or Command+F and switch between pagination and infinite scrolling directly in list footers.
+  Right-aligned controls sit above the results and share the breadcrumb row when space permits. Collapse list metrics
+  from the breadcrumb toolbar; dashboard metrics stay visible.
+
+### Patch Changes
+
+- 6c63092: Update Apprise in the API image to 2.2.0.
+- 6c63092: Update Querry Kit across the API and web app.
+- 6c63092: Update the PWA module and asset generator. Preserve explicit update acceptance and browser push with a dedicated worker entry.
+- 6c63092: Update the browser Web Push transport to web-push 4.
+- 6c63092: Update the node-forge resolution used by the web app and website to address security advisories.
+- 6c63092: Update Nuxt and its transitive framework packages to patched versions in the web app and website.
+- d107cd6: Update the Vite 8.3 security override to 8.3.7 for the web and website builds.
+- 6c63092: Update compatible API dependencies and align Fastify Multipart with the Nest platform adapter.
+- 6c63092: Update compatible frontend dependencies for the web app and website.
+- 6c63092: Update Playwright, Nx, and ESLint tooling across the workspace.
+- 6c63092: Use Node.js 26.13.1 and pnpm 12.21.0 for local development, CI, and container builds.
+
 ## 2.3.4
 
 ### Patch Changes

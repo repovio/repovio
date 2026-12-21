@@ -1,12 +1,15 @@
 #!/bin/sh
 set -eu
 
-# A PostgreSQL 17 volume mounted at the new root must never initialize an empty PostgreSQL 18 cluster.
-if [ -f /var/lib/postgresql/PG_VERSION ] || [ -f /var/lib/postgresql/data/PG_VERSION ]; then
-  documentation_url='https://github.com/repovio/docs/blob/75e5fd90af4384cb85259772d5bd0e92ab5aade7/en/docs/next/'
-  echo 'Legacy PostgreSQL data layout detected. Restore into a separate PostgreSQL 18 volume; see' \
-    "${documentation_url}postgresql-18-upgrade.md" >&2
-  exit 1
-fi
+# Refuse to initialize an empty cluster over a volume containing an older cluster.
+for version_file in /var/lib/postgresql/PG_VERSION \
+  /var/lib/postgresql/data/PG_VERSION /var/lib/postgresql/*/docker/PG_VERSION; do
+  if [ -f "$version_file" ] && [ "$version_file" != "$PGDATA/PG_VERSION" ]; then
+    echo "Incompatible PostgreSQL data directory: ${version_file%/PG_VERSION}." \
+      'Restore into a separate volume; see' \
+      'https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md' >&2
+    exit 1
+  fi
+done
 
 exec /usr/local/bin/docker-entrypoint.sh "$@"

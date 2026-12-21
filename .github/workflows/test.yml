@@ -27,7 +27,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:18-alpine
+        image: postgres:19-alpine
         env:
           POSTGRES_DB: repovio_test
           POSTGRES_USER: repovio
@@ -103,7 +103,7 @@ jobs:
       - name: Build API image with production dependencies
         run: docker build -f apps/api/Dockerfile -t repovio-api:upgrade-test .
 
-      - name: Verify fresh PostgreSQL 18 and PostgreSQL 17 dump restoration
+      - name: Verify PostgreSQL 17 and 18 dump restoration into PostgreSQL 19
         env:
           REPOVIO_TEST_API_IMAGE: repovio-api:upgrade-test
         run: node --test scripts/check-postgres-upgrade.test.mjs

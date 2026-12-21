@@ -15,7 +15,8 @@ The following links point to the editable `next` handbook sources. `next` is exc
 bundled assets until a reviewed archive is published. Released versions retain their original content:
 
 - [Branding upgrade](../apps/website/content/en/docs/next/branding-upgrade.md)
-- [PostgreSQL 18 upgrade](../apps/website/content/en/docs/next/postgresql-18-upgrade.md)
+- [PostgreSQL 19 upgrade](postgresql-19-upgrade.md)
+- [PostgreSQL 17 to 18 upgrade for earlier releases](../apps/website/content/en/docs/next/postgresql-18-upgrade.md)
 - [Interface localization](../apps/website/content/en/docs/next/localization.md)
 
 See the [website package guide](../apps/website/README.md) for translation checks, archive promotion, and independent

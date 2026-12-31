@@ -1,6 +1,6 @@
 # Data Model: API Tokens and Runners
 
-All tables come from unchanged ezRepo migrations. Prisma models are stored in one file per model.
+All tables come from unchanged migrations of the predecessor project. Prisma models are stored in one file per model.
 
 ## ApiToken (`api_tokens`)
 

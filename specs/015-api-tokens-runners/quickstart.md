@@ -2,8 +2,8 @@
 
 ## Prerequisites
 
-Pinned Node.js and pnpm, a disposable PostgreSQL 19 database, and synthetic users and repositories. No provider access is
-needed.
+Pinned Node.js and pnpm, a disposable PostgreSQL 19 database, and synthetic users and repositories. No provider access
+is needed.
 
 ## Automated checks
 
@@ -28,7 +28,7 @@ Required evidence:
 ## Upgrade
 
 1. Apply the migrations to an existing Repovio database, start the API, and sign in.
-2. Mark the ezRepo migrations as applied in a copy of an ezRepo schema and run `prisma migrate deploy`. The three
+2. Mark the predecessor's migrations as applied in a copy of its schema and run `prisma migrate deploy`. The three
    migrations must not run again.
 3. Apply `add_api_tokens` first and an older-dated test migration afterwards, as #141 will do.
 

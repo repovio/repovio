@@ -1,7 +1,6 @@
 # Specification Quality Checklist: API Tokens and Runners
 
-**Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-31
+**Purpose**: Validate specification completeness and quality before proceeding to planning **Created**: 2026-12-31
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality

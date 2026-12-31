@@ -7,14 +7,15 @@
 **Status**: Draft
 
 **Input**: [Issue #140](https://github.com/repovio/repovio/issues/140), the first work package of
-[#139](https://github.com/repovio/repovio/issues/139). Source behavior: ezRepo 1.8.0 (`9e4e170`).
+[#139](https://github.com/repovio/repovio/issues/139). Source behavior: the predecessor project, version 1.8.0
+(`9e4e170`).
 
 ## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Give a program restricted read access (Priority: P1)
 
-A user creates a named API token with selected permissions and repositories, copies it once, and lets a script read
-that data. The user can revoke the token at any time.
+A user creates a named API token with selected permissions and repositories, copies it once, and lets a script read that
+data. The user can revoke the token at any time.
 
 **Why this priority**: Every later package that uses an external program depends on this access.
 
@@ -44,8 +45,8 @@ network. The program lists its repositories; the administrator sees when it last
 1. **Given** a runner with two repositories and a token limited to one, **When** it lists repositories, **Then** it
    receives only that one, without provider credentials.
 2. **Given** a repository assigned to one runner, **When** it is assigned to another, **Then** the change is refused.
-3. **Given** a revoked runner, **When** any of its tokens is used, **Then** access is refused and its repositories can be
-   assigned to another runner.
+3. **Given** a revoked runner, **When** any of its tokens is used, **Then** access is refused and its repositories can
+   be assigned to another runner.
 4. **Given** a runner token whose owner is no longer a system administrator, **When** it is used, **Then** access is
    refused.
 
@@ -54,7 +55,8 @@ network. The program lists its repositories; the administrator sees when it last
 Later packages hand work to runners through temporary reservations, so that an interrupted runner never blocks work and
 two runners never perform the same work.
 
-**Why this priority**: It has no visible effect until the first job type exists, but defines the protocol for all of them.
+**Why this priority**: It has no visible effect until the first job type exists, but defines the protocol for all of
+them.
 
 **Independent Test**: Reserve test entries in parallel, let a reservation expire, and report results repeatedly.
 
@@ -71,7 +73,7 @@ two runners never perform the same work.
 - The token expires or is revoked while a request is authenticated: access is refused.
 - A manager becomes a viewer: security alerts are no longer readable with existing tokens.
 - An MCP token or sign-in session is used on the runner interface, or an API token on MCP: access is refused.
-- A database already contains the ezRepo tables: the upgrade does not run their migrations again.
+- A database already contains the predecessor's tables: the upgrade does not run their migrations again.
 
 ## Requirements _(mandatory)_
 
@@ -91,14 +93,14 @@ two runners never perform the same work.
 - **FR-008**: System administrators MUST be able to register, rename, assign repositories to, and revoke runners. A
   repository MUST belong to at most one runner.
 - **FR-009**: Runner permissions MUST require a token bound to an active runner and owned by a system administrator.
-- **FR-010**: A runner MUST be able to list its assigned, enabled repositories without credentials. Repovio MUST NOT open
-  connections to runners or send them commands or provider credentials.
+- **FR-010**: A runner MUST be able to list its assigned, enabled repositories without credentials. Repovio MUST NOT
+  open connections to runners or send them commands or provider credentials.
 - **FR-011**: Reservations of runner work MUST be exclusive, expire without a heartbeat, and accept each result once.
 - **FR-012**: The settings MUST offer pages for API tokens and, for system administrators, runners in all 17 languages.
 - **FR-013**: `PLAN.md`, the constitution, and `GLOSSARY.md` MUST define approvals, API tokens, and runners and keep
   Repovio read-only toward providers.
-- **FR-014**: The ezRepo migrations `add_runners`, `add_api_tokens`, and `make_runner_tokens_optional` MUST keep their
-  names and contents.
+- **FR-014**: The predecessor's migrations `add_runners`, `add_api_tokens`, and `make_runner_tokens_optional` MUST keep
+  their names and contents.
 
 ### Key Entities
 
@@ -117,6 +119,6 @@ two runners never perform the same work.
 ## Assumptions
 
 - Job types, and with them any provider write by a runner, are added by issues #141 to #143.
-- ezRepo tokens are not accepted by Repovio, as is already the case for MCP tokens. Users create new ones when they move;
-  the migration guide of #139 covers this.
+- Tokens of the predecessor are not accepted by Repovio, as is already the case for MCP tokens. Users create new ones
+  when they move; the migration guide of #139 covers this.
 - Permissions of a token cannot be changed after creation.

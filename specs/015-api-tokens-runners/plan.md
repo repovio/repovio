@@ -7,10 +7,10 @@
 
 ## Summary
 
-Port the `api-tokens` and `runners` modules of ezRepo 1.8.0 onto Repovio's Fastify, Zod, and user-group foundation. A
-separate guard accepts API tokens only on routes that declare a permission. Every token request gets its own restricted
-ability, computed from the token and the current direct and group access of its owner. Runners and the shared lease
-logic follow without a job type, because the first job type belongs to
+Port the `api-tokens` and `runners` modules of the predecessor project (version 1.8.0) onto Repovio's Fastify, Zod, and
+user-group foundation. A separate guard accepts API tokens only on routes that declare a permission. Every token request
+gets its own restricted ability, computed from the token and the current direct and group access of its owner. Runners
+and the shared lease logic follow without a job type, because the first job type belongs to
 [#141](https://github.com/repovio/repovio/issues/141).
 
 ## Technical Context
@@ -20,7 +20,7 @@ logic follow without a job type, because the first job type belongs to
 **Primary Dependencies**: NestJS/Fastify, `nestjs-zod`, `@repovio/schemas`, CASL, `@querry-kit/nest`, Prisma, Nuxt 4,
 Nuxt UI; no new dependency
 
-**Storage**: PostgreSQL 19; four new tables from three unchanged ezRepo migrations
+**Storage**: PostgreSQL 19; four new tables from three unchanged migrations of the predecessor project
 
 **Testing**: Jest unit and PostgreSQL integration tests, schema tests, web unit tests, Playwright
 
@@ -48,22 +48,23 @@ Re-check after design: pass. The constitution changes from 1.0.0 to 1.1.0 (expan
 
 ### Access of a token
 
-1. `ApiTokenGuard` replaces `JwtAuthGuard` in `Authenticated()`. A route without `AcceptsApiToken` continues to the session
-   check, which refuses the token with 401. A declared route without a matching permission answers 403.
-2. `ApiTokenService.authenticate` loads the token by hash, checks expiry, revocation, owner, and runner, and resolves the
-   owner's access through the existing `resolveRepositoryAccess`. It intersects that access with the token's selection.
+1. `ApiTokenGuard` replaces `JwtAuthGuard` in `Authenticated()`. A route without `AcceptsApiToken` continues to the
+   session check, which refuses the token with 401. A declared route without a matching permission answers 403.
+2. `ApiTokenService.authenticate` loads the token by hash, checks expiry, revocation, owner, and runner, and resolves
+   the owner's access through the existing `resolveRepositoryAccess`. It intersects that access with the token's
+   selection.
 3. The request user carries `apiToken` and the reduced role `VIEWER`. `CaslAbilityFactory.createForUser` returns the
    ability of the token whenever `apiToken` is present, so memberships loaded later by a query service cannot widen it.
 4. `security-alerts-query.service.ts` decides by role before it uses the ability. It needs an explicit token branch
-   limited to managed repositories; ezRepo's version of this service cannot be copied.
+   limited to managed repositories; the predecessor's version of this service cannot be copied.
 5. `GET /repositories` and `GET /repositories/:id` return no members to API tokens, because they identify other users.
-6. Accepted routes are lists, details, summaries, and filter options, as in ezRepo. The `group-by` routes, which only
-   serve the web tables, stay closed.
+6. Accepted routes are lists, details, summaries, and filter options, as in the predecessor. The `group-by` routes,
+   which only serve the web tables, stay closed.
 
 ### Runners
 
 - `RunnerAuthGuard` accepts only API tokens that are bound to an active runner. The separate runner tokens of early
-  ezRepo versions are not ported; their columns remain because the migration is unchanged.
+  predecessor versions are not ported; their columns remain because the migration is unchanged.
 - `GET /runner/repositories` accepts every runner permission and records the last contact.
 - `runner-lease.ts` contains claiming, expiry, and validation. It is tested against a temporary table with the columns
   shared by both later job tables.
@@ -133,10 +134,10 @@ the end.
 
 - **Every protected route changes its guard.** The check over all registered routes and the existing authorization tests
   must pass before any route is opened.
-- **Migrations are applied out of order.** #141 adds migrations dated before `add_api_tokens`. The upgrade is tested with
-  `prisma migrate deploy` on a database that already contains the later ones.
-- **Quality of translations.** ezRepo covers 8 of the 17 languages. The others are written without review by native
-  speakers, which the pull request states.
+- **Migrations are applied out of order.** #141 adds migrations dated before `add_api_tokens`. The upgrade is tested
+  with `prisma migrate deploy` on a database that already contains the later ones.
+- **Quality of translations.** The predecessor covers 8 of the 17 languages. The others are written without review by
+  native speakers, which the pull request states.
 
 ## Complexity Tracking
 

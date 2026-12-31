@@ -13,7 +13,7 @@ specification.
 
 ## Phase 1: Setup
 
-- [ ] T001 Amend `PLAN.md`, `.specify/memory/constitution.md` (1.0.0 to 1.1.0), and `GLOSSARY.md` with approvals, API
+- [x] T001 Amend `PLAN.md`, `.specify/memory/constitution.md` (1.0.0 to 1.1.0), and `GLOSSARY.md` with approvals, API
       tokens, runners, and leases. Repovio stays read-only; an opt-in runner with its own credentials performs provider
       writes. Decisions require a signed-in manager and never an API token. Check: the three documents agree, and
       `pnpm format:check` passes.

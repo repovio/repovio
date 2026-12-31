@@ -17,10 +17,12 @@ model Repository {
 
   providerAccountId        String                                    @db.Uuid
   providerAccount          ProviderAccount                           @relation(fields: [providerAccountId], references: [id], onDelete: Cascade)
+  apiTokens                ApiTokenRepository[]
   groupMemberships         RepositoryGroupGrant[]
   memberships              RepositoryMembership[]
   notificationEventFilters NotificationEventSubscriptionRepository[]
   notificationDeliveries   NotificationDelivery[]
+  runnerAssignment         RunnerRepository?
   securityAlerts           SecurityAlert[]
   securityAlertSyncStates  SecurityAlertSyncState[]
   syncRequest              RepositorySyncRequest?

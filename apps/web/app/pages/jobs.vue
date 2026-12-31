@@ -50,105 +50,109 @@
     </template>
     <template #table-actions>
       <CommonTableSearch v-model="search" />
+      <CommonTableGrouping :groups="groups" />
     </template>
-    <UTable
-      sticky
-      class="min-h-0 flex-1"
-      :columns="columns"
-      :data="jobs"
-      :empty="$t(loadError ? 'pageErrors.unavailable' : 'jobs.empty')"
-      :loading="loading"
-      :ui="{ th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20', td: 'first:pl-8' }"
-    >
-      <template #repository-cell="{ row }">
-        <p class="font-medium">
-          {{ row.original.repositoryOwner }}/{{ row.original.repositoryName }}
-        </p>
-      </template>
-      <template #provider-cell="{ row }">
-        <div>
-          <p>
-            {{ row.original.providerName }}
+    <CommonTableGroups :groups="groups">
+      <UTable
+        sticky
+        class="min-h-0 flex-1"
+        :columns="columns"
+        :data="jobs"
+        :empty="$t(loadError ? 'pageErrors.unavailable' : 'jobs.empty')"
+        :loading="loading"
+        :ui="{ th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20', td: 'first:pl-8' }"
+      >
+        <template #repository-cell="{ row }">
+          <p class="font-medium">
+            {{ row.original.repositoryOwner }}/{{ row.original.repositoryName }}
           </p>
-          <p class="text-xs text-muted">
-            {{ row.original.providerType }}
-          </p>
-        </div>
-      </template>
-      <template #status-cell="{ row }">
-        <UBadge variant="subtle" :color="statusColor(row.original.status)">
-          {{ $t(`jobs.status.${row.original.status}`) }}
-        </UBadge>
-      </template>
-      <template #scopes-cell="{ row }">
-        <div class="flex flex-wrap gap-1">
-          <UBadge v-for="scope in row.original.scopes" :key="scope" color="neutral" variant="outline">
-            {{ $t(`jobs.scopes.${scope}`) }}
+        </template>
+        <template #provider-cell="{ row }">
+          <div>
+            <p>
+              {{ row.original.providerName }}
+            </p>
+            <p class="text-xs text-muted">
+              {{ row.original.providerType }}
+            </p>
+          </div>
+        </template>
+        <template #status-cell="{ row }">
+          <UBadge variant="subtle" :color="statusColor(row.original.status)">
+            {{ $t(`jobs.status.${row.original.status}`) }}
           </UBadge>
-        </div>
-      </template>
-      <template #progress-cell="{ row }">
-        <div v-if="row.original.status === 'RUNNING'" class="min-w-40 space-y-1.5">
-          <p class="text-xs text-muted">
-            {{ progressLabel(row.original) }}
+        </template>
+        <template #scopes-cell="{ row }">
+          <div class="flex flex-wrap gap-1">
+            <UBadge v-for="scope in row.original.scopes" :key="scope" color="neutral" variant="outline">
+              {{ $t(`jobs.scopes.${scope}`) }}
+            </UBadge>
+          </div>
+        </template>
+        <template #progress-cell="{ row }">
+          <div v-if="row.original.status === 'RUNNING'" class="min-w-40 space-y-1.5">
+            <p class="text-xs text-muted">
+              {{ progressLabel(row.original) }}
+            </p>
+            <UProgress
+              v-if="row.original.progressTotal !== null && row.original.progressTotal > 0"
+              size="xs"
+              :aria-label="progressLabel(row.original)"
+              :max="row.original.progressTotal"
+              :model-value="row.original.progressCurrent ?? 0"
+            />
+            <UProgress v-else size="xs" :aria-label="progressLabel(row.original)" />
+          </div>
+          <span v-else class="text-sm text-muted">—</span>
+        </template>
+        <template #attempt-cell="{ row }">
+          <span class="tabular-nums">{{ row.original.attempt }}</span>
+        </template>
+        <template #requestedAt-cell="{ row }">
+          <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.requestedAt) }}</span>
+        </template>
+        <template #runAfter-cell="{ row }">
+          <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.runAfter) }}</span>
+        </template>
+        <template #startedAt-cell="{ row }">
+          <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.startedAt) }}</span>
+        </template>
+        <template #lastError-cell="{ row }">
+          <ModulesJobsWarningDetails v-if="row.original.status === 'WARNING'" :job="row.original" />
+          <p v-else-if="row.original.lastError" class="max-w-72 whitespace-normal text-xs text-error">
+            {{ $t(`jobs.errors.${syncErrorKind(row.original.lastError)}`) }}
           </p>
-          <UProgress
-            v-if="row.original.progressTotal !== null && row.original.progressTotal > 0"
-            size="xs"
-            :aria-label="progressLabel(row.original)"
-            :max="row.original.progressTotal"
-            :model-value="row.original.progressCurrent ?? 0"
+          <span v-else class="text-sm text-muted">—</span>
+        </template>
+        <template v-if="isAdmin" #actions-header="{ column }">
+          <span class="flex justify-end">{{ column.columnDef.header }}</span>
+        </template>
+        <template v-if="isAdmin" #actions-cell="{ row }">
+          <div class="flex justify-end">
+            <UButton
+              color="neutral"
+              variant="soft"
+              :aria-label="startLabel(row.original)"
+              :disabled="['PENDING', 'RUNNING'].includes(row.original.status)"
+              :icon="['FAILED', 'WARNING'].includes(row.original.status) ? 'i-lucide-rotate-ccw' : 'i-lucide-play'"
+              :label="startLabel(row.original)"
+              :loading="isPending(row.original.id)"
+              @click="start(row.original)"
+            />
+          </div>
+        </template>
+        <template #body-bottom>
+          <CommonTableLoadSentinel
+            v-if="loadingMode === 'infinite' && hasMore && !loading && !loadError"
+            :key="jobs.length"
+            @load-more="loadMore"
           />
-          <UProgress v-else size="xs" :aria-label="progressLabel(row.original)" />
-        </div>
-        <span v-else class="text-sm text-muted">—</span>
-      </template>
-      <template #attempt-cell="{ row }">
-        <span class="tabular-nums">{{ row.original.attempt }}</span>
-      </template>
-      <template #requestedAt-cell="{ row }">
-        <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.requestedAt) }}</span>
-      </template>
-      <template #runAfter-cell="{ row }">
-        <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.runAfter) }}</span>
-      </template>
-      <template #startedAt-cell="{ row }">
-        <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.startedAt) }}</span>
-      </template>
-      <template #lastError-cell="{ row }">
-        <ModulesJobsWarningDetails v-if="row.original.status === 'WARNING'" :job="row.original" />
-        <p v-else-if="row.original.lastError" class="max-w-72 whitespace-normal text-xs text-error">
-          {{ $t(`jobs.errors.${syncErrorKind(row.original.lastError)}`) }}
-        </p>
-        <span v-else class="text-sm text-muted">—</span>
-      </template>
-      <template v-if="isAdmin" #actions-header="{ column }">
-        <span class="flex justify-end">{{ column.columnDef.header }}</span>
-      </template>
-      <template v-if="isAdmin" #actions-cell="{ row }">
-        <div class="flex justify-end">
-          <UButton
-            color="neutral"
-            variant="soft"
-            :aria-label="startLabel(row.original)"
-            :disabled="['PENDING', 'RUNNING'].includes(row.original.status)"
-            :icon="['FAILED', 'WARNING'].includes(row.original.status) ? 'i-lucide-rotate-ccw' : 'i-lucide-play'"
-            :label="startLabel(row.original)"
-            :loading="isPending(row.original.id)"
-            @click="start(row.original)"
-          />
-        </div>
-      </template>
-      <template #body-bottom>
-        <CommonTableLoadSentinel
-          v-if="loadingMode === 'infinite' && hasMore && !loading && !loadError"
-          :key="jobs.length"
-          @load-more="loadMore"
-        />
-      </template>
-    </UTable>
+        </template>
+      </UTable>
+    </CommonTableGroups>
 
     <CommonTablePagination
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
       v-model:loading-mode="loadingMode"
@@ -169,6 +173,7 @@ import { refDebounced, useLocalStorage } from '@vueuse/core';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 import { useModuleApi } from '~/composables/api/module-api';
+import { useTableGroups, useTableGroupSelection } from '~/composables/api/table-groups';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
@@ -200,6 +205,9 @@ const totalItems = ref(0);
 const loadingMode = useLocalStorage<'pagination' | 'infinite'>('table:jobs:loading-mode', 'pagination');
 const loadedPages = ref(0);
 const hasMore = ref(false);
+const groupSelection = useTableGroupSelection({ list: 'jobs/repository-sync', name: 'jobs' });
+const { recordWhere, showsRecords } = groupSelection;
+const groups = useTableGroups(groupSelection, { search: queryText, where: undefined });
 let refreshTimer: ReturnType<typeof setInterval> | undefined;
 
 const columns = computed<TableColumn<RepositorySyncJob>[]>(
@@ -241,7 +249,11 @@ async function load(showLoading = false, append = false): Promise<void> {
     const rows = new Map(
       (append ? jobs.value : []).map(/** Retain already fetched identities. */ (job) => [job.id, job]),
     );
-    const [initial, summaryResponse] = await Promise.all([readPage(first), api.jobs.summary()]);
+    const [initial, summaryResponse] = await Promise.all([
+      showsRecords.value ? readPage(first) : { data: { items: [], meta: { itemCount: 0, pageCount: 0 } } },
+      api.jobs.summary(),
+      showLoading ? undefined : groups.refresh(),
+    ]);
     let result = initial;
     let current = first;
     while (version === requestVersion) {
@@ -265,7 +277,12 @@ async function load(showLoading = false, append = false): Promise<void> {
 
 /** Request one bounded batch; polling re-reads the visible batches without resetting the scroll position. */
 function readPage(batch: number) {
-  return jobsApi.query({ page: batch, perPage: itemsPerPage.value, search: queryText.value.trim() || undefined });
+  return jobsApi.query({
+    page: batch,
+    perPage: itemsPerPage.value,
+    search: queryText.value.trim() || undefined,
+    where: recordWhere.value ? JSON.stringify(recordWhere.value) : undefined,
+  });
 }
 
 /** Append the next jobs batch or retry the initial failed request. */
@@ -322,7 +339,14 @@ function formatTimestamp(value: string | null): string {
 }
 
 watch(
-  [queryText, loadingMode, itemsPerPage],
+  /** Recognizes another group by its content. */ () => JSON.stringify(recordWhere.value),
+  /** Hides the records of the previous group until the answer arrives. */ () => {
+    jobs.value = [];
+  },
+  { flush: 'sync' },
+);
+watch(
+  [queryText, loadingMode, itemsPerPage, recordWhere],
   /** Reset pagination before the filtered jobs query runs. */ () => {
     page.value = 1;
     loadedPages.value = 0;
@@ -331,7 +355,7 @@ watch(
   { flush: 'sync' },
 );
 watch(
-  [page, itemsPerPage, queryText, loadingMode],
+  [page, itemsPerPage, queryText, loadingMode, recordWhere],
   /** Synchronizes jobs when the observed state changes. */ () => void load(true),
 );
 usePageErrors([

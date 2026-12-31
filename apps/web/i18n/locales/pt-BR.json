@@ -1786,7 +1786,8 @@
       "summary": "Resumo",
       "webhooks": "Status dos webhooks",
       "channelOptions": "Destinatários e repositórios",
-      "entry": "Item selecionado"
+      "entry": "Item selecionado",
+      "groups": "Grupos"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "O Repovio não consegue carregar dados até que o banco de dados seja atualizado. Entre em contato com um administrador.",
     "administratorDescription": "O Repovio foi atualizado, mas o banco de dados não. Os dados só poderão ser carregados depois que a atualização pendente for aplicada.",
     "retry": "Verificar novamente"
+  },
+  "tableGroups": {
+    "none": "Sem valor",
+    "yes": "Sim",
+    "no": "Não"
   }
 }

@@ -1786,7 +1786,8 @@
       "summary": "摘要",
       "webhooks": "Webhook 状态",
       "channelOptions": "接收者和仓库",
-      "entry": "所选条目"
+      "entry": "所选条目",
+      "groups": "分组"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "在数据库更新之前，Repovio 无法加载数据。请联系管理员。",
     "administratorDescription": "Repovio 已更新，但其数据库尚未更新。应用待处理的更新之前无法加载数据。",
     "retry": "重新检查"
+  },
+  "tableGroups": {
+    "none": "无值",
+    "yes": "是",
+    "no": "否"
   }
 }

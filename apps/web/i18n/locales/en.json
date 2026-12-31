@@ -1786,7 +1786,8 @@
       "summary": "Summary",
       "webhooks": "Webhook status",
       "channelOptions": "Recipients and repositories",
-      "entry": "Selected entry"
+      "entry": "Selected entry",
+      "groups": "Groups"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "Repovio cannot load data until its database is updated. Please contact an administrator.",
     "administratorDescription": "Repovio was updated, but its database was not. Data cannot be loaded until the pending update is applied.",
     "retry": "Check again"
+  },
+  "tableGroups": {
+    "none": "No value",
+    "yes": "Yes",
+    "no": "No"
   }
 }

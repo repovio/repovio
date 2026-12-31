@@ -10,6 +10,7 @@
   >
     <template #table-actions>
       <CommonTableSearch v-model="search" />
+      <CommonTableGrouping :groups="groups" />
       <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
         <template #trigger="{ active, open, toggle }">
           <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -48,109 +49,112 @@
       </UTooltip>
     </template>
 
-    <UTable
-      sticky
-      v-model:column-pinning="columnPinning"
-      class="min-h-0 flex-1"
-      :columns="columns"
-      :data="items"
-      :empty="$t(tableError ? 'pageErrors.unavailable' : 'notifications.channels.empty')"
-      :loading="loading"
-      :ui="{
-        th: 'first:pl-8 bg-neutral-100 data-[pinned=right]:bg-neutral-100 dark:bg-neutral-950/20 dark:data-[pinned=right]:bg-neutral-950',
-        td: 'first:pl-8 data-[pinned=right]:bg-default',
-      }"
-    >
-      <template #type-cell="{ row }">
-        <UBadge color="neutral" variant="subtle">
-          {{ typeLabel(row.original.type) }}
-        </UBadge>
-      </template>
-      <template #urlScheme-cell="{ row }">
-        <span class="text-sm text-muted">
-          {{
-            row.original.browserRecipients.length > 0
-              ? row.original.browserRecipients.map(getUserIdentityLabel).join(', ')
-              : row.original.urlScheme
-          }}
-        </span>
-      </template>
-      <template #deliveryMode-cell="{ row }">
-        <span class="whitespace-nowrap text-sm">
-          {{ $t(`notifications.deliveryModes.${row.original.deliveryMode}`) }}
-        </span>
-      </template>
-      <template #eventSubscriptions-cell="{ row }">
-        <div class="flex max-w-96 flex-wrap gap-1">
-          <UBadge
-            v-for="event in row.original.eventSubscriptions"
-            :key="event.eventType"
-            color="neutral"
-            variant="outline"
-          >
-            {{ $t(`notifications.events.${event.eventType}`) }}
+    <CommonTableGroups :groups="groups">
+      <UTable
+        sticky
+        v-model:column-pinning="columnPinning"
+        class="min-h-0 flex-1"
+        :columns="columns"
+        :data="items"
+        :empty="$t(tableError ? 'pageErrors.unavailable' : 'notifications.channels.empty')"
+        :loading="loading"
+        :ui="{
+          th: 'first:pl-8 bg-neutral-100 data-[pinned=right]:bg-neutral-100 dark:bg-neutral-950/20 dark:data-[pinned=right]:bg-neutral-950',
+          td: 'first:pl-8 data-[pinned=right]:bg-default',
+        }"
+      >
+        <template #type-cell="{ row }">
+          <UBadge color="neutral" variant="subtle">
+            {{ typeLabel(row.original.type) }}
           </UBadge>
-        </div>
-      </template>
-      <template #enabled-cell="{ row }">
-        <UBadge variant="subtle" :color="row.original.enabled ? 'success' : 'neutral'">
-          {{ row.original.enabled ? $t('notifications.enabled') : $t('notifications.disabled') }}
-        </UBadge>
-      </template>
-      <template #updatedAt-cell="{ row }">
-        <span class="whitespace-nowrap text-sm text-muted">{{ formatDateTime(row.original.updatedAt) }}</span>
-      </template>
-      <template #actions-header="{ column }">
-        <span class="flex justify-end">{{ column.columnDef.header }}</span>
-      </template>
-      <template #actions-cell="{ row }">
-        <div v-if="row.original.canManage" class="flex justify-end gap-1">
-          <UButton
-            color="neutral"
-            icon="i-lucide-send"
-            variant="ghost"
-            :aria-label="$t('notifications.channels.test')"
-            :disabled="isPending(row.original.id) || !canTest()"
-            :loading="isPending(`test:${row.original.id}`)"
-            @click="testChannel(row.original)"
+        </template>
+        <template #urlScheme-cell="{ row }">
+          <span class="text-sm text-muted">
+            {{
+              row.original.browserRecipients.length > 0
+                ? row.original.browserRecipients.map(getUserIdentityLabel).join(', ')
+                : row.original.urlScheme
+            }}
+          </span>
+        </template>
+        <template #deliveryMode-cell="{ row }">
+          <span class="whitespace-nowrap text-sm">
+            {{ $t(`notifications.deliveryModes.${row.original.deliveryMode}`) }}
+          </span>
+        </template>
+        <template #eventSubscriptions-cell="{ row }">
+          <div class="flex max-w-96 flex-wrap gap-1">
+            <UBadge
+              v-for="event in row.original.eventSubscriptions"
+              :key="event.eventType"
+              color="neutral"
+              variant="outline"
+            >
+              {{ $t(`notifications.events.${event.eventType}`) }}
+            </UBadge>
+          </div>
+        </template>
+        <template #enabled-cell="{ row }">
+          <UBadge variant="subtle" :color="row.original.enabled ? 'success' : 'neutral'">
+            {{ row.original.enabled ? $t('notifications.enabled') : $t('notifications.disabled') }}
+          </UBadge>
+        </template>
+        <template #updatedAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">{{ formatDateTime(row.original.updatedAt) }}</span>
+        </template>
+        <template #actions-header="{ column }">
+          <span class="flex justify-end">{{ column.columnDef.header }}</span>
+        </template>
+        <template #actions-cell="{ row }">
+          <div v-if="row.original.canManage" class="flex justify-end gap-1">
+            <UButton
+              color="neutral"
+              icon="i-lucide-send"
+              variant="ghost"
+              :aria-label="$t('notifications.channels.test')"
+              :disabled="isPending(row.original.id) || !canTest()"
+              :loading="isPending(`test:${row.original.id}`)"
+              @click="testChannel(row.original)"
+            />
+            <UButton
+              color="neutral"
+              icon="i-lucide-pencil"
+              variant="ghost"
+              :aria-label="$t('notifications.channels.edit')"
+              :disabled="isPending(row.original.id)"
+              @click="openEdit(row.original)"
+            />
+            <UButton
+              color="neutral"
+              variant="ghost"
+              :aria-label="
+                row.original.enabled ? $t('notifications.channels.disable') : $t('notifications.channels.enable')
+              "
+              :icon="row.original.enabled ? 'i-lucide-pause' : 'i-lucide-play'"
+              :loading="isPending(`toggle:${row.original.id}`)"
+              @click="toggle(row.original)"
+            />
+            <UButton
+              color="error"
+              icon="i-lucide-trash-2"
+              variant="ghost"
+              :aria-label="$t('notifications.channels.delete')"
+              :loading="isPending(`delete:${row.original.id}`)"
+              @click="remove(row.original.id)"
+            />
+          </div>
+        </template>
+        <template #body-bottom>
+          <CommonTableLoadSentinel
+            v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
+            :key="items.length"
+            @load-more="loadMore"
           />
-          <UButton
-            color="neutral"
-            icon="i-lucide-pencil"
-            variant="ghost"
-            :aria-label="$t('notifications.channels.edit')"
-            :disabled="isPending(row.original.id)"
-            @click="openEdit(row.original)"
-          />
-          <UButton
-            color="neutral"
-            variant="ghost"
-            :aria-label="
-              row.original.enabled ? $t('notifications.channels.disable') : $t('notifications.channels.enable')
-            "
-            :icon="row.original.enabled ? 'i-lucide-pause' : 'i-lucide-play'"
-            :loading="isPending(`toggle:${row.original.id}`)"
-            @click="toggle(row.original)"
-          />
-          <UButton
-            color="error"
-            icon="i-lucide-trash-2"
-            variant="ghost"
-            :aria-label="$t('notifications.channels.delete')"
-            :loading="isPending(`delete:${row.original.id}`)"
-            @click="remove(row.original.id)"
-          />
-        </div>
-      </template>
-      <template #body-bottom>
-        <CommonTableLoadSentinel
-          v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
-          :key="items.length"
-          @load-more="loadMore"
-        />
-      </template>
-    </UTable>
+        </template>
+      </UTable>
+    </CommonTableGroups>
     <CommonTablePagination
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
       v-model:loading-mode="loadingMode"
@@ -184,7 +188,7 @@ import { getUserIdentityLabel } from '~/utils/user-identity';
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { notificationChannelTypes, notificationDeliveryModes, urgentSeverities } from '@repovio/schemas';
 import { useRepovioApi } from '~/composables/api/repovio-api';
-import { useTable } from '~/composables/api/table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
 import { useBrowserPush } from '~/composables/app/browser-push';
 import { useNotificationError } from '~/composables/app/notification-error';
 import { usePageErrors } from '~/composables/app/page-errors';
@@ -262,7 +266,7 @@ const filterFields = computed<FilterField[]>(
     },
   ],
 );
-const channelTable = useTable({
+const channelTable = useGroupedTable({
   searchMode: 'parameter',
   columnDefinition,
   defaultItemsPerPage: 10,
@@ -296,6 +300,7 @@ const {
   page,
   sorting,
   totalItems,
+  groups,
 } = channelTable;
 const columnPinning = computed({
   /** Reads the column pinning binding. */

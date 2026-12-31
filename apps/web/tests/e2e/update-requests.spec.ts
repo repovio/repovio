@@ -106,12 +106,15 @@ async function mockShell(
   await page.route(
     /\/api\/v1\/package-updates(?:\?.*)?$/,
     /** Answers the intercepted request. */ (route) => {
-      const bundle = new URL(route.request().url()).searchParams.get('where')?.includes('"in":["MINOR","PATCH"]');
-      const items = bundle
-        ? updates.filter(
-            /** Keeps matching entries. */ (update) => (update as { updateType: string }).updateType !== 'MAJOR',
-          )
-        : updates;
+      const where = new URL(route.request().url()).searchParams.get('where') ?? '';
+      const bundle = where.includes('"in":["MINOR","PATCH"]');
+      const type = /"updateType":"(\w+)"/.exec(where)?.[1];
+      const items = updates.filter(
+        /** Keeps the entries of a bundle or of the open group. */ (update) => {
+          const { updateType } = update as { updateType: string };
+          return bundle ? updateType !== 'MAJOR' : !type || updateType === type;
+        },
+      );
       return route.fulfill({ json: createPage(items) });
     },
   );
@@ -556,10 +559,12 @@ test('groups the available updates by their type', /** Verifies that it groups t
     '**/api/v1/package-updates/group-by?**',
     /** Return the counts of the page. */ (route) =>
       route.fulfill({
-        json: [
-          { _count: { _all: 1 }, updateType: 'MAJOR' },
-          { _count: { _all: 1 }, updateType: 'PATCH' },
-        ],
+        json: {
+          items: [
+            { _count: { _all: 1 }, updateType: 'MAJOR' },
+            { _count: { _all: 1 }, updateType: 'PATCH' },
+          ],
+        },
       }),
   );
   await page.goto('/updates');

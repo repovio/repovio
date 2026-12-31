@@ -1786,7 +1786,8 @@
       "summary": "概要",
       "webhooks": "Webhook の状態",
       "channelOptions": "受信者とリポジトリ",
-      "entry": "選択中の項目"
+      "entry": "選択中の項目",
+      "groups": "グループ"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "データベースが更新されるまで、Repovio はデータを読み込めません。管理者に連絡してください。",
     "administratorDescription": "Repovio は更新されましたが、データベースは更新されていません。保留中の更新が適用されるまでデータを読み込めません。",
     "retry": "再確認"
+  },
+  "tableGroups": {
+    "none": "値なし",
+    "yes": "はい",
+    "no": "いいえ"
   }
 }

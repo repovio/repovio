@@ -1786,7 +1786,8 @@
       "summary": "Riepilogo",
       "webhooks": "Stato dei webhook",
       "channelOptions": "Destinatari e repository",
-      "entry": "Voce selezionata"
+      "entry": "Voce selezionata",
+      "groups": "Gruppi"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "Repovio non può caricare dati finché il database non viene aggiornato. Contatta un amministratore.",
     "administratorDescription": "Repovio è stato aggiornato, ma il suo database no. I dati non possono essere caricati finché l’aggiornamento in sospeso non viene applicato.",
     "retry": "Controlla di nuovo"
+  },
+  "tableGroups": {
+    "none": "Nessun valore",
+    "yes": "Sì",
+    "no": "No"
   }
 }

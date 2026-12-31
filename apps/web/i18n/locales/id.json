@@ -1786,7 +1786,8 @@
       "summary": "Ringkasan",
       "webhooks": "Status webhook",
       "channelOptions": "Penerima dan repositori",
-      "entry": "Entri terpilih"
+      "entry": "Entri terpilih",
+      "groups": "Grup"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "Repovio tidak dapat memuat data sampai basis datanya diperbarui. Hubungi administrator.",
     "administratorDescription": "Repovio telah diperbarui, tetapi basis datanya belum. Data tidak dapat dimuat sampai pembaruan yang tertunda diterapkan.",
     "retry": "Periksa lagi"
+  },
+  "tableGroups": {
+    "none": "Tanpa nilai",
+    "yes": "Ya",
+    "no": "Tidak"
   }
 }

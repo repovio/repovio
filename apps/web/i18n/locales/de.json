@@ -1786,7 +1786,8 @@
       "summary": "Zusammenfassung",
       "webhooks": "Webhook-Status",
       "channelOptions": "Empfänger und Repositories",
-      "entry": "Ausgewählter Eintrag"
+      "entry": "Ausgewählter Eintrag",
+      "groups": "Gruppen"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "Repovio kann keine Daten laden, bis die Datenbank aktualisiert ist. Bitte wende dich an einen Administrator.",
     "administratorDescription": "Repovio wurde aktualisiert, die Datenbank aber nicht. Daten können erst geladen werden, wenn das ausstehende Update angewendet ist.",
     "retry": "Erneut prüfen"
+  },
+  "tableGroups": {
+    "none": "Kein Wert",
+    "yes": "Ja",
+    "no": "Nein"
   }
 }

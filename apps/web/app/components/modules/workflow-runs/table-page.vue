@@ -8,10 +8,7 @@
       />
       <div class="flex flex-wrap items-center justify-end gap-2">
         <CommonRefreshButton :loading="refreshLoading" @refresh="refreshView" />
-        <QTableGrouping
-          v-model:grouping="grouping"
-          :fields="[{ value: 'status', label: $t('workflowRuns.columns.status') }]"
-        />
+        <CommonTableGrouping :groups="groups" />
         <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
           <template #trigger="{ active, open, toggle }">
             <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -49,16 +46,7 @@
         />
       </div>
     </template>
-    <CommonTableGroups
-      label-prefix="workflowStatus"
-      :failed="groupsFailed"
-      :grouped="grouped"
-      :groups="groups"
-      :loading="groupsLoading"
-      :selected="selected"
-      @retry="refreshGroups"
-      @toggle="toggleGroup"
-    >
+    <CommonTableGroups :groups="groups">
       <UTable
         v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
         sticky
@@ -146,7 +134,7 @@
       </UTable>
     </CommonTableGroups>
     <CommonTablePagination
-      v-if="!grouped || selected"
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:loading-mode="loadingMode"
       v-model:page="page"
@@ -167,7 +155,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { FilterFieldType, type FilterField, type Filtering, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { refDebounced } from '@vueuse/core';
 import { defineProps } from 'vue';
-import { useMonitoringTable } from '~/composables/api/monitoring-table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { usePageErrors } from '~/composables/app/page-errors';
 import { useSystemStatusState } from '~/composables/api/system-status';
@@ -175,6 +163,7 @@ import { useAutoRefresh } from '~/composables/app/auto-refresh';
 import { useProviderType } from '~/composables/enums/provider-type';
 import { useDateTime } from '~/composables/use-date-time';
 import { providerTypes, type WorkflowRun, type WorkflowRunStatus } from '~/types/api/resources';
+import { workflowRunSearchWhere } from '~/util/workflow-run-search';
 import type { ColumnDefinition } from '~/types/table';
 import {
   emptyDashboardFiltering,
@@ -310,21 +299,10 @@ const visibleFilterFields = computed(
     ),
 );
 const staticFilter = computed(
-  /** Derives static filter from the current reactive dependencies. */ () => {
-    const value = debouncedSearch.value.trim();
-    if (!value) return undefined;
-    const contains = { contains: value, mode: 'insensitive' };
-    return {
-      OR: [
-        { displayTitle: contains },
-        { workflowName: contains },
-        { repository: { name: contains } },
-        { repository: { owner: contains } },
-      ],
-    };
-  },
+  /** Derives static filter from the current reactive dependencies. */ () =>
+    workflowRunSearchWhere(debouncedSearch.value),
 );
-const workflowRunTable = useMonitoringTable({
+const workflowRunTable = useGroupedTable({
   serializeReads: true,
   columnDefinition,
   defaultItemsPerPage: 25,
@@ -339,14 +317,7 @@ const {
   columnVisibility,
   columns,
   error: tableError,
-  grouping,
-  grouped,
   groups,
-  groupsFailed,
-  groupsLoading,
-  selected,
-  refreshGroups,
-  toggleGroup,
   filtering: queryFiltering,
   items,
   itemsPerPage,

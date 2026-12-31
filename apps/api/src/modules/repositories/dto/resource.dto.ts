@@ -208,6 +208,7 @@ export class WorkflowRunDto extends createZodDto(ApiWorkflowRunSchema) {
             workflowLifecycleCheckedAt: model.workflow?.lifecycleCheckedAt ?? null,
             displayTitle: model.displayTitle,
             url: model.url,
+            reviewUrl: model.reviewUrl,
             providerCreatedAt: model.providerCreatedAt,
             startedAt: timing.startedAt,
             completedAt: timing.completedAt,

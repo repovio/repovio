@@ -10,6 +10,7 @@
   >
     <template #table-actions>
       <CommonTableSearch v-model="search" />
+      <CommonTableGrouping :groups="groups" />
       <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
         <template #trigger="{ active, open, toggle }">
           <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -36,120 +37,123 @@
       </UButton>
     </template>
 
-    <UTable
-      sticky
-      v-model:column-pinning="columnPinning"
-      class="min-h-0 flex-1"
-      :columns="columns"
-      :data="items"
-      :empty="$t(tableError ? 'pageErrors.unavailable' : 'repositories.empty')"
-      :loading="loading"
-      :ui="{
-        th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20',
-        td: 'first:pl-8',
-        tr: 'data-[selected]:cursor-pointer',
-      }"
-      @select="selectRow"
-    >
-      <template #name-cell="{ row }">
-        <NuxtLink class="font-medium hover:underline" :to="`/repositories/${row.original.id}`">
-          {{ row.original.name }}
-        </NuxtLink>
-      </template>
-      <template #enabled-cell="{ row }">
-        <UBadge variant="subtle" :color="row.original.enabled ? 'success' : 'neutral'">
-          {{ row.original.enabled ? $t('repositories.enabled') : $t('repositories.disabled') }}
-        </UBadge>
-      </template>
-      <template #id-cell="{ row }">
-        <USkeleton v-if="webhookConfigurationsLoading" class="h-5 w-24" />
-        <ModulesRepositoriesWebhookBadge
-          v-else-if="!webhookConfigurationsError"
-          :source="webhookConfiguration(row.original.id)?.source"
-          :configured="webhookConfiguration(row.original.id)?.configured"
-        />
-        <UBadge v-else color="neutral" variant="subtle">
-          {{ $t('repositories.webhook.unavailable') }}
-        </UBadge>
-      </template>
-      <template #members-cell="{ row }">
-        <UAvatarGroup size="sm" :max="5">
-          <UTooltip v-for="member in row.original.members" :key="member.userId" :text="getUserIdentityLabel(member)">
-            <CommonUserAvatar
-              size="sm"
-              :avatar-source="member.avatarSource"
-              :avatar-updated-at="member.avatarUpdatedAt"
-              :first-name="member.firstName"
-              :last-name="member.lastName"
-              :user-id="member.userId"
-              :username="member.username"
-            />
-          </UTooltip>
-        </UAvatarGroup>
-      </template>
-      <template #workflowRunRetentionDays-cell="{ row }">
-        <span class="text-sm text-muted">
-          {{ row.original.workflowRunRetentionDays ?? $t('repositories.default') }}
-        </span>
-      </template>
-      <template #workflowRunCount-cell="{ row }">
-        <span class="tabular-nums">{{ row.original.workflowRunCount ?? 0 }}</span>
-      </template>
-      <template #lastSyncAt-cell="{ row }">
-        <span class="whitespace-nowrap text-sm text-muted">{{ formatLastSync(row.original.lastSyncAt) }}</span>
-      </template>
-      <template #actions-header="{ column }">
-        <span class="flex justify-end">{{ column.columnDef.header }}</span>
-      </template>
-      <template #actions-cell="{ row }">
-        <div class="flex justify-end gap-1" data-row-navigation-ignore>
-          <UTooltip :text="$t('dashboard.openProvider')">
-            <UButton
-              color="neutral"
-              icon="i-tabler-external-link"
-              rel="noreferrer"
-              target="_blank"
-              variant="ghost"
-              :aria-label="$t('dashboard.openProvider')"
-              :to="row.original.url"
-            />
-          </UTooltip>
-          <UTooltip :text="isAdmin ? $t('repositoryDetails.edit') : $t('repositoryDetails.open')">
-            <UButton
-              color="neutral"
-              icon="i-lucide-settings-2"
-              variant="ghost"
-              :aria-label="isAdmin ? $t('repositoryDetails.edit') : $t('repositoryDetails.open')"
-              :to="`/repositories/${encodeURIComponent(row.original.id)}${isAdmin ? '/settings' : ''}`"
-            />
-          </UTooltip>
-          <UTooltip
-            v-if="isAdmin"
-            :text="row.original.enabled ? $t('repositories.disable') : $t('repositories.enable')"
-          >
-            <span class="inline-flex">
+    <CommonTableGroups :groups="groups">
+      <UTable
+        sticky
+        v-model:column-pinning="columnPinning"
+        class="min-h-0 flex-1"
+        :columns="columns"
+        :data="items"
+        :empty="$t(tableError ? 'pageErrors.unavailable' : 'repositories.empty')"
+        :loading="loading"
+        :ui="{
+          th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20',
+          td: 'first:pl-8',
+          tr: 'data-[selected]:cursor-pointer',
+        }"
+        @select="selectRow"
+      >
+        <template #name-cell="{ row }">
+          <NuxtLink class="font-medium hover:underline" :to="`/repositories/${row.original.id}`">
+            {{ row.original.name }}
+          </NuxtLink>
+        </template>
+        <template #enabled-cell="{ row }">
+          <UBadge variant="subtle" :color="row.original.enabled ? 'success' : 'neutral'">
+            {{ row.original.enabled ? $t('repositories.enabled') : $t('repositories.disabled') }}
+          </UBadge>
+        </template>
+        <template #id-cell="{ row }">
+          <USkeleton v-if="webhookConfigurationsLoading" class="h-5 w-24" />
+          <ModulesRepositoriesWebhookBadge
+            v-else-if="!webhookConfigurationsError"
+            :source="webhookConfiguration(row.original.id)?.source"
+            :configured="webhookConfiguration(row.original.id)?.configured"
+          />
+          <UBadge v-else color="neutral" variant="subtle">
+            {{ $t('repositories.webhook.unavailable') }}
+          </UBadge>
+        </template>
+        <template #members-cell="{ row }">
+          <UAvatarGroup size="sm" :max="5">
+            <UTooltip v-for="member in row.original.members" :key="member.userId" :text="getUserIdentityLabel(member)">
+              <CommonUserAvatar
+                size="sm"
+                :avatar-source="member.avatarSource"
+                :avatar-updated-at="member.avatarUpdatedAt"
+                :first-name="member.firstName"
+                :last-name="member.lastName"
+                :user-id="member.userId"
+                :username="member.username"
+              />
+            </UTooltip>
+          </UAvatarGroup>
+        </template>
+        <template #workflowRunRetentionDays-cell="{ row }">
+          <span class="text-sm text-muted">
+            {{ row.original.workflowRunRetentionDays ?? $t('repositories.default') }}
+          </span>
+        </template>
+        <template #workflowRunCount-cell="{ row }">
+          <span class="tabular-nums">{{ row.original.workflowRunCount ?? 0 }}</span>
+        </template>
+        <template #lastSyncAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">{{ formatLastSync(row.original.lastSyncAt) }}</span>
+        </template>
+        <template #actions-header="{ column }">
+          <span class="flex justify-end">{{ column.columnDef.header }}</span>
+        </template>
+        <template #actions-cell="{ row }">
+          <div class="flex justify-end gap-1" data-row-navigation-ignore>
+            <UTooltip :text="$t('dashboard.openProvider')">
               <UButton
                 color="neutral"
+                icon="i-tabler-external-link"
+                rel="noreferrer"
+                target="_blank"
                 variant="ghost"
-                :aria-label="row.original.enabled ? $t('repositories.disable') : $t('repositories.enable')"
-                :disabled="isPending(row.original.id)"
-                :icon="row.original.enabled ? 'i-lucide-pause' : 'i-lucide-play'"
-                :loading="isPending(row.original.id)"
-                @click="toggle(row.original)"
+                :aria-label="$t('dashboard.openProvider')"
+                :to="row.original.url"
               />
-            </span>
-          </UTooltip>
-        </div>
-      </template>
-      <template #body-bottom>
-        <CommonTableLoadSentinel
-          v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
-          :key="items.length"
-          @load-more="loadMore"
-        />
-      </template>
-    </UTable>
+            </UTooltip>
+            <UTooltip :text="isAdmin ? $t('repositoryDetails.edit') : $t('repositoryDetails.open')">
+              <UButton
+                color="neutral"
+                icon="i-lucide-settings-2"
+                variant="ghost"
+                :aria-label="isAdmin ? $t('repositoryDetails.edit') : $t('repositoryDetails.open')"
+                :to="`/repositories/${encodeURIComponent(row.original.id)}${isAdmin ? '/settings' : ''}`"
+              />
+            </UTooltip>
+            <UTooltip
+              v-if="isAdmin"
+              :text="row.original.enabled ? $t('repositories.disable') : $t('repositories.enable')"
+            >
+              <span class="inline-flex">
+                <UButton
+                  color="neutral"
+                  variant="ghost"
+                  :aria-label="row.original.enabled ? $t('repositories.disable') : $t('repositories.enable')"
+                  :disabled="isPending(row.original.id)"
+                  :icon="row.original.enabled ? 'i-lucide-pause' : 'i-lucide-play'"
+                  :loading="isPending(row.original.id)"
+                  @click="toggle(row.original)"
+                />
+              </span>
+            </UTooltip>
+          </div>
+        </template>
+        <template #body-bottom>
+          <CommonTableLoadSentinel
+            v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
+            :key="items.length"
+            @load-more="loadMore"
+          />
+        </template>
+      </UTable>
+    </CommonTableGroups>
     <CommonTablePagination
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
       v-model:loading-mode="loadingMode"
@@ -171,7 +175,7 @@ import { useTableRowNavigation } from '~/composables/app/table-row-navigation';
 
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { useRepovioApi } from '~/composables/api/repovio-api';
-import { useTable } from '~/composables/api/table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
 import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
@@ -235,7 +239,7 @@ const filterFields = computed<FilterField[]>(
     { label: t('repositories.columns.status'), type: FilterFieldType.Boolean, value: 'enabled' },
   ],
 );
-const repositoryTable = useTable({
+const repositoryTable = useGroupedTable({
   searchMode: 'parameter',
   columnDefinition,
   defaultItemsPerPage: 10,
@@ -259,6 +263,7 @@ const {
   page,
   sorting,
   totalItems,
+  groups,
 } = repositoryTable;
 const columnPinning = computed({
   /** Reads the column pinning binding. */

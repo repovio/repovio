@@ -17,10 +17,7 @@
       />
       <div class="flex flex-wrap items-center justify-end gap-2">
         <CommonRefreshButton :loading="refreshLoading" @refresh="refreshView" />
-        <QTableGrouping
-          v-model:grouping="grouping"
-          :fields="[{ value: 'state', label: $t('workItems.columns.state') }]"
-        />
+        <CommonTableGrouping :groups="groups" />
         <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
           <template #trigger="{ active, open, toggle }">
             <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -89,16 +86,7 @@
         />
       </div>
     </template>
-    <CommonTableGroups
-      label-prefix="workItems.states"
-      :failed="groupsFailed"
-      :grouped="grouped"
-      :groups="groups"
-      :loading="groupsLoading"
-      :selected="selected"
-      @retry="refreshGroups"
-      @toggle="toggleGroup"
-    >
+    <CommonTableGroups :groups="groups">
       <UTable
         v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
         sticky
@@ -187,7 +175,7 @@
       </UTable>
     </CommonTableGroups>
     <CommonTablePagination
-      v-if="!grouped || selected"
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:loading-mode="loadingMode"
       v-model:page="page"
@@ -206,7 +194,7 @@
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { refDebounced } from '@vueuse/core';
 import { defineProps, onScopeDispose } from 'vue';
-import { useMonitoringTable } from '~/composables/api/monitoring-table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { usePageErrors } from '~/composables/app/page-errors';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
@@ -401,7 +389,7 @@ const staticFilter = computed(
     return constraints.length > 0 ? { AND: constraints } : undefined;
   },
 );
-const table = useMonitoringTable({
+const table = useGroupedTable({
   serializeReads: true,
   columnDefinition,
   defaultItemsPerPage: 25,
@@ -417,14 +405,7 @@ const {
   columnVisibility,
   columns,
   error: tableError,
-  grouping,
-  grouped,
   groups,
-  groupsFailed,
-  groupsLoading,
-  selected,
-  refreshGroups,
-  toggleGroup,
   filtering,
   initialize,
   items,

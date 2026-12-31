@@ -3,7 +3,7 @@ import { mockRefreshApplication } from './fixtures/auto-refresh';
 
 for (const [path, endpoint] of [
   ['/', 'dashboard/summary'],
-  ['/workflows/awaiting-approval', 'dashboard/awaiting-approval'],
+  ['/workflows/awaiting-approval', 'workflow-runs/awaiting-approval'],
 ] as const) {
   test(`refreshes ${path} after the default interval and releases it on navigation`, /** Exercise mounted page adapters with the browser clock. */ async ({
     page,

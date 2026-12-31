@@ -1786,7 +1786,8 @@
       "summary": "Samenvatting",
       "webhooks": "Webhookstatus",
       "channelOptions": "Ontvangers en repositories",
-      "entry": "Geselecteerd item"
+      "entry": "Geselecteerd item",
+      "groups": "Groepen"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "Repovio kan geen gegevens laden totdat de database is bijgewerkt. Neem contact op met een beheerder.",
     "administratorDescription": "Repovio is bijgewerkt, maar de database niet. Gegevens kunnen pas worden geladen als de openstaande update is toegepast.",
     "retry": "Opnieuw controleren"
+  },
+  "tableGroups": {
+    "none": "Geen waarde",
+    "yes": "Ja",
+    "no": "Nee"
   }
 }

@@ -1786,7 +1786,8 @@
       "summary": "Résumé",
       "webhooks": "État des webhooks",
       "channelOptions": "Destinataires et dépôts",
-      "entry": "Entrée sélectionnée"
+      "entry": "Entrée sélectionnée",
+      "groups": "Groupes"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "Repovio ne peut pas charger de données tant que sa base de données n’est pas à jour. Veuillez contacter un administrateur.",
     "administratorDescription": "Repovio a été mis à jour, mais pas sa base de données. Les données ne peuvent pas être chargées tant que la mise à jour en attente n’est pas appliquée.",
     "retry": "Vérifier à nouveau"
+  },
+  "tableGroups": {
+    "none": "Aucune valeur",
+    "yes": "Oui",
+    "no": "Non"
   }
 }

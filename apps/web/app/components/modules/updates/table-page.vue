@@ -22,10 +22,7 @@
           @click="bundleOpen = true"
         />
         <CommonRefreshButton :loading="refreshLoading" @refresh="refreshView" />
-        <QTableGrouping
-          v-model:grouping="grouping"
-          :fields="[{ value: 'updateType', label: $t('packageUpdates.columns.updateType') }]"
-        />
+        <CommonTableGrouping :groups="groups" />
         <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
           <template #trigger="{ active, open, toggle }">
             <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -74,16 +71,7 @@
       </div>
     </template>
 
-    <CommonTableGroups
-      label-prefix="packageUpdates.types"
-      :failed="groupsFailed"
-      :grouped="grouped"
-      :groups="groups"
-      :loading="groupsLoading"
-      :selected="selected"
-      @retry="refreshGroups"
-      @toggle="toggleGroup"
-    >
+    <CommonTableGroups :groups="groups">
       <UTable
         sticky
         v-model:column-pinning="columnPinning"
@@ -197,7 +185,7 @@
       @clear="selection.clear()"
     />
     <CommonTablePagination
-      v-if="!grouped || selected"
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:loading-mode="loadingMode"
       v-model:page="page"
@@ -222,9 +210,10 @@
 
 <script setup lang="ts">
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
+import { groupFields } from '@repovio/schemas';
 import { refDebounced } from '@vueuse/core';
 
-import { useMonitoringTable } from '~/composables/api/monitoring-table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { usePageErrors } from '~/composables/app/page-errors';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
@@ -345,7 +334,11 @@ const staticFilter = computed(
     ],
   }),
 );
-const table = useMonitoringTable({
+const table = useGroupedTable({
+  groupFields: /** Offers security updates only to users who may see alerts. */ () =>
+    groupFields['package-updates'].filter(
+      /** Checks one field. */ (field) => field !== 'fixesSecurityAlert' || canReadSecurity.value,
+    ),
   columnDefinition,
   defaultItemsPerPage: 25,
   endpoint: 'package-updates',
@@ -368,11 +361,7 @@ const {
   columns,
   error: tableError,
   filtering,
-  grouped,
-  grouping,
   groups,
-  groupsFailed,
-  groupsLoading,
   hasMore,
   initialize,
   items,
@@ -382,10 +371,7 @@ const {
   loadMore,
   page,
   refresh,
-  refreshGroups,
-  selected,
   sorting,
-  toggleGroup,
   totalItems,
 } = table;
 // The selection column is no data column, so it stays out of the stored table options.

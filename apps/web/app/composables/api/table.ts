@@ -126,6 +126,15 @@ export const useTable = <TEndpoint extends Endpoint>(options: UseTableOptions<TE
     serializeApiReads(api, controller.signal);
     onScopeDispose(/** Cancel active and queued reads when this table identity leaves. */ () => controller.abort());
   }
+
+  /** Add the repository and a search for users to a filter. */
+  function scopeWhere(filter: Record<string, unknown> | undefined): Record<string, unknown> | undefined {
+    if (options.searchMode !== 'user' || !debounced.value.trim())
+      return withRepositoryScope(filter, options.repositoryId);
+    const match = userSearchWhere(debounced.value);
+    return withRepositoryScope(filter ? { AND: [filter, match] } : match, options.repositoryId);
+  }
+
   const table = useQueryKitTable<TableRow<TEndpoint>>({
     api,
     columns,
@@ -135,13 +144,8 @@ export const useTable = <TEndpoint extends Endpoint>(options: UseTableOptions<TE
     routePage,
     staticFields: options.staticFields,
     staticFilter: computed(
-      /** Keep fixed filters and repository scope when narrowing a user search. */ () => {
-        const fixed = options.staticFilter?.value;
-        if (options.searchMode !== 'user' || !debounced.value.trim())
-          return withRepositoryScope(fixed, options.repositoryId);
-        const match = userSearchWhere(debounced.value);
-        return withRepositoryScope(fixed ? { AND: [fixed, match] } : match, options.repositoryId);
-      },
+      /** Keep fixed filters and repository scope when narrowing a user search. */ () =>
+        scopeWhere(options.staticFilter?.value),
     ),
   });
 
@@ -196,5 +200,12 @@ export const useTable = <TEndpoint extends Endpoint>(options: UseTableOptions<TE
     /** Never present retained scoped rows as successful results after a failed query. */ () =>
       options.repositoryId && table.error.value && table.loadingMode.value !== 'infinite' ? [] : table.items.value,
   );
-  return { ...table, items, search, filtering: table.filtering as Ref<Filtering> };
+  return {
+    ...table,
+    items,
+    search,
+    debouncedSearch: debounced,
+    scopeWhere,
+    filtering: table.filtering as Ref<Filtering>,
+  };
 };

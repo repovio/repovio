@@ -10,6 +10,7 @@
   >
     <template #table-actions>
       <CommonTableSearch v-model="search" />
+      <CommonTableGrouping :groups="groups" />
       <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
         <template #trigger="{ active, open, toggle }">
           <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -34,103 +35,106 @@
       <UButton icon="i-lucide-plus" :label="$t('users.create')" @click="openAccount(null)" />
     </template>
 
-    <UTable
-      sticky
-      v-model:column-pinning="columnPinning"
-      class="min-h-0 flex-1"
-      :columns="columns"
-      :data="items"
-      :empty="$t(tableError ? 'pageErrors.unavailable' : 'users.empty')"
-      :loading="loading"
-      :ui="{
-        th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20',
-        td: 'first:pl-8',
-      }"
-    >
-      <template #username-cell="{ row }">
-        <div class="flex items-center gap-2">
-          <CommonUserAvatar
-            size="xs"
-            :avatar-source="row.original.avatarSource"
-            :avatar-updated-at="row.original.avatarUpdatedAt"
-            :first-name="row.original.firstName"
-            :last-name="row.original.lastName"
-            :user-id="row.original.id"
-            :username="row.original.username"
-          />
-          <div class="min-w-0">
-            <p class="truncate font-medium">
-              {{ getUserDisplayName(row.original) }}
-            </p>
-            <p v-if="getUserDisplayName(row.original) !== row.original.username" class="truncate text-xs text-muted">
-              (@{{ row.original.username }})
-            </p>
+    <CommonTableGroups :groups="groups">
+      <UTable
+        sticky
+        v-model:column-pinning="columnPinning"
+        class="min-h-0 flex-1"
+        :columns="columns"
+        :data="items"
+        :empty="$t(tableError ? 'pageErrors.unavailable' : 'users.empty')"
+        :loading="loading"
+        :ui="{
+          th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20',
+          td: 'first:pl-8',
+        }"
+      >
+        <template #username-cell="{ row }">
+          <div class="flex items-center gap-2">
+            <CommonUserAvatar
+              size="xs"
+              :avatar-source="row.original.avatarSource"
+              :avatar-updated-at="row.original.avatarUpdatedAt"
+              :first-name="row.original.firstName"
+              :last-name="row.original.lastName"
+              :user-id="row.original.id"
+              :username="row.original.username"
+            />
+            <div class="min-w-0">
+              <p class="truncate font-medium">
+                {{ getUserDisplayName(row.original) }}
+              </p>
+              <p v-if="getUserDisplayName(row.original) !== row.original.username" class="truncate text-xs text-muted">
+                (@{{ row.original.username }})
+              </p>
+            </div>
           </div>
-        </div>
-      </template>
-      <template #role-cell="{ row }">
-        <UBadge color="neutral" variant="subtle">
-          {{ $t(`roles.${row.original.role}`) }}
-        </UBadge>
-      </template>
-      <template #authProvider-cell="{ row }">
-        <UBadge variant="subtle" :color="row.original.authProvider === 'OIDC' ? 'info' : 'neutral'">
-          {{ $t(`users.authProviders.${row.original.authProvider}`) }}
-        </UBadge>
-      </template>
-      <template #createdAt-cell="{ row }">
-        <span class="whitespace-nowrap text-sm text-muted">{{ formatTimestamp(row.original.createdAt) }}</span>
-      </template>
-      <template #updatedAt-cell="{ row }">
-        <span class="whitespace-nowrap text-sm text-muted">{{ formatTimestamp(row.original.updatedAt) }}</span>
-      </template>
-      <template #actions-header="{ column }">
-        <span class="flex justify-end">{{ column.columnDef.header }}</span>
-      </template>
-      <template #actions-cell="{ row }">
-        <div class="flex justify-end">
-          <UTooltip v-if="row.original.authProvider === 'LOCAL'" :text="$t('users.resetPassword')">
-            <UButton
-              color="neutral"
-              icon="i-lucide-lock-keyhole"
-              variant="ghost"
-              :aria-label="$t('users.resetPassword')"
-              @click="openAccount(row.original)"
-            />
-          </UTooltip>
-          <UTooltip :text="$t('mcp.manageUserTokens')">
-            <UButton
-              color="neutral"
-              icon="i-lucide-key-round"
-              variant="ghost"
-              :aria-label="$t('mcp.manageUserTokens')"
-              @click="manageTokens(row.original)"
-            />
-          </UTooltip>
-          <UTooltip :text="$t('users.delete')">
-            <span class="inline-flex">
+        </template>
+        <template #role-cell="{ row }">
+          <UBadge color="neutral" variant="subtle">
+            {{ $t(`roles.${row.original.role}`) }}
+          </UBadge>
+        </template>
+        <template #authProvider-cell="{ row }">
+          <UBadge variant="subtle" :color="row.original.authProvider === 'OIDC' ? 'info' : 'neutral'">
+            {{ $t(`users.authProviders.${row.original.authProvider}`) }}
+          </UBadge>
+        </template>
+        <template #createdAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">{{ formatTimestamp(row.original.createdAt) }}</span>
+        </template>
+        <template #updatedAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">{{ formatTimestamp(row.original.updatedAt) }}</span>
+        </template>
+        <template #actions-header="{ column }">
+          <span class="flex justify-end">{{ column.columnDef.header }}</span>
+        </template>
+        <template #actions-cell="{ row }">
+          <div class="flex justify-end">
+            <UTooltip v-if="row.original.authProvider === 'LOCAL'" :text="$t('users.resetPassword')">
               <UButton
-                color="error"
-                icon="i-lucide-trash-2"
+                color="neutral"
+                icon="i-lucide-lock-keyhole"
                 variant="ghost"
-                :aria-label="$t('users.delete')"
-                :disabled="row.original.id === auth.user?.id || isPending(row.original.id)"
-                :loading="isPending(row.original.id)"
-                @click="remove(row.original.id)"
+                :aria-label="$t('users.resetPassword')"
+                @click="openAccount(row.original)"
               />
-            </span>
-          </UTooltip>
-        </div>
-      </template>
-      <template #body-bottom>
-        <CommonTableLoadSentinel
-          v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
-          :key="items.length"
-          @load-more="loadMore"
-        />
-      </template>
-    </UTable>
+            </UTooltip>
+            <UTooltip :text="$t('mcp.manageUserTokens')">
+              <UButton
+                color="neutral"
+                icon="i-lucide-key-round"
+                variant="ghost"
+                :aria-label="$t('mcp.manageUserTokens')"
+                @click="manageTokens(row.original)"
+              />
+            </UTooltip>
+            <UTooltip :text="$t('users.delete')">
+              <span class="inline-flex">
+                <UButton
+                  color="error"
+                  icon="i-lucide-trash-2"
+                  variant="ghost"
+                  :aria-label="$t('users.delete')"
+                  :disabled="row.original.id === auth.user?.id || isPending(row.original.id)"
+                  :loading="isPending(row.original.id)"
+                  @click="remove(row.original.id)"
+                />
+              </span>
+            </UTooltip>
+          </div>
+        </template>
+        <template #body-bottom>
+          <CommonTableLoadSentinel
+            v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
+            :key="items.length"
+            @load-more="loadMore"
+          />
+        </template>
+      </UTable>
+    </CommonTableGroups>
     <CommonTablePagination
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
       v-model:loading-mode="loadingMode"
@@ -154,7 +158,7 @@ import { useDestructiveAction } from '~/composables/app/destructive-action';
 
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { useRepovioApi } from '~/composables/api/repovio-api';
-import { useTable } from '~/composables/api/table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
 import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
@@ -217,7 +221,7 @@ const filterFields = computed<FilterField[]>(
     },
   ],
 );
-const userTable = useTable({
+const userTable = useGroupedTable({
   searchMode: 'user',
   columnDefinition,
   defaultItemsPerPage: 10,
@@ -241,6 +245,7 @@ const {
   page,
   sorting,
   totalItems,
+  groups,
 } = userTable;
 const columnPinning = computed({
   /** Reads the column pinning binding. */

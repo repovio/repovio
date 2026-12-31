@@ -1786,7 +1786,8 @@
       "summary": "Podsumowanie",
       "webhooks": "Stan webhooków",
       "channelOptions": "Odbiorcy i repozytoria",
-      "entry": "Wybrany wpis"
+      "entry": "Wybrany wpis",
+      "groups": "Grupy"
     }
   },
   "databaseUpdate": {
@@ -1794,5 +1795,10 @@
     "description": "Repovio nie może wczytać danych, dopóki baza danych nie zostanie zaktualizowana. Skontaktuj się z administratorem.",
     "administratorDescription": "Repovio zostało zaktualizowane, ale jego baza danych nie. Danych nie można wczytać, dopóki oczekująca aktualizacja nie zostanie zastosowana.",
     "retry": "Sprawdź ponownie"
+  },
+  "tableGroups": {
+    "none": "Brak wartości",
+    "yes": "Tak",
+    "no": "Nie"
   }
 }

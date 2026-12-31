@@ -1804,6 +1804,11 @@
     "retry": "Controlla di nuovo",
     "documentation": "Come risolvere"
   },
+  "unavailable": {
+    "title": "Repovio non è temporaneamente disponibile",
+    "description": "Repovio non risponde in questo momento. Questa pagina resta aperta, così puoi riprovare tra poco.",
+    "retry": "Riprova"
+  },
   "tableGroups": {
     "none": "Nessun valore",
     "yes": "Sì",

@@ -1804,6 +1804,11 @@
     "retry": "Sprawdź ponownie",
     "documentation": "Jak to naprawić"
   },
+  "unavailable": {
+    "title": "Repovio jest chwilowo niedostępne",
+    "description": "Repovio w tej chwili nie odpowiada. Ta strona pozostaje otwarta, aby można było za chwilę spróbować ponownie.",
+    "retry": "Spróbuj ponownie"
+  },
   "tableGroups": {
     "none": "Brak wartości",
     "yes": "Tak",

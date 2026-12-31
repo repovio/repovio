@@ -31,6 +31,16 @@ Die OIDC-Anmeldung erfolgt getrennt von den Provider-OAuth-Verbindungen. Es auth
 werden keine GitHub-, GitLab-, Forgejo- oder Gitea-Repositorys verbunden. Identitätsverwaltete Namen und Passwörter
 müssen beim Identitätsanbieter geändert werden.
 
+<a id="temporarily-unavailable"></a>
+
+## Repovio ist vorübergehend nicht verfügbar
+
+Wenn Repovio Ihre Sitzung nicht prüfen konnte, zeigt es diese Meldung statt der Seite. Sie sind nicht abgemeldet. Warten Sie einen Moment und wählen Sie **Erneut versuchen**, um die Seite zu öffnen.
+
+Bleibt die Meldung bestehen, läuft die API nicht, ist über den Reverse-Proxy nicht erreichbar oder erreicht ihre Datenbank nicht. Administratoren prüfen den Endpunkt `/api/health` und das Protokoll der API, wie unter [Deployment](/docs/next/deployment) beschrieben.
+
+Die Meldung erscheint auch nach zu vielen Anfragen. Jeder Endpunkt nimmt pro Minute 120 Anfragen von derselben Adresse an und antwortet danach mit dem Status `429`. Hinter einem Reverse-Proxy können sich alle Benutzer diese Grenze teilen.
+
 <a id="sign-out"></a>
 
 ## Abmelden

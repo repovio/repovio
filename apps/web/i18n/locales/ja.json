@@ -1804,6 +1804,11 @@
     "retry": "再確認",
     "documentation": "解決方法"
   },
+  "unavailable": {
+    "title": "Repovio は一時的に利用できません",
+    "description": "現在 Repovio が応答していません。このページは開いたままなので、しばらくしてからもう一度お試しください。",
+    "retry": "再試行"
+  },
   "tableGroups": {
     "none": "値なし",
     "yes": "はい",

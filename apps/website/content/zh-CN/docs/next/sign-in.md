@@ -21,6 +21,16 @@ description: '使用本地凭据或 OpenID Connect 并安全地结束会话。'
 
 OIDC 登录与提供商 OAuth 连接分开。对Repovio用户进行身份验证；它不连接 GitHub、GitLab、Forgejo 或 Gitea 存储库。身份管理的名称和密码必须在身份提供商处更改。
 
+<a id="temporarily-unavailable"></a>
+
+## Repovio 暂时不可用
+
+如果 Repovio 无法检查您的会话，它会显示此消息而不是页面。您并未退出登录。请稍等片刻，然后选择 **重试** 打开页面。
+
+如果消息一直存在，说明 API 未运行、无法通过反向代理访问，或无法访问其数据库。管理员按照 [部署](/docs/next/deployment) 中的说明检查端点 `/api/health` 和 API 日志。
+
+请求过多时也会显示此消息。每个端点每分钟接受来自同一地址的 120 个请求，之后以状态 `429` 响应。在反向代理之后，所有用户可能共享此限制。
+
 <a id="sign-out"></a>
 
 ## 退出

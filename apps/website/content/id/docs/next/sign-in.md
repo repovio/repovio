@@ -28,6 +28,16 @@ Login OIDC terpisah dari koneksi penyedia OAuth. Ini mengautentikasi pengguna Re
 repositori GitHub, GitLab, Forgejo, atau Gitea. Nama dan kata sandi yang dikelola identitas harus diubah di penyedia
 identitas.
 
+<a id="temporarily-unavailable"></a>
+
+## Repovio untuk sementara tidak tersedia
+
+Jika Repovio tidak dapat memeriksa sesi Anda, pesan ini ditampilkan sebagai pengganti halaman. Anda tidak keluar. Tunggu sebentar lalu pilih **Coba lagi** untuk membuka halaman.
+
+Jika pesan tetap muncul, API tidak berjalan, tidak dapat dijangkau melalui reverse proxy, atau tidak dapat menjangkau basis datanya. Administrator memeriksa endpoint `/api/health` dan log API seperti dijelaskan di [Deployment](/docs/next/deployment).
+
+Pesan ini juga muncul setelah terlalu banyak permintaan. Setiap endpoint menerima 120 permintaan per menit dari alamat yang sama, lalu menjawab dengan status `429`. Di belakang reverse proxy, semua pengguna dapat berbagi batas ini.
+
 <a id="sign-out"></a>
 
 ## Keluar

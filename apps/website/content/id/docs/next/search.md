@@ -1,20 +1,19 @@
 ---
 title: 'Pencarian global'
-description: 'Tujuan pencarian, repositori, akun penyedia, dan alur kerja berjalan.'
+description: 'Temukan halaman, tindakan, repositori, issue, pull request, dan proses alur kerja.'
 ---
 
 <a id="search-the-installation"></a>
 
 ## Cari instalasi
 
-Buka pencarian dari bilah aplikasi atau gunakan pintasan keyboard yang ditampilkan. Masukkan setidaknya dua karakter.
-Hasil dikelompokkan ke dalam tujuan navigasi, repositori, akun penyedia, dan alur kerja yang dijalankan. Pencocokan
-navigasi menggunakan terjemahan label tujuan yang dapat diakses akun Anda; hasil sumber daya menggunakan nama penyedia
-yang disinkronkan.
+Buka pencarian dari bilah aplikasi atau tekan `Ctrl+K`, `Cmd+K`, atau `/`. Tanpa masukan, pencarian mencantumkan halaman dan tindakan yang dapat dipakai akun Anda. Mulai dari dua karakter, pencarian juga menemukan repositori, issue, pull request, dan proses alur kerja. Administrator sistem juga menemukan akun penyedia.
 
-Telusuri hasil dengan keyboard atau pilih salah satu dengan penunjuk. Pencocokan repositori dan akun penyedia membuka
-tampilan Repovio yang sesuai; alur kerja cocok dengan URL jalankan penyedia. Tekan **Escape** untuk menutup pencarian
-dan kembali ke halaman sebelumnya. Pencarian tidak melakukan penemuan sisi penyedia atau memulai sinkronisasi.
+- Masukkan nomor seperti `264` atau `#264` untuk melihat issue dan pull request dengan nomor itu lebih dulu.
+- Bergeraklah dengan tombol panah, buka hasil dengan `Enter`, dan tutup pencarian dengan `Escape`. Proses alur kerja terbuka di penyedia.
+- Tindakan menambahkan repositori, akun penyedia, atau kanal notifikasi, mengubah mode warna atau bahasa, membuka bantuan, buku panduan, atau pintasan papan ketik, dan mengeluarkan Anda.
+
+Jika sebuah grup tidak dapat dimuat, hasil lainnya tetap terlihat. Pilih **Coba lagi** di grup itu. Pencarian hanya memakai data yang sudah disinkronkan Repovio.
 
 <a id="access-and-failure-states"></a>
 

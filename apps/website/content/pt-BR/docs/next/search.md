@@ -1,21 +1,19 @@
 ---
 title: 'Pesquisa global'
-description: 'Pesquise destinos, repositórios, contas de provedores e execuções de fluxo de trabalho.'
+description: 'Encontre páginas, ações, repositórios, issues, pull requests e execuções de workflow.'
 ---
 
 <a id="search-the-installation"></a>
 
 ## Pesquise a instalação
 
-Abra a pesquisa na barra de aplicativos ou use o atalho de teclado exibido. Insira pelo menos dois caracteres. Os
-resultados são agrupados em destinos de navegação, repositórios, contas de provedores e execuções de fluxo de trabalho.
-As correspondências de navegação usam rótulos traduzidos de destinos que sua conta pode acessar; os resultados dos
-recursos usam nomes de provedores sincronizados.
+Abra a busca na barra do aplicativo ou pressione `Ctrl+K`, `Cmd+K` ou `/`. Sem texto, ela lista as páginas e ações que sua conta pode usar. A partir de dois caracteres, também encontra repositórios, issues, pull requests e execuções de workflow. Administradores do sistema também encontram contas de provedor.
 
-Percorra os resultados com o teclado ou selecione um com o ponteiro. As correspondências de repositório e conta do
-provedor abrem a visualização Repovio correspondente; as correspondências de fluxo de trabalho abrem o URL de execução
-do provedor. Pressione **Escape** para fechar a pesquisa e retornar à página anterior. A pesquisa não executa a
-descoberta do lado do provedor nem inicia a sincronização.
+- Digite um número como `264` ou `#264` para ver primeiro as issues e os pull requests com esse número.
+- Mova-se com as setas, abra um resultado com `Enter` e feche a busca com `Escape`. As execuções abrem no provedor.
+- As ações adicionam repositórios, uma conta de provedor ou um canal de notificação, mudam o modo de cor ou o idioma, abrem a ajuda, o manual ou os atalhos de teclado e encerram a sessão.
+
+Se um grupo não puder ser carregado, os outros resultados continuam visíveis. Selecione **Tentar novamente** nesse grupo. A busca usa apenas dados que o Repovio já sincronizou.
 
 <a id="access-and-failure-states"></a>
 

@@ -24,6 +24,8 @@ continue to [Sign in](/docs/next/sign-in) with an existing account.
 
 ## Continue configuration
 
+The setup guide leads system administrators through the first provider account, repository, and webhook. See [Set up the first repository](/docs/next/help#first-repository).
+
 Connect a [provider account](/docs/next/provider-accounts), select [repositories](/docs/next/repositories), and inspect
 [synchronization jobs](/docs/next/guide-jobs). Local users can be created through the protected API; the Users page
 lists accounts and manages deletion and MCP access. Alternatively configure [OIDC](/docs/next/authentication) for

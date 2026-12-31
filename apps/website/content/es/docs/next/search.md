@@ -1,21 +1,19 @@
 ---
 title: 'búsqueda global'
-description: 'Busque destinos, repositorios, cuentas de proveedores y ejecuciones de flujo de trabajo.'
+description: 'Encuentre páginas, acciones, repositorios, issues, pull requests y ejecuciones de flujos de trabajo.'
 ---
 
 <a id="search-the-installation"></a>
 
 ## Buscar la instalación
 
-Abra la búsqueda desde la barra de aplicaciones o use el método abreviado de teclado que se muestra. Introduzca al menos
-dos caracteres. Los resultados se agrupan en destinos de navegación, repositorios, cuentas de proveedores y ejecuciones
-de flujo de trabajo. Las coincidencias de navegación utilizan las etiquetas traducidas de los destinos a los que puede
-acceder su cuenta; Los resultados de recursos utilizan nombres de proveedores sincronizados.
+Abra la búsqueda en la barra de la aplicación o pulse `Ctrl+K`, `Cmd+K` o `/`. Sin texto, muestra las páginas y acciones que su cuenta puede usar. A partir de dos caracteres, también encuentra repositorios, issues, pull requests y ejecuciones de flujos de trabajo. Los administradores del sistema también encuentran cuentas de proveedor.
 
-Desplácese por los resultados con el teclado o seleccione uno con el puntero. Las coincidencias de repositorio y cuenta
-de proveedor abren la vista Repovio correspondiente; Las coincidencias del flujo de trabajo abren la URL de ejecución
-del proveedor. Presione **Escape** para cerrar la búsqueda y regresar a la página anterior. La búsqueda no realiza
-descubrimiento del lado del proveedor ni inicia sincronización.
+- Introduzca un número como `264` o `#264` para ver primero los issues y pull requests con ese número.
+- Muévase con las teclas de flecha, abra un resultado con `Enter` y cierre la búsqueda con `Escape`. Las ejecuciones se abren en el proveedor.
+- Las acciones añaden repositorios, una cuenta de proveedor o un canal de notificaciones, cambian el modo de color o el idioma, abren la ayuda, el manual o los atajos de teclado y cierran la sesión.
+
+Si no se puede cargar un grupo, los demás resultados siguen visibles. Seleccione **Reintentar** en ese grupo. La búsqueda solo usa datos que Repovio ya ha sincronizado.
 
 <a id="access-and-failure-states"></a>
 

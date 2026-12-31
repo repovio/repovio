@@ -60,3 +60,13 @@ die Seitenabfrage. Workflow-, Issue-, Pull-Request- und Alert-Listen beginnen be
 Anbieter, Benutzer, Kanäle und Lieferverlauf beginnen bei 10. Filtersteuerelemente können deaktiviert werden, während
 ihre Optionen geladen werden. Löschen Sie Dashboard-Voreinstellungen oder ändern Sie Filter, um zu Ihrer eigenen Abfrage
 zurückzukehren. Diese Steuerelemente ändern die lokale Ansicht, niemals Anbieterdatensätze.
+
+<a id="group-table-rows"></a>
+
+## Tabellenzeilen gruppieren
+
+1. Wählen Sie über einer Tabelle **Gruppieren nach** und dann ein Feld, zum Beispiel den Status oder das Repository.
+2. Wählen Sie **Gruppierung hinzufügen**, um Gruppen innerhalb der Gruppen zu bilden.
+3. Öffnen Sie eine Gruppe, um ihre Einträge zu laden.
+
+Jede Gruppe zeigt die Anzahl aller passenden Einträge, nicht nur die der aktuellen Seite. Filter und Suche gelten auch für Gruppen. Einträge ohne Wert bilden eine eigene Gruppe. Nach Feldern mit mehreren Werten, zum Beispiel Labels, lässt sich nicht gruppieren.

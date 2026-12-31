@@ -25,6 +25,8 @@ existente.
 
 ## Continuar configuração
 
+O guia de configuração conduz administradores do sistema pela primeira conta de provedor, pelo primeiro repositório e pelo webhook dele. Consulte [Configurar o primeiro repositório](/docs/next/help#first-repository).
+
 Conecte um [conta do provedor](/docs/next/provider-accounts), selecione [repositórios](/docs/next/repositories) e
 inspecione [trabalhos de sincronização](/docs/next/guide-jobs). Os usuários locais podem ser criados através da API
 protegida; a página Usuários lista contas e gerencia a exclusão e o acesso MCP. Como alternativa, configure

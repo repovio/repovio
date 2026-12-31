@@ -1,19 +1,19 @@
 ---
 title: 'Global search'
-description: 'Search destinations, repositories, provider accounts, and workflow runs.'
+description: 'Find pages, actions, repositories, issues, pull requests, and workflow runs.'
 ---
 
 <a id="search-the-installation"></a>
 
 ## Search the installation
 
-Open search from the app bar or use the displayed keyboard shortcut. Enter at least two characters. Results are grouped
-into navigation destinations, repositories, provider accounts, and workflow runs. Navigation matches use the translated
-labels of destinations your account can access; resource results use synchronized provider names.
+Open search from the app bar or press `Ctrl+K`, `Cmd+K`, or `/`. Without an entry, it lists the pages and actions that your account can use. From two characters on, it also finds repositories, issues, pull requests, and workflow runs. System administrators also find provider accounts.
 
-Move through results with the keyboard or select one with the pointer. Repository and provider-account matches open the
-corresponding Repovio view; workflow matches open the provider run URL. Press **Escape** to close search and return to
-the previous page. Search does not perform provider-side discovery or start synchronization.
+- Enter a number such as `264` or `#264` to see the issues and pull requests with this number first.
+- Move with the arrow keys, open a result with `Enter`, and close the search with `Escape`. Workflow runs open at the provider.
+- Actions add repositories, a provider account, or a notification channel, change the color mode or the language, open the help, the handbook, or the keyboard shortcuts, and sign you out.
+
+If a group cannot be loaded, the other results stay visible. Select **Try again** in this group. Search only uses data that Repovio already synchronized.
 
 <a id="access-and-failure-states"></a>
 

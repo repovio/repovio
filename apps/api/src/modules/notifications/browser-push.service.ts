@@ -8,7 +8,7 @@ import type { BrowserPushSubscription } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CredentialEncryptionService } from '../../security/credential-encryption.service.js';
 import type { RegisterBrowserPushSubscriptionDto } from './dto/browser-push.dto.js';
-import type { NotificationPayload } from './notification-channel-adapter.js';
+import { formatNotificationTitle, type NotificationContent } from './notification-channel-adapter.js';
 
 /** Defines the browser push delivery result contract shared by its consumers. */ export interface BrowserPushDeliveryResult {
   delivered: boolean;
@@ -131,7 +131,7 @@ export class BrowserPushService {
    */
   async sendToUser(
     userId: string,
-    payload: NotificationPayload,
+    payload: NotificationContent,
     deliveredSubscriptionIds: Set<string>,
     recipientPreviouslyAccepted = false,
   ): Promise<BrowserPushDeliveryResult[]> {
@@ -162,7 +162,7 @@ export class BrowserPushService {
    */
   private async send(
     subscription: BrowserPushSubscription,
-    payload: NotificationPayload,
+    payload: NotificationContent,
   ): Promise<BrowserPushDeliveryResult> {
     try {
       await webPush.sendNotification(
@@ -173,11 +173,21 @@ export class BrowserPushService {
             p256dh: this.credentials.decrypt(subscription.encryptedP256dh),
           },
         },
-        JSON.stringify({
-          body: `${payload.repository}\n${payload.subject}`,
-          title: payload.eventType,
-          url: payload.subjectUrl,
-        }),
+        JSON.stringify(
+          'events' in payload
+            ? {
+                body: [
+                  ...new Set(
+                    payload.events.map(/** Names the repository of an event. */ ({ repository }) => repository),
+                  ),
+                ]
+                  .slice(0, 5)
+                  .join('\n'),
+                title: formatNotificationTitle(payload),
+                url: payload.overviewUrl,
+              }
+            : { body: `${payload.repository}\n${payload.subject}`, title: payload.eventType, url: payload.subjectUrl },
+        ),
         {
           TTL: 60 * 60,
           vapidDetails: {

@@ -9,7 +9,7 @@ import type { AuthenticatedUser } from '../auth/types.js';
 import { NotificationDeliveryDto } from './dto/notification-delivery.dto.js';
 import { NotificationDeliveryQueryDto } from './dto/notification-query.dto.js';
 import { NotificationDeliveriesQueryService } from './notification-query.service.js';
-import { NotificationsService } from './notifications.service.js';
+import { notificationDeliveryHistoryInclude, NotificationsService } from './notifications.service.js';
 
 interface AuthenticatedRequest {
   user: AuthenticatedUser;
@@ -45,27 +45,14 @@ export class NotificationDeliveriesController {
     const ability = await this.deliveryQueries.getReadAbility(request.user);
     return ResourceQuery.query({
       ability,
-      include: {
-        attempts: {
-          include: {
-            browserPushSubscription: { select: { id: true } },
-            notificationChannel: { select: { name: true, type: true } },
-          },
-          orderBy: { createdAt: 'desc' },
-        },
-        issue: { select: { id: true, number: true, title: true, url: true } },
-        notificationChannel: { select: { id: true, name: true, type: true } },
-        pullRequest: { select: { id: true, number: true, title: true, url: true } },
-        repository: { select: { id: true, name: true, owner: true } },
-        requestedBy: { select: { id: true, username: true, firstName: true, lastName: true } },
-        workflowRun: { select: { id: true, url: true, workflowName: true } },
-      },
+      include: notificationDeliveryHistoryInclude,
       /** Maps map. */
       map: (delivery: unknown) => NotificationDeliveryDto.fromModel(delivery as never),
       query: this.deliveryQueries.toQueryOptions(query),
       schema: {
         attempts: true,
         createdAt: true,
+        dueAt: true,
         eventType: true,
         finalError: true,
         id: true,

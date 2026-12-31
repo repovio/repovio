@@ -8,6 +8,7 @@ import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import type { AuthenticatedUser } from '../auth/types.js';
+import { packageUpdateSubject, updateRequestSubject, workItemUrl } from './update-subject.js';
 
 /** Queries only attributed personal deliveries under current resource permissions. */
 @Injectable()
@@ -61,37 +62,52 @@ export class RecentNotificationsService {
         issue: { select: { number: true, title: true, url: true } },
         pullRequest: { select: { number: true, title: true, url: true } },
         securityAlert: { select: { title: true, providerUrl: true } },
+        packageUpdate: { select: { currentVersion: true, newVersion: true, packageName: true, repositoryId: true } },
+        updateRequest: {
+          select: { id: true, items: { select: { fromVersion: true, packageName: true, toVersion: true } } },
+        },
+        workItemId: true,
       },
     });
     return ApiRecentNotificationsSchema.parse({
       items: deliveries.map(
-        /** Project only the current user's attempts and authorized source metadata. */ (delivery) => ({
-          id: delivery.id,
-          createdAt: delivery.createdAt.toISOString(),
-          kind: delivery.kind,
-          eventType: delivery.eventType,
-          repository: delivery.repository,
-          subjectTitle:
-            delivery.workflowRun?.workflowName ??
-            delivery.issue?.title ??
-            delivery.pullRequest?.title ??
-            delivery.securityAlert?.title ??
-            'Repovio test notification',
-          subjectUrl: safeSubjectUrl(
-            delivery.workflowRun?.url ??
-              delivery.issue?.url ??
-              delivery.pullRequest?.url ??
-              delivery.securityAlert?.providerUrl ??
-              null,
-          ),
-          status: delivery.attempts.some(
-            /** A personal device was accepted by the push service. */ (attempt) => Boolean(attempt.deliveredAt),
-          )
-            ? 'DELIVERED'
-            : delivery.nextAttemptAt
-              ? 'PENDING'
-              : 'FAILED',
-        }),
+        /** Project only the current user's attempts and authorized source metadata. */ (delivery) => {
+          const update = delivery.packageUpdate
+            ? packageUpdateSubject(delivery.packageUpdate)
+            : delivery.updateRequest
+              ? updateRequestSubject(delivery.updateRequest)
+              : undefined;
+          return {
+            id: delivery.id,
+            createdAt: delivery.createdAt.toISOString(),
+            kind: delivery.kind,
+            eventType: delivery.eventType,
+            repository: delivery.repository,
+            subjectTitle:
+              delivery.workflowRun?.workflowName ??
+              delivery.issue?.title ??
+              delivery.pullRequest?.title ??
+              delivery.securityAlert?.title ??
+              update?.title ??
+              'Repovio test notification',
+            subjectUrl: safeSubjectUrl(
+              (delivery.workItemId ? workItemUrl({ id: delivery.workItemId }) : undefined) ??
+                delivery.workflowRun?.url ??
+                delivery.issue?.url ??
+                delivery.pullRequest?.url ??
+                delivery.securityAlert?.providerUrl ??
+                update?.url ??
+                null,
+            ),
+            status: delivery.attempts.some(
+              /** A personal device was accepted by the push service. */ (attempt) => Boolean(attempt.deliveredAt),
+            )
+              ? 'DELIVERED'
+              : delivery.nextAttemptAt
+                ? 'PENDING'
+                : 'FAILED',
+          };
+        },
       ),
     });
   }

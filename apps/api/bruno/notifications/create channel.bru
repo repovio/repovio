@@ -1,0 +1,27 @@
+meta {
+  name: create channel
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/api/v1/notification-channels
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Hourly digest",
+    "type": "NTFY",
+    "configuration": { "topic": "repovio-example" },
+    "deliveryMode": "HOURLY",
+    "urgentSeverity": "HIGH",
+    "eventSubscriptions": [{ "eventType": "ISSUE_OPENED" }]
+  }
+}
+
+docs {
+  deliveryMode is IMMEDIATE (default), HOURLY, or DAILY. urgentSeverity is the lowest severity of opened security alerts
+  that bypass a digest, or null to collect all of them. The configuration is write-only and never returned.
+}

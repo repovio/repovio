@@ -1,3 +1,8 @@
+import {
+  notificationChannelTypes,
+  notificationDeliveryModes,
+  notificationEventTypes,
+} from './api/notification-values.js';
 import { packageUpdateTypes, updateRequestStates } from './api/package-updates.js';
 
 /** Explicit fields supported by public resource-query contracts. Credentials and internal model data are excluded. */
@@ -183,6 +188,11 @@ export const queryFields = {
       list: false,
       nullable: false,
     },
+    deliveryMode: {
+      type: 'NotificationDeliveryMode',
+      list: false,
+      nullable: false,
+    },
     recipients: {
       type: 'NotificationChannelRecipient',
       list: true,
@@ -224,6 +234,11 @@ export const queryFields = {
       type: 'NotificationDeliveryStatus',
       list: false,
       nullable: false,
+    },
+    dueAt: {
+      type: 'DateTime',
+      list: false,
+      nullable: true,
     },
     nextAttemptAt: {
       type: 'DateTime',
@@ -1064,27 +1079,11 @@ export const queryEnums = {
   UpdateRequestState: updateRequestStates,
   AuthProvider: ['LOCAL', 'OIDC'],
   IssueState: ['OPEN', 'CLOSED'],
-  NotificationChannelType: ['EMAIL', 'GOTIFY', 'NTFY', 'DISCORD', 'CUSTOM_APPRISE', 'BROWSER_PUSH'],
+  NotificationChannelType: notificationChannelTypes,
+  NotificationDeliveryMode: notificationDeliveryModes,
   NotificationDeliveryKind: ['EVENT', 'TEST'],
   NotificationDeliveryStatus: ['PENDING', 'DELIVERED', 'FAILED'],
-  NotificationEventType: [
-    'WORKFLOW_RUN_SUCCEEDED',
-    'WORKFLOW_RUN_FAILED',
-    'WORKFLOW_RUN_RECOVERED',
-    'PULL_REQUEST_OPENED',
-    'PULL_REQUEST_CLOSED',
-    'PULL_REQUEST_REOPENED',
-    'PULL_REQUEST_MERGED',
-    'ISSUE_OPENED',
-    'ISSUE_CLOSED',
-    'ISSUE_REOPENED',
-    'DEPENDENCY_ALERT_OPENED',
-    'DEPENDENCY_ALERT_RESOLVED',
-    'CODE_ALERT_OPENED',
-    'CODE_ALERT_RESOLVED',
-    'SECRET_ALERT_OPENED',
-    'SECRET_ALERT_RESOLVED',
-  ],
+  NotificationEventType: notificationEventTypes,
   ProviderType: ['GITHUB', 'GITLAB', 'FORGEJO', 'GITEA'],
   PullRequestState: ['OPEN', 'CLOSED', 'MERGED'],
   PullRequestWorkflowStatus: ['PENDING', 'RUNNING', 'SUCCESS', 'FAILED', 'CANCELLED', 'UNKNOWN'],

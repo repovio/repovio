@@ -112,6 +112,7 @@ export class NotificationsController {
         browserRecipients: true,
         canManage: true,
         createdAt: true,
+        deliveryMode: true,
         enabled: true,
         id: true,
         name: true,
@@ -119,6 +120,7 @@ export class NotificationsController {
         requiresReconfiguration: true,
         type: true,
         updatedAt: true,
+        urgentSeverity: true,
         urlScheme: true,
       },
       service: this.channelQueries,
@@ -162,7 +164,7 @@ export class NotificationsController {
     @Req() request: AuthenticatedRequest,
     @Body() input: CreateNotificationChannelDto,
   ): Promise<NotificationChannelDto> {
-    return NotificationChannelDto.fromModel(await this.notifications.createChannel(request.user, input));
+    return NotificationChannelDto.fromModel(await this.notifications.createChannel(request.user, input), true);
   }
 
   /**
@@ -205,7 +207,7 @@ export class NotificationsController {
     @Param('id') id: string,
     @Body() input: UpdateNotificationChannelDto,
   ): Promise<NotificationChannelDto> {
-    return NotificationChannelDto.fromModel(await this.notifications.updateChannel(request.user, id, input));
+    return NotificationChannelDto.fromModel(await this.notifications.updateChannel(request.user, id, input), true);
   }
 
   /**

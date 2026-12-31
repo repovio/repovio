@@ -37,11 +37,12 @@ model WorkItem {
   updateRequestId     String?        @db.Uuid
   updateRequest       UpdateRequest? @relation(fields: [updateRequestId], references: [id], onDelete: SetNull)
 
-  agentSession AgentSession?
-  decisions    WorkItemDecision[]
-  plans        WorkItemPlan[]
-  tasks        WorkItemTask[]
-  transitions  WorkItemTransition[]
+  agentSession           AgentSession?
+  decisions              WorkItemDecision[]
+  notificationDeliveries NotificationDelivery[]
+  plans                  WorkItemPlan[]
+  tasks                  WorkItemTask[]
+  transitions            WorkItemTransition[]
 
   @@index([repositoryId, state, stateChangedAt])
   @@index([state, stateChangedAt])

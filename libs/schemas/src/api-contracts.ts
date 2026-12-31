@@ -34,10 +34,21 @@ export {
   ApiMcpAccessTokenSchema,
 } from './api/mcp.js';
 export {
+  ApiNotificationChannelTypeSchema,
+  ApiNotificationDeliveryModeSchema,
+  ApiNotificationEventTypeSchema,
+  ApiUrgentSeveritySchema,
+  notificationChannelTypes,
+  notificationDeliveryModes,
+  notificationEventTypes,
+  urgentSeverities,
+} from './api/notification-values.js';
+export {
   ApiBrowserPushEnrollmentSchema,
   ApiBrowserPushLookupSchema,
   ApiBrowserPushStatusSchema,
   ApiCreateNotificationChannelSchema,
+  ApiNotificationChannelConfigurationSchema,
   ApiNotificationChannelQuerySchema,
   ApiNotificationChannelSchema,
   ApiNotificationDeliveryAttemptSchema,

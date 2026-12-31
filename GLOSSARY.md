@@ -172,6 +172,17 @@ It is distinct from a provider-side work-item assignee.
 One logical notification for a channel, representing an event or a requested test notification.
 It can have multiple Delivery Attempts without becoming multiple logical notifications.
 
+**Digest**:
+Several Notification Deliveries of one channel that are sent together in one message, hourly or daily.
+Each delivery keeps its own status and attempts. An immediate delivery belongs to no digest.
+
+**Urgent Severity**:
+The lowest severity from which an opened Security Alert bypasses the Digest of a channel.
+
+**Announcement**:
+The step that creates Notification Deliveries for a new package version, a changed Update Request, or an automatic change
+of a Work Item. Decisions of users and the first inventory of a Repository are not announced.
+
 **Delivery Attempt**:
 One recorded attempt to send a Notification Delivery, including its success or failure.
 

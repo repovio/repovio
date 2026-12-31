@@ -4,7 +4,7 @@
 
 Each task contains its code, tests, and documentation, passes its checks, and is committed and pushed on its own.
 
-- [ ] T001 Detect missing migrations in the API, refuse dependent requests, pause background jobs, and hide database
+- [x] T001 Detect missing migrations in the API, refuse dependent requests, pause background jobs, and hide database
       details in errors. Check: integration tests with a separate PostgreSQL schema pass.
 - [ ] T002 Show one banner for missing migrations and one message for all loading errors of a page. Check: browser tests
       fail each request alone and together; screenshots are reviewed.

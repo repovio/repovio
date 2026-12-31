@@ -14,11 +14,14 @@ describe('mapPrismaException', /** Groups scenarios for mapPrismaException. */ (
     },
   );
 
-  it('does not expose unknown database error details', /** Verifies does not expose unknown database error details. */ () => {
-    expect(mapPrismaException({ code: 'P9999' } as never)).toEqual({
-      error: 'Database error',
-      message: 'The database request could not be completed.',
-      status: HttpStatus.INTERNAL_SERVER_ERROR,
-    });
-  });
+  it.each(['P2007', 'P2020', 'P2023', 'P9999'])(
+    'answers %s as a server error without details',
+    /** Verifies the safe response. */ (code) => {
+      expect(mapPrismaException({ code } as never)).toEqual({
+        error: 'Database error',
+        message: 'The database request could not be completed.',
+        status: HttpStatus.INTERNAL_SERVER_ERROR,
+      });
+    },
+  );
 });

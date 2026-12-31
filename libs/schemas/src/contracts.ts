@@ -713,6 +713,7 @@ export const HealthResponseSchema = z.strictObject({
   api: z.literal('ok'),
   database: z.union([z.literal('error'), z.literal('ok')]),
   providers: z.array(ProviderAccountHealthSchema),
+  schema: z.enum(['ok', 'outdated', 'unknown']),
   status: z.union([z.literal('degraded'), z.literal('ok')]),
 });
 /** Defines the health response contract shared by its consumers. */ export type HealthResponse = z.output<

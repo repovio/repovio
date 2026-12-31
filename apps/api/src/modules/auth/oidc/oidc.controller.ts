@@ -22,6 +22,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import { SchemaResponse } from '../../../util/resource-contract.js';
 
 import { ENV } from '../../../config/env.js';
+import { AllowOutdatedSchema } from '../../health/schema-state.guard.js';
 import { Authenticated } from '../authenticated.decorator.js';
 import { OidcCheckDto, OidcConfigDto, OidcExchangeDto, OidcStatusDto, UpdateOidcConfigDto } from '../dto/oidc.dto.js';
 import type { AuthenticatedUser } from '../types.js';
@@ -47,6 +48,7 @@ export class OidcController {
    * @returns Public effective OIDC availability.
    */
   @SchemaResponse(ApiOidcStatusSchema)
+  @AllowOutdatedSchema()
   @Get('status')
   status(): Promise<OidcStatusDto> {
     return this.oidc.status();
@@ -61,6 +63,7 @@ export class OidcController {
    * @returns Nothing after sending the redirect.
    * @throws HttpException - When the browser has too many pending login transactions.
    */
+  @AllowOutdatedSchema()
   @Get('start')
   async start(
     @Req() request: FastifyRequest,
@@ -93,6 +96,7 @@ export class OidcController {
    * @param response - Browser response used for the safe web redirect.
    * @returns Nothing after sending the redirect.
    */
+  @AllowOutdatedSchema()
   @Get('callback')
   async callback(@Req() request: FastifyRequest, @Res() response: FastifyReply): Promise<void> {
     response.header('Cache-Control', 'no-store');
@@ -122,6 +126,7 @@ export class OidcController {
    * @returns The normal authentication result and internal return path.
    */
   @SchemaResponse(OidcExchangeResultSchema)
+  @AllowOutdatedSchema()
   @Post('exchange')
   @HttpCode(200)
   exchange(@Body() input: OidcExchangeDto): Promise<OidcExchangeResult> {

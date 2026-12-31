@@ -4,10 +4,12 @@ import { LatestVersionResponseSchema } from '@repovio/schemas';
 import { SchemaResponse } from '../../util/resource-contract.js';
 
 import { Authenticated } from '../auth/authenticated.decorator.js';
+import { AllowOutdatedSchema } from '../health/schema-state.guard.js';
 import { VersionService } from './version.service.js';
 
 /** Exposes read-only release metadata to authenticated Repovio users. */
 @ApiTags('version')
+@AllowOutdatedSchema()
 @Authenticated()
 @Controller('version')
 export class VersionController {

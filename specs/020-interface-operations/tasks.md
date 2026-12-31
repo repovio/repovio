@@ -17,4 +17,4 @@ Each task contains its code, tests, and documentation, passes its checks, and is
 - [x] T008 Add the guides, the help window, and the setup guide. Check: browser tests with keyboard, reduced motion, and
       360 pixels pass; screenshots are reviewed.
 - [x] T009 Update the handbook in 13 languages. Check: documentation checks pass.
-- [ ] T010 Run feature-wide checks and a walkthrough with a real API, then add the changesets.
+- [x] T010 Run feature-wide checks and a walkthrough with a real API, then add the changesets.

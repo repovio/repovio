@@ -33,7 +33,7 @@ specification.
 
 **Independent test**: Create a token for one repository and one permission, then call permitted and other endpoints.
 
-- [ ] T003 [US1] Add strict token contracts in `libs/schemas/src/api/api-tokens.ts` with tests, and the token ability in
+- [x] T003 [US1] Add strict token contracts in `libs/schemas/src/api/api-tokens.ts` with tests, and the token ability in
       `apps/api/src/casl/casl-ability.factory.ts` with `apiToken` in `apps/api/src/modules/auth/types.ts`. `name` has 1
       to 100 characters after trimming; `permissions` has at least one unique entry; `expiresAt` is empty or a timestamp
       with time zone. Check: unit tests for every permission; an ability with `apiToken` ignores the memberships that

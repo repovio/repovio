@@ -1,0 +1,30 @@
+meta {
+  name: create API token
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/api/v1/api-tokens
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Bruno API client",
+    "permissions": ["work-items:read"],
+    "allRepositories": true,
+    "repositoryIds": [],
+    "expiresAt": null
+  }
+}
+
+script:post-response {
+  bru.setEnvVar('apiToken', res.body.token);
+  bru.setEnvVar('apiTokenId', res.body.id);
+}

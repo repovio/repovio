@@ -114,8 +114,8 @@ apps/web/
 apps/website/content/*/docs/next/{api-tokens,runners}.md, api-access.md
 ```
 
-**Structure Decision**: Existing monorepo layout with one module per feature. `ApiTokensModule` is global, because the
-guard behind `Authenticated()` is used by all feature modules.
+**Structure Decision**: Existing monorepo layout with one module per feature. `CaslModule` provides `ApiTokenService`,
+because every feature module already imports it for the guards behind `Authenticated()`.
 
 ## Delivery
 

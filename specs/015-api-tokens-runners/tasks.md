@@ -71,7 +71,7 @@ specification.
       permissions only for an active runner and a system administrator. A repository belongs to at most one runner, also
       with parallel changes. Check: integration tests for roles, conflicts, replaced assignments, revocation with its
       tokens, and a lost administrator role.
-- [ ] T009 [US2] Add `RunnerAuthGuard`, `runner-access.ts`, and `GET /runner/repositories` in
+- [x] T009 [US2] Add `RunnerAuthGuard`, `runner-access.ts`, and `GET /runner/repositories` in
       `apps/api/src/modules/runners/`. Check: tests that sessions, MCP tokens, and read-only tokens are refused, that
       both assignment and token scope apply, that disabled repositories and credentials are missing, and that the last
       contact is stored. The route test from T005 contains the new route.

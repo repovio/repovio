@@ -120,6 +120,7 @@ test('creates a token for selected repositories, shows it once, and revokes it',
       name: 'Status script',
       permissions: ['work-items:read'],
       repositoryIds: [repositoryId],
+      runnerId: null,
     },
   ]);
 

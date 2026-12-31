@@ -1,5 +1,13 @@
 import type { ApiTokenPermission } from '~/types/api/resources';
 
+/** Permissions that only a token of a runner can have. */
+export const runnerPermissions: ApiTokenPermission[] = [
+  'runner:packages',
+  'runner:labels',
+  'runner:merge',
+  'runner:agent',
+];
+
 /**
  * List the read permissions that a user can give to a token.
  *

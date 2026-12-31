@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { readPermissions } from './api-token';
+import { apiTokenPermissions, isRunnerPermission } from '@repovio/schemas';
+
+import { readPermissions, runnerPermissions } from './api-token';
+
+describe('runnerPermissions', /** Groups scenarios for runnerPermissions. */ () => {
+  it('matches the permissions of the contract', /** Verifies that no permission is missing. */ () => {
+    expect(runnerPermissions).toEqual(apiTokenPermissions.filter(isRunnerPermission));
+  });
+});
 
 describe('readPermissions', /** Groups scenarios for readPermissions. */ () => {
   it('offers security alerts only to managers and administrators', /** Verifies the permissions of each role. */ () => {

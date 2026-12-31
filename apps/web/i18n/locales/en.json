@@ -450,7 +450,8 @@
       "general": "General",
       "mcp": "MCP access",
       "system": "System",
-      "apiTokens": "API tokens"
+      "apiTokens": "API tokens",
+      "runners": "Runners"
     },
     "username": "Username",
     "usernameConflict": "This username is already in use.",
@@ -1316,7 +1317,11 @@
       "work-items:read": "Read issues and pull requests",
       "workflow-runs:read": "Read workflow runs",
       "packages:read": "Read package updates",
-      "security-alerts:read": "Read security alerts"
+      "security-alerts:read": "Read security alerts",
+      "runner:packages": "Report packages and apply approved updates",
+      "runner:labels": "Set status labels",
+      "runner:merge": "Merge approved pull requests",
+      "runner:agent": "Work on approved issues with an agent"
     },
     "allRepositories": "All repositories",
     "allRepositoriesHelp": "Includes repositories that you can access later.",
@@ -1325,6 +1330,37 @@
     "othersTitle": "Tokens of other users",
     "owner": "Owner: {name}",
     "revokeDescription": "Revoke the token ‘{name}’? Programs that use it lose access immediately.",
-    "token": "API token"
+    "token": "API token",
+    "createRunnerTitle": "Create a token for {name}",
+    "createRunnerDescription": "Choose what the runner may do in its repositories.",
+    "allRunnerRepositoriesHelp": "Includes repositories that are assigned to the runner later.",
+    "ownerWarning": "This token depends on your account. It stops working if your account is deleted or loses the administrator role.",
+    "runner": "Runner: {name}"
+  },
+  "runners": {
+    "createToken": "Create token",
+    "retry": "Retry",
+    "revoke": "Revoke",
+    "repositories": "Repositories",
+    "active": "Active",
+    "revoked": "Revoked",
+    "title": "Runners",
+    "description": "Runners are programs that work on assigned repositories with their own API tokens. They never receive provider credentials.",
+    "create": "Add runner",
+    "editTitle": "Edit runner",
+    "edit": "Edit",
+    "save": "Save",
+    "saveError": "The runner could not be saved.",
+    "conflict": "Another runner already uses one of the repositories.",
+    "name": "Name",
+    "repositoriesHelp": "Each repository can belong to one runner.",
+    "noRepositories": "No repositories assigned",
+    "empty": "No runners exist.",
+    "lastSeen": "Last contact {date}",
+    "neverSeen": "No contact yet",
+    "createdAt": "Added {date}",
+    "revokeDescription": "Revoke the runner ‘{name}’? All its tokens stop working and its repositories become available again.",
+    "loadError": "Runners could not be loaded.",
+    "createDescription": "Choose a name and the repositories this runner may access."
   }
 }

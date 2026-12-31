@@ -450,7 +450,8 @@
       "general": "常规",
       "mcp": "MCP 访问",
       "system": "系统",
-      "apiTokens": "API 令牌"
+      "apiTokens": "API 令牌",
+      "runners": "运行器"
     },
     "username": "用户名",
     "usernameConflict": "此用户名已被使用。",
@@ -1316,7 +1317,11 @@
       "work-items:read": "读取议题和拉取请求",
       "workflow-runs:read": "读取工作流运行",
       "packages:read": "读取软件包更新",
-      "security-alerts:read": "读取安全警报"
+      "security-alerts:read": "读取安全警报",
+      "runner:packages": "报告软件包并应用已批准的更新",
+      "runner:labels": "设置状态标签",
+      "runner:merge": "合并已批准的拉取请求",
+      "runner:agent": "使用代理处理已批准的议题"
     },
     "allRepositories": "所有仓库",
     "allRepositoriesHelp": "包括您以后可以访问的仓库。",
@@ -1325,6 +1330,37 @@
     "othersTitle": "其他用户的令牌",
     "owner": "所有者：{name}",
     "revokeDescription": "撤销令牌“{name}”？使用它的程序将立即失去访问权限。",
-    "token": "API 令牌"
+    "token": "API 令牌",
+    "createRunnerTitle": "为 {name} 创建令牌",
+    "createRunnerDescription": "选择运行器可以在其仓库中执行的操作。",
+    "allRunnerRepositoriesHelp": "包括以后分配给运行器的仓库。",
+    "ownerWarning": "此令牌依赖于您的账户。如果您的账户被删除或失去管理员角色，令牌将停止工作。",
+    "runner": "运行器：{name}"
+  },
+  "runners": {
+    "createToken": "创建令牌",
+    "retry": "重试",
+    "revoke": "撤销",
+    "repositories": "仓库",
+    "active": "有效",
+    "revoked": "已撤销",
+    "title": "运行器",
+    "description": "运行器是使用自己的 API 令牌处理所分配仓库的程序。它们绝不会收到提供商凭据。",
+    "create": "添加运行器",
+    "editTitle": "编辑运行器",
+    "edit": "编辑",
+    "save": "保存",
+    "saveError": "无法保存运行器。",
+    "conflict": "另一个运行器已使用其中一个仓库。",
+    "name": "名称",
+    "repositoriesHelp": "每个仓库只能属于一个运行器。",
+    "noRepositories": "未分配仓库",
+    "empty": "没有运行器。",
+    "lastSeen": "上次联系 {date}",
+    "neverSeen": "尚无联系",
+    "createdAt": "添加于 {date}",
+    "revokeDescription": "撤销运行器“{name}”？它的所有令牌将停止工作，其仓库将重新可用。",
+    "loadError": "无法加载运行器。",
+    "createDescription": "选择名称以及此运行器可以访问的仓库。"
   }
 }

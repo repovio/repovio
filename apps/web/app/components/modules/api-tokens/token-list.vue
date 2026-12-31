@@ -61,10 +61,11 @@ function describePermissions(token: ApiToken): string {
     .join(' · ');
 }
 
-/** Names the owner and the repositories of a token as far as they apply. */
+/** Names the owner, the runner, and the repositories of a token as far as they apply. */
 function describeScope(token: ApiToken): string {
   return [
     ...(props.showOwner ? [t('apiTokens.owner', { name: token.username })] : []),
+    ...(token.runnerName ? [t('apiTokens.runner', { name: token.runnerName })] : []),
     token.allRepositories
       ? t('apiTokens.allRepositories')
       : t('apiTokens.repositoryCount', { count: token.repositoryIds.length }),

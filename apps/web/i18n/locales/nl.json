@@ -450,7 +450,8 @@
       "general": "Algemeen",
       "mcp": "MCP-toegang",
       "system": "Systeem",
-      "apiTokens": "API-tokens"
+      "apiTokens": "API-tokens",
+      "runners": "Runners"
     },
     "username": "Gebruikersnaam",
     "usernameConflict": "Deze gebruikersnaam is al in gebruik.",
@@ -1316,7 +1317,11 @@
       "work-items:read": "Issues en pull requests lezen",
       "workflow-runs:read": "Workflowuitvoeringen lezen",
       "packages:read": "Pakketupdates lezen",
-      "security-alerts:read": "Beveiligingsmeldingen lezen"
+      "security-alerts:read": "Beveiligingsmeldingen lezen",
+      "runner:packages": "Pakketten melden en goedgekeurde updates uitvoeren",
+      "runner:labels": "Statuslabels instellen",
+      "runner:merge": "Goedgekeurde pull requests samenvoegen",
+      "runner:agent": "Met een agent aan goedgekeurde issues werken"
     },
     "allRepositories": "Alle repositories",
     "allRepositoriesHelp": "Omvat ook repositories waartoe je later toegang krijgt.",
@@ -1325,6 +1330,37 @@
     "othersTitle": "Tokens van andere gebruikers",
     "owner": "Eigenaar: {name}",
     "revokeDescription": "Token ‘{name}’ intrekken? Programma’s die het gebruiken, verliezen direct de toegang.",
-    "token": "API-token"
+    "token": "API-token",
+    "createRunnerTitle": "Token maken voor {name}",
+    "createRunnerDescription": "Kies wat de runner in zijn repositories mag doen.",
+    "allRunnerRepositoriesHelp": "Omvat ook repositories die later aan de runner worden toegewezen.",
+    "ownerWarning": "Dit token hangt af van je account. Het werkt niet meer als je account wordt verwijderd of de beheerdersrol verliest.",
+    "runner": "Runner: {name}"
+  },
+  "runners": {
+    "createToken": "Token maken",
+    "retry": "Opnieuw proberen",
+    "revoke": "Intrekken",
+    "repositories": "Repositories",
+    "active": "Actief",
+    "revoked": "Ingetrokken",
+    "title": "Runners",
+    "description": "Runners zijn programma’s die met eigen API-tokens aan toegewezen repositories werken. Ze krijgen nooit inloggegevens van providers.",
+    "create": "Runner toevoegen",
+    "editTitle": "Runner bewerken",
+    "edit": "Bewerken",
+    "save": "Opslaan",
+    "saveError": "De runner kon niet worden opgeslagen.",
+    "conflict": "Een andere runner gebruikt een van de repositories al.",
+    "name": "Naam",
+    "repositoriesHelp": "Elke repository kan bij één runner horen.",
+    "noRepositories": "Geen repositories toegewezen",
+    "empty": "Er zijn geen runners.",
+    "lastSeen": "Laatste contact {date}",
+    "neverSeen": "Nog geen contact",
+    "createdAt": "Toegevoegd {date}",
+    "revokeDescription": "Runner ‘{name}’ intrekken? Al zijn tokens werken dan niet meer en zijn repositories komen weer beschikbaar.",
+    "loadError": "Runners konden niet worden geladen.",
+    "createDescription": "Kies een naam en de repositories waartoe deze runner toegang heeft."
   }
 }

@@ -55,6 +55,11 @@ const navigation = computed<NavigationMenuItem[][]>(
       ...(auth.user?.role === 'SYSTEM_ADMIN'
         ? [
             {
+              icon: 'i-lucide-server',
+              label: t('settings.tabs.runners'),
+              to: '/admin/settings/runners',
+            },
+            {
               icon: 'i-lucide-shield-check',
               label: t('settings.tabs.authentication'),
               to: '/admin/settings/authentication',

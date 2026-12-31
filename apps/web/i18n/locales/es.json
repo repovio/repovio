@@ -450,7 +450,8 @@
       "general": "General",
       "mcp": "Acceso MCP",
       "system": "Sistema",
-      "apiTokens": "Tokens de API"
+      "apiTokens": "Tokens de API",
+      "runners": "Runners"
     },
     "username": "Nombre de usuario",
     "usernameConflict": "Este nombre de usuario ya está en uso.",
@@ -1316,7 +1317,11 @@
       "work-items:read": "Leer incidencias y pull requests",
       "workflow-runs:read": "Leer ejecuciones de flujo",
       "packages:read": "Leer actualizaciones de paquetes",
-      "security-alerts:read": "Leer alertas de seguridad"
+      "security-alerts:read": "Leer alertas de seguridad",
+      "runner:packages": "Informar de paquetes y aplicar actualizaciones aprobadas",
+      "runner:labels": "Establecer etiquetas de estado",
+      "runner:merge": "Fusionar pull requests aprobadas",
+      "runner:agent": "Trabajar en incidencias aprobadas con un agente"
     },
     "allRepositories": "Todos los repositorios",
     "allRepositoriesHelp": "Incluye los repositorios a los que tengas acceso más adelante.",
@@ -1325,6 +1330,37 @@
     "othersTitle": "Tokens de otros usuarios",
     "owner": "Propietario: {name}",
     "revokeDescription": "¿Revocar el token «{name}»? Los programas que lo usan perderán el acceso de inmediato.",
-    "token": "Token de API"
+    "token": "Token de API",
+    "createRunnerTitle": "Crear un token para {name}",
+    "createRunnerDescription": "Elige qué puede hacer el runner en sus repositorios.",
+    "allRunnerRepositoriesHelp": "Incluye los repositorios que se asignen al runner más adelante.",
+    "ownerWarning": "Este token depende de tu cuenta. Deja de funcionar si tu cuenta se elimina o pierde el rol de administrador.",
+    "runner": "Runner: {name}"
+  },
+  "runners": {
+    "createToken": "Crear token",
+    "retry": "Reintentar",
+    "revoke": "Revocar",
+    "repositories": "Repositorios",
+    "active": "Activo",
+    "revoked": "Revocado",
+    "title": "Runners",
+    "description": "Los runners son programas que trabajan en los repositorios asignados con sus propios tokens de API. Nunca reciben credenciales de los proveedores.",
+    "create": "Añadir runner",
+    "editTitle": "Editar runner",
+    "edit": "Editar",
+    "save": "Guardar",
+    "saveError": "No se pudo guardar el runner.",
+    "conflict": "Otro runner ya usa uno de los repositorios.",
+    "name": "Nombre",
+    "repositoriesHelp": "Cada repositorio puede pertenecer a un runner.",
+    "noRepositories": "No hay repositorios asignados",
+    "empty": "No hay runners.",
+    "lastSeen": "Último contacto {date}",
+    "neverSeen": "Aún sin contacto",
+    "createdAt": "Añadido {date}",
+    "revokeDescription": "¿Revocar el runner «{name}»? Todos sus tokens dejarán de funcionar y sus repositorios volverán a estar disponibles.",
+    "loadError": "No se pudieron cargar los runners.",
+    "createDescription": "Elige un nombre y los repositorios a los que puede acceder este runner."
   }
 }

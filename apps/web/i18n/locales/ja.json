@@ -450,7 +450,8 @@
       "general": "全般",
       "mcp": "MCP アクセス",
       "system": "システム",
-      "apiTokens": "API トークン"
+      "apiTokens": "API トークン",
+      "runners": "ランナー"
     },
     "username": "ユーザー名",
     "usernameConflict": "このユーザー名は既に使用されています。",
@@ -1316,7 +1317,11 @@
       "work-items:read": "Issue とプルリクエストの読み取り",
       "workflow-runs:read": "ワークフロー実行の読み取り",
       "packages:read": "パッケージ更新の読み取り",
-      "security-alerts:read": "セキュリティアラートの読み取り"
+      "security-alerts:read": "セキュリティアラートの読み取り",
+      "runner:packages": "パッケージの報告と承認済み更新の適用",
+      "runner:labels": "ステータスラベルの設定",
+      "runner:merge": "承認済みプルリクエストのマージ",
+      "runner:agent": "承認済み Issue へのエージェントによる対応"
     },
     "allRepositories": "すべてのリポジトリ",
     "allRepositoriesHelp": "今後アクセスできるようになるリポジトリも含まれます。",
@@ -1325,6 +1330,37 @@
     "othersTitle": "他のユーザーのトークン",
     "owner": "所有者: {name}",
     "revokeDescription": "トークン「{name}」を失効させますか？使用中のプログラムは直ちにアクセスできなくなります。",
-    "token": "API トークン"
+    "token": "API トークン",
+    "createRunnerTitle": "{name} のトークンを作成",
+    "createRunnerDescription": "ランナーが担当リポジトリで実行できる操作を選択してください。",
+    "allRunnerRepositoriesHelp": "今後ランナーに割り当てられるリポジトリも含まれます。",
+    "ownerWarning": "このトークンはあなたのアカウントに依存します。アカウントが削除されるか管理者ロールを失うと、使用できなくなります。",
+    "runner": "ランナー: {name}"
+  },
+  "runners": {
+    "createToken": "トークンを作成",
+    "retry": "再試行",
+    "revoke": "失効",
+    "repositories": "リポジトリ",
+    "active": "有効",
+    "revoked": "失効済み",
+    "title": "ランナー",
+    "description": "ランナーは、専用の API トークンを使って割り当てられたリポジトリで作業するプログラムです。プロバイダーの認証情報を受け取ることはありません。",
+    "create": "ランナーを追加",
+    "editTitle": "ランナーを編集",
+    "edit": "編集",
+    "save": "保存",
+    "saveError": "ランナーを保存できませんでした。",
+    "conflict": "いずれかのリポジトリは、すでに別のランナーが使用しています。",
+    "name": "名前",
+    "repositoriesHelp": "各リポジトリは 1 つのランナーにのみ割り当てられます。",
+    "noRepositories": "割り当てられたリポジトリはありません",
+    "empty": "ランナーはありません。",
+    "lastSeen": "最終接続 {date}",
+    "neverSeen": "まだ接続がありません",
+    "createdAt": "追加日 {date}",
+    "revokeDescription": "ランナー「{name}」を失効させますか？すべてのトークンが使用できなくなり、リポジトリは再び割り当て可能になります。",
+    "loadError": "ランナーを読み込めませんでした。",
+    "createDescription": "名前と、このランナーがアクセスできるリポジトリを選択してください。"
   }
 }

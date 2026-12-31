@@ -1,9 +1,9 @@
 <template>
   <UModal
     v-model:open="open"
-    :description="$t('apiTokens.createDescription')"
+    :description="$t(runner ? 'apiTokens.createRunnerDescription' : 'apiTokens.createDescription')"
     :dismissible="!creating && !createdToken"
-    :title="$t('apiTokens.createTitle')"
+    :title="runner ? $t('apiTokens.createRunnerTitle', { name: runner.name }) : $t('apiTokens.createTitle')"
   >
     <template #body>
       <div v-if="createdToken" class="space-y-4">
@@ -46,6 +46,13 @@
           variant="subtle"
           :title="$t('apiTokens.createError')"
         />
+        <UAlert
+          v-if="runner"
+          color="neutral"
+          icon="i-lucide-info"
+          variant="subtle"
+          :title="$t('apiTokens.ownerWarning')"
+        />
         <UFormField name="name" :label="$t('apiTokens.name')" required>
           <UInput v-model="form.name" class="w-full" maxlength="100" :placeholder="$t('apiTokens.namePlaceholder')" />
         </UFormField>
@@ -60,7 +67,7 @@
         </UFormField>
         <UCheckbox
           v-model="form.allRepositories"
-          :description="$t('apiTokens.allRepositoriesHelp')"
+          :description="$t(runner ? 'apiTokens.allRunnerRepositoriesHelp' : 'apiTokens.allRepositoriesHelp')"
           :label="$t('apiTokens.allRepositories')"
         />
         <UFormField
@@ -97,10 +104,11 @@ import { z } from 'zod';
 
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useAuthStore } from '~/store/auth';
-import type { ApiTokenPermission } from '~/types/api/resources';
-import { readPermissions } from '~/util/api-token';
+import type { ApiTokenPermission, Runner } from '~/types/api/resources';
+import { readPermissions, runnerPermissions } from '~/util/api-token';
 import { loadWorkflowRunRepositoryFilterOptions } from '~/utils/workflow-run-filtering';
 
+const props = defineProps<{ runner?: Runner }>();
 const open = defineModel<boolean>('open', { required: true });
 const emit = defineEmits<{ created: [] }>();
 const { t } = useI18n();
@@ -121,8 +129,8 @@ const createError = ref(false);
 const createdToken = ref('');
 const copied = ref(false);
 const permissionOptions = computed(
-  /** Offers the permissions within the rights of the user. */ () =>
-    readPermissions(auth.user?.role).map(
+  /** Offers the permissions of a runner or those within the rights of the user. */ () =>
+    (props.runner ? runnerPermissions : readPermissions(auth.user?.role)).map(
       /** Translates one permission. */ (permission) => ({
         label: t(`apiTokens.permission.${permission}`),
         value: permission,
@@ -149,6 +157,7 @@ const formSchema = z
         ...data,
         expiresAt: Number.isFinite(expiration.getTime()) ? expiration.toISOString() : data.expiresAt || null,
         repositoryIds: data.allRepositories ? [] : data.repositoryIds,
+        runnerId: props.runner?.id ?? null,
       });
       if (parsed.success) return parsed.data;
       for (const issue of parsed.error.issues)
@@ -162,7 +171,13 @@ watch(
   /** Discards the secret and starts each opening with an empty form. */ (isOpen) => {
     createdToken.value = '';
     if (!isOpen) return;
-    Object.assign(form, { allRepositories: true, expiresAt: '', name: '', permissions: [], repositoryIds: [] });
+    Object.assign(form, {
+      allRepositories: true,
+      expiresAt: '',
+      name: props.runner?.name ?? '',
+      permissions: [],
+      repositoryIds: [],
+    });
     createError.value = false;
     copied.value = false;
     void loadRepositories();
@@ -171,6 +186,12 @@ watch(
 
 /** Loads the repositories that the token can cover. */
 async function loadRepositories(): Promise<void> {
+  if (props.runner) {
+    repositories.value = props.runner.repositories.map(
+      /** Offers one assigned repository. */ ({ id, name, owner }) => ({ label: `${owner}/${name}`, value: id }),
+    );
+    return;
+  }
   repositoriesLoading.value = true;
   repositoriesError.value = false;
   try {

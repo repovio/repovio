@@ -32,6 +32,7 @@ export class CaslAbilityFactory {
     if (permissions.includes('work-items:read')) {
       can(CaslAction.Read, CaslSubject.Issue, scope);
       can(CaslAction.Read, CaslSubject.PullRequest, scope);
+      can(CaslAction.Read, CaslSubject.WorkItem, scope);
     }
     if (permissions.includes('packages:read')) {
       can(CaslAction.Read, CaslSubject.PackageUpdate, scope);
@@ -75,6 +76,7 @@ export class CaslAbilityFactory {
       can(CaslAction.Read, CaslSubject.SecurityAlert, { repositoryId: { in: [] } });
       can(CaslAction.Read, CaslSubject.PackageUpdate, { repositoryId: { in: [] } });
       can(CaslAction.Read, CaslSubject.UpdateRequest, { repositoryId: { in: [] } });
+      can(CaslAction.Read, CaslSubject.WorkItem, { repositoryId: { in: [] } });
       return build();
     }
 
@@ -84,6 +86,7 @@ export class CaslAbilityFactory {
     can(CaslAction.Read, CaslSubject.PullRequest, { repositoryId: { in: repositoryIds } });
     can(CaslAction.Read, CaslSubject.PackageUpdate, { repositoryId: { in: repositoryIds } });
     can(CaslAction.Read, CaslSubject.UpdateRequest, { repositoryId: { in: repositoryIds } });
+    can(CaslAction.Read, CaslSubject.WorkItem, { repositoryId: { in: repositoryIds } });
 
     if (user.role === 'MANAGER') {
       const managedRepositoryIds = memberships
@@ -94,6 +97,7 @@ export class CaslAbilityFactory {
         can(CaslAction.Update, CaslSubject.Repository, { id: { in: managedRepositoryIds } });
         can(CaslAction.Read, CaslSubject.SecurityAlert, { repositoryId: { in: managedRepositoryIds } });
         can(CaslAction.Update, CaslSubject.UpdateRequest, { repositoryId: { in: managedRepositoryIds } });
+        can(CaslAction.Update, CaslSubject.WorkItem, { repositoryId: { in: managedRepositoryIds } });
       }
     }
 

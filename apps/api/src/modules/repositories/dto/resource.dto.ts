@@ -87,6 +87,7 @@ export class RepositoryDto extends createZodDto(ApiRepositorySchema) {
             url: model.url,
             enabled: model.enabled,
             updatesEnabled: model.updatesEnabled,
+            labelsEnabledAt: model.labelsEnabledAt,
             codingAgent: model.codingAgent,
             codingProjectKey: model.codingProjectKey,
             aiTimeLimitMinutes: model.aiTimeLimitMinutes,

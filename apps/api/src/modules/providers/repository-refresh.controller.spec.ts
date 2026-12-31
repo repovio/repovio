@@ -11,6 +11,7 @@ describe('RepositoryRefreshController', /** Groups scenarios for RepositoryRefre
       codingAgent: 'OPENCODE',
       codingProjectKey: null,
       updatesEnabled: false,
+      labelsEnabledAt: null,
       lastSyncAt: null,
       name: 'renamed',
       owner: 'new-owner',

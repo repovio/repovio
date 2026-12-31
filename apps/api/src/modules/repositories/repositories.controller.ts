@@ -74,6 +74,7 @@ const repositoryFieldSchema = {
   providerRepositoryId: true,
   pullRequestRetentionDays: true,
   updatesEnabled: true,
+  labelsEnabledAt: true,
   url: true,
   workflowRunCount: true,
   workflowRunRetentionDays: true,
@@ -396,7 +397,17 @@ export class RepositoriesController {
     @Body() body: UpdateRepositoryDto,
   ): Promise<RepositoryDto> {
     this.assertAdmin(request.user);
-    return RepositoryDto.fromModel(await this.prisma.repository.update({ where: { id }, data: body }));
+    const { labelsEnabled, ...settings } = body;
+    const repository = await this.prisma.repository.update({ where: { id }, data: settings });
+    // Repeating the current choice keeps the time since which labels are mirrored.
+    if (labelsEnabled === undefined || labelsEnabled === Boolean(repository.labelsEnabledAt))
+      return RepositoryDto.fromModel(repository);
+    return RepositoryDto.fromModel(
+      await this.prisma.repository.update({
+        data: { labelsEnabledAt: labelsEnabled ? new Date() : null },
+        where: { id },
+      }),
+    );
   }
   /**
    * Require the system administrator role before applying an administrative operation.

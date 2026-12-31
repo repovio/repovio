@@ -1,0 +1,21 @@
+meta {
+  name: extend task lease
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/api/v1/runner/work-item-tasks/{{runnerTaskId}}/heartbeat
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{apiToken}}
+}
+
+body:json {
+  {
+    "leaseId": "{{runnerTaskLeaseId}}"
+  }
+}

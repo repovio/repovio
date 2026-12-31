@@ -13,7 +13,6 @@ import {
 } from '../../util/resource-contract.js';
 import { createZodDto } from '../../util/schema-dto.js';
 
-import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
@@ -23,16 +22,10 @@ import {
   type PullRequestResourceModel,
   PullRequestSummaryDto,
   WorkItemFilterOptionsDto,
+  workItemInclude,
 } from '../work-items/dto.js';
 import { PullRequestQueryDto } from './dto/pull-request-query.dto.js';
 import { PullRequestsQueryService } from './pull-requests-query.service.js';
-
-const pullRequestInclude = {
-  assignees: { include: { actor: true } },
-  author: true,
-  labels: { include: { label: true } },
-  repository: { select: { name: true, owner: true, providerAccount: { select: { providerType: true } } } },
-} satisfies Prisma.PullRequestInclude;
 
 /** Validated single-field grouping request for pull-requests. */
 class PullRequestGroupQueryDto extends createZodDto(tableGroups.PullRequest.query) {}
@@ -70,7 +63,7 @@ export class PullRequestsController {
     const ability = await this.pullRequests.getReadAbility(request.user);
     return ResourceQuery.query({
       ability,
-      include: pullRequestInclude,
+      include: workItemInclude,
       /** Maps map. */
       map: (pullRequest: PullRequestResourceModel) => PullRequestDto.fromModel(pullRequest, false, ability),
       query: this.pullRequests.toQueryOptions(query),
@@ -176,7 +169,7 @@ export class PullRequestsController {
   async findById(@Req() request: { user: AuthenticatedUser }, @Param('id') id: string): Promise<PullRequestDto> {
     const ability = await this.pullRequests.getReadAbility(request.user);
     return PullRequestDto.fromModel(
-      await this.pullRequests.findById<PullRequestResourceModel>(id, { include: pullRequestInclude }, ability),
+      await this.pullRequests.findById<PullRequestResourceModel>(id, { include: workItemInclude }, ability),
       true,
       ability,
     );

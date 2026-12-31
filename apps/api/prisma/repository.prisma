@@ -9,6 +9,8 @@ model Repository {
   url                      String      @db.VarChar(2048)
   enabled                  Boolean     @default(true)
   updatesEnabled           Boolean     @default(false)
+  /// Null while status labels are disabled.
+  labelsEnabledAt          DateTime?
   codingAgent              CodingAgent @default(OPENCODE)
   codingProjectKey         String?
   aiTimeLimitMinutes       Int         @default(30)
@@ -41,6 +43,7 @@ model Repository {
   workflows                Workflow[]
   workflowRuns             WorkflowRun[]
   webhookDeliveries        WebhookDelivery[]
+  workItems                WorkItem[]
 
   @@unique([providerAccountId, providerRepositoryId])
   @@index([providerAccountId, enabled])

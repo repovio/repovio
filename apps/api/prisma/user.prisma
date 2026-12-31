@@ -24,6 +24,7 @@ model User {
   receivedNotificationAttempts    NotificationDeliveryAttempt[]  @relation("NotificationAttemptRecipient")
   requestedNotificationDeliveries NotificationDelivery[]         @relation("NotificationDeliveryRequester")
   oidcSessionExchanges            OidcSessionExchange[]
+  workItemDecisions               WorkItemDecision[]
 
   @@unique([oidcIssuer, oidcSubject])
   @@map("users")

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { ApiClaimRunnerJobSchema } from '@repovio/schemas';
+
 /** Read one exported workflow. */
 function readWorkflow(name: string) {
   return JSON.parse(readFileSync(resolve(process.cwd(), '../../integrations/n8n', name), 'utf8')) as {
@@ -100,6 +102,9 @@ describe('n8n update workflow', /** Groups scenarios for n8n update workflow. */
     const claim = repair.nodes.find(/** Finds the matching entry. */ ({ name }) => name === 'Claim job')!;
 
     expect(JSON.parse(claim.parameters.jsonBody!)).toEqual({ kinds: ['AI_REPAIR'] });
+    const plain = workflow.nodes.find(/** Finds the matching entry. */ ({ name }) => name === 'Claim job')!;
+    // The API accepts only a JSON object, so the workflow must not omit the body.
+    expect(ApiClaimRunnerJobSchema.parse(JSON.parse(plain.parameters.jsonBody!)).kinds).not.toContain('AI_REPAIR');
     /** Removes the only node that may differ. */
     const others = (nodes: typeof repair.nodes) =>
       nodes

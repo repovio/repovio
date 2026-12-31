@@ -76,6 +76,9 @@
         "url": "={{ $('Settings').first().json.repovioUrl }}/api/v1/runner/jobs/claim",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
         "options": {
           "response": {
             "response": {

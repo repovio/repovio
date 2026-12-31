@@ -65,7 +65,7 @@ registros del proveedor.
 ## Agrupar las filas de una tabla
 
 1. Seleccione **Agrupar por** sobre una tabla y elija un campo, como el estado o el repositorio.
-2. Seleccione **Añadir agrupación** para crear grupos dentro de los grupos.
+2. Seleccione **Añadir agrupación**. Un segundo campo crea grupos dentro de los grupos.
 3. Abra un grupo para cargar sus entradas.
 
 Cada grupo muestra el número de todas las entradas coincidentes, no solo las de la página actual. Los filtros y la búsqueda también se aplican a los grupos. Las entradas sin valor forman su propio grupo. No se puede agrupar por campos con varios valores, como las etiquetas.

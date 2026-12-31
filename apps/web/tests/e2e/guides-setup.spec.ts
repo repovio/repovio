@@ -121,7 +121,23 @@ test('leads from an empty installation to the first delivery', /** Verifies that
   const card = page.locator('[data-guide="repository-webhook"]');
   await card.getByRole('button', { name: 'Generate' }).click();
   await page.screenshot({ animations: 'disabled', path: testInfo.outputPath('setup-6.png') });
-  await card.locator('button[type="submit"]').click();
+  // The sheet covers the end of a tall card, so the page must scroll far enough to reach the button.
+  const save = card.locator('button[type="submit"]');
+  await expect
+    .poll(
+      /** Scrolls to the end, also after the guide moved the page itself. */ async () => {
+        await page
+          .locator('[data-page-content]')
+          .evaluate(/** Runs in the browser page. */ (element) => element.scrollTo({ top: element.scrollHeight }));
+        const [button, bubble] = await Promise.all([
+          save.boundingBox(),
+          page.locator('[data-guide-bubble="bottom"]').boundingBox(),
+        ]);
+        return button!.y + button!.height <= bubble!.y;
+      },
+    )
+    .toBe(true);
+  await save.click();
 
   await expect(step(page, 'Create the webhook at the provider')).toBeVisible();
   await expect(card.getByRole('link', { name: 'Open webhooks at the provider' })).toHaveAttribute(

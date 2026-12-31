@@ -69,7 +69,7 @@ vue locale, jamais les enregistrements du fournisseur.
 ## Grouper les lignes d’un tableau
 
 1. Sélectionnez **Grouper par** au-dessus d’un tableau, puis un champ, comme le statut ou le dépôt.
-2. Sélectionnez **Ajouter un regroupement** pour créer des groupes à l’intérieur des groupes.
+2. Sélectionnez **Ajouter un regroupement**. Un deuxième champ crée des groupes à l’intérieur des groupes.
 3. Ouvrez un groupe pour charger ses entrées.
 
 Chaque groupe affiche le nombre de toutes les entrées correspondantes, pas seulement celles de la page actuelle. Les filtres et la recherche s’appliquent aussi aux groupes. Les entrées sans valeur forment leur propre groupe. Les champs à plusieurs valeurs, comme les étiquettes, ne permettent pas de grouper.

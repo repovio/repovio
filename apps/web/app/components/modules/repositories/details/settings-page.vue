@@ -1,5 +1,5 @@
 <template>
-  <div v-if="repository" class="flex min-h-0 min-w-0 flex-1 flex-col">
+  <div v-if="repository" class="flex min-w-0 flex-[1_0_auto] flex-col">
     <nav
       class="shrink-0 overflow-x-auto border-b border-default px-4"
       :aria-label="$t('repositoryDetails.settingsNavigation')"

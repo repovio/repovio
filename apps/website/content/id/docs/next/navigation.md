@@ -61,7 +61,7 @@ data penyedia.
 ## Mengelompokkan baris tabel
 
 1. Pilih **Kelompokkan menurut** di atas tabel lalu pilih sebuah bidang, misalnya status atau repositori.
-2. Pilih **Tambah pengelompokan** untuk membuat grup di dalam grup.
+2. Pilih **Tambah pengelompokan**. Bidang kedua membuat grup di dalam grup.
 3. Buka sebuah grup untuk memuat entrinya.
 
 Setiap grup menampilkan jumlah semua entri yang cocok, bukan hanya yang ada di halaman saat ini. Filter dan pencarian juga berlaku untuk grup. Entri tanpa nilai membentuk grup sendiri. Bidang dengan beberapa nilai, misalnya label, tidak dapat membentuk grup.

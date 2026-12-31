@@ -194,7 +194,7 @@ for (const role of ['VIEWER', 'MANAGER'] as const) {
     await mockLocalization(page, { role });
     await mockRunners(page);
     await page.goto('/admin/settings/api-tokens');
-    await expect(page.getByRole('link', { name: 'API tokens' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'API tokens', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Runners' })).toHaveCount(0);
     await page.goto('/admin/settings/runners');
     await expect(page).toHaveURL('/');

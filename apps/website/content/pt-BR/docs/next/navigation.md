@@ -63,7 +63,7 @@ controles alteram a visão local, nunca os registros do provedor.
 ## Agrupar as linhas de uma tabela
 
 1. Selecione **Agrupar por** acima de uma tabela e escolha um campo, como o status ou o repositório.
-2. Selecione **Adicionar agrupamento** para criar grupos dentro dos grupos.
+2. Selecione **Adicionar agrupamento**. Um segundo campo cria grupos dentro dos grupos.
 3. Abra um grupo para carregar suas entradas.
 
 Cada grupo mostra o número de todas as entradas correspondentes, não apenas as da página atual. Os filtros e a busca também valem para os grupos. Entradas sem valor formam seu próprio grupo. Não é possível agrupar por campos com vários valores, como rótulos.

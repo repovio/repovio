@@ -59,7 +59,7 @@ controls change the local view, never provider records.
 ## Group table rows
 
 1. Select **Group by** above a table and choose a field, such as the status or the repository.
-2. Select **Add grouping** to create groups inside the groups.
+2. Select **Add grouping**. A second field creates groups inside the groups.
 3. Open a group to load its entries.
 
 Each group shows the number of all matching entries, not only of those on the current page. Filters and the search also apply to groups. Entries without a value form their own group. Fields with several values, such as labels, cannot form groups.

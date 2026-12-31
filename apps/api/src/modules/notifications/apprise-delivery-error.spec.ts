@@ -27,6 +27,12 @@ describe('toAppriseDeliveryError', /** Groups scenarios for toAppriseDeliveryErr
     ],
     ['WARNING - Failed to send JSON POST notification: Bad Request, error=400.', 'REJECTED', 400],
     ["WARNING - Failed to send ntfy notification to topic 'SECRET': x, error=403.", 'NOT_ALLOWED', 403],
+    [
+      "WARNING - Failed to send ntfy notification to topic 'SECRET': unauthorized, error=40101.",
+      'CREDENTIALS_REJECTED',
+      401,
+    ],
+    ["WARNING - Failed to send ntfy notification to topic 'SECRET': limit reached, error=42901.", 'RATE_LIMITED', 429],
     ['WARNING - Failed to send to Discord notification: Page not found., error=404.', 'RECIPIENT_NOT_FOUND', 404],
     ['WARNING - Failed to send JSON POST notification: error=429.', 'RATE_LIMITED', 429],
     ['WARNING - Failed to send JSON POST notification: Internal server error., error=500.', 'SERVICE_ERROR', 500],

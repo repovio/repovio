@@ -68,7 +68,8 @@ function classifyOutput(output: string): AppriseFailure | undefined {
       if (exception) return classifyException(exception);
       continue;
     }
-    const status = /\berror=([1-5]\d{2})\.?$/.exec(message)?.[1];
+    // ntfy reports its own code, which consists of the HTTP status and two more digits.
+    const status = /\berror=([1-5]\d{2})(?:\d{2})?\.?$/.exec(message)?.[1];
     if (status) return classifyHttpStatus(Number(status), message);
     if (/^(?:Unparseable|Unsupported|Could not load) /.test(message)) return { reason: 'INVALID_CONFIGURATION' };
     if (/\bconnection error\b/i.test(message)) connectionFailed = true;

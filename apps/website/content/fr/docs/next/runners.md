@@ -1,0 +1,49 @@
+---
+title: 'Runners'
+description: 'Enregistrez des programmes de votre propre réseau et attribuez-leur des dépôts.'
+---
+
+Un runner est un programme de votre propre réseau qui travaille sur les dépôts attribués. Il ouvre lui-même chaque
+connexion et ne reçoit jamais les identifiants de vos comptes fournisseur.
+
+Les runners ne reçoivent pas encore de tâches. Ils peuvent seulement lister leurs dépôts. Les tâches suivront dans des
+versions ultérieures.
+
+<a id="add-a-runner"></a>
+
+## Ajouter un runner
+
+1. En tant qu’administrateur système, ouvrez **Paramètres** > **Runners** et sélectionnez **Ajouter un runner**.
+2. Saisissez un nom et sélectionnez les dépôts. Chaque dépôt ne peut appartenir qu’à un seul runner.
+3. Créez un jeton avec les autorisations nécessaires et copiez-le dans le coffre de secrets du runner. Vous pouvez
+   ajouter d’autres jetons plus tard avec **Créer un jeton**.
+
+<a id="token-permissions"></a>
+
+## Autorisations du jeton
+
+Les jetons d’un runner proposent les autorisations **Signaler les paquets et appliquer les mises à jour approuvées**,
+**Définir les étiquettes d’état**, **Fusionner les pull requests approuvées** et **Traiter les tickets approuvés avec un
+agent**. Pour l’instant, chacune ouvre uniquement la liste des dépôts. Le jeton couvre seulement les dépôts attribués au
+runner.
+
+Un jeton dépend du compte qui l’a créé. Il cesse de fonctionner si ce compte est supprimé ou perd le rôle
+d’administrateur.
+
+<a id="connect-a-runner"></a>
+
+## Connecter un runner
+
+```bash
+curl --header "Authorization: Bearer $REPOVIO_TOKEN" https://repovio.example.com/api/v1/runner/repositories
+```
+
+La réponse contient l’identifiant, le fournisseur, l’adresse, le propriétaire et le nom de chaque dépôt activé. Repovio
+affiche l’heure du dernier contact dans la liste des runners.
+
+<a id="revoke-a-runner"></a>
+
+## Révoquer un runner
+
+Sélectionnez **Révoquer** à côté du runner. Tous ses jetons cessent immédiatement de fonctionner et ses dépôts
+deviennent disponibles pour un autre runner.

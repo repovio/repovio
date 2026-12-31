@@ -21,6 +21,9 @@ description: 'स्थापित एपीआई दस्तावेज़ 
 [प्रमाणीकरण](/docs/next/authentication) देखें। MCP एक्सेस टोकन [MCP ग्राहक](/docs/next/mcp) के लिए हैं, सामान्य REST
 बियरर टोकन के रूप में नहीं।
 
+[API टोकन](/docs/next/api-tokens) से दूसरे प्रोग्राम REST API के ज़रिए डेटा पढ़ते हैं। इंस्टॉल किया गया संदर्भ किसी पथ
+की स्वीकृत अनुमतियाँ `x-api-token-permissions` में बताता है।
+
 <a id="static-release-reference"></a>
 
 ## स्टेटिक रिलीज संदर्भ

@@ -15,6 +15,9 @@ General contains [Profile](/docs/next/profile), [Avatar](/docs/next/avatar), and
 [Password](/docs/next/password). OIDC-managed users see an identity-management notice instead of local profile/password
 forms, but can still edit their avatar. [MCP](/docs/next/mcp) manages personal read-only access tokens.
 
+Every user can also manage [API tokens](/docs/next/api-tokens). System administrators additionally see
+[Runners](/docs/next/runners).
+
 <a id="related-preferences"></a>
 
 ## Related preferences

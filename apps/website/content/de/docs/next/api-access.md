@@ -20,6 +20,9 @@ Instanz und benötigen die beim jeweiligen Endpunkt angegebenen Anmeldedaten und
 und Kontokonfiguration stehen unter [Authentifizierung](/docs/next/authentication). MCP-Zugriffstoken sind für
 [MCP-Clients](/docs/next/mcp) vorgesehen, nicht als allgemeine REST-Bearer-Token.
 
+Mit [API-Tokens](/docs/next/api-tokens) lesen andere Programme Daten über die REST-API. Die installierte Referenz nennt
+die akzeptierten Berechtigungen eines Pfads in `x-api-token-permissions`.
+
 <a id="static-release-reference"></a>
 
 ## Statische Referenz einer Version

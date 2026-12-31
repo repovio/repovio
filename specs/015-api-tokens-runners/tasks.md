@@ -88,7 +88,7 @@ specification.
 
 **Independent test**: Claim test entries in parallel, let a lease expire, and repeat a result.
 
-- [ ] T011 [US3] Add `runner-lease.ts` in `apps/api/src/modules/runners/` with exclusive claims, a lease of 10 minutes,
+- [x] T011 [US3] Add `runner-lease.ts` in `apps/api/src/modules/runners/` with exclusive claims, a lease of 10 minutes,
       extension, and validation of results as in [data-model.md](data-model.md#lease). Check:
       `runner-lease.integration.spec.ts` with a test table covers parallel claims, expiry with a new `leaseId`, a
       refused old lease, cancelled entries, and a repeated result.

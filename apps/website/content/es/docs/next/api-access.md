@@ -20,6 +20,9 @@ utilizan su instancia y requieren la autenticación y los permisos documentados 
 [Autenticación](/docs/next/authentication) para iniciar sesión y configurar la cuenta. Los tokens de acceso MCP están
 destinados a [Clientes MCP](/docs/next/mcp), no como tokens portadores REST generales.
 
+Con [Tokens de API](/docs/next/api-tokens), otros programas pueden leer datos mediante la API REST. La referencia
+instalada indica los permisos aceptados de una ruta en `x-api-token-permissions`.
+
 <a id="static-release-reference"></a>
 
 ## Referencia de lanzamiento estático

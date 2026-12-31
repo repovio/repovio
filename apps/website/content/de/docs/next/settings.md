@@ -17,6 +17,9 @@ Allgemein enthält [Profil](/docs/next/profile), [Avatar](/docs/next/avatar) und
 Hinweis zur Identitätsverwaltung, können ihren Avatar jedoch weiterhin bearbeiten. [MCP](/docs/next/mcp) verwaltet
 persönliche Lesezugriffstoken.
 
+Jeder Benutzer kann außerdem [API-Tokens](/docs/next/api-tokens) verwalten. Systemadministratoren sehen zusätzlich
+[Runner](/docs/next/runners).
+
 <a id="related-preferences"></a>
 
 ## Verwandte Einstellungen

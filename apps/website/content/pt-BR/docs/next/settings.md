@@ -16,6 +16,9 @@ Geral contém [Perfil](/docs/next/profile), [avatar](/docs/next/avatar) e, para 
 formulários de perfil/senha local, mas ainda podem editar seu avatar. [MCP](/docs/next/mcp) gerencia tokens pessoais de
 acesso somente leitura.
 
+Todos os usuários também podem gerenciar [Tokens de API](/docs/next/api-tokens). Os administradores do sistema veem
+ainda [Runners](/docs/next/runners).
+
 <a id="related-preferences"></a>
 
 ## Preferências relacionadas

@@ -20,6 +20,9 @@ description: 'انسٹال کردہ API دستاویزات کھولیں اور �
 [تصدیق](/docs/next/authentication) دیکھیں۔ MCP رسائی ٹوکنز [MCP کلائنٹس](/docs/next/mcp) کے لیے ہیں، عام REST بیئرر ٹوکن
 کے طور پر نہیں۔
 
+[API ٹوکنز](/docs/next/api-tokens) سے دوسرے پروگرام REST API کے ذریعے ڈیٹا پڑھتے ہیں۔ انسٹال شدہ حوالہ کسی راستے کی قابل
+قبول اجازتیں `x-api-token-permissions` میں بتاتا ہے۔
+
 <a id="static-release-reference"></a>
 
 ## جامد ریلیز کا حوالہ

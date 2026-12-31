@@ -88,6 +88,8 @@
         "language",
         "appearance",
         "mcp",
+        "api-tokens",
+        "runners",
         "authentication",
         "settings-system",
         "localization",

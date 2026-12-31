@@ -20,6 +20,9 @@ instance and require the authentication and permissions documented for each oper
 [Authentication](/docs/next/authentication) for sign-in and account configuration. MCP access tokens are intended for
 [MCP clients](/docs/next/mcp), not as general REST bearer tokens.
 
+Use [API tokens](/docs/next/api-tokens) to let other programs read data through the REST API. The installed reference
+names the accepted permissions of a path in `x-api-token-permissions`.
+
 <a id="static-release-reference"></a>
 
 ## Static release reference

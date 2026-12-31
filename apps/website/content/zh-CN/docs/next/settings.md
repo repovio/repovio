@@ -13,6 +13,8 @@ description: '查找个人设置以及仅限管理员的身份验证和系统控
 [密码](/docs/next/password)。 OIDC 管理的用户会看到身份管理通知，而不是本地配置文件/密码表单，但仍可以编辑其头像。
 [MCP](/docs/next/mcp) 管理个人只读访问令牌。
 
+每个用户还可以管理 [API 令牌](/docs/next/api-tokens)。系统管理员还会看到 [运行器](/docs/next/runners)。
+
 <a id="related-preferences"></a>
 
 ## 相关偏好设置

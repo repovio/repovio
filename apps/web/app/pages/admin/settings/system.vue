@@ -1,33 +1,17 @@
 <template>
   <div class="space-y-6">
-    <UAlert
-      v-if="settingsStore.error"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('settings.loadError')"
-    >
-      <template #actions>
-        <UButton
-          color="error"
-          size="xs"
-          variant="soft"
-          :label="$t('settings.retry')"
-          :loading="settingsStore.loading"
-          @click="loadSettings"
-        />
-      </template>
-    </UAlert>
-
     <UCard :ui="{ body: 'space-y-6' }">
       <template #header>
-        <div>
-          <h2 class="font-semibold">
-            {{ $t('settings.general') }}
-          </h2>
-          <p class="text-sm text-muted">
-            {{ $t('settings.generalDescription') }}
-          </p>
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="font-semibold">
+              {{ $t('settings.general') }}
+            </h2>
+            <p class="text-sm text-muted">
+              {{ $t('settings.generalDescription') }}
+            </p>
+          </div>
+          <CommonDocsLink area="systemSettings" />
         </div>
       </template>
 
@@ -58,6 +42,7 @@
         />
 
         <UFormField
+          data-guide="system-retention"
           name="workflowRunRetentionDays"
           :help="$t('settings.workflowRunRetentionHelp')"
           :label="$t('settings.workflowRunRetention')"
@@ -121,6 +106,7 @@
         </UFormField>
 
         <UFormField
+          data-guide="system-date-format"
           name="dateTimeFormat"
           :help="$t('settings.dateTimeFormatHelp')"
           :label="$t('settings.dateTimeFormat')"
@@ -150,6 +136,7 @@
         </div>
       </UForm>
     </UCard>
+    <ModulesGuidesSetupCard data-guide="setup-card" />
   </div>
 </template>
 
@@ -158,6 +145,7 @@ import type { FormSubmitEvent } from '@nuxt/ui';
 import { localizeFormSchema } from '@repovio/schemas';
 import { computed, onMounted, reactive, ref } from 'vue';
 
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useUnsavedChangesGuard } from '~/composables/use-unsaved-changes-guard';
 import { useSettingsStore } from '~/store/settings';
 import {
@@ -221,5 +209,12 @@ async function saveSettings(event: FormSubmitEvent<UpdateApplicationSettings>): 
   }
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the settings. */ () => settingsStore.error,
+    label: /** Names the part. */ () => t('settings.general'),
+    retry: loadSettings,
+  },
+]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void loadSettings());
 </script>

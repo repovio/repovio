@@ -1,8 +1,15 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, Req } from '@nestjs/common';
 import { ApiNoContentResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
+import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
-import { ApiPaginatedResponse, ApiResourceQuery } from '../../util/resource-contract.js';
+import type { GroupResult } from '../../util/grouping/group-query.js';
+import {
+  ApiErrorResponses,
+  ApiPaginatedResponse,
+  ApiResourceQuery,
+  SchemaResponse,
+} from '../../util/resource-contract.js';
 
 import { CaslAction } from '../../casl/casl-action.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
@@ -17,7 +24,7 @@ import {
   UpdateNotificationChannelDto,
 } from './dto/notification-channel.dto.js';
 import { NotificationDeliveryDto } from './dto/notification-delivery.dto.js';
-import { NotificationChannelQueryDto } from './dto/notification-query.dto.js';
+import { NotificationChannelGroupQueryDto, NotificationChannelQueryDto } from './dto/notification-query.dto.js';
 import { NotificationChannelsQueryService } from './notification-query.service.js';
 import { NotificationsService } from './notifications.service.js';
 
@@ -125,6 +132,24 @@ export class NotificationsController {
       },
       service: this.channelQueries,
     });
+  }
+
+  /**
+   * Count the visible notification channels for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('query/group-by')
+  @ApiOperation({ summary: 'Count visible notification channels by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupBy(
+    @Req() request: { user: AuthenticatedUser },
+    @Query() query: NotificationChannelGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.channelQueries.queryGroups(query, await this.channelQueries.getReadAbility(request.user));
   }
 
   /**

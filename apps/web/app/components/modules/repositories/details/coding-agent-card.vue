@@ -10,6 +10,7 @@
             {{ $t('codingAgent.description') }}
           </p>
         </div>
+        <CommonDocsLink area="codingAgent" />
       </div>
     </template>
     <form class="space-y-4" @submit.prevent="save">

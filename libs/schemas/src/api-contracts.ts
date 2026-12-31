@@ -122,6 +122,7 @@ export * from './api/organization-webhooks.js';
 export * from './api/user-groups.js';
 
 export * from './api/api-tokens.js';
+export * from './api/guides.js';
 export * from './api/inbox.js';
 export * from './api/package-updates.js';
 export * from './api/prompts.js';

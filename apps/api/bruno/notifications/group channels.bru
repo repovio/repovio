@@ -1,0 +1,15 @@
+meta {
+  name: group channels
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{host}}/api/v1/notification-channels/query/group-by?by[0]=type&_count[_all]=true&orderBy[type]=asc
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -2,6 +2,7 @@
   <div class="shrink-0 border-b border-default" data-inbox-filters>
     <UTabs
       class="px-3 pt-3"
+      data-guide="inbox-views"
       variant="pill"
       :content="false"
       :items="tabs"
@@ -21,7 +22,7 @@
         </span>
       </template>
     </UTabs>
-    <div class="grid grid-cols-2 gap-2 p-3">
+    <div class="grid grid-cols-2 gap-2 p-3" data-guide="inbox-filters">
       <USelect
         :aria-label="$t('inbox.filters.type')"
         :items="kinds"

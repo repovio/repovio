@@ -43,284 +43,291 @@
       "order": 5
     },
     {
-      "slug": "deployment",
+      "slug": "help",
       "tab": "get-started",
       "section": "getting-started",
       "group": null,
       "order": 6
     },
     {
-      "slug": "branding-upgrade",
+      "slug": "deployment",
       "tab": "get-started",
       "section": "getting-started",
       "group": null,
       "order": 7
     },
     {
+      "slug": "branding-upgrade",
+      "tab": "get-started",
+      "section": "getting-started",
+      "group": null,
+      "order": 8
+    },
+    {
       "slug": "postgresql-18-upgrade",
       "tab": "get-started",
       "section": "getting-started",
       "group": null,
-      "order": 45
+      "order": 46
     },
     {
       "slug": "guide-dashboard",
       "tab": "guides",
       "section": "overview",
       "group": "dashboard",
-      "order": 8
+      "order": 9
     },
     {
       "slug": "workflow-runs",
       "tab": "guides",
       "section": "overview",
       "group": "workflowRuns",
-      "order": 9
+      "order": 10
     },
     {
       "slug": "awaiting-approval",
       "tab": "guides",
       "section": "overview",
       "group": "workflowRuns",
-      "order": 10
+      "order": 11
     },
     {
       "slug": "needs-attention",
       "tab": "guides",
       "section": "overview",
       "group": "workflowRuns",
-      "order": 11
+      "order": 12
     },
     {
       "slug": "inbox",
       "tab": "guides",
       "section": "overview",
       "group": "issues",
-      "order": 12
+      "order": 13
     },
     {
       "slug": "agent-plans",
       "tab": "guides",
       "section": "overview",
       "group": "issues",
-      "order": 13
+      "order": 14
     },
     {
       "slug": "guide-issues",
       "tab": "guides",
       "section": "overview",
       "group": "issues",
-      "order": 14
+      "order": 15
     },
     {
       "slug": "guide-pull-requests",
       "tab": "guides",
       "section": "overview",
       "group": "pullRequests",
-      "order": 15
+      "order": 16
     },
     {
       "slug": "alerts-dependencies",
       "tab": "guides",
       "section": "overview",
       "group": "securityAlerts",
-      "order": 16
+      "order": 17
     },
     {
       "slug": "alerts-code",
       "tab": "guides",
       "section": "overview",
       "group": "securityAlerts",
-      "order": 17
+      "order": 18
     },
     {
       "slug": "alerts-secrets",
       "tab": "guides",
       "section": "overview",
       "group": "securityAlerts",
-      "order": 18
+      "order": 19
     },
     {
       "slug": "repositories",
       "tab": "guides",
       "section": "operations",
       "group": "repositories",
-      "order": 19
+      "order": 20
     },
     {
       "slug": "provider-webhooks",
       "tab": "guides",
       "section": "operations",
       "group": "repositories",
-      "order": 20
+      "order": 21
     },
     {
       "slug": "package-updates",
       "tab": "guides",
       "section": "operations",
       "group": "repositories",
-      "order": 21
+      "order": 22
     },
     {
       "slug": "guide-jobs",
       "tab": "guides",
       "section": "operations",
       "group": "jobs",
-      "order": 22
+      "order": 23
     },
     {
       "slug": "notifications",
       "tab": "guides",
       "section": "operations",
       "group": "notifications",
-      "order": 23
+      "order": 24
     },
     {
       "slug": "notification-rules",
       "tab": "guides",
       "section": "operations",
       "group": "notifications",
-      "order": 24
+      "order": 25
     },
     {
       "slug": "notification-history",
       "tab": "guides",
       "section": "operations",
       "group": "notifications",
-      "order": 25
+      "order": 26
     },
     {
       "slug": "browser-push",
       "tab": "guides",
       "section": "operations",
       "group": "notifications",
-      "order": 26
+      "order": 27
     },
     {
       "slug": "provider-accounts",
       "tab": "guides",
       "section": "administration",
       "group": "providerAccounts",
-      "order": 27
+      "order": 28
     },
     {
       "slug": "provider-oauth",
       "tab": "guides",
       "section": "administration",
       "group": "providerAccounts",
-      "order": 28
+      "order": 29
     },
     {
       "slug": "users",
       "tab": "guides",
       "section": "administration",
       "group": "users",
-      "order": 29
+      "order": 30
     },
     {
       "slug": "settings",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 30
+      "order": 31
     },
     {
       "slug": "profile",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 31
+      "order": 32
     },
     {
       "slug": "avatar",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 32
+      "order": 33
     },
     {
       "slug": "password",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 33
+      "order": 34
     },
     {
       "slug": "language",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 34
+      "order": 35
     },
     {
       "slug": "appearance",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 35
+      "order": 36
     },
     {
       "slug": "mcp",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 36
+      "order": 37
     },
     {
       "slug": "api-tokens",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 37
+      "order": 38
     },
     {
       "slug": "runners",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 38
+      "order": 39
     },
     {
       "slug": "authentication",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 39
+      "order": 40
     },
     {
       "slug": "settings-system",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 40
+      "order": 41
     },
     {
       "slug": "localization",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
-      "order": 41
+      "order": 42
     },
     {
       "slug": "api-access",
       "tab": "api",
       "section": "api",
       "group": null,
-      "order": 42
+      "order": 43
     },
     {
       "slug": "api-reference",
       "tab": "api",
       "section": "api",
       "group": null,
-      "order": 43
+      "order": 44
     },
     {
       "slug": "github-app",
       "tab": "guides",
       "section": "administration",
       "group": "providerAccounts",
-      "order": 44
+      "order": 45
     }
   ],
   "redirects": {

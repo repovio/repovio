@@ -10,19 +10,19 @@
             {{ $t(repositoryId ? 'prompts.repositoryDescription' : 'prompts.globalDescription') }}
           </p>
         </div>
+        <CommonDocsLink area="prompts" />
       </div>
     </template>
 
-    <div v-if="loadError" class="space-y-3">
-      <UAlert color="error" icon="i-lucide-circle-alert" variant="subtle" :title="$t('prompts.loadError')" />
-      <UButton color="neutral" variant="soft" :label="$t('inbox.retry')" :loading="loading" @click="load" />
-    </div>
+    <p v-if="loadError" class="text-sm text-muted">
+      {{ $t('pageErrors.unavailable') }}
+    </p>
     <div v-else-if="!template" aria-busy="true" class="space-y-4">
       <USkeleton class="h-14 w-full sm:max-w-xs" />
       <USkeleton class="h-72 w-full" />
     </div>
     <form v-else class="space-y-4" @submit.prevent="save">
-      <UFormField name="promptKind" :help="sourceText" :label="$t('prompts.kind')">
+      <UFormField data-guide="prompt-kind" name="promptKind" :help="sourceText" :label="$t('prompts.kind')">
         <USelect v-model="kind" class="w-full sm:max-w-xs" :disabled="busy !== null" :items="kindOptions" />
       </UFormField>
 
@@ -41,7 +41,7 @@
         />
       </UFormField>
 
-      <div class="space-y-2">
+      <div class="space-y-2" data-guide="prompt-placeholders">
         <p class="text-sm font-medium">
           {{ $t('prompts.insert') }}
         </p>
@@ -110,6 +110,7 @@
 import axios from 'axios';
 
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDestructiveAction } from '~/composables/app/destructive-action';
 import { useDateTime } from '~/composables/use-date-time';
 import { useUnsavedChangesGuard } from '~/composables/use-unsaved-changes-guard';
@@ -263,5 +264,6 @@ watch(
     actionError.value = null;
   },
 );
+usePageErrors([{ failed: loadError, label: /** Names the part. */ () => t('prompts.title'), retry: load }]);
 onMounted(/** Starts the browser-side behavior. */ () => void load());
 </script>

@@ -32,17 +32,9 @@
       <div v-if="loading && items.length === 0" class="space-y-3 p-3">
         <USkeleton v-for="index in 5" :key="index" class="h-20 w-full" />
       </div>
-      <div v-else-if="loadError" class="space-y-3 p-3">
-        <UAlert color="error" icon="i-lucide-circle-alert" variant="subtle" :title="$t('inbox.loadError')" />
-        <UButton
-          color="neutral"
-          variant="soft"
-          :label="$t('inbox.retry')"
-          :loading="loading"
-          :size="size"
-          @click="emit('refresh')"
-        />
-      </div>
+      <p v-else-if="loadError" class="px-6 py-12 text-center text-sm text-muted">
+        {{ $t('pageErrors.unavailable') }}
+      </p>
       <div v-else-if="items.length === 0" class="px-6 py-12 text-center">
         <UIcon class="mx-auto size-8 text-muted" name="i-lucide-inbox" />
         <p class="mt-3 font-medium">

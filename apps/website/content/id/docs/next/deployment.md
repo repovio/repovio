@@ -128,6 +128,34 @@ docker compose logs migrate
 
 ### Langkah 4: Verifikasi titik akhir kesehatan dan dasbor yang dilayani proxy sebelum menganggap pembaruan telah selesai.
 
+<a id="database-update-missing"></a>
+
+## Pembaruan basis data belum dilakukan
+
+Setelah pembaruan, Repovio membandingkan migrasi di image API dengan basis data. Jika ada yang belum diterapkan atau gagal, setiap halaman menampilkan **Pembaruan basis data belum dilakukan** dan tidak memuat data. API menjawab dengan status 503 dan kode `DATABASE_SCHEMA_OUTDATED`, dan pekerjaan latar belakang dijeda. Webhook penyedia juga menerima status ini, sehingga Anda dapat mengirimnya ulang dari penyedia.
+
+1. Periksa keadaannya. `"schema":"outdated"` memastikan masalah ini:
+
+   ```bash
+   curl http://127.0.0.1:3001/api/health
+   ```
+
+2. Baca keluaran layanan `migrate`. Log API mencantumkan migrasi yang belum ada:
+
+   ```bash
+   docker compose logs migrate
+   docker compose logs api
+   ```
+
+3. Buat [cadangan basis data](#database-backup), lalu terapkan migrasi yang tertunda:
+
+   ```bash
+   docker compose pull migrate
+   docker compose run --rm migrate
+   ```
+
+Repovio memeriksa basis data lagi dalam 15 detik dan melanjutkan tanpa mulai ulang. Halaman yang terbuka dimuat ulang sendiri.
+
 <a id="database-backup"></a>
 
 ## Cadangan basis data

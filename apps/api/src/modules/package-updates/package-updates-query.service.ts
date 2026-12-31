@@ -2,17 +2,25 @@ import { accessibleBy } from '@casl/prisma';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { type BaseDelegateTypeMap, type QueryOptionsMap, QueryService } from '@querry-kit/nest/core';
 
-import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
 import { CaslAction } from '../../casl/casl-action.js';
+import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import {
+  type GroupField,
+  repositoryField,
+  repositoryProviderTypeField,
+  scalarField,
+} from '../../util/grouping/group-fields.js';
+import { type GroupResult, queryGroups } from '../../util/grouping/group-query.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import {
   isInventoryOutdated,
+  type PackageUpdateGroupQueryDto,
   type PackageUpdateOverviewDto,
   type PackageUpdateQueryDto,
 } from './package-update.dto.js';
@@ -67,9 +75,7 @@ export class PackageUpdatesQueryService extends QueryService<
     super(prisma.packageUpdate, {
       preserveJsonWhereTypes: true,
       subject: CaslSubject.PackageUpdate,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.PackageUpdate, CaslAction>({
-        action: CaslAction.Read,
-      }),
+      accessibleWhere: readableWhere,
     });
   }
 
@@ -146,6 +152,44 @@ export class PackageUpdatesQueryService extends QueryService<
       items: [...securityItems, ...otherItems],
       pageMeta: this.createPageMeta({ itemCount, pageOptions: { page, perPage } }),
     };
+  }
+
+  /**
+   * Count the readable updates for every value of one field.
+   *
+   * The security value depends on the alert access of the caller, so every value uses its own condition.
+   *
+   * @param query - Validated grouping field, filters, order, and range.
+   * @param ability - CASL ability that restricts the counted records.
+   * @returns One page of groups with the names of related records.
+   * @throws BadRequestException - The caller cannot read alerts and groups by the security value.
+   */
+  async queryGroups(query: PackageUpdateGroupQueryDto, ability: AppAbility): Promise<GroupResult> {
+    if (query.by[0] === 'fixesSecurityAlert' && !ability.can(CaslAction.Read, CaslSubject.SecurityAlert))
+      throw new BadRequestException('The grouping field is not supported.');
+    const security: GroupField = {
+      groups: [true, false, null].map(
+        /** Select the updates that show this value to the caller. */ (value) => ({
+          value,
+          where: this.securityValueWhere(value, ability) as Record<string, unknown>,
+        }),
+      ),
+      kind: 'condition',
+    };
+    return queryGroups(this.prisma, {
+      ability,
+      fields: {
+        fixesSecurityAlert: security,
+        manager: scalarField,
+        packageName: scalarField,
+        providerType: repositoryProviderTypeField,
+        repositoryId: repositoryField,
+        updateType: scalarField,
+      },
+      query,
+      service: this,
+      where: this.toWhere(query.where, ability),
+    });
   }
 
   /**
@@ -245,7 +289,7 @@ export class PackageUpdatesQueryService extends QueryService<
    * @returns A filter that cannot reveal hidden data.
    * @throws BadRequestException - The security filter is invalid.
    */
-  toWhere(where: unknown, ability: AppAbility): Prisma.PackageUpdateWhereInput {
+  private toWhere(where: unknown, ability: AppAbility): Prisma.PackageUpdateWhereInput {
     return { AND: [currentUpdates, this.restrictSecurityFilter(where ?? {}, ability)] };
   }
 

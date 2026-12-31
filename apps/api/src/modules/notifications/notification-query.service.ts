@@ -1,16 +1,22 @@
 import { Injectable } from '@nestjs/common';
-import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
 import { QueryService, type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
-import { CaslAction } from '../../casl/casl-action.js';
+import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { nullableField, repositoryField, scalarField, type GroupFields } from '../../util/grouping/group-fields.js';
+import { queryGroups, type GroupResult } from '../../util/grouping/group-query.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import type { NotificationChannelQueryDto, NotificationDeliveryQueryDto } from './dto/notification-query.dto.js';
+import type {
+  NotificationChannelGroupQueryDto,
+  NotificationChannelQueryDto,
+  NotificationDeliveryGroupQueryDto,
+  NotificationDeliveryQueryDto,
+} from './dto/notification-query.dto.js';
 
 interface NotificationTypeMapBase extends BaseDelegateTypeMap {
   createInput: never;
@@ -58,6 +64,12 @@ async function buildAbility(
   return abilityFactory.createForUser(user, memberships);
 }
 
+const channelGroupFields: GroupFields<'notification-channels/query'> = {
+  deliveryMode: scalarField,
+  enabled: scalarField,
+  type: scalarField,
+};
+
 /** Query Kit adapter for global notification channels. */
 @Injectable()
 export class NotificationChannelsQueryService extends QueryService<
@@ -79,10 +91,9 @@ export class NotificationChannelsQueryService extends QueryService<
     private readonly abilityFactory: CaslAbilityFactory,
   ) {
     super(prisma.notificationChannel, {
+      preserveJsonWhereTypes: true,
       subject: CaslSubject.NotificationChannel,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.NotificationChannel, CaslAction>({
-        action: CaslAction.Read,
-      }),
+      accessibleWhere: readableWhere,
     });
   }
 
@@ -103,17 +114,56 @@ export class NotificationChannelsQueryService extends QueryService<
    * @returns Query Kit options with explicit relation loading and stable default sorting.
    */
   toQueryOptions(query: NotificationChannelQueryDto): QueryOptionsMap<NotificationChannelTypeMap>['query'] {
-    const { search, where, ...options } = query;
-    const searchWhere: Prisma.NotificationChannelWhereInput | undefined = search
-      ? { name: { contains: search, mode: 'insensitive' } }
-      : undefined;
     return {
-      ...options,
-      where: searchWhere ? { AND: [where ?? {}, searchWhere] } : where,
+      ...query,
+      where: this.toWhere(query),
       orderBy: query.orderBy ?? [{ name: 'asc' }, { id: 'asc' }],
     } as QueryOptionsMap<NotificationChannelTypeMap>['query'];
   }
+
+  /**
+   * Combine the filter of a list request with its search.
+   *
+   * @param query - Validated list or group request.
+   * @returns The condition for the requested records.
+   */
+  private toWhere(
+    query: Pick<NotificationChannelQueryDto, 'search' | 'where'>,
+  ): Prisma.NotificationChannelWhereInput | undefined {
+    const { search, where } = query;
+    const searchWhere: Prisma.NotificationChannelWhereInput | undefined = search
+      ? { name: { contains: search, mode: 'insensitive' } }
+      : undefined;
+    return searchWhere
+      ? { AND: [where ?? {}, searchWhere] }
+      : (where as Prisma.NotificationChannelWhereInput | undefined);
+  }
+
+  /**
+   * Count the readable channels for every value of one field.
+   *
+   * @param query - Validated grouping field, filters, order, and range.
+   * @param ability - CASL ability that restricts the counted records.
+   * @returns One page of groups with the names of related records.
+   */
+  async queryGroups(query: NotificationChannelGroupQueryDto, ability: AppAbility): Promise<GroupResult> {
+    return queryGroups(this.prisma, {
+      ability,
+      fields: channelGroupFields,
+      query,
+      service: this,
+      where: this.toWhere(query),
+    });
+  }
 }
+
+const deliveryGroupFields: GroupFields<'notification-deliveries/query'> = {
+  eventType: nullableField,
+  kind: scalarField,
+  notificationChannelId: { kind: 'foreignKey', label: 'notificationChannel' },
+  repositoryId: repositoryField,
+  status: scalarField,
+};
 
 /** Query Kit adapter for system-administrator notification delivery history. */
 @Injectable()
@@ -136,10 +186,9 @@ export class NotificationDeliveriesQueryService extends QueryService<
     private readonly abilityFactory: CaslAbilityFactory,
   ) {
     super(prisma.notificationDelivery, {
+      preserveJsonWhereTypes: true,
       subject: CaslSubject.NotificationDelivery,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.NotificationDelivery, CaslAction>({
-        action: CaslAction.Read,
-      }),
+      accessibleWhere: readableWhere,
     });
   }
 
@@ -160,7 +209,23 @@ export class NotificationDeliveriesQueryService extends QueryService<
    * @returns Query Kit options with explicit relation loading and stable default sorting.
    */
   toQueryOptions(query: NotificationDeliveryQueryDto): QueryOptionsMap<NotificationDeliveryTypeMap>['query'] {
-    const { search, where, ...options } = query;
+    return {
+      ...query,
+      where: this.toWhere(query),
+      orderBy: query.orderBy ?? [{ createdAt: 'desc' }, { id: 'desc' }],
+    } as QueryOptionsMap<NotificationDeliveryTypeMap>['query'];
+  }
+
+  /**
+   * Combine the filter of a list request with its search.
+   *
+   * @param query - Validated list or group request.
+   * @returns The condition for the requested records.
+   */
+  private toWhere(
+    query: Pick<NotificationDeliveryQueryDto, 'search' | 'where'>,
+  ): Prisma.NotificationDeliveryWhereInput | undefined {
+    const { search, where } = query;
     const searchWhere: Prisma.NotificationDeliveryWhereInput | undefined = search
       ? {
           OR: [
@@ -175,10 +240,25 @@ export class NotificationDeliveriesQueryService extends QueryService<
           ],
         }
       : undefined;
-    return {
-      ...options,
-      where: searchWhere ? { AND: [where ?? {}, searchWhere] } : where,
-      orderBy: query.orderBy ?? [{ createdAt: 'desc' }, { id: 'desc' }],
-    } as QueryOptionsMap<NotificationDeliveryTypeMap>['query'];
+    return searchWhere
+      ? { AND: [where ?? {}, searchWhere] }
+      : (where as Prisma.NotificationDeliveryWhereInput | undefined);
+  }
+
+  /**
+   * Count the readable deliveries for every value of one field.
+   *
+   * @param query - Validated grouping field, filters, order, and range.
+   * @param ability - CASL ability that restricts the counted records.
+   * @returns One page of groups with the names of related records.
+   */
+  async queryGroups(query: NotificationDeliveryGroupQueryDto, ability: AppAbility): Promise<GroupResult> {
+    return queryGroups(this.prisma, {
+      ability,
+      fields: deliveryGroupFields,
+      query,
+      service: this,
+      where: this.toWhere(query),
+    });
   }
 }

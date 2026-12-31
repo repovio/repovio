@@ -98,7 +98,7 @@ test('updates global retention and date-time formatting with visible request pro
   await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'General' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'MCP access' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'System' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { exact: true, name: 'System' })).toHaveAttribute('aria-current', 'page');
   await expect
     .poll(
       /** Reads the observable state until the browser assertion settles. */ () =>
@@ -181,7 +181,7 @@ test('shows personal settings but hides global defaults from non-administrators'
   await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'General' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'MCP access' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'System' })).toHaveCount(0);
+  await expect(page.getByRole('link', { exact: true, name: 'System' })).toHaveCount(0);
   await expect(page.getByRole('spinbutton', { name: 'Workflow run retention' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Save settings' })).toHaveCount(0);
 

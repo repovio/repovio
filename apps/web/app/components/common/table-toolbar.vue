@@ -4,6 +4,7 @@
       <div
         ref="controls"
         class="ms-auto flex w-max max-w-[calc(100cqi-2rem)] flex-wrap items-center justify-end gap-2"
+        data-guide="table-tools"
         data-table-toolbar
         role="toolbar"
         :aria-label="title"

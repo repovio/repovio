@@ -130,16 +130,18 @@ describe.each(['direct', 'group'] as const)(
         by: ['severity'] as ['severity'],
         orderBy: { severity: 'asc' as const },
         _count: { _all: true as const },
+        skip: 0,
+        take: 25,
       };
-      await expect(controller.groupBy({ user: users.manager }, query)).resolves.toEqual([
-        { severity: 'HIGH', _count: { _all: 1 } },
-      ]);
-      await expect(controller.groupBy({ user: users.admin }, query)).resolves.toEqual([
-        { severity: 'HIGH', _count: { _all: 2 } },
-      ]);
+      await expect(controller.groupBy({ user: users.manager }, query)).resolves.toEqual({
+        items: [{ severity: 'HIGH', _count: { _all: 1 } }],
+      });
+      await expect(controller.groupBy({ user: users.admin }, query)).resolves.toEqual({
+        items: [{ severity: 'HIGH', _count: { _all: 2 } }],
+      });
       await expect(
         controller.groupBy({ user: users.manager }, { ...query, where: { title: 'Hidden alert' } }),
-      ).resolves.toEqual([]);
+      ).resolves.toEqual({ items: [] });
       await expect(controller.groupBy({ user: users.viewer }, query)).rejects.toBeInstanceOf(ForbiddenException);
     });
 

@@ -9,6 +9,7 @@
           {{ $t('updateRequests.aiSettingsDescription') }}
         </p>
       </div>
+      <CommonDocsLink area="aiRepair" />
     </div>
     <UAlert
       v-if="saveError"

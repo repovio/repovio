@@ -72,7 +72,7 @@ test('failed scoped refresh hides retained rows and permits retry', /** Distingu
   await expect(page.locator('tbody')).toContainText('issues repository-1');
   fail = true;
   await page.getByRole('button', { name: 'Refresh', exact: true }).click();
-  await expect(page.getByText('Work items could not be loaded.')).toBeVisible();
+  await expect(page.getByText('Could not load: Issues')).toBeVisible();
   await expect(page.locator('tbody')).toHaveCount(0);
   fail = false;
   await page.getByRole('button', { name: 'Refresh', exact: true }).click();
@@ -137,8 +137,7 @@ for (const availability of ['UNAVAILABLE', 'UNSUPPORTED', 'UNKNOWN', 'ERROR', 'A
       await expect(
         page.getByText('Availability is unknown or synchronization has not completed.').first(),
       ).toBeVisible();
-    else if (availability === 'ERROR')
-      await expect(page.getByText('Security alerts could not be loaded.').first()).toBeVisible();
+    else if (availability === 'ERROR') await expect(page.getByText(/^Could not load: .*Filter options/)).toBeVisible();
     else if (availability === 'AVAILABLE')
       await expect(page.getByText('No security alerts match the current filters.')).toBeVisible();
     else await expect(page.getByText('Unavailable data').first()).toBeVisible();

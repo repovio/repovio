@@ -96,7 +96,7 @@ test('opens a server-counted issue group and keeps issue links', /** Checks grou
   await page.route(
     '**/api/v1/issues/group-by?**',
     /** Supply the complete server count. */ (route) =>
-      route.fulfill({ json: [{ state: 'OPEN', _count: { _all: 42 } }] }),
+      route.fulfill({ json: { items: [{ state: 'OPEN', _count: { _all: 42 } }] } }),
   );
   await page.goto('/issues');
   await page.getByRole('button', { name: 'Group by', exact: true }).click();
@@ -172,7 +172,10 @@ for (const locale of ['en', 'de'] as const) {
     expect(footerBox.y + footerBox.height).toBeCloseTo(contentBox.y + contentBox.height, 0);
     expect(attempts).toBe(0);
     await page.locator('tbody [data-load-sentinel]').scrollIntoViewIfNeeded();
-    const retry = page.getByRole('button', { name: german ? 'Erneut versuchen' : 'Retry', exact: true });
+    const retry = page
+      .getByRole('main')
+      .getByRole('button', { name: german ? 'Erneut versuchen' : 'Retry', exact: true })
+      .last();
     await expect(retry).toBeInViewport();
     await retry.click();
     await expect(page.getByRole('link', { name: 'Fixture 25', exact: true })).toBeVisible();

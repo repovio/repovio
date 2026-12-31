@@ -1,13 +1,16 @@
 <template>
   <UCard class="min-w-0" :ui="{ body: 'space-y-5' }">
     <template #header>
-      <div>
-        <h2 class="font-semibold">
-          {{ $t('repositoryDetails.members') }}
-        </h2>
-        <p class="text-sm text-muted">
-          {{ $t('repositoryDetails.membersDescription') }}
-        </p>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">
+            {{ $t('repositoryDetails.members') }}
+          </h2>
+          <p class="text-sm text-muted">
+            {{ $t('repositoryDetails.membersDescription') }}
+          </p>
+        </div>
+        <CommonDocsLink area="members" />
       </div>
     </template>
 
@@ -161,6 +164,7 @@ import { useDestructiveAction } from '~/composables/app/destructive-action';
 
 import { defineProps } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import type { RepositoryMembership, RepositoryRole, User } from '~/types/api/resources';
 import { getUserDisplayName, getUserIdentityLabel } from '~/utils/user-identity';
@@ -204,7 +208,7 @@ async function loadUserChoices(): Promise<void> {
     userPageCount.value = data.meta.pageCount;
   } catch {
     if (generation === userGeneration) {
-      error.value = true;
+      loadError.value = true;
       users.value = [];
     }
   } finally {
@@ -214,6 +218,7 @@ async function loadUserChoices(): Promise<void> {
 const loading = ref(true);
 const adding = ref(false);
 const error = ref(false);
+const loadError = ref(false);
 const invalidRoleUserId = ref<string>();
 const membershipFormSchema = computed(
   /** Derives membership form schema from the current reactive dependencies. */ () =>
@@ -276,7 +281,7 @@ function isMembershipPending(userId: string): boolean {
 /** Load the user pool and explicit access records required by the member table. */
 async function load(): Promise<void> {
   loading.value = true;
-  error.value = false;
+  loadError.value = false;
   try {
     const [membershipsResponse, usersResponse] = await Promise.all([
       api.repositories.listMemberships(props.repositoryId),
@@ -286,7 +291,7 @@ async function load(): Promise<void> {
     users.value = usersResponse.data.items;
     userPageCount.value = usersResponse.data.meta.pageCount;
   } catch {
-    error.value = true;
+    loadError.value = true;
   } finally {
     loading.value = false;
   }
@@ -364,5 +369,6 @@ async function removeMember(userId: string): Promise<void> {
   );
 }
 
+usePageErrors([{ failed: loadError, label: /** Names the part. */ () => t('repositoryDetails.members'), retry: load }]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void load());
 </script>

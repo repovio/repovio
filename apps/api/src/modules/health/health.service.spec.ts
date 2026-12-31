@@ -1,8 +1,13 @@
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import { HealthService } from './health.service.js';
+import type { SchemaState, SchemaStateService } from './schema-state.service.js';
+
+/** Create a service with a fixed state. */
+const schemaState = (state: SchemaState) =>
+  ({ getState: /** Provides the state. */ async () => state }) as SchemaStateService;
 
 describe('HealthService', /** Groups scenarios for HealthService. */ () => {
-  it('returns the last persisted provider sync state without exposing errors', /** Verifies returns the last persisted provider sync state without exposing errors. */ async () => {
+  it('returns the last persisted provider sync state without exposing errors', /** Verifies that it returns the last persisted provider sync state without exposing errors. */ async () => {
     const prisma = {
       $queryRaw: jest.fn().mockResolvedValue([{ '?column?': 1 }]),
       providerAccount: {
@@ -27,7 +32,7 @@ describe('HealthService', /** Groups scenarios for HealthService. */ () => {
       },
     } as unknown as PrismaService;
 
-    await expect(new HealthService(prisma).getHealth()).resolves.toEqual({
+    await expect(new HealthService(prisma, schemaState('ok')).getHealth()).resolves.toEqual({
       api: 'ok',
       database: 'ok',
       providers: [
@@ -48,6 +53,7 @@ describe('HealthService', /** Groups scenarios for HealthService. */ () => {
           syncStatus: 'failed',
         },
       ],
+      schema: 'ok',
       status: 'degraded',
     });
     expect(prisma.providerAccount.findMany).toHaveBeenCalledWith({
@@ -63,16 +69,33 @@ describe('HealthService', /** Groups scenarios for HealthService. */ () => {
     });
   });
 
-  it('reports a degraded response when the database is unavailable', /** Verifies reports a degraded response when the database is unavailable. */ async () => {
+  it('reports a degraded response when the database is unavailable', /** Verifies that it reports a degraded response when the database is unavailable. */ async () => {
     const prisma = {
       $queryRaw: jest.fn().mockRejectedValue(new Error('Connection refused')),
       providerAccount: { findMany: jest.fn() },
     } as unknown as PrismaService;
 
-    await expect(new HealthService(prisma).getHealth()).resolves.toEqual({
+    await expect(new HealthService(prisma, schemaState('ok')).getHealth()).resolves.toEqual({
       api: 'ok',
       database: 'error',
       providers: [],
+      schema: 'unknown',
+      status: 'degraded',
+    });
+    expect(prisma.providerAccount.findMany).not.toHaveBeenCalled();
+  });
+
+  it('reports an outdated schema without reading tables that can miss columns', /** Verifies that it reports an outdated schema without reading tables that can miss columns. */ async () => {
+    const prisma = {
+      $queryRaw: jest.fn().mockResolvedValue([{ '?column?': 1 }]),
+      providerAccount: { findMany: jest.fn() },
+    } as unknown as PrismaService;
+
+    await expect(new HealthService(prisma, schemaState('outdated')).getHealth()).resolves.toEqual({
+      api: 'ok',
+      database: 'ok',
+      providers: [],
+      schema: 'outdated',
       status: 'degraded',
     });
     expect(prisma.providerAccount.findMany).not.toHaveBeenCalled();

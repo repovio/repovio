@@ -32,14 +32,14 @@
     "signOut": "Cerrar sesión",
     "username": "Nombre de usuario",
     "usernamePlaceholder": "Introduce tu nombre de usuario",
-    "validationError": "Introduce tu nombre de usuario y contraseña para continuar."
+    "validationError": "Introduce tu nombre de usuario y contraseña para continuar.",
+    "signInUnavailable": "No es posible iniciar sesión en este momento. Inténtalo de nuevo en breve."
   },
   "awaitingApproval": {
     "approveInProvider": "Aprobar en el proveedor",
     "count": "{count} flujos de trabajo pendientes de aprobación",
     "description": "Revisa los flujos de trabajo que requieren aprobación manual para continuar.",
     "empty": "Ningún flujo de trabajo está pendiente de aprobación.",
-    "loadError": "No se pudieron cargar los flujos de trabajo pendientes de aprobación.",
     "openReview": "Abrir pull request",
     "providerApprovalDescription": "Repovio mantiene conexiones de solo lectura. Usa la acción del proveedor para aprobar el flujo o abre su pull request para obtener más contexto.",
     "providerApprovalTitle": "La aprobación se realiza en el proveedor",
@@ -62,7 +62,14 @@
     "open": "Abrir búsqueda",
     "search": "Buscar comandos y recursos",
     "searchPlaceholder": "Buscar o escribir un comando",
-    "title": "Búsqueda"
+    "title": "Búsqueda",
+    "groupFailed": "No se pudo cargar: {group}.",
+    "addChannel": "Añadir canal de notificación",
+    "addChannelDescription": "Envía mensajes por correo, chat o navegador.",
+    "changeTheme": "Cambiar modo de color",
+    "changeLanguage": "Cambiar idioma",
+    "showShortcuts": "Mostrar atajos de teclado",
+    "showHelpDescription": "Ver y reproducir todas las guías."
   },
   "common": {
     "save": "Guardar"
@@ -88,8 +95,6 @@
     "last7Days": "Últimos 7 días",
     "last90Days": "Últimos 90 días",
     "latestRuns": "Últimas ejecuciones",
-    "loadError": "No se pudieron cargar los datos del panel. Vuelve a intentarlo en breve.",
-    "loadErrorTitle": "Algunos datos del panel no están disponibles",
     "medianDuration": "Duración mediana",
     "needsAttention": "Requiere atención",
     "needsAttentionDescription": "Flujos cuya última ejecución completada falló.",
@@ -99,7 +104,6 @@
     "noStatusData": "No hay ejecuciones completadas para la distribución de estados.",
     "noTrendData": "No hay ejecuciones completadas disponibles para este período.",
     "openProvider": "Abrir en el proveedor",
-    "partialLoadError": "Las secciones disponibles siguen visibles. Actualiza para reintentar los datos que faltan.",
     "period": "Período del panel",
     "refresh": "Actualizar",
     "repositoryHealth": "Salud de repositorios",
@@ -161,7 +165,6 @@
     "description": "Descripción",
     "empty": "No hay elementos coincidentes.",
     "labels": "Etiquetas",
-    "loadError": "No se pudieron cargar los elementos.",
     "milestone": "Hito",
     "noDescription": "No se proporcionó descripción.",
     "openProvider": "Abrir en el proveedor",
@@ -209,7 +212,6 @@
       "rateLimit": "Se alcanzó el límite de solicitudes del proveedor. La sincronización se reanudará automáticamente.",
       "unknown": "Falló la sincronización del repositorio."
     },
-    "loadError": "No se pudieron cargar los trabajos de sincronización.",
     "phases": {
       "SYNCING_ALERTS": "Sincronizando alertas de seguridad",
       "FETCHING_WORKFLOWS": "Obteniendo flujos de trabajo",
@@ -281,7 +283,6 @@
     "searchLoading": "Buscando en Repovio.",
     "searchNavigation": "Navegación",
     "searchNoResults": "No se encontraron páginas, proveedores, repositorios ni ejecuciones de flujos de trabajo.",
-    "searchPartialError": "No se pudieron cargar algunos grupos de resultados.",
     "searchPlaceholder": "Buscar en Repovio",
     "searchProviders": "Cuentas de proveedor",
     "searchRepositories": "Repositorios",
@@ -321,7 +322,6 @@
     "namePlaceholder": "p. ej., VS Code en el portátil",
     "neverExpires": "No caduca",
     "neverUsed": "Nunca usado",
-    "retry": "Reintentar",
     "revoke": "Revocar",
     "revokeConfirm": "¿Revocar el token MCP «{name}»? Esta acción no se puede deshacer.",
     "secretDescription": "Copia este token ahora. No volverá a mostrarse.",
@@ -337,7 +337,6 @@
   "needsAttention": {
     "description": "Consulta los contextos relevantes cuyo último flujo completado falló. Los cambios cerrados y fusionados correctamente se eliminan automáticamente.",
     "empty": "Ningún flujo de trabajo requiere atención actualmente.",
-    "loadError": "No se pudieron cargar los flujos que requieren atención.",
     "title": "Requiere atención"
   },
   "settings": {
@@ -389,7 +388,6 @@
     "generalDescription": "Esta configuración se aplica a todos los usuarios y repositorios sin una configuración propia.",
     "issueRetention": "Retención de incidencias cerradas",
     "issueRetentionHelp": "Las incidencias cerradas se eliminan después de estos días, salvo que el repositorio tenga su propio período.",
-    "loadError": "No se pudo cargar la configuración global.",
     "lastName": "Apellidos",
     "oidcManagedDescription": "El proveedor de identidad gestiona tu nombre, usuario, rol y contraseña. La imagen de perfil local sigue siendo editable.",
     "oidcManagedTitle": "Identidad gestionada mediante inicio único",
@@ -416,7 +414,6 @@
       "httpWarning": "HTTP puede exponer códigos, credenciales y claims. Úsalo solo en una red aislada.",
       "issuer": "URL del emisor",
       "issuerHelp": "Debe coincidir exactamente con el emisor del documento de detección.",
-      "loadError": "No se pudo cargar la configuración OIDC.",
       "managerGroups": "Grupos de gestores, uno por línea",
       "observedGroups": "Grupos observados en inicios correctos",
       "providerName": "Nombre visible del proveedor",
@@ -441,7 +438,6 @@
     "pullRequestRetentionHelp": "Las pull requests cerradas o fusionadas se eliminan después de estos días, salvo que el repositorio tenga su propio período.",
     "retention": "Retención de ejecuciones",
     "retentionHelp": "Las ejecuciones completadas se eliminan después de estos días, salvo que el repositorio tenga su propio período.",
-    "retry": "Reintentar",
     "save": "Guardar configuración",
     "saveError": "No se pudo guardar la configuración global.",
     "saved": "Configuración global guardada.",
@@ -507,7 +503,6 @@
     "empty": "No hay cuentas de proveedores configuradas.",
     "enabled": "Activado",
     "enable": "Activar",
-    "loadError": "No se pudieron cargar las cuentas de proveedores.",
     "filterPlaceholder": "Filtrar cuentas de proveedores",
     "name": "Nombre",
     "namePlaceholder": "p. ej., GitHub de producción",
@@ -700,7 +695,6 @@
     "delete": "Eliminar",
     "description": "Administración de usuarios del sistema.",
     "empty": "No hay usuarios del sistema configurados.",
-    "loadError": "No se pudieron cargar los usuarios del sistema.",
     "title": "Usuarios"
   },
   "workflowStatus": {
@@ -733,9 +727,7 @@
       "provider": "Proveedor",
       "repository": "Repositorio"
     },
-    "loadError": "No se pudieron cargar las ejecuciones de flujo.",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "No se pudieron cargar las opciones del filtro de repositorios.",
     "search": "Buscar ejecuciones de flujo",
     "searchPlaceholder": "Buscar flujos o repositorios",
     "lifecycle": {
@@ -1050,7 +1042,6 @@
     "empty": "No se supervisan repositorios.",
     "enabled": "Activado",
     "enable": "Activar",
-    "loadError": "No se pudieron cargar los repositorios.",
     "neverSynced": "Nunca",
     "next": "Siguiente",
     "noAvailableRepositories": "No hay repositorios de este proveedor disponibles para añadir.",
@@ -1087,7 +1078,6 @@
         "GITLAB": "Crea para este proyecto un webhook con Pipeline events y pega abajo su token de firma exacto."
       },
       "lastDelivery": "Última entrega aceptada",
-      "loadError": "No se pudo cargar la configuración del webhook.",
       "neverDelivered": "Nunca",
       "notConfigured": "No configurado",
       "providerSetup": "Configuración del proveedor",
@@ -1108,7 +1098,8 @@
       "showSecret": "Mostrar secreto",
       "status": "Estado de configuración",
       "title": "Webhook del repositorio",
-      "unavailable": "No disponible"
+      "unavailable": "No disponible",
+      "openProvider": "Abrir los webhooks en el proveedor"
     }
   },
   "repositoryDetails": {
@@ -1123,7 +1114,6 @@
       "workflowRuns": "Ejecuciones de flujos de trabajo"
     },
     "activityEmpty": "No se ha encontrado ningún recurso de {resource} para este repositorio.",
-    "activityLoadError": "No se pudo cargar {resource}.",
     "settings": "Configuración del repositorio",
     "syncStatus": {
       "activeJob": "Sincronización activa: {scopes}",
@@ -1158,7 +1148,6 @@
     "filterPlaceholder": "p. ej., build-*",
     "generalDescription": "Configura la retención y el acceso para este repositorio supervisado.",
     "issueRetention": "Retención de incidencias cerradas (días)",
-    "loadError": "No se pudieron cargar los ajustes del repositorio.",
     "memberPlaceholder": "Selecciona un usuario",
     "members": "Miembros",
     "membersDescription": "Concede a los usuarios acceso de solo lectura o de gestión del repositorio.",
@@ -1229,7 +1218,6 @@
       "DEPENDENCY": "Alertas de dependencias",
       "SECRET": "Alertas de análisis de secretos"
     },
-    "loadError": "No se pudieron cargar las alertas de seguridad.",
     "open": "Alertas abiertas",
     "openSummary": "Alertas de seguridad abiertas",
     "search": "Buscar alertas",
@@ -1371,7 +1359,6 @@
     "name": "Nombre del token",
     "neverExpires": "No caduca",
     "neverUsed": "Nunca usado",
-    "retry": "Reintentar",
     "revoke": "Revocar",
     "secretDescription": "Copia este token ahora. No volverá a mostrarse.",
     "secretTitle": "Token creado",
@@ -1386,7 +1373,6 @@
     "createTitle": "Crear token de API",
     "createDescription": "Elige qué puede leer el token.",
     "createError": "No se pudo crear el token. Comprueba la fecha de caducidad y tu acceso a los repositorios.",
-    "loadError": "No se pudieron cargar los tokens de API.",
     "empty": "No tienes tokens de API.",
     "namePlaceholder": "p. ej., script de estado",
     "permissions": "Permisos",
@@ -1417,7 +1403,6 @@
   },
   "runners": {
     "createToken": "Crear token",
-    "retry": "Reintentar",
     "revoke": "Revocar",
     "repositories": "Repositorios",
     "active": "Activo",
@@ -1438,7 +1423,6 @@
     "neverSeen": "Aún sin contacto",
     "createdAt": "Añadido {date}",
     "revokeDescription": "¿Revocar el runner «{name}»? Todos sus tokens dejarán de funcionar y sus repositorios volverán a estar disponibles.",
-    "loadError": "No se pudieron cargar los runners.",
     "createDescription": "Elige un nombre y los repositorios a los que puede acceder este runner."
   },
   "packageUpdates": {
@@ -1562,7 +1546,6 @@
       "AI_REPAIR": "Reparación con IA",
       "MERGE": "Fusionar pull request"
     },
-    "loadError": "No se pudieron cargar las actualizaciones de paquetes.",
     "jobStatus": {
       "AVAILABLE": "En espera",
       "LEASED": "En curso",
@@ -1664,7 +1647,6 @@
     },
     "emptyFiltered": "Ninguna entrada coincide con estos filtros.",
     "clearFilters": "Borrar filtros",
-    "retry": "Reintentar",
     "loadMore": "Cargar más",
     "select": "Seleccionar {title}",
     "selected": "{count} seleccionados",
@@ -1725,7 +1707,6 @@
       "changedDescription": "Tu decisión no se guardó. Revisa el contenido actual y decide de nuevo.",
       "history": "Historial",
       "openInInbox": "Abrir en la bandeja de entrada",
-      "loadError": "No se pudo cargar la entrada.",
       "mergeNote": "Tu aprobación solo se aplica a esta versión. El runner la fusiona en cuanto se superan todas las comprobaciones.",
       "mergeFailed": "La pull request no se fusionó",
       "failed": "El último paso ha fallado",
@@ -1745,7 +1726,6 @@
     },
     "undo": "Deshacer",
     "undoError": "Ya no se puede deshacer.",
-    "loadError": "No se pudieron cargar las entradas.",
     "blockers": {
       "DRAFT": "La pull request es un borrador. Márcala primero como lista para revisión en el proveedor.",
       "NO_CHECKS": "Aún no se conocen comprobaciones para este commit. Solo se fusionan pull requests con comprobaciones superadas.",
@@ -1777,7 +1757,6 @@
     "title": "Prompts para agentes",
     "globalDescription": "Estos textos se aplican a las tareas nuevas de todos los repositorios sin prompt propio.",
     "repositoryDescription": "Un texto modificado solo se aplica a las tareas nuevas de este repositorio.",
-    "loadError": "No se pudieron cargar los prompts.",
     "kind": "Tarea",
     "kinds": {
       "PLAN": "Crear un plan",
@@ -1803,5 +1782,505 @@
     "reset": "Restablecer",
     "resetTitle": "¿Eliminar el texto modificado?",
     "resetDescription": "Se volverá a aplicar el texto heredado."
+  },
+  "pageErrors": {
+    "title": "No se pudo cargar: {parts}",
+    "retry": "Reintentar",
+    "unavailable": "No disponible",
+    "parts": {
+      "filterOptions": "Opciones de filtro",
+      "repositoryFilter": "Filtro de repositorios",
+      "summary": "Resumen",
+      "webhooks": "Estado de los webhooks",
+      "channelOptions": "Destinatarios y repositorios",
+      "entry": "Entrada seleccionada",
+      "groups": "Grupos"
+    }
+  },
+  "databaseUpdate": {
+    "title": "Falta la actualización de la base de datos",
+    "description": "Repovio no puede cargar datos hasta que se actualice su base de datos. Ponte en contacto con un administrador.",
+    "administratorDescription": "Repovio se actualizó, pero su base de datos no. No se pueden cargar datos hasta que se aplique la actualización pendiente.",
+    "retry": "Comprobar de nuevo",
+    "documentation": "Cómo solucionarlo"
+  },
+  "tableGroups": {
+    "none": "Sin valor",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "docs": {
+    "open": "Abrir la documentación sobre {area} (pestaña nueva)",
+    "areas": {
+      "aiRepair": "reparación con IA",
+      "apiTokens": "tokens de API",
+      "automation": "automatización",
+      "avatar": "avatar",
+      "browserPush": "notificaciones del navegador",
+      "codingAgent": "el agente de programación",
+      "githubApp": "la GitHub App",
+      "guides": "ayuda y guías",
+      "mcpAdministration": "administración de MCP",
+      "mcpTokens": "acceso MCP",
+      "members": "miembros del repositorio",
+      "notificationChannels": "canales de notificación",
+      "packageUpdates": "actualizaciones de paquetes",
+      "password": "contraseña",
+      "profile": "perfil",
+      "prompts": "prompts",
+      "providerAccounts": "cuentas de proveedores",
+      "providerOauth": "OAuth del proveedor",
+      "repository": "configuración del repositorio",
+      "runners": "runners",
+      "singleSignOn": "inicio de sesión único",
+      "statusLabels": "etiquetas de estado",
+      "systemSettings": "configuración del sistema",
+      "userGroups": "grupos de usuarios",
+      "users": "usuarios y roles",
+      "webhook": "webhook",
+      "workflowFilters": "filtros de flujo"
+    }
+  },
+  "guides": {
+    "steps": {
+      "dashboard": {
+        "navigation": {
+          "title": "Navegación",
+          "description": "Desde aquí llegas a todas las áreas. Los números indican dónde hay algo pendiente."
+        },
+        "search": {
+          "title": "Búsqueda",
+          "description": "Encuentra páginas, acciones, repositorios, issues y pull requests en un solo lugar. Ctrl+K abre la búsqueda en cualquier página."
+        },
+        "summary": {
+          "title": "Lo esencial primero",
+          "description": "Estas tarjetas muestran el estado actual de tus workflows. Muchas abren la lista correspondiente."
+        },
+        "period": {
+          "title": "Periodo",
+          "description": "Elige el periodo de los indicadores y gráficos."
+        },
+        "help": {
+          "title": "Ayuda y ajustes",
+          "description": "El menú de usuario contiene tus ajustes y, en «Ayuda», todas las guías para volver a verlas."
+        }
+      },
+      "table": {
+        "tools": {
+          "title": "Ajustar la tabla",
+          "description": "Ordena, filtra y agrupa las filas, y elige las columnas. Repovio recuerda tu selección en este navegador."
+        }
+      },
+      "repositories": {
+        "list": {
+          "title": "Tus repositorios",
+          "description": "Esta lista contiene todos los repositorios a los que tienes acceso, con su estado y última sincronización."
+        },
+        "add": {
+          "title": "Añadir un repositorio",
+          "description": "Elige una cuenta de proveedor y los repositorios que Repovio debe seguir. Repovio no cambia nada en el proveedor."
+        },
+        "row": {
+          "title": "Abrir los detalles",
+          "description": "Selecciona una fila para abrir el repositorio con su actividad y sus ajustes."
+        }
+      },
+      "settings": {
+        "tabs": {
+          "title": "Áreas de los ajustes",
+          "description": "Cambia entre tu perfil, tus tokens de acceso y las demás áreas disponibles para tu rol."
+        },
+        "profile": {
+          "title": "Tu perfil",
+          "description": "Cambia el nombre que otras personas ven en Repovio y el usuario con el que inicias sesión."
+        },
+        "password": {
+          "title": "Contraseña",
+          "description": "Al cambiar la contraseña, se cierran todas las demás sesiones."
+        }
+      },
+      "repositoryDetails": {
+        "sync": {
+          "title": "Actualidad de los datos",
+          "description": "Comprueba cuándo sincronizó Repovio los datos por última vez y si hay una sincronización en curso."
+        },
+        "activity": {
+          "title": "Actividad reciente",
+          "description": "Los últimos workflows, issues y pull requests aparecen juntos. El enlace de cada tarjeta abre la lista filtrada."
+        },
+        "settings": {
+          "title": "Ajustes del repositorio",
+          "description": "Configura aquí el webhook, las actualizaciones de paquetes, las automatizaciones y los miembros de este repositorio."
+        }
+      },
+      "setup": {
+        "welcome": {
+          "title": "Te damos la bienvenida a Repovio",
+          "description": "Configura tu primer repositorio en unos pocos pasos. Puedes omitirlo cuando quieras y continuar más tarde desde la ayuda."
+        },
+        "provider": {
+          "title": "Añadir una cuenta de proveedor",
+          "description": "Repovio usa esta cuenta para leer tus repositorios en GitHub, GitLab, Forgejo o Gitea."
+        },
+        "providerDialog": {
+          "title": "Introducir el acceso",
+          "description": "Elige el proveedor, introduce un nombre y el acceso, y guarda. Basta con acceso de lectura. Repovio guarda el acceso cifrado."
+        },
+        "repository": {
+          "title": "Añadir un repositorio",
+          "description": "La cuenta está conectada. Elige ahora qué repositorios debe seguir Repovio."
+        },
+        "repositoryDialog": {
+          "title": "Elegir un repositorio",
+          "description": "Elige primero la cuenta de proveedor, luego al menos un repositorio, y guarda."
+        },
+        "secret": {
+          "title": "Guardar un secreto para el webhook",
+          "description": "Genera un secreto y guárdalo. En GitLab, genera el token allí y pégalo aquí. El proveedor debe poder acceder a la dirección pública de Repovio."
+        },
+        "webhook": {
+          "title": "Crear el webhook en el proveedor",
+          "description": "Abre los webhooks del proveedor en una pestaña nueva. Copia de aquí la dirección y el secreto, y selecciona el evento indicado."
+        },
+        "delivery": {
+          "title": "Primera entrega",
+          "description": "Envía una entrega de prueba desde el proveedor o inicia un workflow. Repovio detecta la entrega automáticamente."
+        },
+        "finished": {
+          "title": "Todo listo",
+          "description": "Repovio ya sigue tu repositorio y esta página muestra su estado de un vistazo. Ahora puedes dar acceso a otras personas o configurar notificaciones."
+        }
+      },
+      "inbox": {
+        "views": {
+          "title": "Tres vistas",
+          "description": "Cambia entre los elementos que esperan tu decisión y los que ya están decididos o en curso."
+        },
+        "filters": {
+          "title": "Acotar la lista",
+          "description": "Muestra solo issues o pull requests, o solo un repositorio."
+        },
+        "row": {
+          "title": "Abrir un elemento",
+          "description": "Selecciona un elemento para ver todos sus detalles. Las flechas recorren la lista."
+        },
+        "details": {
+          "title": "Todo para decidir",
+          "description": "Aquí están la descripción, los cambios y los comentarios. Si puedes decidir, también están aquí los botones."
+        }
+      },
+      "workflowRuns": {
+        "list": {
+          "title": "Todas las ejecuciones en un lugar",
+          "description": "La lista contiene las ejecuciones de todos los repositorios a los que tienes acceso."
+        },
+        "row": {
+          "title": "Una ejecución en detalle",
+          "description": "Cada fila muestra el estado, el repositorio y las horas. Al final de la fila se abre la ejecución en el proveedor."
+        }
+      },
+      "awaitingApproval": {
+        "notice": {
+          "title": "Aprobación en el proveedor",
+          "description": "Repovio te muestra lo que está pendiente. La aprobación se da en el proveedor, porque Repovio no cambia nada allí."
+        },
+        "row": {
+          "title": "Revisar y aprobar",
+          "description": "Los enlaces al final de la fila abren la página correspondiente del proveedor en una pestaña nueva."
+        }
+      },
+      "needsAttention": {
+        "list": {
+          "title": "Lo que falla ahora",
+          "description": "Aquí solo aparece lo que falló por última vez. En cuanto una nueva ejecución tenga éxito, la entrada desaparece sola."
+        }
+      },
+      "workItems": {
+        "summary": {
+          "title": "Issues de un vistazo",
+          "description": "Estas tarjetas cuentan los issues abiertos, asignados y sin cambios desde hace tiempo."
+        },
+        "search": {
+          "title": "Encontrar rápido",
+          "description": "Busca por título o número. Al lado puedes acotar la lista por etiquetas y fecha."
+        },
+        "row": {
+          "title": "Abrir los detalles",
+          "description": "El título abre los detalles en Repovio. El final de la fila lleva al proveedor."
+        }
+      },
+      "pullRequests": {
+        "summary": {
+          "title": "Pull requests de un vistazo",
+          "description": "Estas tarjetas muestran cuántos pull requests están abiertos y dónde hay algo pendiente."
+        }
+      },
+      "packageUpdates": {
+        "summary": {
+          "title": "Actualizaciones de un vistazo",
+          "description": "Estas tarjetas muestran cuántas actualizaciones hay disponibles y su importancia."
+        },
+        "list": {
+          "title": "Versiones disponibles",
+          "description": "Cada fila compara la versión usada con la nueva. Las actualizaciones de seguridad aparecen arriba."
+        },
+        "approve": {
+          "title": "Aprobar varias",
+          "description": "Aprueba a la vez varias actualizaciones de un repositorio. Un runner de tu red las ejecuta."
+        },
+        "requests": {
+          "title": "Solicitudes en curso",
+          "description": "Sigue aquí las actualizaciones aprobadas. Selecciona una solicitud para ver su historial."
+        }
+      },
+      "updateRequest": {
+        "status": {
+          "title": "Estado de la actualización",
+          "description": "Comprueba qué ocurre ahora y si alguien debe actuar."
+        },
+        "items": {
+          "title": "Paquetes incluidos",
+          "description": "La actualización cambia estos paquetes, cada uno con su versión anterior y nueva."
+        },
+        "history": {
+          "title": "Historial",
+          "description": "El historial registra quién aprobó la actualización y qué hizo el runner."
+        }
+      },
+      "jobs": {
+        "summary": {
+          "title": "Estado de la sincronización",
+          "description": "Estas cifras muestran cuántos repositorios esperan, se sincronizan o tienen problemas."
+        },
+        "start": {
+          "title": "Sincronizar ahora",
+          "description": "Repovio sincroniza los datos por sí solo. Este botón inicia todas las sincronizaciones al momento."
+        },
+        "list": {
+          "title": "Tareas por repositorio",
+          "description": "Cada fila muestra el progreso, la próxima ejecución y el último error de un repositorio."
+        }
+      },
+      "alerts": {
+        "summary": {
+          "title": "Alertas abiertas",
+          "description": "Estas tarjetas cuentan las alertas abiertas según su gravedad."
+        },
+        "search": {
+          "title": "Buscar",
+          "description": "Busca un término. Al lado puedes acotar la lista por la fecha del último cambio."
+        },
+        "row": {
+          "title": "Ver los detalles",
+          "description": "El título abre los detalles. Repovio nunca muestra valores secretos."
+        }
+      },
+      "notifications": {
+        "push": {
+          "title": "En este dispositivo",
+          "description": "La campana muestra tus notificaciones más recientes. Allí también activas las notificaciones de este navegador, por separado en cada dispositivo."
+        },
+        "add": {
+          "title": "Configurar un canal",
+          "description": "Un canal define a dónde envía Repovio cada evento, por ejemplo a un chat."
+        },
+        "list": {
+          "title": "Gestionar canales",
+          "description": "Aquí están todos los canales con su destino y eventos. Al final de la fila puedes probar o cambiar los que gestionas."
+        }
+      },
+      "notificationHistory": {
+        "list": {
+          "title": "Todas las entregas",
+          "description": "Comprueba aquí si una notificación llegó o por qué falló."
+        },
+        "row": {
+          "title": "Ver los intentos",
+          "description": "El ojo al final de la fila muestra cada intento de entrega."
+        }
+      },
+      "providers": {
+        "add": {
+          "title": "Conectar una cuenta",
+          "description": "Conecta GitHub, GitLab, Forgejo o Gitea. Después puedes añadir repositorios de esta cuenta."
+        },
+        "list": {
+          "title": "Cuentas conectadas",
+          "description": "Repovio solo lee datos con estas cuentas y no cambia nada en el proveedor."
+        },
+        "row": {
+          "title": "Pausar o eliminar",
+          "description": "Al final de la fila puedes pausar la sincronización de una cuenta o eliminarla."
+        }
+      },
+      "users": {
+        "list": {
+          "title": "Quién tiene acceso",
+          "description": "Consulta todas las cuentas con su rol y su método de inicio de sesión. El acceso a un repositorio se concede en sus ajustes."
+        },
+        "row": {
+          "title": "Gestionar una cuenta",
+          "description": "Al final de la fila puedes gestionar los tokens de una cuenta o eliminarla."
+        }
+      },
+      "userGroups": {
+        "create": {
+          "title": "Crear un grupo",
+          "description": "Un grupo da a varias personas el mismo acceso a repositorios. Después de crearlo, añade sus miembros."
+        },
+        "list": {
+          "title": "Tus grupos",
+          "description": "Esta lista contiene todos los grupos. Asignas un grupo a un repositorio en los ajustes de ese repositorio."
+        },
+        "row": {
+          "title": "Gestionar un grupo",
+          "description": "Al final de la fila, cambia los miembros, renombra el grupo o elimínalo."
+        }
+      },
+      "apiTokens": {
+        "create": {
+          "title": "Crear un token",
+          "description": "Crea un token propio para cada programa. Solo se muestra una vez, así que cópialo enseguida."
+        },
+        "list": {
+          "title": "Tus tokens",
+          "description": "Aquí están tus tokens. Revoca un token en cuanto ya no lo necesites."
+        }
+      },
+      "mcp": {
+        "create": {
+          "title": "Conectar un asistente de IA",
+          "description": "Con un token, un asistente de IA puede leer lo que ves en Repovio. No puede cambiar nada."
+        },
+        "list": {
+          "title": "Revisar los accesos",
+          "description": "Consulta cuándo se usó un token por última vez y revócalo si hace falta."
+        }
+      },
+      "authentication": {
+        "enable": {
+          "title": "Acceso centralizado",
+          "description": "Activa aquí el acceso mediante tu proveedor de identidad. Las cuentas locales siguen funcionando."
+        },
+        "callback": {
+          "title": "Registrar la dirección",
+          "description": "Copia esta dirección y regístrala en tu proveedor de identidad."
+        },
+        "groups": {
+          "title": "Asignar roles",
+          "description": "Define qué grupos de tu proveedor de identidad reciben cada rol en Repovio."
+        }
+      },
+      "runners": {
+        "create": {
+          "title": "Añadir un runner",
+          "description": "Un runner ejecuta las actualizaciones aprobadas en tu red. Elige de qué repositorios se encarga."
+        },
+        "list": {
+          "title": "¿Funciona el runner?",
+          "description": "El último contacto indica si un runner sigue activo. Aquí también creas nuevos tokens para él."
+        }
+      },
+      "system": {
+        "retention": {
+          "title": "Conservar datos",
+          "description": "Define cuántos días conserva Repovio las ejecuciones. Debajo están los issues y pull requests."
+        },
+        "dateFormat": {
+          "title": "Fecha y hora",
+          "description": "Elige cómo muestra Repovio la fecha y la hora a todos."
+        },
+        "statusLabels": {
+          "title": "Etiquetas de estado",
+          "description": "Una automatización usa estos nombres como etiquetas en el proveedor para que el estado también se vea allí."
+        },
+        "setup": {
+          "title": "Continuar la configuración",
+          "description": "Consulta qué falta para el primer repositorio e inicia de nuevo la guía de configuración."
+        }
+      },
+      "prompts": {
+        "kind": {
+          "title": "Elegir una tarea",
+          "description": "Cada tipo de tarea tiene su propio prompt. Tu cambio se aplica a las tareas nuevas de todos los repositorios sin prompt propio."
+        },
+        "placeholders": {
+          "title": "Insertar marcadores",
+          "description": "Repovio los sustituye por los datos de la issue aprobada. La vista previa muestra el resultado con un ejemplo."
+        }
+      }
+    },
+    "back": "Atrás",
+    "next": "Siguiente",
+    "skip": "Omitir",
+    "finish": "Finalizar",
+    "progress": "{current} de {total}",
+    "selectTarget": "Selecciona el elemento resaltado para continuar.",
+    "turnOff": "No mostrar las guías automáticamente",
+    "saveError": "No se ha podido guardar el ajuste.",
+    "waitsForCompletion": "La guía continúa sola en cuanto termines.",
+    "help": {
+      "title": "Ayuda",
+      "description": "Selecciona una guía. Repovio abre su página y te muestra las funciones más importantes.",
+      "list": "Guías",
+      "status": {
+        "new": "Nueva",
+        "finished": "Terminada",
+        "skipped": "Omitida",
+        "updated": "Actualizada"
+      },
+      "needsEntry": {
+        "repository-details": "Disponible en cuanto tengas acceso a un repositorio.",
+        "update-request": "Disponible en cuanto exista una solicitud de actualización a la que tengas acceso."
+      },
+      "entryError": "No se pudo encontrar la página de esta guía. Vuelve a abrir la ayuda.",
+      "autoStart": "Mostrar las guías automáticamente",
+      "autoStartDescription": "La guía correspondiente se inicia sola en la primera visita a una página.",
+      "reset": "Mostrar todas las guías de nuevo",
+      "resetDone": "Todas las guías vuelven a ser nuevas."
+    },
+    "pages": {
+      "repositoryDetails": {
+        "title": "Detalles del repositorio",
+        "description": "Actividad, sincronización y ajustes de un repositorio."
+      },
+      "inbox": {
+        "description": "Issues y pull requests que esperan una decisión."
+      },
+      "packageUpdates": {
+        "description": "Nuevas versiones de los paquetes de tus repositorios. Las actualizaciones de seguridad aparecen primero."
+      },
+      "updateRequest": {
+        "title": "Solicitud de actualización",
+        "description": "Estado, cambios e historial de una actualización aprobada."
+      },
+      "notificationHistory": {
+        "description": "Qué envió Repovio, cuándo y si llegó."
+      }
+    },
+    "setup": {
+      "title": "Configurar el primer repositorio",
+      "description": "Conecta un proveedor, añade un repositorio y configura su webhook.",
+      "begin": "Empezar",
+      "start": "Iniciar la configuración",
+      "continue": "Continuar la configuración",
+      "progress": "{finished} de {total} pasos completados",
+      "steps": "Pasos de la configuración",
+      "done": "completado",
+      "open": "pendiente",
+      "conditions": {
+        "providerAccount": "Cuenta de proveedor conectada",
+        "repository": "Repositorio añadido",
+        "webhookConfigured": "Secreto del webhook guardado",
+        "webhookReceived": "Primera entrega recibida"
+      },
+      "withoutWebhook": "Continuar sin webhook",
+      "webhookCreated": "El webhook está creado",
+      "withoutWaiting": "Continuar sin esperar",
+      "waiting": "Esperando la primera entrega…",
+      "problems": "¿Aún no hay ninguna entrega? Comprueba que el proveedor llega a tu dirección pública, que el secreto coincide exactamente y que está seleccionado el evento correcto. El proveedor muestra la respuesta de cada entrega.",
+      "addMembers": "Gestionar usuarios",
+      "addNotifications": "Configurar notificaciones"
+    }
   }
 }

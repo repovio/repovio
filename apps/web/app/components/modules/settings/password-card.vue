@@ -1,13 +1,16 @@
 <template>
   <UCard :ui="{ body: 'space-y-5' }">
     <template #header>
-      <div>
-        <h2 class="font-semibold">
-          {{ $t('settings.passwordChange') }}
-        </h2>
-        <p class="text-sm text-muted">
-          {{ $t('settings.passwordChangeDescription') }}
-        </p>
+      <div class="flex items-start justify-between gap-4" data-guide="settings-password">
+        <div>
+          <h2 class="font-semibold">
+            {{ $t('settings.passwordChange') }}
+          </h2>
+          <p class="text-sm text-muted">
+            {{ $t('settings.passwordChangeDescription') }}
+          </p>
+        </div>
+        <CommonDocsLink area="password" />
       </div>
     </template>
 

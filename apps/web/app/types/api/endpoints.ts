@@ -22,6 +22,7 @@ export const apiEndpoints = {
   githubApp: '/github-app',
   auth: {
     currentUser: '/auth/me',
+    guides: '/auth/me/guides',
     password: '/auth/password',
     setup: '/auth/setup',
     setupStatus: '/auth/setup-status',
@@ -58,6 +59,7 @@ export const apiEndpoints = {
   repositories: '/repositories',
   repositorySyncJobs: '/jobs/repository-sync',
   settings: { base: '/settings' },
+  setupProgress: '/setup-progress',
   users: '/users',
   userGroups: '/user-groups',
   version: '/version/latest',
@@ -97,6 +99,11 @@ export interface Endpoints {
     update: never;
   };
   'workflow-runs': {
+    create: never;
+    dto: WorkflowRun;
+    update: never;
+  };
+  'workflow-runs/awaiting-approval': {
     create: never;
     dto: WorkflowRun;
     update: never;

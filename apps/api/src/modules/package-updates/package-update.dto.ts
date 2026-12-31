@@ -3,6 +3,7 @@ import {
   ApiPackageInventorySchema,
   ApiPackageUpdateOverviewSchema,
   ApiPackageUpdateSchema,
+  groupQuerySchemas,
   resourceQuerySchemas,
 } from '@repovio/schemas';
 
@@ -78,3 +79,6 @@ export class PackageUpdateDto extends createZodDto(ApiPackageUpdateSchema) {
     );
   }
 }
+
+/** Request for the groups of the package-update list. */
+export class PackageUpdateGroupQueryDto extends createZodDto(groupQuerySchemas['package-updates']) {}

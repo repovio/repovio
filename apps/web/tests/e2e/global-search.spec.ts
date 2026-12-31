@@ -304,7 +304,7 @@ test('does not request or expose provider accounts to a viewer and preserves suc
   await page.getByPlaceholder('Search or type a command').fill('flow');
   const results = page.getByRole('dialog', { name: 'Search', exact: true });
   await expect(results.getByRole('option', { name: /^tobiaswaelde\/repovio/ })).toBeVisible();
-  await expect(results.getByText('Some result groups could not be loaded.')).toBeVisible();
+  await expect(results.getByRole('option', { name: /Could not load: Workflow runs\./ })).toBeVisible();
   await expect(results.getByText('Workflow runs', { exact: true })).toBeVisible();
   expect(providerRequestCount).toBe(0);
 });

@@ -12,15 +12,13 @@
     <template #actions>
       <CommonTableSearch
         v-model="search"
+        data-guide="work-item-search"
         :label="$t('workItems.search')"
         :placeholder="$t('workItems.searchPlaceholder')"
       />
       <div class="flex flex-wrap items-center justify-end gap-2">
         <CommonRefreshButton :loading="refreshLoading" @refresh="refreshView" />
-        <QTableGrouping
-          v-model:grouping="grouping"
-          :fields="[{ value: 'state', label: $t('workItems.columns.state') }]"
-        />
+        <CommonTableGrouping :groups="groups" />
         <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
           <template #trigger="{ active, open, toggle }">
             <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -69,13 +67,14 @@
     <template v-if="!repositoryId" #summary>
       <div class="p-4 sm:p-6">
         <ModulesWorkItemsSummaryCards
+          data-guide="work-item-summary"
           :loading="summaryLoading"
           :metrics="summaryMetrics"
           :title="$t('workItems.summary')"
         />
       </div>
     </template>
-    <template v-if="(!repositoryId && activeDashboardPreset) || tableError || summaryError" #before-table>
+    <template v-if="!repositoryId && activeDashboardPreset" #before-table>
       <div v-if="!repositoryId && activeDashboardPreset" class="p-4 sm:p-6">
         <UButton
           class="mb-4"
@@ -88,33 +87,18 @@
           @click="clearDashboardPreset"
         />
       </div>
-      <UAlert
-        v-if="tableError || summaryError"
-        class="mx-4 mb-4 sm:mx-6"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('workItems.loadError')"
-      />
     </template>
-    <CommonTableGroups
-      label-prefix="workItems.states"
-      :failed="groupsFailed"
-      :grouped="grouped"
-      :groups="groups"
-      :loading="groupsLoading"
-      :selected="selected"
-      @retry="refreshGroups"
-      @toggle="toggleGroup"
-    >
+    <CommonTableGroups :groups="groups">
       <UTable
         v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
         sticky
         v-model:column-pinning="columnPinning"
         class="min-h-0 flex-1 overflow-x-auto"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="columns"
         :data="items"
-        :empty="$t('workItems.empty')"
+        :empty="$t(tableError ? 'pageErrors.unavailable' : 'workItems.empty')"
         :loading="loading"
         :ui="{
           tr: 'data-[selected]:cursor-pointer',
@@ -195,7 +179,7 @@
       </UTable>
     </CommonTableGroups>
     <CommonTablePagination
-      v-if="!grouped || selected"
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:loading-mode="loadingMode"
       v-model:page="page"
@@ -214,8 +198,9 @@
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { refDebounced } from '@vueuse/core';
 import { defineProps, onScopeDispose } from 'vue';
-import { useMonitoringTable } from '~/composables/api/monitoring-table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 import { useTableRowNavigation } from '~/composables/app/table-row-navigation';
 import { useProviderType } from '~/composables/enums/provider-type';
@@ -260,6 +245,8 @@ const repositories = ref<Array<{ label: string; value: string }>>([]);
 const summary = ref<IssueSummary | PullRequestSummary | null>(null);
 const summaryLoading = ref(true);
 const summaryError = ref(false);
+const filterOptionsError = ref(false);
+const repositoryFilterError = ref(false);
 const selectRow = useTableRowNavigation<{ id: string }>(
   /** Open the existing Work Item detail for this resource family. */ (item) =>
     `/${endpoint}/${encodeURIComponent(item.id)}`,
@@ -406,7 +393,7 @@ const staticFilter = computed(
     return constraints.length > 0 ? { AND: constraints } : undefined;
   },
 );
-const table = useMonitoringTable({
+const table = useGroupedTable({
   serializeReads: true,
   columnDefinition,
   defaultItemsPerPage: 25,
@@ -422,14 +409,7 @@ const {
   columnVisibility,
   columns,
   error: tableError,
-  grouping,
-  grouped,
   groups,
-  groupsFailed,
-  groupsLoading,
-  selected,
-  refreshGroups,
-  toggleGroup,
   filtering,
   initialize,
   items,
@@ -506,7 +486,6 @@ onScopeDispose(
 async function loadSupportingData(): Promise<void> {
   const generation = ++supportingGeneration;
   summaryLoading.value = true;
-  summaryError.value = false;
   const [optionsResult, repositoriesResult, summaryResult] = await Promise.allSettled([
     props.kind === 'issue' ? api.issues.filterOptions() : api.pullRequests.filterOptions(),
     props.repositoryId
@@ -533,10 +512,9 @@ async function loadSupportingData(): Promise<void> {
   if (optionsResult.status === 'fulfilled') filterOptions.value = optionsResult.value.data;
   if (repositoriesResult.status === 'fulfilled') repositories.value = repositoriesResult.value;
   if (summaryResult.status === 'fulfilled') summary.value = summaryResult.value.data;
-  summaryError.value = [optionsResult, repositoriesResult, summaryResult].some(
-    /** Checks whether any entry satisfies `result.status === 'rejected'`. */
-    (result) => result.status === 'rejected',
-  );
+  filterOptionsError.value = optionsResult.status === 'rejected';
+  repositoryFilterError.value = repositoriesResult.status === 'rejected';
+  summaryError.value = summaryResult.status === 'rejected';
   summaryLoading.value = false;
 }
 /** Refreshes all. */
@@ -580,6 +558,24 @@ function removeDashboardPresetQuery(): void {
 }
 
 watch([filtering, search, selectedLabels, updatedFrom, updatedTo], releaseDashboardPreset, { deep: true });
+usePageErrors([
+  { failed: /** Checks the table. */ () => Boolean(tableError.value), label: pageTitle, retry: refresh },
+  {
+    failed: summaryError,
+    label: /** Names the part. */ () => t('pageErrors.parts.summary'),
+    retry: loadSupportingData,
+  },
+  {
+    failed: filterOptionsError,
+    label: /** Names the part. */ () => t('pageErrors.parts.filterOptions'),
+    retry: loadSupportingData,
+  },
+  {
+    failed: repositoryFilterError,
+    label: /** Names the part. */ () => t('pageErrors.parts.repositoryFilter'),
+    retry: loadSupportingData,
+  },
+]);
 onMounted(
   /** Initializes component subscriptions and data after mounting. */ () =>
     Promise.all([initialize(), loadSupportingData()]),

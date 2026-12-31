@@ -27,6 +27,7 @@ const openRoutes: Record<string, readonly ApiTokenPermission[]> = {
   'GET /update-requests': ['packages:read'],
   'GET /update-requests/:id': ['packages:read'],
   'GET /workflow-runs': ['workflow-runs:read'],
+  'GET /workflow-runs/awaiting-approval': ['workflow-runs:read'],
   'GET /workflow-runs/needs-attention': ['workflow-runs:read'],
   'GET /work-items': ['work-items:read'],
   'GET /work-items/:id': ['work-items:read'],

@@ -1,10 +1,10 @@
 import { Controller, Get, Query, Req } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
-import { tableGroups } from '@repovio/schemas';
+import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
-import type { z } from 'zod';
 
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import {
   ApiErrorResponses,
   ApiPaginatedResponse,
@@ -12,21 +12,18 @@ import {
   resourceFields,
   SchemaResponse,
 } from '../../util/resource-contract.js';
-import { createZodDto } from '../../util/schema-dto.js';
 import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import {
   PackageUpdateDto,
+  PackageUpdateGroupQueryDto,
   packageUpdateInclude,
   PackageUpdateOverviewDto,
   PackageUpdateQueryDto,
   type PackageUpdateResourceModel,
 } from './package-update.dto.js';
 import { PackageUpdatesQueryService } from './package-updates-query.service.js';
-
-/** Validated grouping request for package updates. */
-class PackageUpdateGroupQueryDto extends createZodDto(tableGroups.PackageUpdate.query) {}
 
 /** Provides the permission-aware overview of available package updates. */
 @ApiTags('package-updates')
@@ -68,23 +65,21 @@ export class PackageUpdatesController {
   }
 
   /**
-   * Count the visible package updates by their type.
+   * Count the visible package updates for every value of one field.
    *
    * @param request - Authenticated request.
-   * @param query - Validated group dimension, filters, order, and range.
-   * @returns Update types with their number of package updates.
-   * @throws BadRequestException - A filter is not supported.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
    */
   @Get('group-by')
-  @ApiOperation({ summary: 'Count visible package updates by type' })
-  @SchemaResponse(tableGroups.PackageUpdate.result)
+  @ApiOperation({ summary: 'Count visible package updates by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
   @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
   async groupBy(
     @Req() request: { user: AuthenticatedUser },
     @Query() query: PackageUpdateGroupQueryDto,
-  ): Promise<z.infer<typeof tableGroups.PackageUpdate.result>> {
-    const ability = await this.updates.getReadAbility(request.user);
-    return this.updates.groupBy({ ...query, where: this.updates.toWhere(query.where, ability) }, ability);
+  ): Promise<GroupResult> {
+    return this.updates.queryGroups(query, await this.updates.getReadAbility(request.user));
   }
 
   /**

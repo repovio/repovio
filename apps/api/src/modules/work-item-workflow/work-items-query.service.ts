@@ -1,12 +1,12 @@
 import { subject } from '@casl/ability';
 import { accessibleBy } from '@casl/prisma';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
 import { type BaseDelegateTypeMap, type QueryOptionsMap, QueryService } from '@querry-kit/nest/core';
 import { type AvailableWorkItemDecision, availableWorkItemDecisions } from '@repovio/schemas';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
 import { CaslAction } from '../../casl/casl-action.js';
+import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 import type { AppAbility } from '../../casl/types.js';
@@ -63,9 +63,7 @@ export class WorkItemsQueryService extends QueryService<
   ) {
     super(prisma.workItem, {
       subject: CaslSubject.WorkItem,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.WorkItem, CaslAction>({
-        action: CaslAction.Read,
-      }),
+      accessibleWhere: readableWhere,
     });
   }
 

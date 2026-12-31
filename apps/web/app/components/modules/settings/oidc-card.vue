@@ -10,19 +10,18 @@
             {{ $t('settings.oidc.description') }}
           </p>
         </div>
-        <UBadge variant="subtle" :color="config?.enabled ? 'success' : 'neutral'">
-          {{ config?.enabled ? $t('settings.oidc.enabled') : $t('settings.oidc.disabled') }}
-        </UBadge>
+        <div class="flex shrink-0 items-center gap-2">
+          <CommonDocsLink area="singleSignOn" />
+          <UBadge variant="subtle" :color="config?.enabled ? 'success' : 'neutral'">
+            {{ config?.enabled ? $t('settings.oidc.enabled') : $t('settings.oidc.disabled') }}
+          </UBadge>
+        </div>
       </div>
     </template>
 
-    <UAlert
-      v-if="loadError"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('settings.oidc.loadError')"
-    />
+    <p v-if="loadError" class="text-sm text-muted">
+      {{ $t('pageErrors.unavailable') }}
+    </p>
     <div v-else-if="loading" class="space-y-4">
       <USkeleton class="h-12 w-full" />
       <USkeleton class="h-24 w-full" />
@@ -58,7 +57,7 @@
         :title="$t('settings.oidc.saved')"
       />
 
-      <div class="flex items-center justify-between gap-4 rounded-md bg-elevated p-4">
+      <div class="flex items-center justify-between gap-4 rounded-md bg-elevated p-4" data-guide="oidc-enable">
         <div>
           <p class="font-medium">
             {{ $t('settings.oidc.enable') }}
@@ -88,7 +87,12 @@
         />
       </UFormField>
 
-      <UFormField name="callbackUrl" :help="$t('settings.oidc.callbackHelp')" :label="$t('settings.oidc.callbackUrl')">
+      <UFormField
+        name="callbackUrl"
+        data-guide="oidc-callback"
+        :help="$t('settings.oidc.callbackHelp')"
+        :label="$t('settings.oidc.callbackUrl')"
+      >
         <UInput class="w-full font-mono" :model-value="config?.callbackUrl" readonly>
           <template #trailing>
             <UButton
@@ -130,7 +134,7 @@
         <UInput v-model="form.groupsClaim" class="w-full" :disabled="saving" />
       </UFormField>
 
-      <div class="grid gap-4 lg:grid-cols-3">
+      <div class="grid gap-4 lg:grid-cols-3" data-guide="oidc-groups">
         <UFormField name="systemAdministratorGroups" :label="$t('settings.oidc.systemAdministratorGroups')">
           <UTextarea v-model="form.systemAdministratorGroups" class="w-full" :disabled="saving" :rows="4" />
         </UFormField>
@@ -200,6 +204,7 @@ import { computed, onMounted, reactive, ref, useTemplateRef } from 'vue';
 import { z } from 'zod';
 
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import type { OidcCheckResult, OidcConfig, UpdateOidcConfig } from '~/types/api/auth';
 
 const api = useRepovioApi();
@@ -396,5 +401,6 @@ async function copyCallback(): Promise<void> {
   toast.add({ color: 'success', title: t('settings.oidc.copied') });
 }
 
+usePageErrors([{ failed: loadError, label: /** Names the part. */ () => t('settings.oidc.title'), retry: load }]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void load());
 </script>

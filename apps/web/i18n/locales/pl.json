@@ -32,14 +32,14 @@
     "signOut": "Wyloguj się",
     "username": "Nazwa użytkownika",
     "usernamePlaceholder": "Wpisz nazwę użytkownika",
-    "validationError": "Wpisz nazwę użytkownika i hasło, aby kontynuować."
+    "validationError": "Wpisz nazwę użytkownika i hasło, aby kontynuować.",
+    "signInUnavailable": "Logowanie nie jest teraz możliwe. Spróbuj ponownie za chwilę."
   },
   "awaitingApproval": {
     "approveInProvider": "Zatwierdź u dostawcy",
     "count": "Przepływy oczekujące na zatwierdzenie: {count}",
     "description": "Sprawdź przepływy pracy, które wymagają ręcznego zatwierdzenia, aby kontynuować.",
     "empty": "Żaden przepływ pracy nie oczekuje obecnie na zatwierdzenie.",
-    "loadError": "Nie udało się wczytać przepływów oczekujących na zatwierdzenie.",
     "openReview": "Otwórz pull request",
     "providerApprovalDescription": "Połączenia Repovio z dostawcami są tylko do odczytu. Zatwierdź przepływ u dostawcy lub otwórz pull request, aby zobaczyć więcej informacji.",
     "providerApprovalTitle": "Zatwierdzanie odbywa się u dostawcy",
@@ -62,7 +62,14 @@
     "open": "Otwórz wyszukiwanie",
     "search": "Szukaj poleceń i zasobów",
     "searchPlaceholder": "Wyszukaj lub wpisz polecenie",
-    "title": "Wyszukiwanie"
+    "title": "Wyszukiwanie",
+    "groupFailed": "Nie udało się wczytać: {group}.",
+    "addChannel": "Dodaj kanał powiadomień",
+    "addChannelDescription": "Wysyłaj wiadomości e-mailem, przez czat lub przeglądarkę.",
+    "changeTheme": "Zmień tryb kolorów",
+    "changeLanguage": "Zmień język",
+    "showShortcuts": "Pokaż skróty klawiszowe",
+    "showHelpDescription": "Zobacz i odtwórz wszystkie przewodniki."
   },
   "common": {
     "save": "Zapisz"
@@ -88,8 +95,6 @@
     "last7Days": "Ostatnie 7 dni",
     "last90Days": "Ostatnie 90 dni",
     "latestRuns": "Ostatnie uruchomienia",
-    "loadError": "Nie można było wczytać danych panelu. Spróbuj ponownie za chwilę.",
-    "loadErrorTitle": "Część danych panelu jest niedostępna",
     "medianDuration": "Mediana czasu trwania",
     "needsAttention": "Wymaga uwagi",
     "needsAttentionDescription": "Przepływy, których ostatnie ukończone uruchomienie nie powiodło się.",
@@ -99,7 +104,6 @@
     "noStatusData": "Brak ukończonych uruchomień dla rozkładu stanów.",
     "noTrendData": "Brak ukończonych uruchomień dla tego okresu.",
     "openProvider": "Otwórz u dostawcy",
-    "partialLoadError": "Dostępne sekcje pozostają widoczne. Odśwież, aby ponowić pobieranie brakujących danych.",
     "period": "Okres panelu",
     "refresh": "Odśwież",
     "repositoryHealth": "Kondycja repozytoriów",
@@ -161,7 +165,6 @@
     "description": "Opis",
     "empty": "Brak pasujących elementów.",
     "labels": "Etykiety",
-    "loadError": "Nie udało się załadować elementów.",
     "milestone": "Kamień milowy",
     "noDescription": "Nie podano opisu.",
     "openProvider": "Otwórz u dostawcy",
@@ -209,7 +212,6 @@
       "rateLimit": "Osiągnięto limit zapytań dostawcy. Synchronizacja zostanie wznowiona automatycznie.",
       "unknown": "Synchronizacja repozytorium nie powiodła się."
     },
-    "loadError": "Nie udało się wczytać zadań synchronizacji.",
     "phases": {
       "SYNCING_ALERTS": "Synchronizowanie alertów bezpieczeństwa",
       "FETCHING_WORKFLOWS": "Pobieranie workflow",
@@ -281,7 +283,6 @@
     "searchLoading": "Przeszukiwanie Repovio.",
     "searchNavigation": "Nawigacja",
     "searchNoResults": "Nie znaleziono pasujących stron, dostawców, repozytoriów ani uruchomień przepływów pracy.",
-    "searchPartialError": "Nie udało się wczytać niektórych grup wyników.",
     "searchPlaceholder": "Szukaj w Repovio",
     "searchProviders": "Konta dostawców",
     "searchRepositories": "Repozytoria",
@@ -321,7 +322,6 @@
     "namePlaceholder": "np. VS Code na laptopie",
     "neverExpires": "Nigdy nie wygasa",
     "neverUsed": "Nigdy nie użyto",
-    "retry": "Spróbuj ponownie",
     "revoke": "Unieważnij",
     "revokeConfirm": "Unieważnić token MCP „{name}”? Tej operacji nie można cofnąć.",
     "secretDescription": "Skopiuj token teraz. Nie zostanie pokazany ponownie.",
@@ -337,7 +337,6 @@
   "needsAttention": {
     "description": "Przeglądaj istotne konteksty, których ostatnie zakończone wykonanie nie powiodło się. Zamknięte i pomyślnie scalone zmiany są usuwane automatycznie.",
     "empty": "Żaden przepływ pracy nie wymaga obecnie uwagi.",
-    "loadError": "Nie można było wczytać przepływów wymagających uwagi.",
     "title": "Wymaga uwagi"
   },
   "settings": {
@@ -389,7 +388,6 @@
     "generalDescription": "Te ustawienia dotyczą wszystkich użytkowników i repozytoriów bez własnego nadpisania.",
     "issueRetention": "Przechowywanie zamkniętych zgłoszeń",
     "issueRetentionHelp": "Zamknięte zgłoszenia są usuwane po tej liczbie dni, chyba że repozytorium ma własny okres.",
-    "loadError": "Nie udało się wczytać ustawień globalnych.",
     "lastName": "Nazwisko",
     "oidcManagedDescription": "Imię, nazwa użytkownika, rola i hasło są zarządzane przez dostawcę tożsamości. Lokalne zdjęcie profilowe pozostaje edytowalne.",
     "oidcManagedTitle": "Tożsamość zarządzana przez logowanie jednokrotne",
@@ -416,7 +414,6 @@
       "httpWarning": "HTTP może ujawnić kody, poświadczenia i claims. Używaj tylko w odizolowanej sieci.",
       "issuer": "URL wystawcy",
       "issuerHelp": "Wartość musi dokładnie odpowiadać dokumentowi wykrywania.",
-      "loadError": "Nie udało się wczytać ustawień OIDC.",
       "managerGroups": "Grupy zarządzających, po jednej w wierszu",
       "observedGroups": "Grupy zaobserwowane podczas udanych logowań",
       "providerName": "Wyświetlana nazwa dostawcy",
@@ -441,7 +438,6 @@
     "pullRequestRetentionHelp": "Zamknięte lub scalone pull requesty są usuwane po tej liczbie dni, chyba że repozytorium ma własny okres.",
     "retention": "Przechowywanie uruchomień workflow",
     "retentionHelp": "Ukończone uruchomienia są usuwane po tej liczbie dni, chyba że repozytorium ma własny okres.",
-    "retry": "Spróbuj ponownie",
     "save": "Zapisz ustawienia",
     "saveError": "Nie udało się zapisać ustawień globalnych.",
     "saved": "Zapisano ustawienia globalne.",
@@ -507,7 +503,6 @@
     "empty": "Nie skonfigurowano kont dostawców.",
     "enabled": "Włączone",
     "enable": "Włącz",
-    "loadError": "Nie można było wczytać kont dostawców.",
     "filterPlaceholder": "Filtruj konta dostawców",
     "name": "Nazwa",
     "namePlaceholder": "np. Produkcyjny GitHub",
@@ -700,7 +695,6 @@
     "delete": "Usuń",
     "description": "Administracja użytkownikami systemu.",
     "empty": "Nie skonfigurowano użytkowników systemowych.",
-    "loadError": "Nie można było wczytać użytkowników systemowych.",
     "title": "Użytkownicy"
   },
   "workflowStatus": {
@@ -733,9 +727,7 @@
       "provider": "Dostawca",
       "repository": "Repozytorium"
     },
-    "loadError": "Nie można było wczytać wykonań workflow.",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "Nie udało się załadować opcji filtra repozytoriów.",
     "search": "Szukaj wykonań workflow",
     "searchPlaceholder": "Szukaj przepływów lub repozytoriów",
     "lifecycle": {
@@ -1050,7 +1042,6 @@
     "empty": "Nie są śledzone żadne repozytoria.",
     "enabled": "Włączone",
     "enable": "Włącz",
-    "loadError": "Nie można było wczytać repozytoriów.",
     "neverSynced": "Nigdy",
     "next": "Dalej",
     "noAvailableRepositories": "Brak repozytoriów tego dostawcy dostępnych do dodania.",
@@ -1087,7 +1078,6 @@
         "GITLAB": "Utwórz dla tego projektu webhook z Pipeline events i wklej poniżej dokładny token podpisujący."
       },
       "lastDelivery": "Ostatnia zaakceptowana dostawa",
-      "loadError": "Nie udało się wczytać konfiguracji webhooka.",
       "neverDelivered": "Nigdy",
       "notConfigured": "Nieskonfigurowano",
       "providerSetup": "Konfiguracja dostawcy",
@@ -1108,7 +1098,8 @@
       "showSecret": "Pokaż sekret",
       "status": "Stan konfiguracji",
       "title": "Webhook repozytorium",
-      "unavailable": "Niedostępne"
+      "unavailable": "Niedostępne",
+      "openProvider": "Otwórz webhooki u dostawcy"
     }
   },
   "repositoryDetails": {
@@ -1123,7 +1114,6 @@
       "workflowRuns": "Uruchomienia przepływów pracy"
     },
     "activityEmpty": "Nie znaleziono elementów typu {resource} w tym repozytorium.",
-    "activityLoadError": "Nie udało się wczytać zasobu: {resource}.",
     "settings": "Ustawienia repozytorium",
     "syncStatus": {
       "activeJob": "Aktywna synchronizacja: {scopes}",
@@ -1158,7 +1148,6 @@
     "filterPlaceholder": "np. build-*",
     "generalDescription": "Skonfiguruj przechowywanie i dostęp do tego śledzonego repozytorium.",
     "issueRetention": "Przechowywanie zamkniętych zgłoszeń (dni)",
-    "loadError": "Nie udało się wczytać ustawień repozytorium.",
     "memberPlaceholder": "Wybierz użytkownika",
     "members": "Członkowie",
     "membersDescription": "Nadaj użytkownikom dostęp tylko do odczytu lub zarządzania repozytorium.",
@@ -1229,7 +1218,6 @@
       "DEPENDENCY": "Alerty zależności",
       "SECRET": "Alerty skanowania sekretów"
     },
-    "loadError": "Nie udało się wczytać alertów bezpieczeństwa.",
     "open": "Otwarte alerty",
     "openSummary": "Otwarte alerty bezpieczeństwa",
     "search": "Szukaj alertów",
@@ -1371,7 +1359,6 @@
     "name": "Nazwa tokenu",
     "neverExpires": "Nigdy nie wygasa",
     "neverUsed": "Nigdy nie użyto",
-    "retry": "Spróbuj ponownie",
     "revoke": "Unieważnij",
     "secretDescription": "Skopiuj token teraz. Nie zostanie pokazany ponownie.",
     "secretTitle": "Token utworzony",
@@ -1386,7 +1373,6 @@
     "createTitle": "Utwórz token API",
     "createDescription": "Wybierz, co token może odczytywać.",
     "createError": "Nie udało się utworzyć tokenu. Sprawdź datę wygaśnięcia i swój dostęp do repozytoriów.",
-    "loadError": "Nie udało się wczytać tokenów API.",
     "empty": "Nie masz tokenów API.",
     "namePlaceholder": "np. skrypt stanu",
     "permissions": "Uprawnienia",
@@ -1417,7 +1403,6 @@
   },
   "runners": {
     "createToken": "Utwórz token",
-    "retry": "Spróbuj ponownie",
     "revoke": "Unieważnij",
     "repositories": "Repozytoria",
     "active": "Aktywny",
@@ -1438,7 +1423,6 @@
     "neverSeen": "Jeszcze bez kontaktu",
     "createdAt": "Dodano {date}",
     "revokeDescription": "Unieważnić runner „{name}”? Wszystkie jego tokeny przestaną działać, a jego repozytoria znów będą dostępne.",
-    "loadError": "Nie udało się wczytać runnerów.",
     "createDescription": "Wybierz nazwę i repozytoria, do których ten runner ma dostęp."
   },
   "packageUpdates": {
@@ -1562,7 +1546,6 @@
       "AI_REPAIR": "Naprawa AI",
       "MERGE": "Scalenie pull requesta"
     },
-    "loadError": "Nie udało się wczytać aktualizacji pakietów.",
     "jobStatus": {
       "AVAILABLE": "Oczekuje",
       "LEASED": "W toku",
@@ -1664,7 +1647,6 @@
     },
     "emptyFiltered": "Żadne wpisy nie pasują do tych filtrów.",
     "clearFilters": "Wyczyść filtry",
-    "retry": "Spróbuj ponownie",
     "loadMore": "Wczytaj więcej",
     "select": "Zaznacz {title}",
     "selected": "Zaznaczono: {count}",
@@ -1725,7 +1707,6 @@
       "changedDescription": "Twoja decyzja nie została zapisana. Sprawdź bieżącą treść i zdecyduj ponownie.",
       "history": "Historia",
       "openInInbox": "Otwórz w skrzynce",
-      "loadError": "Nie udało się wczytać wpisu.",
       "mergeNote": "Twoje zatwierdzenie dotyczy tylko tej wersji. Runner scali ją, gdy wszystkie kontrole zostaną zaliczone.",
       "mergeFailed": "Pull request nie został scalony",
       "failed": "Ostatni krok nie powiódł się",
@@ -1745,7 +1726,6 @@
     },
     "undo": "Cofnij",
     "undoError": "Nie można już tego cofnąć.",
-    "loadError": "Nie udało się wczytać wpisów.",
     "blockers": {
       "DRAFT": "Pull request jest szkicem. Najpierw oznacz go u dostawcy jako gotowy do recenzji.",
       "NO_CHECKS": "Dla tego commita nie są jeszcze znane żadne kontrole. Scalane są tylko pull requesty z zaliczonymi kontrolami.",
@@ -1777,7 +1757,6 @@
     "title": "Prompty dla agentów",
     "globalDescription": "Te teksty dotyczą nowych zadań we wszystkich repozytoriach bez własnego promptu.",
     "repositoryDescription": "Zmieniony tekst dotyczy tylko nowych zadań w tym repozytorium.",
-    "loadError": "Nie udało się wczytać promptów.",
     "kind": "Zadanie",
     "kinds": {
       "PLAN": "Utwórz plan",
@@ -1803,5 +1782,505 @@
     "reset": "Przywróć",
     "resetTitle": "Usunąć zmieniony tekst?",
     "resetDescription": "Znów będzie obowiązywać tekst odziedziczony."
+  },
+  "pageErrors": {
+    "title": "Nie udało się wczytać: {parts}",
+    "retry": "Spróbuj ponownie",
+    "unavailable": "Niedostępne",
+    "parts": {
+      "filterOptions": "Opcje filtrów",
+      "repositoryFilter": "Filtr repozytoriów",
+      "summary": "Podsumowanie",
+      "webhooks": "Stan webhooków",
+      "channelOptions": "Odbiorcy i repozytoria",
+      "entry": "Wybrany wpis",
+      "groups": "Grupy"
+    }
+  },
+  "databaseUpdate": {
+    "title": "Brak aktualizacji bazy danych",
+    "description": "Repovio nie może wczytać danych, dopóki baza danych nie zostanie zaktualizowana. Skontaktuj się z administratorem.",
+    "administratorDescription": "Repovio zostało zaktualizowane, ale jego baza danych nie. Danych nie można wczytać, dopóki oczekująca aktualizacja nie zostanie zastosowana.",
+    "retry": "Sprawdź ponownie",
+    "documentation": "Jak to naprawić"
+  },
+  "tableGroups": {
+    "none": "Brak wartości",
+    "yes": "Tak",
+    "no": "Nie"
+  },
+  "docs": {
+    "open": "Otwórz dokumentację: {area} (nowa karta)",
+    "areas": {
+      "aiRepair": "naprawa przez AI",
+      "apiTokens": "tokeny API",
+      "automation": "automatyzacja",
+      "avatar": "awatar",
+      "browserPush": "powiadomienia przeglądarki",
+      "codingAgent": "agent programujący",
+      "githubApp": "GitHub App",
+      "guides": "pomoc i przewodniki",
+      "mcpAdministration": "administracja MCP",
+      "mcpTokens": "dostęp MCP",
+      "members": "członkowie repozytorium",
+      "notificationChannels": "kanały powiadomień",
+      "packageUpdates": "aktualizacje pakietów",
+      "password": "hasło",
+      "profile": "profil",
+      "prompts": "prompty",
+      "providerAccounts": "konta dostawców",
+      "providerOauth": "OAuth dostawcy",
+      "repository": "ustawienia repozytorium",
+      "runners": "runnery",
+      "singleSignOn": "logowanie jednokrotne",
+      "statusLabels": "etykiety statusu",
+      "systemSettings": "ustawienia systemu",
+      "userGroups": "grupy użytkowników",
+      "users": "użytkownicy i role",
+      "webhook": "webhook",
+      "workflowFilters": "filtry workflow"
+    }
+  },
+  "guides": {
+    "steps": {
+      "dashboard": {
+        "navigation": {
+          "title": "Nawigacja",
+          "description": "Stąd przejdziesz do wszystkich obszarów. Liczby pokazują, gdzie coś na Ciebie czeka."
+        },
+        "search": {
+          "title": "Wyszukiwanie",
+          "description": "Znajdź strony, akcje, repozytoria, issues i pull requesty w jednym miejscu. Ctrl+K otwiera wyszukiwanie wszędzie."
+        },
+        "summary": {
+          "title": "Najważniejsze na początku",
+          "description": "Te karty pokazują bieżący stan workflow. Wiele z nich otwiera odpowiednią listę."
+        },
+        "period": {
+          "title": "Okres",
+          "description": "Wybierz okres dla wskaźników i wykresów."
+        },
+        "help": {
+          "title": "Pomoc i ustawienia",
+          "description": "Menu użytkownika zawiera ustawienia, a w sekcji „Pomoc” wszystkie przewodniki do ponownego odtworzenia."
+        }
+      },
+      "table": {
+        "tools": {
+          "title": "Dostosuj tabelę",
+          "description": "Sortuj, filtruj i grupuj wiersze oraz wybieraj kolumny. Repovio zapamiętuje Twój wybór w tej przeglądarce."
+        }
+      },
+      "repositories": {
+        "list": {
+          "title": "Twoje repozytoria",
+          "description": "Ta lista zawiera wszystkie repozytoria, do których masz dostęp, wraz ze statusem i ostatnią synchronizacją."
+        },
+        "add": {
+          "title": "Dodaj repozytorium",
+          "description": "Wybierz konto dostawcy i repozytoria, które Repovio ma śledzić. Repovio niczego nie zmienia u dostawcy."
+        },
+        "row": {
+          "title": "Otwórz szczegóły",
+          "description": "Wybierz wiersz, aby otworzyć repozytorium z jego aktywnością i ustawieniami."
+        }
+      },
+      "settings": {
+        "tabs": {
+          "title": "Obszary ustawień",
+          "description": "Przełączaj się między profilem, tokenami dostępu i innymi obszarami dostępnymi dla Twojej roli."
+        },
+        "profile": {
+          "title": "Twój profil",
+          "description": "Zmień nazwę widoczną dla innych w Repovio oraz nazwę użytkownika do logowania."
+        },
+        "password": {
+          "title": "Hasło",
+          "description": "Po zmianie hasła wszystkie inne sesje się kończą."
+        }
+      },
+      "repositoryDetails": {
+        "sync": {
+          "title": "Aktualność danych",
+          "description": "Sprawdź, kiedy Repovio ostatnio zsynchronizowało dane i czy trwa synchronizacja."
+        },
+        "activity": {
+          "title": "Ostatnia aktywność",
+          "description": "Najnowsze workflow, issues i pull requesty znajdują się obok siebie. Link w każdej karcie otwiera przefiltrowaną listę."
+        },
+        "settings": {
+          "title": "Ustawienia repozytorium",
+          "description": "Tutaj skonfigurujesz webhook, aktualizacje pakietów, automatyzacje i członków tego repozytorium."
+        }
+      },
+      "setup": {
+        "welcome": {
+          "title": "Witamy w Repovio",
+          "description": "Skonfiguruj pierwsze repozytorium w kilku krokach. Możesz pominąć w dowolnym momencie i wrócić później z pomocy."
+        },
+        "provider": {
+          "title": "Dodaj konto dostawcy",
+          "description": "Repovio używa tego konta do odczytu repozytoriów w GitHub, GitLab, Forgejo lub Gitea."
+        },
+        "providerDialog": {
+          "title": "Podaj dane dostępu",
+          "description": "Wybierz dostawcę, podaj nazwę i dane dostępu, a następnie zapisz. Wystarczy dostęp do odczytu. Repovio przechowuje dane dostępu w postaci zaszyfrowanej."
+        },
+        "repository": {
+          "title": "Dodaj repozytorium",
+          "description": "Konto jest połączone. Wybierz teraz repozytoria, które Repovio ma śledzić."
+        },
+        "repositoryDialog": {
+          "title": "Wybierz repozytorium",
+          "description": "Wybierz najpierw konto dostawcy, potem co najmniej jedno repozytorium i zapisz."
+        },
+        "secret": {
+          "title": "Zapisz sekret webhooka",
+          "description": "Wygeneruj sekret i zapisz go. W przypadku GitLab wygeneruj token tam i wklej go tutaj. Dostawca musi mieć dostęp do publicznego adresu Repovio."
+        },
+        "webhook": {
+          "title": "Utwórz webhook u dostawcy",
+          "description": "Otwórz webhooki u dostawcy w nowej karcie. Skopiuj stąd adres i sekret oraz wybierz wskazane zdarzenie."
+        },
+        "delivery": {
+          "title": "Pierwsze dostarczenie",
+          "description": "Wyślij u dostawcy testowe dostarczenie lub uruchom workflow. Repovio samo wykryje dostarczenie."
+        },
+        "finished": {
+          "title": "Wszystko gotowe",
+          "description": "Repovio śledzi teraz Twoje repozytorium, a ta strona pokazuje jego stan. Następnie daj dostęp innym lub skonfiguruj powiadomienia."
+        }
+      },
+      "inbox": {
+        "views": {
+          "title": "Trzy widoki",
+          "description": "Przełączaj między pozycjami czekającymi na Ciebie a tymi już rozstrzygniętymi lub w toku."
+        },
+        "filters": {
+          "title": "Zawęź listę",
+          "description": "Pokaż tylko issues lub pull requesty albo tylko jedno repozytorium."
+        },
+        "row": {
+          "title": "Otwórz pozycję",
+          "description": "Wybierz pozycję, aby zobaczyć szczegóły. Strzałki przechodzą po liście."
+        },
+        "details": {
+          "title": "Wszystko do podjęcia decyzji",
+          "description": "Tutaj znajdziesz opis, zmiany i komentarze. Jeśli możesz decydować, są tu też odpowiednie przyciski."
+        }
+      },
+      "workflowRuns": {
+        "list": {
+          "title": "Wszystkie uruchomienia w jednym miejscu",
+          "description": "Lista zawiera uruchomienia workflow ze wszystkich dostępnych repozytoriów."
+        },
+        "row": {
+          "title": "Szczegóły uruchomienia",
+          "description": "Każdy wiersz pokazuje status, repozytorium i czasy. Na końcu wiersza otworzysz uruchomienie u dostawcy."
+        }
+      },
+      "awaitingApproval": {
+        "notice": {
+          "title": "Zatwierdzanie u dostawcy",
+          "description": "Repovio pokazuje, co czeka. Zatwierdzasz u dostawcy, ponieważ Repovio niczego tam nie zmienia."
+        },
+        "row": {
+          "title": "Sprawdź i zatwierdź",
+          "description": "Linki na końcu wiersza otwierają odpowiednią stronę dostawcy w nowej karcie."
+        }
+      },
+      "needsAttention": {
+        "list": {
+          "title": "Co się teraz nie udaje",
+          "description": "Tutaj znajduje się tylko to, co ostatnio się nie powiodło. Po udanym uruchomieniu wpis znika sam."
+        }
+      },
+      "workItems": {
+        "summary": {
+          "title": "Issues w skrócie",
+          "description": "Te karty zliczają otwarte, przypisane i dawno niezmieniane issues."
+        },
+        "search": {
+          "title": "Szybkie wyszukiwanie",
+          "description": "Szukaj po tytule lub numerze. Obok zawęzisz listę według etykiet i daty."
+        },
+        "row": {
+          "title": "Otwórz szczegóły",
+          "description": "Tytuł otwiera szczegóły w Repovio. Koniec wiersza prowadzi do dostawcy."
+        }
+      },
+      "pullRequests": {
+        "summary": {
+          "title": "Pull requesty w skrócie",
+          "description": "Te karty pokazują, ile pull requestów jest otwartych i gdzie coś na Ciebie czeka."
+        }
+      },
+      "packageUpdates": {
+        "summary": {
+          "title": "Aktualizacje w skrócie",
+          "description": "Te karty pokazują liczbę dostępnych aktualizacji i ich znaczenie."
+        },
+        "list": {
+          "title": "Dostępne wersje",
+          "description": "Każdy wiersz porównuje używaną wersję z nową. Aktualizacje zabezpieczeń są na górze."
+        },
+        "approve": {
+          "title": "Zatwierdź kilka",
+          "description": "Zatwierdź naraz kilka aktualizacji repozytorium. Wykona je runner w Twojej sieci."
+        },
+        "requests": {
+          "title": "Bieżące żądania",
+          "description": "Tu śledzisz zatwierdzone aktualizacje. Wybierz żądanie, aby zobaczyć jego historię."
+        }
+      },
+      "updateRequest": {
+        "status": {
+          "title": "Stan aktualizacji",
+          "description": "Sprawdź, co się teraz dzieje i czy ktoś musi zareagować."
+        },
+        "items": {
+          "title": "Zawarte pakiety",
+          "description": "Aktualizacja zmienia te pakiety; podano starą i nową wersję."
+        },
+        "history": {
+          "title": "Historia",
+          "description": "Historia pokazuje, kto zatwierdził aktualizację i co zrobił runner."
+        }
+      },
+      "jobs": {
+        "summary": {
+          "title": "Stan synchronizacji",
+          "description": "Te liczby pokazują, ile repozytoriów czeka, synchronizuje się lub ma problemy."
+        },
+        "start": {
+          "title": "Synchronizuj teraz",
+          "description": "Repovio samo synchronizuje dane. Ten przycisk natychmiast uruchamia wszystkie synchronizacje."
+        },
+        "list": {
+          "title": "Zadania według repozytoriów",
+          "description": "Każdy wiersz pokazuje postęp, następne uruchomienie i ostatni błąd repozytorium."
+        }
+      },
+      "alerts": {
+        "summary": {
+          "title": "Otwarte alerty",
+          "description": "Te karty zliczają otwarte alerty według wagi."
+        },
+        "search": {
+          "title": "Wyszukiwanie",
+          "description": "Wyszukaj hasło. Obok zawęzisz listę według daty ostatniej zmiany."
+        },
+        "row": {
+          "title": "Zobacz szczegóły",
+          "description": "Tytuł otwiera szczegóły. Repovio nigdy nie pokazuje tajnych wartości."
+        }
+      },
+      "notifications": {
+        "push": {
+          "title": "Na tym urządzeniu",
+          "description": "Dzwonek pokazuje najnowsze powiadomienia. Tam też włączysz powiadomienia dla tej przeglądarki, osobno na każdym urządzeniu."
+        },
+        "add": {
+          "title": "Skonfiguruj kanał",
+          "description": "Kanał określa, dokąd Repovio zgłasza które zdarzenia, na przykład na czat."
+        },
+        "list": {
+          "title": "Zarządzaj kanałami",
+          "description": "Tu są wszystkie kanały z celem i zdarzeniami. Kanały, którymi zarządzasz, przetestujesz lub zmienisz na końcu wiersza."
+        }
+      },
+      "notificationHistory": {
+        "list": {
+          "title": "Wszystkie dostarczenia",
+          "description": "Sprawdź tu, czy powiadomienie dotarło lub dlaczego się nie udało."
+        },
+        "row": {
+          "title": "Zobacz próby",
+          "description": "Ikona oka na końcu wiersza pokazuje każdą próbę dostarczenia."
+        }
+      },
+      "providers": {
+        "add": {
+          "title": "Połącz konto",
+          "description": "Połącz GitHub, GitLab, Forgejo lub Gitea. Potem możesz dodać repozytoria tego konta."
+        },
+        "list": {
+          "title": "Połączone konta",
+          "description": "Przez te konta Repovio tylko odczytuje dane i niczego nie zmienia u dostawcy."
+        },
+        "row": {
+          "title": "Wstrzymaj lub usuń",
+          "description": "Na końcu wiersza wstrzymasz synchronizację konta lub je usuniesz."
+        }
+      },
+      "users": {
+        "list": {
+          "title": "Kto ma dostęp",
+          "description": "Zobacz wszystkie konta z ich rolą i sposobem logowania. Dostęp do repozytorium nadasz w jego ustawieniach."
+        },
+        "row": {
+          "title": "Zarządzaj kontem",
+          "description": "Na końcu wiersza zarządzasz tokenami konta lub je usuwasz."
+        }
+      },
+      "userGroups": {
+        "create": {
+          "title": "Utwórz grupę",
+          "description": "Grupa daje kilku osobom taki sam dostęp do repozytoriów. Po jej utworzeniu dodaj członków."
+        },
+        "list": {
+          "title": "Twoje grupy",
+          "description": "Ta lista zawiera wszystkie grupy. Grupę przypiszesz do repozytorium w ustawieniach tego repozytorium."
+        },
+        "row": {
+          "title": "Zarządzaj grupą",
+          "description": "Na końcu wiersza zmienisz członków, zmienisz nazwę grupy albo ją usuniesz."
+        }
+      },
+      "apiTokens": {
+        "create": {
+          "title": "Utwórz token",
+          "description": "Utwórz osobny token dla każdego programu. Zobaczysz go tylko raz, więc od razu go skopiuj."
+        },
+        "list": {
+          "title": "Twoje tokeny",
+          "description": "Tu są Twoje tokeny. Unieważnij token, gdy przestanie być potrzebny."
+        }
+      },
+      "mcp": {
+        "create": {
+          "title": "Połącz asystenta AI",
+          "description": "Dzięki tokenowi asystent AI może czytać to, co widzisz w Repovio. Nie może niczego zmienić."
+        },
+        "list": {
+          "title": "Sprawdź dostępy",
+          "description": "Sprawdź, kiedy ostatnio użyto tokenu, i w razie potrzeby go unieważnij."
+        }
+      },
+      "authentication": {
+        "enable": {
+          "title": "Centralne logowanie",
+          "description": "Włącz tu logowanie przez dostawcę tożsamości. Konta lokalne nadal działają."
+        },
+        "callback": {
+          "title": "Zarejestruj adres",
+          "description": "Skopiuj ten adres i zarejestruj go u dostawcy tożsamości."
+        },
+        "groups": {
+          "title": "Przypisz role",
+          "description": "Określ, które grupy dostawcy tożsamości otrzymują którą rolę w Repovio."
+        }
+      },
+      "runners": {
+        "create": {
+          "title": "Dodaj runner",
+          "description": "Runner wykonuje zatwierdzone aktualizacje w Twojej sieci. Wybierz repozytoria, za które odpowiada."
+        },
+        "list": {
+          "title": "Czy runner działa?",
+          "description": "Ostatni kontakt pokazuje, czy runner nadal działa. Tutaj tworzysz też nowe tokeny."
+        }
+      },
+      "system": {
+        "retention": {
+          "title": "Przechowywanie danych",
+          "description": "Określ, ile dni Repovio przechowuje uruchomienia. Poniżej są issues i pull requesty."
+        },
+        "dateFormat": {
+          "title": "Data i godzina",
+          "description": "Wybierz, jak Repovio pokazuje wszystkim datę i godzinę."
+        },
+        "statusLabels": {
+          "title": "Etykiety statusu",
+          "description": "Automatyzacja ustawia te nazwy jako etykiety u dostawcy, aby stan był widoczny także tam."
+        },
+        "setup": {
+          "title": "Kontynuuj konfigurację",
+          "description": "Sprawdź, czego brakuje pierwszemu repozytorium, i uruchom przewodnik ponownie."
+        }
+      },
+      "prompts": {
+        "kind": {
+          "title": "Wybierz zadanie",
+          "description": "Każdy rodzaj zadania ma własny prompt. Zmiana dotyczy nowych zadań we wszystkich repozytoriach bez własnego promptu."
+        },
+        "placeholders": {
+          "title": "Wstaw symbole zastępcze",
+          "description": "Repovio zastępuje je danymi zatwierdzonego zgłoszenia. Podgląd pokazuje wynik na przykładzie."
+        }
+      }
+    },
+    "back": "Wstecz",
+    "next": "Dalej",
+    "skip": "Pomiń",
+    "finish": "Zakończ",
+    "progress": "{current} z {total}",
+    "selectTarget": "Wybierz wyróżniony element, aby kontynuować.",
+    "turnOff": "Nie pokazuj przewodników automatycznie",
+    "saveError": "Nie udało się zapisać ustawienia.",
+    "waitsForCompletion": "Przewodnik przejdzie dalej sam, gdy skończysz.",
+    "help": {
+      "title": "Pomoc",
+      "description": "Wybierz przewodnik. Repovio otworzy jego stronę i pokaże najważniejsze funkcje.",
+      "list": "Przewodniki",
+      "status": {
+        "new": "Nowy",
+        "finished": "Ukończony",
+        "skipped": "Pominięty",
+        "updated": "Zaktualizowany"
+      },
+      "needsEntry": {
+        "repository-details": "Dostępny, gdy uzyskasz dostęp do repozytorium.",
+        "update-request": "Dostępny, gdy pojawi się żądanie aktualizacji, do którego masz dostęp."
+      },
+      "entryError": "Nie udało się znaleźć strony tego przewodnika. Otwórz pomoc ponownie.",
+      "autoStart": "Pokazuj przewodniki automatycznie",
+      "autoStartDescription": "Przy pierwszej wizycie na stronie odpowiedni przewodnik uruchamia się sam.",
+      "reset": "Pokaż ponownie wszystkie przewodniki",
+      "resetDone": "Wszystkie przewodniki są znowu nowe."
+    },
+    "pages": {
+      "repositoryDetails": {
+        "title": "Szczegóły repozytorium",
+        "description": "Aktywność, synchronizacja i ustawienia repozytorium."
+      },
+      "inbox": {
+        "description": "Issues i pull requesty oczekujące na decyzję."
+      },
+      "packageUpdates": {
+        "description": "Nowe wersje pakietów w Twoich repozytoriach. Aktualizacje zabezpieczeń są na początku listy."
+      },
+      "updateRequest": {
+        "title": "Żądanie aktualizacji",
+        "description": "Stan, zmiany i historia zatwierdzonej aktualizacji."
+      },
+      "notificationHistory": {
+        "description": "Co i kiedy wysłało Repovio oraz czy dotarło."
+      }
+    },
+    "setup": {
+      "title": "Konfiguracja pierwszego repozytorium",
+      "description": "Połącz dostawcę, dodaj repozytorium i skonfiguruj webhook.",
+      "begin": "Rozpocznij",
+      "start": "Rozpocznij konfigurację",
+      "continue": "Kontynuuj konfigurację",
+      "progress": "Ukończone kroki: {finished} z {total}",
+      "steps": "Kroki konfiguracji",
+      "done": "gotowe",
+      "open": "do zrobienia",
+      "conditions": {
+        "providerAccount": "Połączono konto dostawcy",
+        "repository": "Dodano repozytorium",
+        "webhookConfigured": "Zapisano sekret webhooka",
+        "webhookReceived": "Odebrano pierwsze dostarczenie"
+      },
+      "withoutWebhook": "Kontynuuj bez webhooka",
+      "webhookCreated": "Webhook jest utworzony",
+      "withoutWaiting": "Kontynuuj bez czekania",
+      "waiting": "Oczekiwanie na pierwsze dostarczenie…",
+      "problems": "Nadal brak dostarczenia? Sprawdź, czy dostawca ma dostęp do Twojego publicznego adresu, czy sekret jest identyczny i czy wybrano właściwe zdarzenie. Dostawca pokazuje odpowiedź na każde dostarczenie.",
+      "addMembers": "Zarządzaj użytkownikami",
+      "addNotifications": "Skonfiguruj powiadomienia"
+    }
   }
 }

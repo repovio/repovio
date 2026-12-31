@@ -2,7 +2,7 @@
   <UDropdownMenu
     v-if="auth.user"
     v-model:open="menuOpen"
-    :content="{ onCloseAutoFocus: openShortcutsAfterMenu }"
+    :content="{ onCloseAutoFocus: openWindowAfterMenu }"
     :items="items"
     :ui="{ content: 'w-64' }"
   >
@@ -10,6 +10,7 @@
       ref="menuTrigger"
       class="gap-2"
       color="neutral"
+      data-guide="user-menu"
       variant="ghost"
       :aria-label="getUserDisplayName(auth.user)"
       :disabled="signingOut || isChangingLocale"
@@ -48,38 +49,37 @@
 import type { DropdownMenuItem } from '#ui/types';
 import { useEventListener } from '@vueuse/core';
 
+import { useGuideHelp } from '~/composables/app/guide-help';
 import { useLocales } from '~/composables/app/locales';
 import { useShortcuts } from '~/composables/app/shortcuts';
+import { useSignOut } from '~/composables/app/sign-out';
 import { useThemes } from '~/composables/app/themes';
 import { useAuthStore } from '~/store/auth';
 import { globalShortcuts } from '~/util/shortcuts';
 import { getUserDisplayName } from '~/utils/user-identity';
 
 const auth = useAuthStore();
-const signingOut = ref(false);
-const cleanupFailed = ref(false);
+const { cleanupFailed, signingOut, signOut } = useSignOut();
 const menuTrigger = useTemplateRef('menuTrigger');
-const shortcutsRequested = ref(false);
+/** Opens a window after the menu is closed. */
+let openWindow: (() => void) | undefined;
 const menuOpen = ref(false);
 const restoreLocaleFocus = ref(false);
 const localeFocusOrigin = shallowRef<HTMLElement | null>(null);
 const { open: shortcutsOpen } = useShortcuts();
+const { show: showHelp } = useGuideHelp();
 
 /** Let the dropdown restore trigger focus before the dialog captures it. */
-function openShortcutsAfterMenu(event: Event): void {
+function openWindowAfterMenu(event: Event): void {
   if (isChangingLocale.value && restoreLocaleFocus.value) {
     event.preventDefault();
     return;
   }
-  if (!shortcutsRequested.value) return;
+  if (!openWindow) return;
   event.preventDefault();
   menuTrigger.value?.$el?.focus();
-  shortcutsRequested.value = false;
-  void nextTick(
-    /** Opens the shortcuts dialog after the menu has released focus. */ () => {
-      shortcutsOpen.value = true;
-    },
-  );
+  void nextTick(openWindow);
+  openWindow = undefined;
 }
 
 const { t } = useI18n();
@@ -134,6 +134,14 @@ const items = computed<DropdownMenuItem[]>(
     },
     { type: 'separator' },
     {
+      icon: 'i-tabler-help-circle',
+      label: t('guides.help.title'),
+      /** Opens the help window after the menu has closed. */
+      onSelect: () => {
+        openWindow = showHelp;
+      },
+    },
+    {
       icon: 'i-tabler-keyboard',
       label: t('shortcuts.title'),
       kbds: [
@@ -144,7 +152,9 @@ const items = computed<DropdownMenuItem[]>(
       ],
       /** Runs the selected menu action. */
       onSelect: () => {
-        shortcutsRequested.value = true;
+        openWindow = /** Opens the shortcuts dialog after the menu has released focus. */ () => {
+          shortcutsOpen.value = true;
+        };
       },
     },
     {
@@ -158,23 +168,6 @@ const items = computed<DropdownMenuItem[]>(
     },
   ],
 );
-
-/** End the browser session before returning to the public sign-in route. */
-async function signOut(force = false): Promise<void> {
-  if (signingOut.value) return;
-
-  signingOut.value = true;
-  try {
-    await auth.signOut(force);
-    cleanupFailed.value = false;
-    await navigateTo('/auth/signin');
-  } catch {
-    if (auth.user) cleanupFailed.value = true;
-    else await navigateTo('/auth/signin');
-  } finally {
-    signingOut.value = false;
-  }
-}
 </script>
 
 <style lang="css">

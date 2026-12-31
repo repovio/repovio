@@ -15,32 +15,28 @@ test('lists approval-gated workflows with provider and pull-request actions', /*
   );
   await page.route(
     '**/api/v1/dashboard/awaiting-approval',
-    /** Supplies the mocked response for `/api/v1/dashboard/awaiting-approval`. */ (route) =>
-      route.fulfill({
-        json: [
-          {
-            awaitingApproval: true,
-            completedAt: null,
-            displayTitle: 'Deploy pull request',
-            durationMs: null,
-            id: 'run-1',
-            provider: { displayName: 'GitHub', id: 'provider-1', providerType: 'GITHUB' },
-            providerCreatedAt: '2026-09-09T08:00:00.000Z',
-            providerRunId: '42',
-            repository: {
-              id: 'repository-1',
-              name: 'repovio',
-              owner: 'twaelde',
-              url: 'https://github.com/twaelde/repovio',
+    /** Supplies the mocked response for the navigation. */ (route) => route.fulfill({ json: [] }),
+  );
+  await page.route(
+    '**/api/v1/workflow-runs/awaiting-approval?**',
+    /** Supplies the approval queue, which is empty for other search texts. */ (route) => {
+      const searched = new URL(route.request().url()).searchParams.get('where')?.includes('missing');
+      const items = searched
+        ? []
+        : [
+            {
+              displayTitle: 'Deploy pull request',
+              id: 'run-1',
+              providerCreatedAt: '2026-09-09T08:00:00.000Z',
+              providerType: 'GITHUB',
+              repositoryName: 'repovio',
+              repositoryOwner: 'twaelde',
+              reviewUrl: 'https://github.com/twaelde/repovio/pull/12',
+              url: 'https://github.com/twaelde/repovio/actions/runs/42',
             },
-            reviewUrl: 'https://github.com/twaelde/repovio/pull/12',
-            startedAt: '2026-09-09T08:01:00.000Z',
-            status: 'QUEUED',
-            url: 'https://github.com/twaelde/repovio/actions/runs/42',
-            workflowName: 'Deploy',
-          },
-        ],
-      }),
+          ];
+      return route.fulfill({ json: { items, meta: { itemCount: items.length, page: 1, pageCount: 1, perPage: 25 } } });
+    },
   );
   await page.route(
     '**/api/v1/workflow-runs/needs-attention**',

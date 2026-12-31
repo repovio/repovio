@@ -4,8 +4,10 @@ import { HealthResponseSchema } from '@repovio/schemas';
 import { SchemaResponse } from '../../util/resource-contract.js';
 
 import { HealthService, type HealthResponse } from './health.service.js';
+import { AllowOutdatedSchema } from './schema-state.guard.js';
 
 /** Defines the health controller class contract. */ @ApiTags('health')
+@AllowOutdatedSchema()
 @Controller('health')
 export class HealthController {
   /**
@@ -40,6 +42,7 @@ export class HealthController {
             syncStatus: 'healthy',
           },
         ],
+        schema: 'ok',
         status: 'ok',
       },
     },

@@ -26,6 +26,8 @@ abgeschlossen hat, fahren Sie mit einem vorhandenen Konto mit [anmelden](/docs/n
 
 ## Konfiguration fortsetzen
 
+Der Einrichtungs-Guide führt Systemadministratoren durch das erste Anbieterkonto, das erste Repository und dessen Webhook. Siehe [Erstes Repository einrichten](/docs/next/help#first-repository).
+
 Schließen Sie einen [Anbieterkonto](/docs/next/provider-accounts) an, wählen Sie [Repositories](/docs/next/repositories)
 aus und überprüfen Sie [Synchronisationsjobs](/docs/next/guide-jobs). Lokale Benutzer können über die geschützte API
 erstellt werden; Auf der Seite „Benutzer“ werden Konten aufgelistet und das Löschen sowie der MCP-Zugriff verwaltet.

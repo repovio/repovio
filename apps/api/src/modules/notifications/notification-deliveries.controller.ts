@@ -1,13 +1,20 @@
 import { Controller, Get, Query, Req } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
+import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
-import { ApiPaginatedResponse, ApiResourceQuery } from '../../util/resource-contract.js';
+import type { GroupResult } from '../../util/grouping/group-query.js';
+import {
+  ApiErrorResponses,
+  ApiPaginatedResponse,
+  ApiResourceQuery,
+  SchemaResponse,
+} from '../../util/resource-contract.js';
 
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { NotificationDeliveryDto } from './dto/notification-delivery.dto.js';
-import { NotificationDeliveryQueryDto } from './dto/notification-query.dto.js';
+import { NotificationDeliveryGroupQueryDto, NotificationDeliveryQueryDto } from './dto/notification-query.dto.js';
 import { NotificationDeliveriesQueryService } from './notification-query.service.js';
 import { notificationDeliveryHistoryInclude, NotificationsService } from './notifications.service.js';
 
@@ -74,6 +81,24 @@ export class NotificationDeliveriesController {
       },
       service: this.deliveryQueries,
     });
+  }
+
+  /**
+   * Count the visible notification deliveries for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('query/group-by')
+  @ApiOperation({ summary: 'Count visible notification deliveries by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupBy(
+    @Req() request: { user: AuthenticatedUser },
+    @Query() query: NotificationDeliveryGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.deliveryQueries.queryGroups(query, await this.deliveryQueries.getReadAbility(request.user));
   }
 
   /**

@@ -17,15 +17,13 @@
       <div class="flex flex-wrap items-center justify-end gap-2">
         <UButton
           v-if="canApprove"
+          data-guide="update-approve"
           icon="i-lucide-list-checks"
           :label="$t('updateRequests.approveBundle')"
           @click="bundleOpen = true"
         />
         <CommonRefreshButton :loading="refreshLoading" @refresh="refreshView" />
-        <QTableGrouping
-          v-model:grouping="grouping"
-          :fields="[{ value: 'updateType', label: $t('packageUpdates.columns.updateType') }]"
-        />
+        <CommonTableGrouping :groups="groups" />
         <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
           <template #trigger="{ active, open, toggle }">
             <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -49,23 +47,17 @@
     <template #summary>
       <div class="space-y-4 p-4 sm:p-6">
         <ModulesWorkItemsSummaryCards
+          data-guide="update-summary"
           :loading="overviewLoading && !overview"
           :metrics="summaryMetrics"
           :title="$t('packageUpdates.summary')"
         />
-        <ModulesUpdatesRequestList :requests="requests" />
+        <ModulesUpdatesRequestList data-guide="update-requests" :requests="requests" />
       </div>
     </template>
 
     <template v-if="hasNotice" #before-table>
       <div class="space-y-4 px-4 pb-4 sm:px-6">
-        <UAlert
-          v-if="tableError || overviewError || requestsError"
-          color="error"
-          icon="i-lucide-circle-alert"
-          variant="subtle"
-          :title="$t('packageUpdates.loadError')"
-        />
         <ModulesUpdatesInventoryAlert v-if="overview" :inventories="overview.inventories" />
         <ModulesUpdatesAvailabilityAlert :repositories="blockedRepositories" />
         <UButton
@@ -81,23 +73,16 @@
       </div>
     </template>
 
-    <CommonTableGroups
-      label-prefix="packageUpdates.types"
-      :failed="groupsFailed"
-      :grouped="grouped"
-      :groups="groups"
-      :loading="groupsLoading"
-      :selected="selected"
-      @retry="refreshGroups"
-      @toggle="toggleGroup"
-    >
+    <CommonTableGroups :groups="groups">
       <UTable
         sticky
         v-model:column-pinning="columnPinning"
         class="min-h-0 flex-1 overflow-x-auto"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="tableColumns"
         :data="items"
-        :empty="$t('packageUpdates.empty')"
+        :empty="$t(tableError ? 'pageErrors.unavailable' : 'packageUpdates.empty')"
         :loading="loading"
         :meta="rowMeta"
         :ui="{
@@ -204,7 +189,7 @@
       @clear="selection.clear()"
     />
     <CommonTablePagination
-      v-if="!grouped || selected"
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:loading-mode="loadingMode"
       v-model:page="page"
@@ -229,10 +214,12 @@
 
 <script setup lang="ts">
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
+import { groupFields } from '@repovio/schemas';
 import { refDebounced } from '@vueuse/core';
 
-import { useMonitoringTable } from '~/composables/api/monitoring-table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 import { useTableRowNavigation } from '~/composables/app/table-row-navigation';
 import { useUpdateSelection } from '~/composables/app/update-selection';
@@ -351,7 +338,11 @@ const staticFilter = computed(
     ],
   }),
 );
-const table = useMonitoringTable({
+const table = useGroupedTable({
+  groupFields: /** Offers security updates only to users who may see alerts. */ () =>
+    groupFields['package-updates'].filter(
+      /** Checks one field. */ (field) => field !== 'fixesSecurityAlert' || canReadSecurity.value,
+    ),
   columnDefinition,
   defaultItemsPerPage: 25,
   endpoint: 'package-updates',
@@ -374,11 +365,7 @@ const {
   columns,
   error: tableError,
   filtering,
-  grouped,
-  grouping,
   groups,
-  groupsFailed,
-  groupsLoading,
   hasMore,
   initialize,
   items,
@@ -388,10 +375,7 @@ const {
   loadMore,
   page,
   refresh,
-  refreshGroups,
-  selected,
   sorting,
-  toggleGroup,
   totalItems,
 } = table;
 // The selection column is no data column, so it stays out of the stored table options.
@@ -408,9 +392,6 @@ const { loading: refreshLoading, refresh: refreshView } = useAutoRefresh(
 const hasNotice = computed(
   /** Derives the current value. */ () =>
     Boolean(
-      tableError.value ||
-      overviewError.value ||
-      requestsError.value ||
       repositoryId.value ||
       blockedRepositories.value.length > 0 ||
       (overview.value &&
@@ -526,6 +507,15 @@ async function refreshAll(): Promise<void> {
   await Promise.all([refresh(), loadOverview(), loadRequests()]);
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('packageUpdates.title'),
+    retry: refresh,
+  },
+  { failed: overviewError, label: /** Names the part. */ () => t('pageErrors.parts.summary'), retry: loadOverview },
+  { failed: requestsError, label: /** Names the part. */ () => t('updateRequests.listTitle'), retry: loadRequests },
+]);
 onMounted(
   /** Starts the browser-side behavior. */ () => {
     void initialize();

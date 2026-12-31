@@ -33,7 +33,7 @@
         color="neutral"
         size="lg"
         variant="soft"
-        :label="$t('inbox.retry')"
+        :label="$t('pageErrors.retry')"
         :loading="loading"
         @click="load"
       />

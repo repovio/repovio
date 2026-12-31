@@ -10,6 +10,7 @@
         <USelect
           v-model="range"
           class="w-40"
+          data-guide="dashboard-period"
           :disabled="isHistoricalLoading"
           :items="rangeOptions"
           :loading="isHistoricalLoading"
@@ -21,7 +22,12 @@
     </template>
 
     <div class="space-y-6">
-      <ModulesDashboardSummaryCards :failing-workflow-count="failures.length" :loading="isLoading" :summary="summary" />
+      <ModulesDashboardSummaryCards
+        data-guide="dashboard-summary"
+        :failing-workflow-count="failures?.length ?? null"
+        :loading="isLoading"
+        :summary="summary"
+      />
       <ModulesWorkItemsSummaryCards
         :loading="isCurrentLoading"
         :metrics="workMetrics"
@@ -54,14 +60,6 @@
         </div>
       </UCard>
     </div>
-    <UAlert
-      v-if="hasError"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :description="$t('dashboard.partialLoadError')"
-      :title="$t('dashboard.loadErrorTitle')"
-    />
 
     <div class="grid gap-6 xl:grid-cols-5">
       <UCard class="xl:col-span-3">
@@ -77,10 +75,15 @@
         </template>
         <TrendChart :buckets="trend" :loading="isHistoricalLoading" />
       </UCard>
-      <ModulesDashboardStatusDistribution class="xl:col-span-2" :loading="isHistoricalLoading" :summary="summary" />
+      <ModulesDashboardStatusDistribution
+        class="xl:col-span-2"
+        :failed="errors.summary"
+        :loading="isHistoricalLoading"
+        :summary="summary"
+      />
     </div>
 
-    <ModulesDashboardLatestRuns :loading="isCurrentLoading" :runs="latestRuns" />
+    <ModulesDashboardLatestRuns :failed="errors.latestRuns" :loading="isCurrentLoading" :runs="latestRuns" />
   </LayoutPage>
 </template>
 
@@ -91,6 +94,7 @@ import TrendChart from '~/components/modules/dashboard/trend-chart.vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 import { createReadQueue } from '~/composables/app/refresh-reads';
+import { usePageErrors } from '~/composables/app/page-errors';
 import type {
   DashboardPeriodQuery,
   DashboardSummary,
@@ -104,7 +108,7 @@ definePageMeta({ fullWidth: true });
 
 const { t } = useI18n();
 const api = useRepovioApi();
-const failures = ref<DashboardWorkflowRun[]>([]);
+const failures = ref<DashboardWorkflowRun[] | null>(null);
 const latestRuns = ref<DashboardWorkflowRun[]>([]);
 const summary = ref<DashboardSummary | null>(null);
 const issueSummary = ref<IssueSummary | null>(null);
@@ -138,9 +142,6 @@ const isLoading = computed(
     isCurrentLoading.value || isHistoricalLoading.value,
 );
 const { refresh: refreshView, loading: refreshLoading } = useAutoRefresh(loadDashboard, isLoading);
-const hasError = computed(
-  /** Derives has error from the current reactive dependencies. */ () => Object.values(errors).some(Boolean),
-);
 const rangeOptions = computed(
   /** Derives range options from the current reactive dependencies. */ () => [
     { label: t('dashboard.last7Days'), value: '7d' },
@@ -247,5 +248,37 @@ function createPeriodQuery(days: number): DashboardPeriodQuery {
   return { from: from.toISOString(), to: to.toISOString() };
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the part. */ () => errors.summary,
+    label: /** Names the part. */ () => t('dashboard.summary'),
+    retry: loadHistoricalDashboard,
+  },
+  {
+    failed: /** Checks the part. */ () => errors.failures,
+    label: /** Names the part. */ () => t('needsAttention.title'),
+    retry: loadCurrentDashboard,
+  },
+  {
+    failed: /** Checks the part. */ () => errors.issues,
+    label: /** Names the part. */ () => t('issues.title'),
+    retry: loadCurrentDashboard,
+  },
+  {
+    failed: /** Checks the part. */ () => errors.pullRequests,
+    label: /** Names the part. */ () => t('pullRequests.title'),
+    retry: loadCurrentDashboard,
+  },
+  {
+    failed: /** Checks the part. */ () => errors.trend,
+    label: /** Names the part. */ () => t('dashboard.trend'),
+    retry: loadHistoricalDashboard,
+  },
+  {
+    failed: /** Checks the part. */ () => errors.latestRuns,
+    label: /** Names the part. */ () => t('dashboard.latestRuns'),
+    retry: loadCurrentDashboard,
+  },
+]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void loadDashboard());
 </script>

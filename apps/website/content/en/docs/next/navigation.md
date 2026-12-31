@@ -53,3 +53,13 @@ Options persist per table in the browser. Pagination uses the page query. Workfl
 start at 25 rows; Jobs, Repositories, Providers, Users, Channels, and Delivery history start at 10. Filter controls can
 be disabled while their options load. Clear dashboard presets or change filters to return to your own query. These
 controls change the local view, never provider records.
+
+<a id="group-table-rows"></a>
+
+## Group table rows
+
+1. Select **Group by** above a table and choose a field, such as the status or the repository.
+2. Select **Add grouping**. A second field creates groups inside the groups.
+3. Open a group to load its entries.
+
+Each group shows the number of all matching entries, not only of those on the current page. Filters and the search also apply to groups. Entries without a value form their own group. Fields with several values, such as labels, cannot form groups.

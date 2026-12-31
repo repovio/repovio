@@ -24,6 +24,8 @@ lain menyelesaikan setup terlebih dahulu, lanjutkan ke [Masuk](/docs/next/sign-i
 
 ## Lanjutkan konfigurasi
 
+Panduan penyiapan menuntun administrator sistem melalui akun penyedia pertama, repositori pertama, dan webhook-nya. Lihat [Menyiapkan repositori pertama](/docs/next/help#first-repository).
+
 Hubungkan [akun penyedia](/docs/next/provider-accounts), pilih [repositori](/docs/next/repositories), dan periksa
 [pekerjaan sinkronisasi](/docs/next/guide-jobs). Pengguna lokal dapat dibuat melalui API yang dilindungi; halaman
 Pengguna mencantumkan akun dan mengelola penghapusan dan akses MCP. Atau konfigurasikan

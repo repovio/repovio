@@ -32,14 +32,14 @@
     "signOut": "退出登录",
     "username": "用户名",
     "usernamePlaceholder": "输入用户名",
-    "validationError": "输入用户名和密码以继续。"
+    "validationError": "输入用户名和密码以继续。",
+    "signInUnavailable": "目前无法登录。请稍后重试。"
   },
   "awaitingApproval": {
     "approveInProvider": "前往提供商审批",
     "count": "{count} 个工作流等待审批",
     "description": "查看需要手动审批才能继续的工作流。",
     "empty": "当前没有等待审批的工作流。",
-    "loadError": "无法加载等待审批的工作流。",
     "openReview": "打开拉取请求",
     "providerApprovalDescription": "Repovio 以只读方式连接提供商。请前往提供商审批工作流，或打开对应的拉取请求了解详情。",
     "providerApprovalTitle": "审批仍需在提供商处进行",
@@ -62,7 +62,14 @@
     "open": "打开搜索",
     "search": "搜索命令和资源",
     "searchPlaceholder": "搜索或输入命令",
-    "title": "搜索"
+    "title": "搜索",
+    "groupFailed": "无法加载：{group}。",
+    "addChannel": "添加通知渠道",
+    "addChannelDescription": "通过电子邮件、聊天或浏览器发送消息。",
+    "changeTheme": "更改颜色模式",
+    "changeLanguage": "更改语言",
+    "showShortcuts": "显示键盘快捷键",
+    "showHelpDescription": "查看并播放所有指南。"
   },
   "common": {
     "save": "保存"
@@ -89,8 +96,6 @@
     "last7Days": "最近 7 天",
     "last90Days": "最近 90 天",
     "latestRuns": "最近运行",
-    "loadError": "无法加载仪表盘数据。请稍后重试。",
-    "loadErrorTitle": "部分仪表盘数据不可用",
     "medianDuration": "耗时中位数",
     "needsAttention": "需要关注",
     "needsAttentionDescription": "最近一次已完成运行失败的工作流。",
@@ -100,7 +105,6 @@
     "noStatusData": "没有已完成的运行可用于统计状态分布。",
     "noTrendData": "此期间没有已完成的运行。",
     "openProvider": "在提供商中打开",
-    "partialLoadError": "可用的部分仍会显示。请刷新以重新加载缺失的数据。",
     "period": "仪表盘时间范围",
     "refresh": "刷新",
     "repositoryHealth": "仓库健康状况",
@@ -161,7 +165,6 @@
     "description": "描述",
     "empty": "没有匹配的工作项。",
     "labels": "标签",
-    "loadError": "无法加载工作项。",
     "milestone": "里程碑",
     "noDescription": "未提供描述。",
     "openProvider": "在提供商中打开",
@@ -209,7 +212,6 @@
       "rateLimit": "已达到提供商的速率限制。同步将自动恢复。",
       "unknown": "仓库同步失败。"
     },
-    "loadError": "无法加载仓库同步任务。",
     "phases": {
       "FETCHING_WORKFLOWS": "正在获取工作流",
       "LOADING_REPOSITORY": "正在加载仓库元数据",
@@ -281,7 +283,6 @@
     "searchLoading": "正在搜索 Repovio。",
     "searchNavigation": "导航",
     "searchNoResults": "未找到匹配的页面、提供商、仓库或工作流运行。",
-    "searchPartialError": "无法加载部分结果组。",
     "searchPlaceholder": "搜索 Repovio",
     "searchProviders": "提供商账户",
     "searchRepositories": "仓库",
@@ -321,7 +322,6 @@
     "namePlaceholder": "例如：笔记本上的 VS Code",
     "neverExpires": "永不过期",
     "neverUsed": "从未使用",
-    "retry": "重试",
     "revoke": "撤销",
     "revokeConfirm": "撤销 MCP 令牌“{name}”？此操作无法撤销。",
     "secretDescription": "请立即复制此令牌。之后将无法再次查看。",
@@ -337,7 +337,6 @@
   "needsAttention": {
     "description": "查看最近一次已完成运行失败且仍需处理的工作流上下文。已关闭和已成功合并的变更会自动清除。",
     "empty": "当前没有需要关注的工作流。",
-    "loadError": "无法加载需要关注的工作流运行。",
     "title": "需要关注"
   },
   "settings": {
@@ -383,7 +382,6 @@
     "generalDescription": "这些设置适用于未单独覆盖设置的所有用户和仓库。",
     "issueRetention": "已关闭议题保留期限",
     "issueRetentionHelp": "已关闭的议题将在指定天数后删除，除非仓库设置了单独的保留期限。",
-    "loadError": "无法加载全局设置。",
     "lastName": "姓",
     "oidcManagedDescription": "您的姓名、用户名、角色和密码由身份提供商管理。您仍可编辑本地头像。",
     "oidcManagedTitle": "身份由单点登录管理",
@@ -410,7 +408,6 @@
       "httpWarning": "HTTP 可能泄露授权码、凭据和声明。仅可在隔离的实验网络中使用。",
       "issuer": "签发者 URL",
       "issuerHelp": "此值必须与发现文档中的签发者完全一致。",
-      "loadError": "无法加载 OIDC 设置。",
       "managerGroups": "管理员用户组，每行一个",
       "observedGroups": "成功登录时观察到的用户组",
       "providerName": "提供商显示名称",
@@ -441,7 +438,6 @@
     "pullRequestRetentionHelp": "已关闭或已合并的拉取请求将在指定天数后删除，除非仓库设置了单独的保留期限。",
     "retention": "工作流运行保留期限",
     "retentionHelp": "已完成的工作流运行将在指定天数后删除，除非仓库设置了单独的保留期限。",
-    "retry": "重试",
     "save": "保存设置",
     "saveError": "无法保存全局设置。",
     "saved": "全局设置已保存。",
@@ -507,7 +503,6 @@
     "empty": "尚未配置提供商账户。",
     "enabled": "已启用",
     "enable": "启用",
-    "loadError": "无法加载提供商账户。",
     "filterPlaceholder": "筛选提供商账户",
     "name": "名称",
     "namePlaceholder": "例如：生产环境 GitHub",
@@ -700,7 +695,6 @@
     "delete": "删除",
     "description": "系统用户管理。",
     "empty": "尚未配置系统用户。",
-    "loadError": "无法加载系统用户。",
     "title": "用户"
   },
   "workflowStatus": {
@@ -732,9 +726,7 @@
       "provider": "提供商",
       "repository": "仓库"
     },
-    "loadError": "无法加载工作流运行。",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "无法加载仓库筛选选项。",
     "search": "搜索工作流运行",
     "searchPlaceholder": "搜索工作流或仓库",
     "title": "工作流运行",
@@ -1050,7 +1042,6 @@
     "empty": "尚未跟踪任何仓库。",
     "enabled": "已启用",
     "enable": "启用",
-    "loadError": "无法加载仓库。",
     "neverSynced": "从未",
     "next": "下一步",
     "noAvailableRepositories": "此提供商没有可添加的仓库。",
@@ -1087,7 +1078,6 @@
         "GITLAB": "为此项目创建订阅 Pipeline 事件的 Webhook，并在下方粘贴其完整签名令牌。"
       },
       "lastDelivery": "上次接受的投递",
-      "loadError": "无法加载 Webhook 配置。",
       "neverDelivered": "从未",
       "notConfigured": "未配置",
       "providerSetup": "提供商设置",
@@ -1108,7 +1098,8 @@
       "showSecret": "显示密钥",
       "status": "配置状态",
       "title": "仓库 Webhook",
-      "unavailable": "不可用"
+      "unavailable": "不可用",
+      "openProvider": "在提供商处打开 Webhook"
     }
   },
   "repositoryDetails": {
@@ -1119,7 +1110,6 @@
       "workflowRuns": "工作流运行"
     },
     "activityEmpty": "未找到此仓库的{resource}。",
-    "activityLoadError": "无法加载{resource}。",
     "settings": "仓库设置",
     "syncStatus": {
       "activeJob": "正在同步：{scopes}",
@@ -1154,7 +1144,6 @@
     "filterPlaceholder": "例如：build-*",
     "generalDescription": "配置此跟踪仓库的保留期限和访问权限。",
     "issueRetention": "已关闭议题保留期限（天）",
-    "loadError": "无法加载仓库设置。",
     "memberPlaceholder": "选择用户",
     "members": "成员",
     "membersDescription": "授予用户只读权限或仓库管理权限。",
@@ -1229,7 +1218,6 @@
       "DEPENDENCY": "依赖项警报",
       "SECRET": "密钥扫描警报"
     },
-    "loadError": "无法加载安全警报。",
     "open": "未解决的警报",
     "openSummary": "未解决的安全警报",
     "search": "搜索警报",
@@ -1371,7 +1359,6 @@
     "name": "令牌名称",
     "neverExpires": "永不过期",
     "neverUsed": "从未使用",
-    "retry": "重试",
     "revoke": "撤销",
     "secretDescription": "请立即复制此令牌。之后将无法再次查看。",
     "secretTitle": "令牌已创建",
@@ -1386,7 +1373,6 @@
     "createTitle": "创建 API 令牌",
     "createDescription": "选择令牌可以读取的内容。",
     "createError": "无法创建令牌。请检查到期日期以及您对仓库的访问权限。",
-    "loadError": "无法加载 API 令牌。",
     "empty": "您没有 API 令牌。",
     "namePlaceholder": "例如：状态脚本",
     "permissions": "权限",
@@ -1417,7 +1403,6 @@
   },
   "runners": {
     "createToken": "创建令牌",
-    "retry": "重试",
     "revoke": "撤销",
     "repositories": "仓库",
     "active": "有效",
@@ -1438,7 +1423,6 @@
     "neverSeen": "尚无联系",
     "createdAt": "添加于 {date}",
     "revokeDescription": "撤销运行器“{name}”？它的所有令牌将停止工作，其仓库将重新可用。",
-    "loadError": "无法加载运行器。",
     "createDescription": "选择名称以及此运行器可以访问的仓库。"
   },
   "packageUpdates": {
@@ -1562,7 +1546,6 @@
       "AI_REPAIR": "AI 修复",
       "MERGE": "合并拉取请求"
     },
-    "loadError": "无法加载软件包更新。",
     "jobStatus": {
       "AVAILABLE": "等待中",
       "LEASED": "运行中",
@@ -1664,7 +1647,6 @@
     },
     "emptyFiltered": "没有符合这些筛选条件的条目。",
     "clearFilters": "清除筛选",
-    "retry": "重试",
     "loadMore": "加载更多",
     "select": "选择 {title}",
     "selected": "已选择 {count} 项",
@@ -1725,7 +1707,6 @@
       "changedDescription": "您的决定未保存。请查看当前内容并重新决定。",
       "history": "历史记录",
       "openInInbox": "在收件箱中打开",
-      "loadError": "无法加载该条目。",
       "mergeNote": "您的批准仅适用于此版本。所有检查通过后，运行器会立即合并。",
       "mergeFailed": "拉取请求未合并",
       "failed": "最后一步失败",
@@ -1745,7 +1726,6 @@
     },
     "undo": "撤消",
     "undoError": "此操作已无法撤消。",
-    "loadError": "无法加载条目。",
     "blockers": {
       "DRAFT": "该拉取请求是草稿。请先在提供商处将其标记为可供审查。",
       "NO_CHECKS": "尚无此提交的检查。只有检查通过的拉取请求才会合并。",
@@ -1777,7 +1757,6 @@
     "title": "代理的提示词",
     "globalDescription": "这些文本适用于所有没有自己提示词的仓库中的新任务。",
     "repositoryDescription": "更改后的文本仅适用于此仓库中的新任务。",
-    "loadError": "无法加载提示词。",
     "kind": "任务",
     "kinds": {
       "PLAN": "创建计划",
@@ -1803,5 +1782,505 @@
     "reset": "重置",
     "resetTitle": "要移除更改后的文本吗？",
     "resetDescription": "继承的文本将再次生效。"
+  },
+  "pageErrors": {
+    "title": "无法加载：{parts}",
+    "retry": "重试",
+    "unavailable": "不可用",
+    "parts": {
+      "filterOptions": "筛选选项",
+      "repositoryFilter": "仓库筛选",
+      "summary": "摘要",
+      "webhooks": "Webhook 状态",
+      "channelOptions": "接收者和仓库",
+      "entry": "所选条目",
+      "groups": "分组"
+    }
+  },
+  "databaseUpdate": {
+    "title": "缺少数据库更新",
+    "description": "在数据库更新之前，Repovio 无法加载数据。请联系管理员。",
+    "administratorDescription": "Repovio 已更新，但其数据库尚未更新。应用待处理的更新之前无法加载数据。",
+    "retry": "重新检查",
+    "documentation": "如何解决"
+  },
+  "tableGroups": {
+    "none": "无值",
+    "yes": "是",
+    "no": "否"
+  },
+  "docs": {
+    "open": "打开文档：{area}（新标签页）",
+    "areas": {
+      "aiRepair": "AI 修复",
+      "apiTokens": "API 令牌",
+      "automation": "自动化",
+      "avatar": "头像",
+      "browserPush": "浏览器通知",
+      "codingAgent": "编码代理",
+      "githubApp": "GitHub App",
+      "guides": "帮助和指南",
+      "mcpAdministration": "MCP 管理",
+      "mcpTokens": "MCP 访问",
+      "members": "仓库成员",
+      "notificationChannels": "通知渠道",
+      "packageUpdates": "软件包更新",
+      "password": "密码",
+      "profile": "个人资料",
+      "prompts": "提示词",
+      "providerAccounts": "提供商账户",
+      "providerOauth": "提供商 OAuth",
+      "repository": "仓库设置",
+      "runners": "运行器",
+      "singleSignOn": "单点登录",
+      "statusLabels": "状态标签",
+      "systemSettings": "系统设置",
+      "userGroups": "用户组",
+      "users": "用户和角色",
+      "webhook": "Webhook",
+      "workflowFilters": "工作流筛选器"
+    }
+  },
+  "guides": {
+    "steps": {
+      "dashboard": {
+        "navigation": {
+          "title": "导航",
+          "description": "您可以从这里前往所有区域。数字表示有内容在等待您处理。"
+        },
+        "search": {
+          "title": "搜索",
+          "description": "在一处查找页面、操作、仓库、议题和拉取请求。按 Ctrl+K 可在任何页面打开搜索。"
+        },
+        "summary": {
+          "title": "要点优先",
+          "description": "这些卡片显示工作流的当前状态。其中许多卡片会打开对应的列表。"
+        },
+        "period": {
+          "title": "时间段",
+          "description": "选择关键指标和图表的时间段。"
+        },
+        "help": {
+          "title": "帮助和设置",
+          "description": "用户菜单包含您的设置，并在“帮助”下提供可重新播放的所有指南。"
+        }
+      },
+      "table": {
+        "tools": {
+          "title": "调整表格",
+          "description": "对行进行排序、筛选和分组，并选择列。Repovio 会在此浏览器中记住您的选择。"
+        }
+      },
+      "repositories": {
+        "list": {
+          "title": "您的仓库",
+          "description": "此列表包含您可以访问的所有仓库，以及它们的状态和上次同步时间。"
+        },
+        "add": {
+          "title": "添加仓库",
+          "description": "选择提供商账户以及 Repovio 应跟踪的仓库。Repovio 不会在提供商处更改任何内容。"
+        },
+        "row": {
+          "title": "打开详情",
+          "description": "选择一行即可打开该仓库，查看其活动和设置。"
+        }
+      },
+      "settings": {
+        "tabs": {
+          "title": "设置区域",
+          "description": "在个人资料、访问令牌以及您的角色可用的其他区域之间切换。"
+        },
+        "profile": {
+          "title": "您的个人资料",
+          "description": "更改他人在 Repovio 中看到的姓名，以及您登录时使用的用户名。"
+        },
+        "password": {
+          "title": "密码",
+          "description": "更改密码后，其他所有会话都会结束。"
+        }
+      },
+      "repositoryDetails": {
+        "sync": {
+          "title": "数据的新鲜度",
+          "description": "查看 Repovio 上次同步数据的时间，以及同步是否正在进行。"
+        },
+        "activity": {
+          "title": "最新活动",
+          "description": "最新的工作流、议题和拉取请求并排显示。每张卡片顶部的链接会打开筛选后的列表。"
+        },
+        "settings": {
+          "title": "仓库设置",
+          "description": "在这里设置此仓库的 Webhook、软件包更新、自动化和成员。"
+        }
+      },
+      "setup": {
+        "welcome": {
+          "title": "欢迎使用 Repovio",
+          "description": "只需几步即可设置您的第一个仓库。您可以随时跳过，稍后从帮助中继续。"
+        },
+        "provider": {
+          "title": "添加提供商账户",
+          "description": "Repovio 通过此账户读取您在 GitHub、GitLab、Forgejo 或 Gitea 上的仓库。"
+        },
+        "providerDialog": {
+          "title": "输入访问信息",
+          "description": "选择提供商，输入名称和访问信息，然后保存。读取权限就足够了。Repovio 会加密存储访问信息。"
+        },
+        "repository": {
+          "title": "添加仓库",
+          "description": "账户已连接。现在选择 Repovio 应跟踪哪些仓库。"
+        },
+        "repositoryDialog": {
+          "title": "选择仓库",
+          "description": "先选择提供商账户，再选择至少一个仓库，然后保存。"
+        },
+        "secret": {
+          "title": "保存 Webhook 密钥",
+          "description": "生成密钥并保存。对于 GitLab，请在那里生成令牌并粘贴到此处。提供商必须能够访问 Repovio 的公开地址。"
+        },
+        "webhook": {
+          "title": "在提供商处创建 Webhook",
+          "description": "在新标签页中打开提供商的 Webhook 页面。从这里复制地址和密钥，并选择所列的事件。"
+        },
+        "delivery": {
+          "title": "首次投递",
+          "description": "在提供商处发送测试投递，或启动一个工作流。Repovio 会自动检测到该投递。"
+        },
+        "finished": {
+          "title": "一切就绪",
+          "description": "Repovio 现在会跟踪您的仓库，此页面可让您一目了然地了解其状态。接下来，可以为他人授予访问权限或设置通知。"
+        }
+      },
+      "inbox": {
+        "views": {
+          "title": "三个视图",
+          "description": "在等待您处理的条目与已决定或正在进行的条目之间切换。"
+        },
+        "filters": {
+          "title": "缩小列表范围",
+          "description": "只显示议题或拉取请求，或只显示一个仓库。"
+        },
+        "row": {
+          "title": "打开条目",
+          "description": "选择一个条目即可查看其所有详情。使用方向键可在列表中移动。"
+        },
+        "details": {
+          "title": "决策所需的一切",
+          "description": "此区域显示说明、更改和评论。如果您可以做出决定，这里也会有相应的按钮。"
+        }
+      },
+      "workflowRuns": {
+        "list": {
+          "title": "所有运行集中在一处",
+          "description": "此列表包含您可以访问的所有仓库的工作流运行。"
+        },
+        "row": {
+          "title": "运行的详情",
+          "description": "每一行显示状态、仓库和时间。行尾可在提供商处打开该运行。"
+        }
+      },
+      "awaitingApproval": {
+        "notice": {
+          "title": "在提供商处批准",
+          "description": "Repovio 会显示正在等待的内容。您需要在提供商处批准，因为 Repovio 不会在那里更改任何内容。"
+        },
+        "row": {
+          "title": "审查并批准",
+          "description": "行尾的链接会在新标签页中打开提供商的对应页面。"
+        }
+      },
+      "needsAttention": {
+        "list": {
+          "title": "当前失败的内容",
+          "description": "此列表只包含最近一次失败的内容。一旦新的运行成功，条目会自动消失。"
+        }
+      },
+      "workItems": {
+        "summary": {
+          "title": "议题概览",
+          "description": "这些卡片统计未关闭、已分配和长期未更改的议题。"
+        },
+        "search": {
+          "title": "快速查找",
+          "description": "按标题或编号搜索。您还可以在旁边按标签和日期缩小列表范围。"
+        },
+        "row": {
+          "title": "打开详情",
+          "description": "标题会在 Repovio 中打开详情。行尾可前往提供商。"
+        }
+      },
+      "pullRequests": {
+        "summary": {
+          "title": "拉取请求概览",
+          "description": "这些卡片显示有多少拉取请求未关闭，以及哪里有内容在等待您。"
+        }
+      },
+      "packageUpdates": {
+        "summary": {
+          "title": "更新概览",
+          "description": "这些卡片显示有多少可用更新及其重要程度。"
+        },
+        "list": {
+          "title": "可用版本",
+          "description": "每一行将使用中的版本与新版本进行比较。安全更新位于顶部。"
+        },
+        "approve": {
+          "title": "批准多个更新",
+          "description": "一次批准同一仓库的多个更新。您网络中的运行器会执行它们。"
+        },
+        "requests": {
+          "title": "当前请求",
+          "description": "在这里跟踪已批准的更新。选择一个请求即可查看其历史记录。"
+        }
+      },
+      "updateRequest": {
+        "status": {
+          "title": "更新的状态",
+          "description": "查看当前正在发生什么，以及是否需要有人处理。"
+        },
+        "items": {
+          "title": "包含的软件包",
+          "description": "此更新会更改这些软件包，每个都显示旧版本和新版本。"
+        },
+        "history": {
+          "title": "历史记录",
+          "description": "历史记录会记下谁批准了更新，以及运行器做了什么。"
+        }
+      },
+      "jobs": {
+        "summary": {
+          "title": "同步的状态",
+          "description": "这些数字显示有多少仓库正在等待、正在同步或存在问题。"
+        },
+        "start": {
+          "title": "立即同步",
+          "description": "Repovio 会自动同步数据。此按钮会一次启动所有同步。"
+        },
+        "list": {
+          "title": "每个仓库的作业",
+          "description": "每一行显示仓库的进度、下次运行和最近一次错误。"
+        }
+      },
+      "alerts": {
+        "summary": {
+          "title": "未处理的警报",
+          "description": "这些卡片按严重程度统计未处理的警报。"
+        },
+        "search": {
+          "title": "搜索",
+          "description": "搜索一个词。您还可以在旁边按最后更改日期缩小列表范围。"
+        },
+        "row": {
+          "title": "查看详情",
+          "description": "标题会打开详情。Repovio 绝不会显示机密值。"
+        }
+      },
+      "notifications": {
+        "push": {
+          "title": "在此设备上",
+          "description": "铃铛会显示您的最新通知。您也可以在那里为此浏览器启用通知，每台设备需要单独设置。"
+        },
+        "add": {
+          "title": "设置渠道",
+          "description": "渠道定义 Repovio 将哪些事件报告到哪里，例如发送到聊天。"
+        },
+        "list": {
+          "title": "管理渠道",
+          "description": "此列表显示所有渠道及其目标和事件。对于您管理的渠道，可以在行尾进行测试或更改。"
+        }
+      },
+      "notificationHistory": {
+        "list": {
+          "title": "所有投递",
+          "description": "在这里检查通知是否已送达，或者失败的原因。"
+        },
+        "row": {
+          "title": "查看尝试",
+          "description": "行尾的眼睛图标会显示每一次投递尝试。"
+        }
+      },
+      "providers": {
+        "add": {
+          "title": "连接账户",
+          "description": "连接 GitHub、GitLab、Forgejo 或 Gitea。之后即可添加该账户的仓库。"
+        },
+        "list": {
+          "title": "已连接的账户",
+          "description": "Repovio 通过这些账户只读取数据，不会在提供商处更改任何内容。"
+        },
+        "row": {
+          "title": "暂停或移除",
+          "description": "在行尾可以暂停账户的同步或将其删除。"
+        }
+      },
+      "users": {
+        "list": {
+          "title": "谁有访问权限",
+          "description": "查看所有账户及其角色和登录方式。仓库的访问权限在该仓库的设置中授予。"
+        },
+        "row": {
+          "title": "管理账户",
+          "description": "在行尾可以管理账户的令牌或将其删除。"
+        }
+      },
+      "userGroups": {
+        "create": {
+          "title": "创建用户组",
+          "description": "用户组让多个人拥有相同的仓库访问权限。创建后，请添加成员。"
+        },
+        "list": {
+          "title": "您的用户组",
+          "description": "这里列出所有用户组。您可以在仓库的设置中将用户组分配给该仓库。"
+        },
+        "row": {
+          "title": "管理用户组",
+          "description": "在行尾可以更改成员、重命名用户组或将其删除。"
+        }
+      },
+      "apiTokens": {
+        "create": {
+          "title": "创建令牌",
+          "description": "为每个程序创建单独的令牌。令牌只显示一次，因此请立即复制。"
+        },
+        "list": {
+          "title": "您的令牌",
+          "description": "此卡片列出您的令牌。不再需要某个令牌时，请立即撤销。"
+        }
+      },
+      "mcp": {
+        "create": {
+          "title": "连接 AI 助手",
+          "description": "借助令牌，AI 助手可以读取您在 Repovio 中看到的内容。它无法更改任何内容。"
+        },
+        "list": {
+          "title": "检查访问",
+          "description": "查看令牌上次使用的时间，并在需要时撤销。"
+        }
+      },
+      "authentication": {
+        "enable": {
+          "title": "集中登录",
+          "description": "在这里启用通过身份提供商登录。本地账户仍可使用。"
+        },
+        "callback": {
+          "title": "登记地址",
+          "description": "复制此地址，并在您的身份提供商处登记。"
+        },
+        "groups": {
+          "title": "分配角色",
+          "description": "定义身份提供商的哪些组在 Repovio 中获得哪个角色。"
+        }
+      },
+      "runners": {
+        "create": {
+          "title": "添加运行器",
+          "description": "运行器在您的网络中执行已批准的更新。选择它负责的仓库。"
+        },
+        "list": {
+          "title": "运行器是否在工作？",
+          "description": "上次联系时间表明运行器是否仍在工作。您也可以在这里为它创建新令牌。"
+        }
+      },
+      "system": {
+        "retention": {
+          "title": "保留数据",
+          "description": "定义 Repovio 保留工作流运行的天数。议题和拉取请求的设置在下方。"
+        },
+        "dateFormat": {
+          "title": "日期和时间",
+          "description": "选择 Repovio 向所有人显示日期和时间的方式。"
+        },
+        "statusLabels": {
+          "title": "状态标签",
+          "description": "自动化会在提供商处将这些名称设为标签，以便在那里也能看到状态。"
+        },
+        "setup": {
+          "title": "继续设置",
+          "description": "查看第一个仓库还需要什么，并重新启动设置指南。"
+        }
+      },
+      "prompts": {
+        "kind": {
+          "title": "选择任务",
+          "description": "每种任务都有自己的提示词。您的更改适用于所有没有自有提示词的仓库中的新任务。"
+        },
+        "placeholders": {
+          "title": "插入占位符",
+          "description": "Repovio 会用已批准议题的数据替换它们。预览会用示例显示结果。"
+        }
+      }
+    },
+    "back": "返回",
+    "next": "下一步",
+    "skip": "跳过",
+    "finish": "完成",
+    "progress": "{current} / {total}",
+    "selectTarget": "选择突出显示的元素以继续。",
+    "turnOff": "不自动显示指南",
+    "saveError": "无法保存设置。",
+    "waitsForCompletion": "完成后，指南会自动继续。",
+    "help": {
+      "title": "帮助",
+      "description": "选择一个指南。Repovio 会打开对应页面，并向您展示最重要的功能。",
+      "list": "指南",
+      "status": {
+        "new": "新",
+        "finished": "已完成",
+        "skipped": "已跳过",
+        "updated": "已更新"
+      },
+      "needsEntry": {
+        "repository-details": "在您可以访问仓库后可用。",
+        "update-request": "在有您可以访问的更新请求后可用。"
+      },
+      "entryError": "找不到此指南的页面。请重新打开帮助。",
+      "autoStart": "自动显示指南",
+      "autoStartDescription": "首次访问某个页面时，对应的指南会自动开始。",
+      "reset": "重新显示所有指南",
+      "resetDone": "所有指南都已重新标为新的。"
+    },
+    "pages": {
+      "repositoryDetails": {
+        "title": "仓库详情",
+        "description": "一个仓库的活动、同步和设置。"
+      },
+      "inbox": {
+        "description": "等待决定的议题和拉取请求。"
+      },
+      "packageUpdates": {
+        "description": "您仓库中软件包的新版本。安全更新排在最前。"
+      },
+      "updateRequest": {
+        "title": "更新请求",
+        "description": "已批准更新的状态、更改和历史记录。"
+      },
+      "notificationHistory": {
+        "description": "Repovio 发送了什么、何时发送以及是否送达。"
+      }
+    },
+    "setup": {
+      "title": "设置第一个仓库",
+      "description": "连接提供商，添加仓库，并设置其 Webhook。",
+      "begin": "开始",
+      "start": "开始设置",
+      "continue": "继续设置",
+      "progress": "已完成 {finished} / {total} 步",
+      "steps": "设置步骤",
+      "done": "已完成",
+      "open": "未完成",
+      "conditions": {
+        "providerAccount": "已连接提供商账户",
+        "repository": "已添加仓库",
+        "webhookConfigured": "已保存 Webhook 密钥",
+        "webhookReceived": "已收到首次投递"
+      },
+      "withoutWebhook": "不使用 Webhook 继续",
+      "webhookCreated": "Webhook 已创建",
+      "withoutWaiting": "不等待，继续",
+      "waiting": "正在等待首次投递…",
+      "problems": "仍未收到投递？请检查提供商能否访问您的公开地址、密钥是否完全一致，以及是否选择了正确的事件。提供商会显示每次投递的响应。",
+      "addMembers": "管理用户",
+      "addNotifications": "设置通知"
+    }
   }
 }

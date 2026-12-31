@@ -1,0 +1,15 @@
+meta {
+  name: group users
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/api/v1/users/group-by?by[0]=role&_count[_all]=true&orderBy[role]=asc
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

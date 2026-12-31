@@ -1,21 +1,19 @@
 ---
 title: 'Globale Suche'
-description: 'Suchziele, Repositorys, Anbieterkonten und Workflow-Ausführungen.'
+description: 'Seiten, Aktionen, Repositories, Issues, Pull Requests und Workflow-Ausführungen finden.'
 ---
 
 <a id="search-the-installation"></a>
 
 ## Durchsuchen Sie die Installation
 
-Öffnen Sie die Suche über die App-Leiste oder verwenden Sie die angezeigte Tastenkombination. Geben Sie mindestens zwei
-Zeichen ein. Die Ergebnisse werden nach Navigationszielen, Repositorys, Anbieterkonten und Workflow-Ausführungen
-gruppiert. Navigationsübereinstimmungen verwenden die übersetzten Bezeichnungen von Zielen, auf die Ihr Konto zugreifen
-kann. Ressourcenergebnisse verwenden synchronisierte Anbieternamen.
+Öffnen Sie die Suche in der App-Leiste oder drücken Sie `Ctrl+K`, `Cmd+K` oder `/`. Ohne Eingabe listet sie die Seiten und Aktionen auf, die Ihr Konto nutzen kann. Ab zwei Zeichen findet sie auch Repositories, Issues, Pull Requests und Workflow-Ausführungen, für Systemadministratoren außerdem Anbieterkonten.
 
-Navigieren Sie mit der Tastatur durch die Ergebnisse oder wählen Sie eines mit dem Zeiger aus. Repository- und
-Anbieter-Konto-Übereinstimmungen öffnen die entsprechende Repovio-Ansicht; Workflow-Übereinstimmungen öffnen die
-Ausführungs-URL des Anbieters. Drücken Sie **Escape**, um die Suche zu schließen und zur vorherigen Seite
-zurückzukehren. Die Suche führt keine anbieterseitige Erkennung durch und startet keine Synchronisierung.
+- Geben Sie eine Nummer wie `264` oder `#264` ein, um die Issues und Pull Requests mit dieser Nummer zuerst zu sehen.
+- Bewegen Sie sich mit den Pfeiltasten, öffnen Sie ein Ergebnis mit `Enter` und schließen Sie die Suche mit `Escape`. Workflow-Ausführungen öffnen sich beim Anbieter.
+- Aktionen fügen Repositories, ein Anbieterkonto oder einen Benachrichtigungskanal hinzu, ändern den Farbmodus oder die Sprache, öffnen die Hilfe, das Handbuch oder die Tastenkürzel und melden Sie ab.
+
+Lässt sich eine Gruppe nicht laden, bleiben die anderen Ergebnisse sichtbar. Wählen Sie in dieser Gruppe **Erneut versuchen**. Die Suche nutzt nur Daten, die Repovio bereits synchronisiert hat.
 
 <a id="access-and-failure-states"></a>
 

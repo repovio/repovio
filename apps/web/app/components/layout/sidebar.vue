@@ -15,6 +15,7 @@
 
     <template #default="{ collapsed }">
       <UNavigationMenu
+        data-guide="navigation"
         orientation="vertical"
         :aria-label="t('layout.primaryNavigation')"
         :collapsed="collapsed"

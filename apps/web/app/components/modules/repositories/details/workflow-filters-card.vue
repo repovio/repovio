@@ -1,13 +1,16 @@
 <template>
   <UCard class="min-w-0" :ui="{ body: 'space-y-5' }">
     <template #header>
-      <div>
-        <h2 class="font-semibold">
-          {{ $t('repositoryDetails.workflowFilters') }}
-        </h2>
-        <p class="text-sm text-muted">
-          {{ $t('repositoryDetails.workflowFiltersDescription') }}
-        </p>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">
+            {{ $t('repositoryDetails.workflowFilters') }}
+          </h2>
+          <p class="text-sm text-muted">
+            {{ $t('repositoryDetails.workflowFiltersDescription') }}
+          </p>
+        </div>
+        <CommonDocsLink area="workflowFilters" />
       </div>
     </template>
 
@@ -47,7 +50,7 @@
       :column-pinning="{ right: ['actions'] }"
       :columns="columns"
       :data="filters"
-      :empty="$t('repositoryDetails.noWorkflowFilters')"
+      :empty="$t(loadError ? 'pageErrors.unavailable' : 'repositoryDetails.noWorkflowFilters')"
       :loading="loading"
     >
       <template #mode-cell="{ row }">
@@ -88,6 +91,7 @@ import { useDestructiveAction } from '~/composables/app/destructive-action';
 
 import { defineProps } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import type { WorkflowFilter } from '~/types/api/resources';
 
@@ -103,6 +107,7 @@ const filters = ref<WorkflowFilter[]>([]);
 const loading = ref(true);
 const adding = ref(false);
 const error = ref(false);
+const loadError = ref(false);
 const form = reactive<{ mode: WorkflowFilter['mode']; pattern: string }>({ mode: 'ALLOW', pattern: '' });
 const filterSchema = computed(
   /** Derives filter schema from the current reactive dependencies. */ () =>
@@ -145,12 +150,12 @@ const columns = computed(
 /** Load filters attached to the displayed repository. */
 async function load(): Promise<void> {
   loading.value = true;
-  error.value = false;
+  loadError.value = false;
   try {
     const { data } = await api.repositories.listWorkflowFilters(props.repositoryId);
     filters.value = data;
   } catch {
-    error.value = true;
+    loadError.value = true;
   } finally {
     loading.value = false;
   }
@@ -201,5 +206,8 @@ async function removeWorkflowFilter(filterId: string): Promise<void> {
   );
 }
 
+usePageErrors([
+  { failed: loadError, label: /** Names the part. */ () => t('repositoryDetails.workflowFilters'), retry: load },
+]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void load());
 </script>

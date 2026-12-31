@@ -141,6 +141,9 @@
         </template>
       </div>
     </template>
+    <template #footer>
+      <CommonDocsLink area="githubApp" />
+    </template>
   </UModal>
 </template>
 

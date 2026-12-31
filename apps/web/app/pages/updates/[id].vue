@@ -11,20 +11,12 @@
     <template #actions>
       <CommonRefreshButton :loading="refreshLoading" @refresh="refresh" />
     </template>
-
-    <UAlert
-      v-if="loadError"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('updateRequests.loadError')"
-    />
     <div v-if="request" class="grid items-start gap-6 lg:grid-cols-3">
       <div class="space-y-6 lg:col-span-2">
         <ModulesUpdatesRequestStatusCard :request="request" @refresh="load" @updated="request = $event" />
-        <ModulesUpdatesRequestItemsCard :items="request.items" />
+        <ModulesUpdatesRequestItemsCard data-guide="update-items" :items="request.items" />
       </div>
-      <ModulesUpdatesRequestHistoryCard :request="request" />
+      <ModulesUpdatesRequestHistoryCard data-guide="update-history" :request="request" />
     </div>
     <div v-else-if="loading" class="grid gap-6 lg:grid-cols-3">
       <USkeleton class="h-72 w-full lg:col-span-2" />
@@ -36,6 +28,7 @@
 <script setup lang="ts">
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
+import { usePageErrors } from '~/composables/app/page-errors';
 import type { UpdateRequestDetail } from '~/types/api/resources';
 import { updateRequestTitle } from '~/util/update-request-title';
 
@@ -73,5 +66,6 @@ async function load(): Promise<void> {
 
 // The shared automatic refresh shows the progress of a running update.
 const { loading: refreshLoading, refresh } = useAutoRefresh(load, loading);
+usePageErrors([{ failed: loadError, label: title, retry: load }]);
 onMounted(/** Starts the browser-side behavior. */ () => void load());
 </script>

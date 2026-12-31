@@ -207,7 +207,7 @@ test('a failed destination list load never repeats successful deletion', /** Kee
   await expect(page).toHaveURL(/\/repositories$/);
   await expect.poll(state.refreshRequests).toBe(1);
   await state.completeRefresh();
-  await expect(page.getByText('Repositories could not be loaded.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Could not load: Repositories', { exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('link', { name: 'disposable', exact: true })).toHaveCount(0);
   expect(state.requests()).toBe(3);

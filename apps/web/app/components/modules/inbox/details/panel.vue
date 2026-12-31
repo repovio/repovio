@@ -26,17 +26,9 @@
 
     <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
       <div class="mx-auto max-w-4xl space-y-5">
-        <div v-if="loadError" class="space-y-3">
-          <UAlert color="error" icon="i-lucide-circle-alert" variant="subtle" :title="$t('inbox.details.loadError')" />
-          <UButton
-            color="neutral"
-            size="lg"
-            variant="soft"
-            :label="$t('inbox.retry')"
-            :loading="loading"
-            @click="emit('retry')"
-          />
-        </div>
+        <p v-if="loadError" class="py-12 text-center text-sm text-muted">
+          {{ $t('pageErrors.unavailable') }}
+        </p>
         <template v-else-if="item">
           <UAlert
             v-if="outdated"
@@ -156,8 +148,6 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{
   decide: [kind: AvailableWorkItemDecision, comment?: string];
-  /** Asks the page to load the entry again. */
-  retry: [];
 }>();
 
 const scroller = useTemplateRef<HTMLElement>('scroller');

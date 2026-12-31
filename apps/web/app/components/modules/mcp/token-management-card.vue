@@ -1,5 +1,5 @@
 <template>
-  <UCard :ui="{ body: 'space-y-4' }">
+  <UCard data-guide="mcp-tokens" :ui="{ body: 'space-y-4' }">
     <template #header>
       <div class="flex items-start justify-between gap-4">
         <div>
@@ -10,15 +10,21 @@
             {{ $t('mcp.description') }}
           </p>
         </div>
-        <UButton icon="i-lucide-plus" :label="$t('mcp.create')" @click="createDialogOpen = true" />
+        <div class="flex shrink-0 items-center gap-2">
+          <CommonDocsLink area="mcpTokens" />
+          <UButton
+            data-guide="mcp-token-create"
+            icon="i-lucide-plus"
+            :label="$t('mcp.create')"
+            @click="createDialogOpen = true"
+          />
+        </div>
       </div>
     </template>
 
-    <UAlert v-if="loadError" color="error" icon="i-lucide-circle-alert" variant="subtle" :title="$t('mcp.loadError')">
-      <template #actions>
-        <UButton color="error" size="xs" variant="soft" :label="$t('mcp.retry')" @click="load" />
-      </template>
-    </UAlert>
+    <p v-if="loadError" class="text-sm text-muted">
+      {{ $t('pageErrors.unavailable') }}
+    </p>
     <div v-else-if="loading" class="space-y-3">
       <USkeleton v-for="index in 2" :key="index" class="h-16 w-full" />
     </div>
@@ -133,6 +139,7 @@ import { z } from 'zod';
 import { useDestructiveAction } from '~/composables/app/destructive-action';
 
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import type { McpAccessToken, McpAccessTokenStatus } from '~/types/api/resources';
 
@@ -249,5 +256,6 @@ async function revoke(token: McpAccessToken): Promise<void> {
   );
 }
 
+usePageErrors([{ failed: loadError, label: /** Names the part. */ () => t('mcp.title'), retry: load }]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void load());
 </script>

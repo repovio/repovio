@@ -3,7 +3,7 @@ import { mockRefreshApplication } from './fixtures/auto-refresh';
 
 for (const [path, endpoint] of [
   ['/', 'dashboard/summary'],
-  ['/workflows/awaiting-approval', 'dashboard/awaiting-approval'],
+  ['/workflows/awaiting-approval', 'workflow-runs/awaiting-approval'],
 ] as const) {
   test(`refreshes ${path} after the default interval and releases it on navigation`, /** Exercise mounted page adapters with the browser clock. */ async ({
     page,
@@ -61,5 +61,5 @@ test('dashboard remains busy until a delayed sibling settles after another read 
   expect(counts['dashboard/latest-runs']).toBe(before);
   finish();
   await expect(refresh).toBeEnabled();
-  await expect(page.getByText('Some dashboard data is unavailable', { exact: true })).toBeVisible();
+  await expect(page.getByText(/^Could not load: .*Success and errors/)).toBeVisible();
 });

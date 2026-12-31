@@ -1317,9 +1317,9 @@
       "repositories:read": "Repositories lesen",
       "work-items:read": "Issues und Pull Requests lesen",
       "workflow-runs:read": "Workflow-Ausführungen lesen",
-      "packages:read": "Paketaktualisierungen lesen",
+      "packages:read": "Paket-Updates lesen",
       "security-alerts:read": "Sicherheitswarnungen lesen",
-      "runner:packages": "Pakete melden und genehmigte Aktualisierungen ausführen",
+      "runner:packages": "Pakete melden und freigegebene Updates anwenden",
       "runner:labels": "Statuslabels setzen",
       "runner:merge": "Genehmigte Pull Requests zusammenführen",
       "runner:agent": "Genehmigte Issues mit einem Agenten bearbeiten"

@@ -34,5 +34,7 @@ configuración fallidas solo después de verificar la conectividad API.
 
 ## Configuración del repositorio
 
-La configuración del repositorio es independiente de los ajustes personales. Los administradores pueden alternar entre General, Webhook, Filtros de flujos, Miembros y Acceso de grupos. Para direcciones directas y duración de borradores, consulte
+La configuración del repositorio es independiente de los ajustes personales. Los administradores pueden alternar entre
+General, Webhook, Filtros de flujos, Actualizaciones y automatización, Miembros y Acceso de grupos. Para direcciones
+directas y duración de borradores, consulte
 [Secciones de configuración del repositorio](/docs/next/repositories#repository-settings-sections).

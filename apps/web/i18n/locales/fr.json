@@ -1546,7 +1546,7 @@
       },
       "CUSTOM": {
         "label": "Référence du projet",
-        "help": "Un nom accepté par ton propre script sur le runner."
+        "help": "Un nom accepté par votre propre script sur le runner."
       }
     },
     "invalid": "Utilise des lettres, des chiffres, des points, des tirets et des tirets bas.",

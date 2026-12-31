@@ -34,5 +34,7 @@ Einstellungsanfragen erst erneut, nachdem Sie die API-Konnektivität überprüft
 
 ## Repository-Einstellungen
 
-Die Repository-Konfiguration ist von den persönlichen Einstellungen getrennt. Systemadministratoren wechseln dort zwischen Allgemein, Webhook, Workflow-Filter, Mitglieder und Gruppenzugriff. Direkte Adressen und die Lebensdauer von Entwürfen erläutert der Abschnitt
+Die Repository-Konfiguration ist von den persönlichen Einstellungen getrennt. Systemadministratoren wechseln dort
+zwischen Allgemein, Webhook, Workflow-Filter, Updates und Automatisierung, Mitglieder und Gruppenzugriff. Direkte
+Adressen und die Lebensdauer von Entwürfen erläutert der Abschnitt
 [Bereiche der Repository-Einstellungen](/docs/next/repositories#repository-settings-sections).

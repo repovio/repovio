@@ -33,5 +33,6 @@ API.
 
 ## Pengaturan repositori
 
-Konfigurasi repositori terpisah dari pengaturan pribadi. Administrator dapat beralih antara Umum, Webhook, Filter alur kerja, Anggota, dan Akses grup. Untuk alamat langsung dan masa berlaku draf, lihat
+Konfigurasi repositori terpisah dari pengaturan pribadi. Administrator dapat beralih antara Umum, Webhook, Filter alur
+kerja, Pembaruan dan otomatisasi, Anggota, dan Akses grup. Untuk alamat langsung dan masa berlaku draf, lihat
 [Bagian pengaturan repositori](/docs/next/repositories#repository-settings-sections).

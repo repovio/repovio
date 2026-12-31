@@ -6,7 +6,8 @@ description: 'Registrieren Sie Programme in Ihrem eigenen Netzwerk und weisen Si
 Ein Runner ist ein Programm in Ihrem eigenen Netzwerk, das an zugewiesenen Repositories arbeitet. Er baut jede
 Verbindung selbst auf und erhält nie die Zugangsdaten Ihrer Anbieter-Konten.
 
-Runner erhalten noch keine Aufträge. Sie können nur ihre Repositories auflisten. Aufträge folgen in späteren Versionen.
+Mit der passenden Berechtigung meldet ein Runner Pakete und führt [Paket-Updates](/docs/next/package-updates) aus, die
+Sie freigeben. Weitere Arten von Aufträgen folgen in späteren Versionen.
 
 <a id="add-a-runner"></a>
 
@@ -21,10 +22,10 @@ Runner erhalten noch keine Aufträge. Sie können nur ihre Repositories aufliste
 
 ## Berechtigungen des Tokens
 
-Tokens eines Runners bieten die Berechtigungen **Pakete melden und genehmigte Aktualisierungen ausführen**,
-**Statuslabels setzen**, **Genehmigte Pull Requests zusammenführen** und **Genehmigte Issues mit einem Agenten
-bearbeiten**. Jede davon öffnet derzeit nur die Liste der Repositories. Das Token umfasst nur Repositories, die dem
-Runner zugewiesen sind.
+Tokens eines Runners bieten die Berechtigungen **Pakete melden und freigegebene Updates anwenden**, **Statuslabels
+setzen**, **Genehmigte Pull Requests zusammenführen** und **Genehmigte Issues mit einem Agenten bearbeiten**. Die erste
+Berechtigung umfasst auch Paketdaten und Update-Aufträge. Die übrigen Berechtigungen öffnen derzeit nur die Liste der
+Repositories. Das Token umfasst nur Repositories, die dem Runner zugewiesen sind.
 
 Ein Token hängt vom Konto ab, das es erstellt hat. Es funktioniert nicht mehr, wenn dieses Konto gelöscht wird oder die
 Administratorrolle verliert.

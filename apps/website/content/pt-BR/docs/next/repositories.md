@@ -35,15 +35,18 @@ participar da sincronização.
 
 ## Seções das configurações do repositório
 
-As configurações do repositório têm cinco abas secundárias. Cada seção usa toda a largura disponível, com campos empilhados em telas estreitas. Os links podem ser compartilhados e restaurados ao recarregar ou usar Voltar/Avançar. Geral é a seleção padrão.
+As configurações do repositório têm seis abas secundárias. Cada seção usa toda a largura disponível, com campos
+empilhados em telas estreitas. Os links podem ser compartilhados e restaurados ao recarregar ou usar Voltar/Avançar.
+Geral é a seleção padrão.
 
-| Seção               | Finalidade                             | Endereço                     |
-| ------------------- | -------------------------------------- | ---------------------------- |
-| Geral               | Prazos de retenção                     | `/repositories/:id/settings` |
-| Webhook             | Configuração do webhook do repositório | `?tab=webhook`               |
-| Filtros de workflow | Padrões de permissão e bloqueio        | `?tab=workflow-filters`      |
-| Membros             | Acesso direto de usuários e papéis     | `?tab=members`               |
-| Acesso de grupos    | Acesso adicional de grupos locais      | `?tab=groups`                |
+| Seção                    | Finalidade                             | Endereço                     |
+| ------------------------ | -------------------------------------- | ---------------------------- |
+| Geral                    | Prazos de retenção                     | `/repositories/:id/settings` |
+| Webhook                  | Configuração do webhook do repositório | `?tab=webhook`               |
+| Filtros de workflow      | Padrões de permissão e bloqueio        | `?tab=workflow-filters`      |
+| Atualizações e automação | O que o runner atribuído pode fazer    | `?tab=automation`            |
+| Membros                  | Acesso direto de usuários e papéis     | `?tab=members`               |
+| Acesso de grupos         | Acesso adicional de grupos locais      | `?tab=groups`                |
 
 Entradas não salvas e solicitações pendentes permanecem ao trocar de aba durante a mesma visita. Sair das configurações ou abrir outro repositório descarta os rascunhos, inclusive segredos de webhook gerados. Use a ação de salvar ou atribuir da seção para preservar as alterações.
 

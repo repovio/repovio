@@ -20,12 +20,13 @@ Rechte als Sie. MCP-Clients benötigen stattdessen ein [MCP-Token](/docs/next/mc
 
 ## Berechtigungen
 
-| Berechtigung                       | Pfade                                             |
-| ---------------------------------- | ------------------------------------------------- |
-| **Repositories lesen**             | `GET /api/v1/repositories`                        |
-| **Issues und Pull Requests lesen** | `GET /api/v1/issues`, `GET /api/v1/pull-requests` |
-| **Workflow-Ausführungen lesen**    | `GET /api/v1/workflow-runs`                       |
-| **Sicherheitswarnungen lesen**     | `GET /api/v1/security-alerts`                     |
+| Berechtigung                       | Pfade                                                        |
+| ---------------------------------- | ------------------------------------------------------------ |
+| **Repositories lesen**             | `GET /api/v1/repositories`                                   |
+| **Issues und Pull Requests lesen** | `GET /api/v1/issues`, `GET /api/v1/pull-requests`            |
+| **Workflow-Ausführungen lesen**    | `GET /api/v1/workflow-runs`                                  |
+| **Paket-Updates lesen**            | `GET /api/v1/package-updates`, `GET /api/v1/update-requests` |
+| **Sicherheitswarnungen lesen**     | `GET /api/v1/security-alerts`                                |
 
 Repovio prüft bei jeder Anfrage Ihre aktuellen Rechte. Verlieren Sie den Zugriff auf ein Repository, verlieren ihn auch
 Ihre Tokens. Nur Manager und Administratoren können Zugriff auf Sicherheitswarnungen geben, und nur für Repositories,

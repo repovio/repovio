@@ -121,6 +121,23 @@ _Avoid_: Runner for the provider-side machines that execute Workflow Runs.
 A temporary, exclusive reservation of one piece of approved work for a Runner. It expires without a heartbeat, after
 which the work can be offered again.
 
+**Package Inventory**:
+The complete list of newer package versions that a Runner found in one commit of a Repository. A newer inventory replaces
+the previous one.
+
+**Package Update**:
+One newer version of one package in one file of a Repository, as reported by the latest Package Inventory.
+
+**Update Request**:
+The Approval of one major Package Update, or of a bundle of patch and minor Package Updates of one Repository, together
+with its progress until the pull request is merged or the request is canceled.
+
+**Update Job**:
+One step of an Update Request that a Runner performs: apply, repair, AI repair, or merge.
+
+**Repair Rule**:
+A fixed, named procedure that the Runner may use when a check of an Update Request fails. Repovio only knows its name.
+
 ## Notifications
 
 **Notification Channel**:

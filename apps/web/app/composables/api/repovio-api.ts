@@ -4,10 +4,13 @@ import { userSearchWhere } from '~/util/user-search';
 import type { OidcCheckResult, OidcConfig, UpdateOidcConfig } from '~/types/api/auth';
 import { apiEndpoints } from '~/types/api/endpoints';
 import type {
+  ApiToken,
   ApplicationSettings,
   BrowserPushEnrollment,
   BrowserPushStatus,
   ConnectGitHubApp,
+  CreateApiToken,
+  CreatedApiToken,
   CreatedMcpAccessToken,
   CreateMcpAccessToken,
   CreateNotificationChannel,
@@ -135,6 +138,15 @@ export function useRepovioApi() {
       /** Fetches aggregate repository synchronization job counts and status. */
       summary: (): Promise<AxiosResponse<RepositorySyncJobSummary>> =>
         api.get(`${apiEndpoints.repositorySyncJobs}/summary`),
+    },
+    apiTokens: {
+      /** Creates an API token and returns its secret once. */
+      create: (input: CreateApiToken): Promise<AxiosResponse<CreatedApiToken>> =>
+        api.post(apiEndpoints.apiTokens, input),
+      /** Lists own API tokens, or all tokens for administrators. */
+      list: (): Promise<AxiosResponse<ApiToken[]>> => api.get(apiEndpoints.apiTokens),
+      /** Revokes the selected API token. */
+      revoke: (id: string): Promise<AxiosResponse<void>> => api.delete(`${apiEndpoints.apiTokens}/${id}`),
     },
     mcpTokens: {
       /** Creates a MCP access token from validated input. */

@@ -449,7 +449,8 @@
       "authentication": "認証",
       "general": "全般",
       "mcp": "MCP アクセス",
-      "system": "システム"
+      "system": "システム",
+      "apiTokens": "API トークン"
     },
     "username": "ユーザー名",
     "usernameConflict": "このユーザー名は既に使用されています。",
@@ -1278,5 +1279,52 @@
     "off": "オフ",
     "help": "このブラウザーでアクティブな監視ビューに適用されます。プロバイダーの同期は変更されません。",
     "current": "自動更新: {interval}"
+  },
+  "apiTokens": {
+    "copy": "トークンをコピー",
+    "create": "トークンを作成",
+    "createdAt": "作成日時 {date}",
+    "done": "完了",
+    "expiration": "有効期限",
+    "expirationHelp": "無期限のトークンを作成するには空欄にしてください。",
+    "expiresAt": "有効期限 {date}",
+    "lastUsedAt": "最終使用日時 {date}",
+    "name": "トークン名",
+    "neverExpires": "無期限",
+    "neverUsed": "未使用",
+    "retry": "再試行",
+    "revoke": "失効",
+    "secretDescription": "今すぐこのトークンをコピーしてください。再表示はできません。",
+    "secretTitle": "トークンを作成しました",
+    "status": {
+      "ACTIVE": "有効",
+      "EXPIRED": "期限切れ",
+      "REVOKED": "失効済み"
+    },
+    "repositories": "リポジトリ",
+    "title": "API トークン",
+    "description": "選択したデータを他のプログラムが読み取れるようにします。トークンの権限があなたの権限を超えることはありません。",
+    "createTitle": "API トークンを作成",
+    "createDescription": "トークンで読み取れるデータを選択してください。",
+    "createError": "トークンを作成できませんでした。有効期限とリポジトリへのアクセス権を確認してください。",
+    "loadError": "API トークンを読み込めませんでした。",
+    "empty": "API トークンはありません。",
+    "namePlaceholder": "例: ステータス用スクリプト",
+    "permissions": "権限",
+    "permission": {
+      "repositories:read": "リポジトリの読み取り",
+      "work-items:read": "Issue とプルリクエストの読み取り",
+      "workflow-runs:read": "ワークフロー実行の読み取り",
+      "packages:read": "パッケージ更新の読み取り",
+      "security-alerts:read": "セキュリティアラートの読み取り"
+    },
+    "allRepositories": "すべてのリポジトリ",
+    "allRepositoriesHelp": "今後アクセスできるようになるリポジトリも含まれます。",
+    "repositoryCount": "リポジトリ: {count}",
+    "repositoriesError": "リポジトリを読み込めませんでした。",
+    "othersTitle": "他のユーザーのトークン",
+    "owner": "所有者: {name}",
+    "revokeDescription": "トークン「{name}」を失効させますか？使用中のプログラムは直ちにアクセスできなくなります。",
+    "token": "API トークン"
   }
 }

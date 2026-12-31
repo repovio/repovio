@@ -449,7 +449,8 @@
       "authentication": "توثیق",
       "general": "عمومی",
       "mcp": "MCP رسائی",
-      "system": "سسٹم"
+      "system": "سسٹم",
+      "apiTokens": "API ٹوکنز"
     },
     "username": "صارف نام",
     "usernameConflict": "یہ صارف نام پہلے سے استعمال ہو رہا ہے۔",
@@ -1278,5 +1279,52 @@
     "off": "بند",
     "help": "اس براؤزر میں فعال نگرانی کے مناظر پر لاگو ہوتا ہے۔ فراہم کنندہ کی مطابقت پذیری تبدیل نہیں ہوتی۔",
     "current": "خودکار ریفریش: {interval}"
+  },
+  "apiTokens": {
+    "copy": "ٹوکن نقل کریں",
+    "create": "ٹوکن بنائیں",
+    "createdAt": "{date} کو بنایا گیا",
+    "done": "مکمل",
+    "expiration": "میعاد کا اختتام",
+    "expirationHelp": "بغیر اختتامی تاریخ کا ٹوکن بنانے کے لیے خالی چھوڑیں۔",
+    "expiresAt": "میعاد {date} کو ختم ہو گی",
+    "lastUsedAt": "آخری استعمال {date} کو",
+    "name": "ٹوکن کا نام",
+    "neverExpires": "کبھی میعاد ختم نہیں ہوتی",
+    "neverUsed": "کبھی استعمال نہیں ہوا",
+    "retry": "دوبارہ کوشش کریں",
+    "revoke": "منسوخ کریں",
+    "secretDescription": "یہ ٹوکن ابھی نقل کر لیں۔ اسے دوبارہ نہیں دکھایا جائے گا۔",
+    "secretTitle": "ٹوکن بن گیا",
+    "status": {
+      "ACTIVE": "فعال",
+      "EXPIRED": "میعاد ختم",
+      "REVOKED": "منسوخ"
+    },
+    "repositories": "ریپوزٹریز",
+    "title": "API ٹوکنز",
+    "description": "دوسرے پروگراموں کو منتخب ڈیٹا پڑھنے دیں۔ ٹوکن کے اختیارات کبھی آپ سے زیادہ نہیں ہوتے۔",
+    "createTitle": "API ٹوکن بنائیں",
+    "createDescription": "منتخب کریں کہ ٹوکن کیا پڑھ سکتا ہے۔",
+    "createError": "ٹوکن نہیں بن سکا۔ میعاد ختم ہونے کی تاریخ اور ریپوزٹریز تک اپنی رسائی چیک کریں۔",
+    "loadError": "API ٹوکنز لوڈ نہیں ہو سکے۔",
+    "empty": "آپ کے پاس کوئی API ٹوکن نہیں ہے۔",
+    "namePlaceholder": "مثلاً اسٹیٹس اسکرپٹ",
+    "permissions": "اجازتیں",
+    "permission": {
+      "repositories:read": "ریپوزٹریز پڑھنا",
+      "work-items:read": "ایشوز اور پل ریکویسٹس پڑھنا",
+      "workflow-runs:read": "ورک فلو رنز پڑھنا",
+      "packages:read": "پیکیج اپ ڈیٹس پڑھنا",
+      "security-alerts:read": "سیکیورٹی الرٹس پڑھنا"
+    },
+    "allRepositories": "تمام ریپوزٹریز",
+    "allRepositoriesHelp": "اس میں وہ ریپوزٹریز بھی شامل ہیں جن تک آپ کو بعد میں رسائی ملے۔",
+    "repositoryCount": "ریپوزٹریز: {count}",
+    "repositoriesError": "ریپوزٹریز لوڈ نہیں ہو سکیں۔",
+    "othersTitle": "دوسرے صارفین کے ٹوکنز",
+    "owner": "مالک: {name}",
+    "revokeDescription": "ٹوکن ’{name}‘ منسوخ کرنا ہے؟ اسے استعمال کرنے والے پروگراموں کی رسائی فوراً ختم ہو جائے گی۔",
+    "token": "API ٹوکن"
   }
 }

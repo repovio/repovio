@@ -449,7 +449,8 @@
       "authentication": "المصادقة",
       "general": "عام",
       "mcp": "الوصول إلى MCP",
-      "system": "النظام"
+      "system": "النظام",
+      "apiTokens": "رموز API"
     },
     "username": "اسم المستخدم",
     "usernameConflict": "اسم المستخدم هذا مستخدم بالفعل.",
@@ -1278,5 +1279,52 @@
     "off": "إيقاف",
     "help": "ينطبق على طرق عرض المراقبة النشطة في هذا المتصفح. تظل مزامنة موفر الخدمة دون تغيير.",
     "current": "التحديث التلقائي: {interval}"
+  },
+  "apiTokens": {
+    "copy": "نسخ الرمز",
+    "create": "إنشاء رمز",
+    "createdAt": "أُنشئ في {date}",
+    "done": "تم",
+    "expiration": "انتهاء الصلاحية",
+    "expirationHelp": "اتركه فارغًا لإنشاء رمز بلا تاريخ انتهاء صلاحية.",
+    "expiresAt": "تنتهي صلاحيته في {date}",
+    "lastUsedAt": "آخر استخدام في {date}",
+    "name": "اسم الرمز",
+    "neverExpires": "بلا انتهاء صلاحية",
+    "neverUsed": "لم يُستخدم قط",
+    "retry": "إعادة المحاولة",
+    "revoke": "إلغاء الرمز",
+    "secretDescription": "انسخ هذا الرمز الآن. لن يُعرض مجددًا.",
+    "secretTitle": "تم إنشاء الرمز",
+    "status": {
+      "ACTIVE": "نشط",
+      "EXPIRED": "منتهي الصلاحية",
+      "REVOKED": "ملغى"
+    },
+    "repositories": "المستودعات",
+    "title": "رموز API",
+    "description": "اسمح لبرامج أخرى بقراءة بيانات محددة. لا يملك الرمز أبدًا صلاحيات أكثر منك.",
+    "createTitle": "إنشاء رمز API",
+    "createDescription": "اختر ما يمكن للرمز قراءته.",
+    "createError": "تعذّر إنشاء الرمز. تحقق من تاريخ انتهاء الصلاحية ومن وصولك إلى المستودعات.",
+    "loadError": "تعذّر تحميل رموز API.",
+    "empty": "ليس لديك رموز API.",
+    "namePlaceholder": "مثل: برنامج نصي للحالة",
+    "permissions": "الأذونات",
+    "permission": {
+      "repositories:read": "قراءة المستودعات",
+      "work-items:read": "قراءة المشكلات وطلبات السحب",
+      "workflow-runs:read": "قراءة عمليات تشغيل سير العمل",
+      "packages:read": "قراءة تحديثات الحزم",
+      "security-alerts:read": "قراءة تنبيهات الأمان"
+    },
+    "allRepositories": "كل المستودعات",
+    "allRepositoriesHelp": "يشمل المستودعات التي يمكنك الوصول إليها لاحقًا.",
+    "repositoryCount": "المستودعات: {count}",
+    "repositoriesError": "تعذّر تحميل المستودعات.",
+    "othersTitle": "رموز المستخدمين الآخرين",
+    "owner": "المالك: {name}",
+    "revokeDescription": "هل تريد إلغاء الرمز «{name}»؟ ستفقد البرامج التي تستخدمه الوصول فورًا.",
+    "token": "رمز API"
   }
 }

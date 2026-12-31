@@ -449,7 +449,8 @@
       "authentication": "Authentication",
       "general": "General",
       "mcp": "MCP access",
-      "system": "System"
+      "system": "System",
+      "apiTokens": "API tokens"
     },
     "username": "Username",
     "usernameConflict": "This username is already in use.",
@@ -1278,5 +1279,52 @@
     "off": "Off",
     "help": "Applies to active monitoring views in this browser. Provider synchronization is unchanged.",
     "current": "Automatic refresh: {interval}"
+  },
+  "apiTokens": {
+    "copy": "Copy token",
+    "create": "Create token",
+    "createdAt": "Created {date}",
+    "done": "Done",
+    "expiration": "Expiration",
+    "expirationHelp": "Leave empty to create a token without an expiration date.",
+    "expiresAt": "Expires {date}",
+    "lastUsedAt": "Last used {date}",
+    "name": "Token name",
+    "neverExpires": "Never expires",
+    "neverUsed": "Never used",
+    "retry": "Retry",
+    "revoke": "Revoke",
+    "secretDescription": "Copy this token now. It will not be shown again.",
+    "secretTitle": "Token created",
+    "status": {
+      "ACTIVE": "Active",
+      "EXPIRED": "Expired",
+      "REVOKED": "Revoked"
+    },
+    "repositories": "Repositories",
+    "title": "API tokens",
+    "description": "Let other programs read selected data. A token never has more rights than you.",
+    "createTitle": "Create API token",
+    "createDescription": "Choose what the token may read.",
+    "createError": "The token could not be created. Check the expiration date and your access to the repositories.",
+    "loadError": "API tokens could not be loaded.",
+    "empty": "You have no API tokens.",
+    "namePlaceholder": "e.g. status script",
+    "permissions": "Permissions",
+    "permission": {
+      "repositories:read": "Read repositories",
+      "work-items:read": "Read issues and pull requests",
+      "workflow-runs:read": "Read workflow runs",
+      "packages:read": "Read package updates",
+      "security-alerts:read": "Read security alerts"
+    },
+    "allRepositories": "All repositories",
+    "allRepositoriesHelp": "Includes repositories that you can access later.",
+    "repositoryCount": "Repositories: {count}",
+    "repositoriesError": "Repositories could not be loaded.",
+    "othersTitle": "Tokens of other users",
+    "owner": "Owner: {name}",
+    "revokeDescription": "Revoke the token ‘{name}’? Programs that use it lose access immediately.",
+    "token": "API token"
   }
 }

@@ -449,7 +449,8 @@
       "authentication": "प्रमाणीकरण",
       "general": "सामान्य",
       "mcp": "MCP पहुँच",
-      "system": "सिस्टम"
+      "system": "सिस्टम",
+      "apiTokens": "API टोकन"
     },
     "username": "उपयोगकर्ता नाम",
     "usernameConflict": "यह उपयोगकर्ता नाम पहले से उपयोग में है।",
@@ -1278,5 +1279,52 @@
     "off": "बंद",
     "help": "इस ब्राउज़र में सक्रिय निगरानी दृश्यों पर लागू होता है। प्रदाता सिंक्रनाइज़ेशन अपरिवर्तित रहता है।",
     "current": "स्वचालित रीफ़्रेश: {interval}"
+  },
+  "apiTokens": {
+    "copy": "टोकन कॉपी करें",
+    "create": "टोकन बनाएँ",
+    "createdAt": "{date} को बनाया गया",
+    "done": "हो गया",
+    "expiration": "समाप्ति",
+    "expirationHelp": "बिना समाप्ति तारीख वाला टोकन बनाने के लिए खाली छोड़ें।",
+    "expiresAt": "{date} को समाप्त होगा",
+    "lastUsedAt": "अंतिम उपयोग {date}",
+    "name": "टोकन का नाम",
+    "neverExpires": "कभी समाप्त नहीं होता",
+    "neverUsed": "कभी उपयोग नहीं हुआ",
+    "retry": "फिर कोशिश करें",
+    "revoke": "रद्द करें",
+    "secretDescription": "यह टोकन अभी कॉपी करें। यह फिर नहीं दिखेगा।",
+    "secretTitle": "टोकन बनाया गया",
+    "status": {
+      "ACTIVE": "सक्रिय",
+      "EXPIRED": "समाप्त",
+      "REVOKED": "रद्द किया गया"
+    },
+    "repositories": "रिपॉज़िटरी",
+    "title": "API टोकन",
+    "description": "दूसरे प्रोग्रामों को चुना हुआ डेटा पढ़ने दें। टोकन के पास कभी आपसे अधिक अधिकार नहीं होते।",
+    "createTitle": "API टोकन बनाएँ",
+    "createDescription": "चुनें कि टोकन क्या पढ़ सकता है।",
+    "createError": "टोकन नहीं बनाया जा सका। समाप्ति तारीख और रिपॉज़िटरी तक अपनी पहुँच जाँचें।",
+    "loadError": "API टोकन लोड नहीं किए जा सके।",
+    "empty": "आपके पास कोई API टोकन नहीं है।",
+    "namePlaceholder": "उदा. स्थिति स्क्रिप्ट",
+    "permissions": "अनुमतियाँ",
+    "permission": {
+      "repositories:read": "रिपॉज़िटरी पढ़ना",
+      "work-items:read": "इश्यू और पुल अनुरोध पढ़ना",
+      "workflow-runs:read": "वर्कफ़्लो रन पढ़ना",
+      "packages:read": "पैकेज अपडेट पढ़ना",
+      "security-alerts:read": "सुरक्षा अलर्ट पढ़ना"
+    },
+    "allRepositories": "सभी रिपॉज़िटरी",
+    "allRepositoriesHelp": "इसमें वे रिपॉज़िटरी भी शामिल हैं जिन तक आपको बाद में पहुँच मिले।",
+    "repositoryCount": "रिपॉज़िटरी: {count}",
+    "repositoriesError": "रिपॉज़िटरी लोड नहीं की जा सकीं।",
+    "othersTitle": "अन्य उपयोगकर्ताओं के टोकन",
+    "owner": "स्वामी: {name}",
+    "revokeDescription": "टोकन ‘{name}’ रद्द करें? इसका उपयोग करने वाले प्रोग्राम तुरंत पहुँच खो देंगे।",
+    "token": "API टोकन"
   }
 }

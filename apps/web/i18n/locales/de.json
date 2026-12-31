@@ -449,7 +449,8 @@
       "authentication": "Authentifizierung",
       "general": "Allgemein",
       "mcp": "MCP-Zugriff",
-      "system": "System"
+      "system": "System",
+      "apiTokens": "API-Tokens"
     },
     "username": "Benutzername",
     "usernameConflict": "Dieser Benutzername wird bereits verwendet.",
@@ -1278,5 +1279,52 @@
     "off": "Aus",
     "help": "Gilt für aktive Monitoring-Ansichten in diesem Browser. Die Provider-Synchronisierung bleibt unverändert.",
     "current": "Automatische Aktualisierung: {interval}"
+  },
+  "apiTokens": {
+    "copy": "Token kopieren",
+    "create": "Token erstellen",
+    "createdAt": "Erstellt {date}",
+    "done": "Fertig",
+    "expiration": "Ablaufzeitpunkt",
+    "expirationHelp": "Leer lassen, um ein Token ohne Ablaufdatum zu erstellen.",
+    "expiresAt": "Läuft ab {date}",
+    "lastUsedAt": "Zuletzt verwendet {date}",
+    "name": "Token-Name",
+    "neverExpires": "Läuft nie ab",
+    "neverUsed": "Nie verwendet",
+    "retry": "Erneut versuchen",
+    "revoke": "Widerrufen",
+    "secretDescription": "Kopiere dieses Token jetzt. Es wird nicht erneut angezeigt.",
+    "secretTitle": "Token erstellt",
+    "status": {
+      "ACTIVE": "Aktiv",
+      "EXPIRED": "Abgelaufen",
+      "REVOKED": "Widerrufen"
+    },
+    "repositories": "Repositories",
+    "title": "API-Tokens",
+    "description": "Lass andere Programme ausgewählte Daten lesen. Ein Token hat nie mehr Rechte als du.",
+    "createTitle": "API-Token erstellen",
+    "createDescription": "Wähle aus, was der Token lesen darf.",
+    "createError": "Der Token konnte nicht erstellt werden. Prüfe das Ablaufdatum und deinen Zugriff auf die Repositories.",
+    "loadError": "API-Tokens konnten nicht geladen werden.",
+    "empty": "Du hast keine API-Tokens.",
+    "namePlaceholder": "z. B. Statusskript",
+    "permissions": "Berechtigungen",
+    "permission": {
+      "repositories:read": "Repositories lesen",
+      "work-items:read": "Issues und Pull Requests lesen",
+      "workflow-runs:read": "Workflow-Ausführungen lesen",
+      "packages:read": "Paketaktualisierungen lesen",
+      "security-alerts:read": "Sicherheitswarnungen lesen"
+    },
+    "allRepositories": "Alle Repositories",
+    "allRepositoriesHelp": "Umfasst auch Repositories, auf die du später Zugriff erhältst.",
+    "repositoryCount": "Repositories: {count}",
+    "repositoriesError": "Repositories konnten nicht geladen werden.",
+    "othersTitle": "Tokens anderer Benutzer",
+    "owner": "Besitzer: {name}",
+    "revokeDescription": "Token „{name}“ widerrufen? Programme, die ihn verwenden, verlieren sofort den Zugriff.",
+    "token": "API-Token"
   }
 }

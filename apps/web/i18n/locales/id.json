@@ -449,7 +449,8 @@
       "authentication": "Autentikasi",
       "general": "Umum",
       "mcp": "Akses MCP",
-      "system": "Sistem"
+      "system": "Sistem",
+      "apiTokens": "Token API"
     },
     "username": "Nama pengguna",
     "usernameConflict": "Nama pengguna ini sudah digunakan.",
@@ -1278,5 +1279,52 @@
     "off": "Nonaktif",
     "help": "Berlaku untuk tampilan pemantauan aktif di browser ini. Sinkronisasi penyedia tidak berubah.",
     "current": "Penyegaran otomatis: {interval}"
+  },
+  "apiTokens": {
+    "copy": "Salin token",
+    "create": "Buat token",
+    "createdAt": "Dibuat {date}",
+    "done": "Selesai",
+    "expiration": "Masa berlaku",
+    "expirationHelp": "Kosongkan untuk membuat token tanpa tanggal kedaluwarsa.",
+    "expiresAt": "Kedaluwarsa {date}",
+    "lastUsedAt": "Terakhir digunakan {date}",
+    "name": "Nama token",
+    "neverExpires": "Tidak pernah kedaluwarsa",
+    "neverUsed": "Belum pernah digunakan",
+    "retry": "Coba lagi",
+    "revoke": "Cabut",
+    "secretDescription": "Salin token ini sekarang. Token tidak akan ditampilkan lagi.",
+    "secretTitle": "Token dibuat",
+    "status": {
+      "ACTIVE": "Aktif",
+      "EXPIRED": "Kedaluwarsa",
+      "REVOKED": "Dicabut"
+    },
+    "repositories": "Repositori",
+    "title": "Token API",
+    "description": "Izinkan program lain membaca data pilihan. Token tidak pernah memiliki hak lebih besar daripada Anda.",
+    "createTitle": "Buat token API",
+    "createDescription": "Pilih apa yang boleh dibaca token.",
+    "createError": "Token tidak dapat dibuat. Periksa tanggal kedaluwarsa dan akses Anda ke repositori.",
+    "loadError": "Token API tidak dapat dimuat.",
+    "empty": "Anda tidak memiliki token API.",
+    "namePlaceholder": "mis. skrip status",
+    "permissions": "Izin",
+    "permission": {
+      "repositories:read": "Membaca repositori",
+      "work-items:read": "Membaca isu dan permintaan tarik",
+      "workflow-runs:read": "Membaca eksekusi alur kerja",
+      "packages:read": "Membaca pembaruan paket",
+      "security-alerts:read": "Membaca peringatan keamanan"
+    },
+    "allRepositories": "Semua repositori",
+    "allRepositoriesHelp": "Mencakup repositori yang dapat Anda akses di kemudian hari.",
+    "repositoryCount": "Repositori: {count}",
+    "repositoriesError": "Repositori tidak dapat dimuat.",
+    "othersTitle": "Token pengguna lain",
+    "owner": "Pemilik: {name}",
+    "revokeDescription": "Cabut token ‘{name}’? Program yang memakainya langsung kehilangan akses.",
+    "token": "Token API"
   }
 }

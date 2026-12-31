@@ -449,7 +449,8 @@
       "authentication": "Authentification",
       "general": "Général",
       "mcp": "Accès MCP",
-      "system": "Système"
+      "system": "Système",
+      "apiTokens": "Jetons d’API"
     },
     "username": "Nom d’utilisateur",
     "usernameConflict": "Ce nom d’utilisateur est déjà utilisé.",
@@ -1278,5 +1279,52 @@
     "off": "Désactivée",
     "help": "S’applique aux vues de surveillance actives dans ce navigateur. La synchronisation des fournisseurs reste inchangée.",
     "current": "Actualisation automatique : {interval}"
+  },
+  "apiTokens": {
+    "copy": "Copier le jeton",
+    "create": "Créer un jeton",
+    "createdAt": "Créé {date}",
+    "done": "Terminé",
+    "expiration": "Expiration",
+    "expirationHelp": "Laissez vide pour créer un jeton sans date d’expiration.",
+    "expiresAt": "Expire {date}",
+    "lastUsedAt": "Dernière utilisation {date}",
+    "name": "Nom du jeton",
+    "neverExpires": "N’expire jamais",
+    "neverUsed": "Jamais utilisé",
+    "retry": "Réessayer",
+    "revoke": "Révoquer",
+    "secretDescription": "Copiez ce jeton maintenant. Il ne sera plus affiché.",
+    "secretTitle": "Jeton créé",
+    "status": {
+      "ACTIVE": "Actif",
+      "EXPIRED": "Expiré",
+      "REVOKED": "Révoqué"
+    },
+    "repositories": "Dépôts",
+    "title": "Jetons d’API",
+    "description": "Autorisez d’autres programmes à lire les données choisies. Un jeton n’a jamais plus de droits que vous.",
+    "createTitle": "Créer un jeton d’API",
+    "createDescription": "Choisissez ce que le jeton peut lire.",
+    "createError": "Le jeton n’a pas pu être créé. Vérifiez la date d’expiration et votre accès aux dépôts.",
+    "loadError": "Les jetons d’API n’ont pas pu être chargés.",
+    "empty": "Vous n’avez aucun jeton d’API.",
+    "namePlaceholder": "p. ex. script d’état",
+    "permissions": "Autorisations",
+    "permission": {
+      "repositories:read": "Lire les dépôts",
+      "work-items:read": "Lire les tickets et les pull requests",
+      "workflow-runs:read": "Lire les exécutions de flux",
+      "packages:read": "Lire les mises à jour de paquets",
+      "security-alerts:read": "Lire les alertes de sécurité"
+    },
+    "allRepositories": "Tous les dépôts",
+    "allRepositoriesHelp": "Inclut les dépôts auxquels vous aurez accès plus tard.",
+    "repositoryCount": "Dépôts : {count}",
+    "repositoriesError": "Les dépôts n’ont pas pu être chargés.",
+    "othersTitle": "Jetons des autres utilisateurs",
+    "owner": "Propriétaire : {name}",
+    "revokeDescription": "Révoquer le jeton « {name} » ? Les programmes qui l’utilisent perdent immédiatement leur accès.",
+    "token": "Jeton d’API"
   }
 }

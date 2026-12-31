@@ -449,7 +449,8 @@
       "authentication": "Autenticación",
       "general": "General",
       "mcp": "Acceso MCP",
-      "system": "Sistema"
+      "system": "Sistema",
+      "apiTokens": "Tokens de API"
     },
     "username": "Nombre de usuario",
     "usernameConflict": "Este nombre de usuario ya está en uso.",
@@ -1278,5 +1279,52 @@
     "off": "Desactivada",
     "help": "Se aplica a las vistas de supervisión activas en este navegador. La sincronización con los proveedores no cambia.",
     "current": "Actualización automática: {interval}"
+  },
+  "apiTokens": {
+    "copy": "Copiar token",
+    "create": "Crear token",
+    "createdAt": "Creado {date}",
+    "done": "Listo",
+    "expiration": "Caducidad",
+    "expirationHelp": "Déjalo vacío para crear un token sin fecha de caducidad.",
+    "expiresAt": "Caduca {date}",
+    "lastUsedAt": "Último uso {date}",
+    "name": "Nombre del token",
+    "neverExpires": "No caduca",
+    "neverUsed": "Nunca usado",
+    "retry": "Reintentar",
+    "revoke": "Revocar",
+    "secretDescription": "Copia este token ahora. No volverá a mostrarse.",
+    "secretTitle": "Token creado",
+    "status": {
+      "ACTIVE": "Activo",
+      "EXPIRED": "Caducado",
+      "REVOKED": "Revocado"
+    },
+    "repositories": "Repositorios",
+    "title": "Tokens de API",
+    "description": "Permite que otros programas lean los datos seleccionados. Un token nunca tiene más derechos que tú.",
+    "createTitle": "Crear token de API",
+    "createDescription": "Elige qué puede leer el token.",
+    "createError": "No se pudo crear el token. Comprueba la fecha de caducidad y tu acceso a los repositorios.",
+    "loadError": "No se pudieron cargar los tokens de API.",
+    "empty": "No tienes tokens de API.",
+    "namePlaceholder": "p. ej., script de estado",
+    "permissions": "Permisos",
+    "permission": {
+      "repositories:read": "Leer repositorios",
+      "work-items:read": "Leer incidencias y pull requests",
+      "workflow-runs:read": "Leer ejecuciones de flujo",
+      "packages:read": "Leer actualizaciones de paquetes",
+      "security-alerts:read": "Leer alertas de seguridad"
+    },
+    "allRepositories": "Todos los repositorios",
+    "allRepositoriesHelp": "Incluye los repositorios a los que tengas acceso más adelante.",
+    "repositoryCount": "Repositorios: {count}",
+    "repositoriesError": "No se pudieron cargar los repositorios.",
+    "othersTitle": "Tokens de otros usuarios",
+    "owner": "Propietario: {name}",
+    "revokeDescription": "¿Revocar el token «{name}»? Los programas que lo usan perderán el acceso de inmediato.",
+    "token": "Token de API"
   }
 }

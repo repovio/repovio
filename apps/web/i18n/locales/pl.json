@@ -449,7 +449,8 @@
       "authentication": "Uwierzytelnianie",
       "general": "Ogólne",
       "mcp": "Dostęp MCP",
-      "system": "System"
+      "system": "System",
+      "apiTokens": "Tokeny API"
     },
     "username": "Nazwa użytkownika",
     "usernameConflict": "Ta nazwa użytkownika jest już używana.",
@@ -1278,5 +1279,52 @@
     "off": "Wyłączone",
     "help": "Dotyczy aktywnych widoków monitorowania w tej przeglądarce. Synchronizacja z dostawcami pozostaje bez zmian.",
     "current": "Automatyczne odświeżanie: {interval}"
+  },
+  "apiTokens": {
+    "copy": "Kopiuj token",
+    "create": "Utwórz token",
+    "createdAt": "Utworzono {date}",
+    "done": "Gotowe",
+    "expiration": "Wygaśnięcie",
+    "expirationHelp": "Pozostaw puste, aby utworzyć token bez daty wygaśnięcia.",
+    "expiresAt": "Wygasa {date}",
+    "lastUsedAt": "Ostatnio użyto {date}",
+    "name": "Nazwa tokenu",
+    "neverExpires": "Nigdy nie wygasa",
+    "neverUsed": "Nigdy nie użyto",
+    "retry": "Spróbuj ponownie",
+    "revoke": "Unieważnij",
+    "secretDescription": "Skopiuj token teraz. Nie zostanie pokazany ponownie.",
+    "secretTitle": "Token utworzony",
+    "status": {
+      "ACTIVE": "Aktywny",
+      "EXPIRED": "Wygasł",
+      "REVOKED": "Unieważniony"
+    },
+    "repositories": "Repozytoria",
+    "title": "Tokeny API",
+    "description": "Pozwól innym programom odczytywać wybrane dane. Token nigdy nie ma większych uprawnień niż Ty.",
+    "createTitle": "Utwórz token API",
+    "createDescription": "Wybierz, co token może odczytywać.",
+    "createError": "Nie udało się utworzyć tokenu. Sprawdź datę wygaśnięcia i swój dostęp do repozytoriów.",
+    "loadError": "Nie udało się wczytać tokenów API.",
+    "empty": "Nie masz tokenów API.",
+    "namePlaceholder": "np. skrypt stanu",
+    "permissions": "Uprawnienia",
+    "permission": {
+      "repositories:read": "Odczyt repozytoriów",
+      "work-items:read": "Odczyt zgłoszeń i pull requestów",
+      "workflow-runs:read": "Odczyt wykonań workflow",
+      "packages:read": "Odczyt aktualizacji pakietów",
+      "security-alerts:read": "Odczyt alertów bezpieczeństwa"
+    },
+    "allRepositories": "Wszystkie repozytoria",
+    "allRepositoriesHelp": "Obejmuje także repozytoria, do których uzyskasz dostęp później.",
+    "repositoryCount": "Repozytoria: {count}",
+    "repositoriesError": "Nie udało się wczytać repozytoriów.",
+    "othersTitle": "Tokeny innych użytkowników",
+    "owner": "Właściciel: {name}",
+    "revokeDescription": "Unieważnić token „{name}”? Programy, które go używają, natychmiast stracą dostęp.",
+    "token": "Token API"
   }
 }

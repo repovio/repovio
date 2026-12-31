@@ -449,7 +449,8 @@
       "authentication": "Authenticatie",
       "general": "Algemeen",
       "mcp": "MCP-toegang",
-      "system": "Systeem"
+      "system": "Systeem",
+      "apiTokens": "API-tokens"
     },
     "username": "Gebruikersnaam",
     "usernameConflict": "Deze gebruikersnaam is al in gebruik.",
@@ -1278,5 +1279,52 @@
     "off": "Uit",
     "help": "Geldt voor actieve monitoringweergaven in deze browser. Providersynchronisatie blijft ongewijzigd.",
     "current": "Automatisch vernieuwen: {interval}"
+  },
+  "apiTokens": {
+    "copy": "Token kopiëren",
+    "create": "Token maken",
+    "createdAt": "Gemaakt {date}",
+    "done": "Gereed",
+    "expiration": "Vervaldatum",
+    "expirationHelp": "Laat leeg om een token zonder vervaldatum te maken.",
+    "expiresAt": "Verloopt {date}",
+    "lastUsedAt": "Laatst gebruikt {date}",
+    "name": "Tokennaam",
+    "neverExpires": "Verloopt nooit",
+    "neverUsed": "Nooit gebruikt",
+    "retry": "Opnieuw proberen",
+    "revoke": "Intrekken",
+    "secretDescription": "Kopieer dit token nu. Het wordt niet opnieuw getoond.",
+    "secretTitle": "Token gemaakt",
+    "status": {
+      "ACTIVE": "Actief",
+      "EXPIRED": "Verlopen",
+      "REVOKED": "Ingetrokken"
+    },
+    "repositories": "Repositories",
+    "title": "API-tokens",
+    "description": "Laat andere programma’s geselecteerde gegevens lezen. Een token heeft nooit meer rechten dan jij.",
+    "createTitle": "API-token maken",
+    "createDescription": "Kies wat het token mag lezen.",
+    "createError": "Het token kon niet worden gemaakt. Controleer de vervaldatum en je toegang tot de repositories.",
+    "loadError": "API-tokens konden niet worden geladen.",
+    "empty": "Je hebt geen API-tokens.",
+    "namePlaceholder": "bijv. statusscript",
+    "permissions": "Rechten",
+    "permission": {
+      "repositories:read": "Repositories lezen",
+      "work-items:read": "Issues en pull requests lezen",
+      "workflow-runs:read": "Workflowuitvoeringen lezen",
+      "packages:read": "Pakketupdates lezen",
+      "security-alerts:read": "Beveiligingsmeldingen lezen"
+    },
+    "allRepositories": "Alle repositories",
+    "allRepositoriesHelp": "Omvat ook repositories waartoe je later toegang krijgt.",
+    "repositoryCount": "Repositories: {count}",
+    "repositoriesError": "Repositories konden niet worden geladen.",
+    "othersTitle": "Tokens van andere gebruikers",
+    "owner": "Eigenaar: {name}",
+    "revokeDescription": "Token ‘{name}’ intrekken? Programma’s die het gebruiken, verliezen direct de toegang.",
+    "token": "API-token"
   }
 }

@@ -47,6 +47,11 @@ const navigation = computed<NavigationMenuItem[][]>(
         label: t('settings.tabs.mcp'),
         to: '/admin/settings/mcp',
       },
+      {
+        icon: 'i-lucide-braces',
+        label: t('settings.tabs.apiTokens'),
+        to: '/admin/settings/api-tokens',
+      },
       ...(auth.user?.role === 'SYSTEM_ADMIN'
         ? [
             {

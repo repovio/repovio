@@ -47,7 +47,7 @@ specification.
       `apps/api/src/modules/auth/authenticated.decorator.ts`. No route accepts a token yet. Check:
       `api-token-routes.integration.spec.ts` calls every registered Fastify route with a token of an administrator and
       finds none open; sessions and MCP tokens behave as before.
-- [ ] T006 [US1] Open the read routes of the [contract](contracts/api.md#permissions) in the controllers of `issues`,
+- [x] T006 [US1] Open the read routes of the [contract](contracts/api.md#permissions) in the controllers of `issues`,
       `pull-requests`, `repositories`, `security-alerts`, and `workflow-runs` below `apps/api/src/modules/`. Add the
       token branch to `security-alerts-query.service.ts`, omit repository members for tokens, and document
       `x-api-token-permissions` in OpenAPI. Check: the route test finds exactly the declared routes, 403 without the

@@ -449,7 +449,8 @@
       "authentication": "Autenticazione",
       "general": "Generale",
       "mcp": "Accesso MCP",
-      "system": "Sistema"
+      "system": "Sistema",
+      "apiTokens": "Token API"
     },
     "username": "Nome utente",
     "usernameConflict": "Questo nome utente è già in uso.",
@@ -1278,5 +1279,52 @@
     "off": "Disattivato",
     "help": "Si applica alle viste di monitoraggio attive in questo browser. La sincronizzazione dei provider resta invariata.",
     "current": "Aggiornamento automatico: {interval}"
+  },
+  "apiTokens": {
+    "copy": "Copia token",
+    "create": "Crea token",
+    "createdAt": "Creato {date}",
+    "done": "Fine",
+    "expiration": "Scadenza",
+    "expirationHelp": "Lascia vuoto per creare un token senza scadenza.",
+    "expiresAt": "Scade {date}",
+    "lastUsedAt": "Ultimo utilizzo {date}",
+    "name": "Nome token",
+    "neverExpires": "Non scade mai",
+    "neverUsed": "Mai utilizzato",
+    "retry": "Riprova",
+    "revoke": "Revoca",
+    "secretDescription": "Copia ora questo token. Non verrà mostrato di nuovo.",
+    "secretTitle": "Token creato",
+    "status": {
+      "ACTIVE": "Attivo",
+      "EXPIRED": "Scaduto",
+      "REVOKED": "Revocato"
+    },
+    "repositories": "Repository",
+    "title": "Token API",
+    "description": "Consenti ad altri programmi di leggere i dati selezionati. Un token non ha mai più diritti di te.",
+    "createTitle": "Crea token API",
+    "createDescription": "Scegli che cosa può leggere il token.",
+    "createError": "Impossibile creare il token. Controlla la data di scadenza e il tuo accesso ai repository.",
+    "loadError": "Impossibile caricare i token API.",
+    "empty": "Non hai token API.",
+    "namePlaceholder": "ad es. script di stato",
+    "permissions": "Autorizzazioni",
+    "permission": {
+      "repositories:read": "Leggere i repository",
+      "work-items:read": "Leggere issue e pull request",
+      "workflow-runs:read": "Leggere le esecuzioni workflow",
+      "packages:read": "Leggere gli aggiornamenti dei pacchetti",
+      "security-alerts:read": "Leggere gli avvisi di sicurezza"
+    },
+    "allRepositories": "Tutti i repository",
+    "allRepositoriesHelp": "Include i repository a cui avrai accesso in seguito.",
+    "repositoryCount": "Repository: {count}",
+    "repositoriesError": "Impossibile caricare i repository.",
+    "othersTitle": "Token di altri utenti",
+    "owner": "Proprietario: {name}",
+    "revokeDescription": "Revocare il token «{name}»? I programmi che lo usano perdono subito l’accesso.",
+    "token": "Token API"
   }
 }

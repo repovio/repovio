@@ -25,8 +25,9 @@ versiones posteriores.
 
 Los tokens de un runner ofrecen los permisos **Informar de paquetes y aplicar actualizaciones aprobadas**, **Establecer
 etiquetas de estado**, **Fusionar pull requests aprobadas** y **Trabajar en incidencias aprobadas con un agente**. El
-primer permiso incluye también los datos de paquetes y los trabajos de actualización. Por ahora, los demás permisos solo
-abren la lista de repositorios. El token abarca solo los repositorios asignados al runner.
+primer permiso incluye también los datos de paquetes y los trabajos de actualización. El segundo permiso incluye las
+tareas de etiquetas de la [bandeja de entrada](/docs/next/inbox). Por ahora, los dos últimos permisos solo abren la
+lista de repositorios. El token abarca solo los repositorios asignados al runner.
 
 Un token depende de la cuenta que lo creó. Deja de funcionar si esa cuenta se elimina o pierde el rol de administrador.
 

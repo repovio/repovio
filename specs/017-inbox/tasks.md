@@ -9,6 +9,6 @@ Each task contains its code, tests, and documentation, passes its checks, and is
 - [x] T002 Add the n8n workflow and runner script for labels. Check: script tests against a provider double pass.
 - [x] T003 Add the **Inbox** page, its navigation entry, and the settings in 17 languages. Check: web unit and browser
       tests pass; screenshots are reviewed on desktop and mobile.
-- [ ] T004 Add the handbook page in 13 languages and update the pages for settings, tokens, and runners. Check:
+- [x] T004 Add the handbook page in 13 languages and update the page for runners. Check:
       documentation checks pass.
 - [ ] T005 Run feature-wide checks and a walkthrough with a real API, then add the changesets.

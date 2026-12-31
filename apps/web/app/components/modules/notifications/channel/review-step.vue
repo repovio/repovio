@@ -20,6 +20,20 @@
         {{ destinationSummary }}
       </dd>
       <dt>
+        {{ $t('notifications.fields.deliveryMode') }}
+      </dt>
+      <dd>
+        {{ $t(`notifications.deliveryModes.${form.deliveryMode}`) }}
+      </dd>
+      <template v-if="form.deliveryMode !== 'IMMEDIATE'">
+        <dt>
+          {{ $t('notifications.fields.urgentSeverity') }}
+        </dt>
+        <dd>
+          {{ $t(`notifications.urgentSeverities.${form.urgentSeverity}`) }}
+        </dd>
+      </template>
+      <dt>
         {{ $t('notifications.fields.events') }}
       </dt>
       <dd>
@@ -99,6 +113,7 @@ const destinationSummary = computed(
         return t('notifications.channels.secretPreserved');
       }
     }
+    if (form.type === 'TELEGRAM') return form.chatId.trim() || t('notifications.channels.secretPreserved');
     return t('notifications.wizard.credentialsHidden');
   },
 );

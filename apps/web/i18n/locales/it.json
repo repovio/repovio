@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "Email",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "Aggiungi canale",
@@ -791,7 +792,9 @@
       "target": "Destinazione",
       "type": "Tipo",
       "updatedAt": "Aggiornato",
-      "workflow": "Workflow"
+      "workflow": "Workflow",
+      "deliveryMode": "Invio",
+      "digest": "Riepilogo"
     },
     "deliveryKinds": {
       "EVENT": "Evento",
@@ -825,7 +828,15 @@
       "username": "Nome utente",
       "webhookUrl": "URL del webhook",
       "workflowPattern": "Pattern workflow",
-      "workflowPatterns": "Pattern workflow"
+      "workflowPatterns": "Pattern workflow",
+      "botToken": "Token del bot",
+      "botTokenHelp": "Crea un bot con {'@'}BotFather in Telegram per ottenere un token.",
+      "chatId": "ID chat",
+      "chatIdHelp": "ID numerico di una chat con il bot o il {'@'}nome di un canale pubblico.",
+      "deliveryMode": "Invio",
+      "deliveryModeHelp": "I riepiloghi vengono inviati allo scoccare dell’ora o ogni giorno alle 8:00, ora del server.",
+      "urgentSeverity": "Invia subito a partire dalla gravità",
+      "urgentSeverityHelp": "Gli avvisi di sicurezza di questa gravità o superiore non attendono il riepilogo. I segreti esposti senza gravità contano come alta."
     },
     "events": {
       "CODE_ALERT_OPENED": "Avviso di scansione del codice aperto",
@@ -843,7 +854,12 @@
       "SECRET_ALERT_RESOLVED": "Avviso di scansione dei segreti risolto",
       "WORKFLOW_RUN_FAILED": "Workflow non riuscito",
       "WORKFLOW_RUN_RECOVERED": "Workflow ripristinato dopo un errore",
-      "WORKFLOW_RUN_SUCCEEDED": "Workflow riuscito"
+      "WORKFLOW_RUN_SUCCEEDED": "Workflow riuscito",
+      "PACKAGE_UPDATE_AVAILABLE": "Nuova versione del pacchetto disponibile",
+      "UPDATE_ACTION_REQUIRED": "L'aggiornamento richiede una tua decisione",
+      "UPDATE_COMPLETED": "Aggiornamento completato",
+      "WORK_ITEM_ACTION_REQUIRED": "Una issue o pull request richiede la tua decisione",
+      "WORK_ITEM_STATUS_CHANGED": "Lo stato di una issue o pull request è cambiato automaticamente"
     },
     "historyView": {
       "attemptNumber": "Tentativo {count}",
@@ -959,6 +975,43 @@
       "checking": "Verifica della disponibilità delle notifiche push…",
       "unconfigured": "Configura Web Push (VAPID) sul server prima di selezionare questo tipo.",
       "failed": "Impossibile verificare la disponibilità delle notifiche push."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "Il canale è disattivato. Attivalo prima.",
+      "credentialsRejected": "Il servizio ha rifiutato le credenziali. Controlla il token o la password.",
+      "invalidConfiguration": "La destinazione del canale non è valida. Sostituisci la configurazione.",
+      "notAllowed": "Il servizio non consente questo messaggio. Controlla le autorizzazioni del token o del bot.",
+      "rateLimited": "Il servizio ha ricevuto troppi messaggi. Riprova più tardi.",
+      "recipientNotFound": "Il servizio non ha trovato il destinatario. Controlla l’ID della chat, il topic o l’indirizzo.",
+      "rejected": "Il servizio ha rifiutato il messaggio.",
+      "serviceError": "Il servizio ha segnalato un errore interno. Riprova più tardi.",
+      "timeout": "Il servizio non ha risposto in tempo.",
+      "unknown": "La consegna non è riuscita per un motivo sconosciuto.",
+      "unreachable": "Il servizio non è raggiungibile. Controlla l’indirizzo e la connessione di rete.",
+      "noDevices": "Nessun browser è registrato per questo destinatario. Attiva prima le notifiche del browser su un dispositivo.",
+      "pushFailed": "Il servizio push non ha accettato il messaggio. Riprova più tardi.",
+      "pushNotConfigured": "Le notifiche del browser non sono configurate sul server.",
+      "subscriptionExpired": "La registrazione di questo browser è scaduta. Attiva di nuovo le notifiche del browser."
+    },
+    "deliveryModes": {
+      "DAILY": "Riepilogo giornaliero",
+      "HOURLY": "Riepilogo orario",
+      "IMMEDIATE": "Immediato"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "Critica",
+      "HIGH": "Alta o superiore",
+      "MEDIUM": "Media o superiore",
+      "LOW": "Bassa o superiore",
+      "NONE": "Mai"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "Esecuzioni workflow",
+      "PULL_REQUESTS": "Pull request",
+      "ISSUES": "Issue",
+      "SECURITY_ALERTS": "Avvisi di sicurezza",
+      "PACKAGE_UPDATES": "Aggiornamenti pacchetti",
+      "INBOX": "Posta in arrivo"
     }
   },
   "notificationDeliveryStatus": {

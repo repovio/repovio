@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "E-mail",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "Dodaj kanał",
@@ -791,7 +792,9 @@
       "target": "Miejsce docelowe",
       "type": "Typ",
       "updatedAt": "Zaktualizowano",
-      "workflow": "Przepływ pracy"
+      "workflow": "Przepływ pracy",
+      "deliveryMode": "Dostarczanie",
+      "digest": "Podsumowanie"
     },
     "deliveryKinds": {
       "EVENT": "Zdarzenie",
@@ -825,7 +828,15 @@
       "username": "Nazwa użytkownika",
       "webhookUrl": "Adres URL webhooka",
       "workflowPattern": "Wzorzec przepływu pracy",
-      "workflowPatterns": "Wzorce przepływów pracy"
+      "workflowPatterns": "Wzorce przepływów pracy",
+      "botToken": "Token bota",
+      "botTokenHelp": "Utwórz bota za pomocą {'@'}BotFather w Telegramie, aby otrzymać token.",
+      "chatId": "ID czatu",
+      "chatIdHelp": "Numeryczne ID czatu z botem lub {'@'}nazwa publicznego kanału.",
+      "deliveryMode": "Dostarczanie",
+      "deliveryModeHelp": "Podsumowania są wysyłane o pełnej godzinie lub codziennie o 8:00 czasu serwera.",
+      "urgentSeverity": "Wysyłaj natychmiast od poziomu",
+      "urgentSeverityHelp": "Alerty bezpieczeństwa od tego poziomu nie czekają na podsumowanie. Ujawnione sekrety bez poziomu są traktowane jako wysokie."
     },
     "events": {
       "CODE_ALERT_OPENED": "Otwarto alert skanowania kodu",
@@ -843,7 +854,12 @@
       "SECRET_ALERT_RESOLVED": "Rozwiązano alert skanowania sekretów",
       "WORKFLOW_RUN_FAILED": "Przepływ pracy zakończył się niepowodzeniem",
       "WORKFLOW_RUN_RECOVERED": "Przepływ pracy odzyskał sprawność po niepowodzeniu",
-      "WORKFLOW_RUN_SUCCEEDED": "Przepływ pracy zakończył się powodzeniem"
+      "WORKFLOW_RUN_SUCCEEDED": "Przepływ pracy zakończył się powodzeniem",
+      "PACKAGE_UPDATE_AVAILABLE": "Dostępna nowa wersja pakietu",
+      "UPDATE_ACTION_REQUIRED": "Aktualizacja wymaga Twojej decyzji",
+      "UPDATE_COMPLETED": "Aktualizacja zakończona",
+      "WORK_ITEM_ACTION_REQUIRED": "Zgłoszenie lub pull request wymaga Twojej decyzji",
+      "WORK_ITEM_STATUS_CHANGED": "Status zgłoszenia lub pull requesta zmienił się automatycznie"
     },
     "historyView": {
       "attemptNumber": "Próba {count}",
@@ -959,6 +975,43 @@
       "checking": "Sprawdzanie dostępności powiadomień push…",
       "unconfigured": "Skonfiguruj Web Push (VAPID) na serwerze przed wybraniem tego typu.",
       "failed": "Nie udało się sprawdzić dostępności powiadomień push."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "Kanał jest wyłączony. Najpierw go włącz.",
+      "credentialsRejected": "Usługa odrzuciła dane logowania. Sprawdź token lub hasło.",
+      "invalidConfiguration": "Miejsce docelowe kanału jest nieprawidłowe. Zastąp jego konfigurację.",
+      "notAllowed": "Usługa nie zezwala na tę wiadomość. Sprawdź uprawnienia tokena lub bota.",
+      "rateLimited": "Usługa otrzymała zbyt wiele wiadomości. Spróbuj ponownie później.",
+      "recipientNotFound": "Usługa nie znalazła odbiorcy. Sprawdź identyfikator czatu, temat lub adres.",
+      "rejected": "Usługa odrzuciła wiadomość.",
+      "serviceError": "Usługa zgłosiła błąd wewnętrzny. Spróbuj ponownie później.",
+      "timeout": "Usługa nie odpowiedziała na czas.",
+      "unknown": "Dostarczenie nie powiodło się z nieznanego powodu.",
+      "unreachable": "Usługa jest nieosiągalna. Sprawdź adres i połączenie sieciowe.",
+      "noDevices": "Dla tego odbiorcy nie zarejestrowano żadnej przeglądarki. Najpierw włącz powiadomienia przeglądarki na urządzeniu.",
+      "pushFailed": "Usługa push nie przyjęła wiadomości. Spróbuj ponownie później.",
+      "pushNotConfigured": "Powiadomienia przeglądarki nie są skonfigurowane na serwerze.",
+      "subscriptionExpired": "Rejestracja tej przeglądarki wygasła. Włącz w niej ponownie powiadomienia przeglądarki."
+    },
+    "deliveryModes": {
+      "DAILY": "Podsumowanie codzienne",
+      "HOURLY": "Podsumowanie co godzinę",
+      "IMMEDIATE": "Natychmiast"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "Krytyczny",
+      "HIGH": "Wysoki lub wyższy",
+      "MEDIUM": "Średni lub wyższy",
+      "LOW": "Niski lub wyższy",
+      "NONE": "Nigdy"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "Wykonania workflow",
+      "PULL_REQUESTS": "Pull requesty",
+      "ISSUES": "Zgłoszenia",
+      "SECURITY_ALERTS": "Alerty bezpieczeństwa",
+      "PACKAGE_UPDATES": "Aktualizacje pakietów",
+      "INBOX": "Skrzynka"
     }
   },
   "notificationDeliveryStatus": {

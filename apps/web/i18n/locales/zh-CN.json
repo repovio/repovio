@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "电子邮件",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "添加渠道",
@@ -791,7 +792,9 @@
       "target": "目标",
       "type": "类型",
       "updatedAt": "更新时间",
-      "workflow": "工作流"
+      "workflow": "工作流",
+      "deliveryMode": "发送方式",
+      "digest": "摘要"
     },
     "deliveryKinds": {
       "EVENT": "事件",
@@ -828,7 +831,15 @@
       "username": "用户名",
       "webhookUrl": "Webhook URL",
       "workflowPattern": "工作流匹配模式",
-      "workflowPatterns": "工作流匹配模式"
+      "workflowPatterns": "工作流匹配模式",
+      "botToken": "机器人令牌",
+      "botTokenHelp": "在 Telegram 中使用 {'@'}BotFather 创建机器人以获取令牌。",
+      "chatId": "聊天 ID",
+      "chatIdHelp": "与机器人聊天的数字 ID，或公开频道的 {'@'}名称。",
+      "deliveryMode": "发送方式",
+      "deliveryModeHelp": "摘要在每个整点发送，或每天在服务器时间 8:00 发送。",
+      "urgentSeverity": "从此严重程度起立即发送",
+      "urgentSeverityHelp": "达到或高于此严重程度的安全警报不等待摘要。没有严重程度的泄露密钥按“高”处理。"
     },
     "events": {
       "CODE_ALERT_OPENED": "新增代码扫描警报",
@@ -846,7 +857,12 @@
       "SECRET_ALERT_RESOLVED": "密钥扫描警报已解决",
       "WORKFLOW_RUN_FAILED": "工作流失败",
       "WORKFLOW_RUN_RECOVERED": "工作流失败后恢复",
-      "WORKFLOW_RUN_SUCCEEDED": "工作流成功"
+      "WORKFLOW_RUN_SUCCEEDED": "工作流成功",
+      "PACKAGE_UPDATE_AVAILABLE": "有新的软件包版本",
+      "UPDATE_ACTION_REQUIRED": "更新需要您的决定",
+      "UPDATE_COMPLETED": "更新已完成",
+      "WORK_ITEM_ACTION_REQUIRED": "议题或拉取请求需要您的决定",
+      "WORK_ITEM_STATUS_CHANGED": "议题或拉取请求的状态已自动更改"
     },
     "historyView": {
       "attemptNumber": "第 {count} 次尝试",
@@ -959,6 +975,43 @@
       "checking": "正在检查浏览器推送可用性…",
       "unconfigured": "选择此类型前，请在服务器上配置 Web Push（VAPID）。",
       "failed": "无法检查浏览器推送可用性。"
+    },
+    "deliveryErrors": {
+      "channelDisabled": "渠道已停用。请先启用它。",
+      "credentialsRejected": "服务拒绝了凭据。请检查令牌或密码。",
+      "invalidConfiguration": "渠道的目标无效。请替换其配置。",
+      "notAllowed": "服务不允许此消息。请检查令牌或机器人的权限。",
+      "rateLimited": "服务收到的消息过多。请稍后重试。",
+      "recipientNotFound": "服务未找到接收者。请检查聊天 ID、主题或地址。",
+      "rejected": "服务拒绝了该消息。",
+      "serviceError": "服务报告了内部错误。请稍后重试。",
+      "timeout": "服务未及时响应。",
+      "unknown": "发送因未知原因失败。",
+      "unreachable": "无法访问该服务。请检查地址和网络连接。",
+      "noDevices": "此接收者没有已注册的浏览器。请先在设备上启用浏览器通知。",
+      "pushFailed": "推送服务未接受该消息。请稍后重试。",
+      "pushNotConfigured": "服务器上未设置浏览器通知。",
+      "subscriptionExpired": "此浏览器的注册已过期。请在该浏览器中重新启用浏览器通知。"
+    },
+    "deliveryModes": {
+      "DAILY": "每日摘要",
+      "HOURLY": "每小时摘要",
+      "IMMEDIATE": "立即"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "严重",
+      "HIGH": "高或以上",
+      "MEDIUM": "中或以上",
+      "LOW": "低或以上",
+      "NONE": "从不"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "工作流运行",
+      "PULL_REQUESTS": "拉取请求",
+      "ISSUES": "议题",
+      "SECURITY_ALERTS": "安全警报",
+      "PACKAGE_UPDATES": "软件包更新",
+      "INBOX": "收件箱"
     }
   },
   "notificationDeliveryStatus": {

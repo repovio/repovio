@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "メール",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "チャンネルを追加",
@@ -791,7 +792,9 @@
       "target": "宛先",
       "type": "種類",
       "updatedAt": "更新日時",
-      "workflow": "ワークフロー"
+      "workflow": "ワークフロー",
+      "deliveryMode": "配信",
+      "digest": "まとめ通知"
     },
     "deliveryKinds": {
       "EVENT": "イベント",
@@ -828,7 +831,15 @@
       "username": "ユーザー名",
       "webhookUrl": "Webhook URL",
       "workflowPattern": "ワークフローのパターン",
-      "workflowPatterns": "ワークフローのパターン"
+      "workflowPatterns": "ワークフローのパターン",
+      "botToken": "ボットトークン",
+      "botTokenHelp": "Telegram の {'@'}BotFather でボットを作成し、トークンを取得してください。",
+      "chatId": "チャット ID",
+      "chatIdHelp": "ボットとのチャットの数値 ID、または公開チャンネルの {'@'}名前。",
+      "deliveryMode": "配信",
+      "deliveryModeHelp": "まとめ通知は毎正時、または毎日サーバー時刻の 8:00 に送信されます。",
+      "urgentSeverity": "すぐに送信する重大度",
+      "urgentSeverityHelp": "この重大度以上のセキュリティアラートは、まとめ通知を待たずに送信されます。重大度のない漏えいシークレットは「高」として扱われます。"
     },
     "events": {
       "CODE_ALERT_OPENED": "コードスキャンアラートの発生",
@@ -846,7 +857,12 @@
       "SECRET_ALERT_RESOLVED": "シークレットスキャンアラートの解決",
       "WORKFLOW_RUN_FAILED": "ワークフローの失敗",
       "WORKFLOW_RUN_RECOVERED": "ワークフローの失敗からの復旧",
-      "WORKFLOW_RUN_SUCCEEDED": "ワークフローの成功"
+      "WORKFLOW_RUN_SUCCEEDED": "ワークフローの成功",
+      "PACKAGE_UPDATE_AVAILABLE": "パッケージの新しいバージョンが利用可能",
+      "UPDATE_ACTION_REQUIRED": "更新にあなたの判断が必要です",
+      "UPDATE_COMPLETED": "更新が完了しました",
+      "WORK_ITEM_ACTION_REQUIRED": "Issue またはプルリクエストにあなたの判断が必要です",
+      "WORK_ITEM_STATUS_CHANGED": "Issue またはプルリクエストのステータスが自動的に変更されました"
     },
     "historyView": {
       "attemptNumber": "{count} 回目の試行",
@@ -959,6 +975,43 @@
       "checking": "ブラウザープッシュの利用可否を確認中…",
       "unconfigured": "この種類を選択する前に、サーバーで Web Push（VAPID）を設定してください。",
       "failed": "ブラウザープッシュの利用可否を確認できませんでした。"
+    },
+    "deliveryErrors": {
+      "channelDisabled": "チャンネルが無効です。先に有効にしてください。",
+      "credentialsRejected": "サービスが認証情報を拒否しました。トークンまたはパスワードを確認してください。",
+      "invalidConfiguration": "チャンネルの送信先が無効です。設定を置き換えてください。",
+      "notAllowed": "サービスがこのメッセージを許可していません。トークンまたはボットの権限を確認してください。",
+      "rateLimited": "サービスが受け取ったメッセージが多すぎます。後でもう一度お試しください。",
+      "recipientNotFound": "サービスが受信者を見つけられませんでした。チャット ID、トピック、またはアドレスを確認してください。",
+      "rejected": "サービスがメッセージを拒否しました。",
+      "serviceError": "サービスが内部エラーを報告しました。後でもう一度お試しください。",
+      "timeout": "サービスが時間内に応答しませんでした。",
+      "unknown": "不明な理由で配信に失敗しました。",
+      "unreachable": "サービスに接続できません。アドレスとネットワーク接続を確認してください。",
+      "noDevices": "この受信者のブラウザーは登録されていません。先にデバイスでブラウザー通知を有効にしてください。",
+      "pushFailed": "プッシュサービスがメッセージを受け付けませんでした。後でもう一度お試しください。",
+      "pushNotConfigured": "サーバーでブラウザー通知が設定されていません。",
+      "subscriptionExpired": "このブラウザーの登録は期限切れです。そのブラウザーでブラウザー通知をもう一度有効にしてください。"
+    },
+    "deliveryModes": {
+      "DAILY": "毎日のまとめ",
+      "HOURLY": "毎時のまとめ",
+      "IMMEDIATE": "即時"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "緊急",
+      "HIGH": "高以上",
+      "MEDIUM": "中以上",
+      "LOW": "低以上",
+      "NONE": "しない"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "ワークフロー実行",
+      "PULL_REQUESTS": "プルリクエスト",
+      "ISSUES": "Issue",
+      "SECURITY_ALERTS": "セキュリティアラート",
+      "PACKAGE_UPDATES": "パッケージの更新",
+      "INBOX": "受信トレイ"
     }
   },
   "notificationDeliveryStatus": {

@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "Email",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "Add channel",
@@ -791,7 +792,9 @@
       "target": "Target",
       "type": "Type",
       "updatedAt": "Updated",
-      "workflow": "Workflow"
+      "workflow": "Workflow",
+      "deliveryMode": "Delivery",
+      "digest": "Digest"
     },
     "deliveryKinds": {
       "EVENT": "Event",
@@ -828,7 +831,15 @@
       "username": "Username",
       "webhookUrl": "Webhook URL",
       "workflowPattern": "Workflow pattern",
-      "workflowPatterns": "Workflow patterns"
+      "workflowPatterns": "Workflow patterns",
+      "botToken": "Bot token",
+      "botTokenHelp": "Create a bot with {'@'}BotFather in Telegram to get a token.",
+      "chatId": "Chat ID",
+      "chatIdHelp": "Numeric ID of a chat with the bot, or the {'@'}name of a public channel.",
+      "deliveryMode": "Delivery",
+      "deliveryModeHelp": "Digests are sent at the full hour or daily at 8:00 AM server time.",
+      "urgentSeverity": "Send immediately from severity",
+      "urgentSeverityHelp": "Security alerts of at least this severity skip the digest. Exposed secrets without a severity count as high."
     },
     "events": {
       "CODE_ALERT_OPENED": "Code scanning alert opened",
@@ -846,7 +857,12 @@
       "SECRET_ALERT_RESOLVED": "Secret scanning alert resolved",
       "WORKFLOW_RUN_FAILED": "Workflow failed",
       "WORKFLOW_RUN_RECOVERED": "Workflow recovered after failure",
-      "WORKFLOW_RUN_SUCCEEDED": "Workflow succeeded"
+      "WORKFLOW_RUN_SUCCEEDED": "Workflow succeeded",
+      "PACKAGE_UPDATE_AVAILABLE": "New package version available",
+      "UPDATE_ACTION_REQUIRED": "Update needs your decision",
+      "UPDATE_COMPLETED": "Update completed",
+      "WORK_ITEM_ACTION_REQUIRED": "Issue or pull request needs your decision",
+      "WORK_ITEM_STATUS_CHANGED": "Status of an issue or pull request changed automatically"
     },
     "historyView": {
       "attemptNumber": "Attempt {count}",
@@ -959,6 +975,43 @@
       "checking": "Checking Browser push availability…",
       "unconfigured": "Configure Web Push (VAPID) on the server before selecting this type.",
       "failed": "Could not check Browser push availability."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "The channel is disabled. Enable it first.",
+      "credentialsRejected": "The service rejected the credentials. Check the token or password.",
+      "invalidConfiguration": "The destination of the channel is invalid. Replace its configuration.",
+      "notAllowed": "The service does not allow this message. Check the permissions of the token or bot.",
+      "rateLimited": "The service received too many messages. Try again later.",
+      "recipientNotFound": "The service did not find the recipient. Check the chat ID, topic, or address.",
+      "rejected": "The service rejected the message.",
+      "serviceError": "The service reported an internal error. Try again later.",
+      "timeout": "The service did not respond in time.",
+      "unknown": "The delivery failed for an unknown reason.",
+      "unreachable": "The service is not reachable. Check the address and the network connection.",
+      "noDevices": "No browser is registered for this recipient. Enable browser notifications on a device first.",
+      "pushFailed": "The push service did not accept the message. Try again later.",
+      "pushNotConfigured": "Browser notifications are not set up on the server.",
+      "subscriptionExpired": "The registration of this browser has expired. Enable browser notifications on it again."
+    },
+    "deliveryModes": {
+      "DAILY": "Daily digest",
+      "HOURLY": "Hourly digest",
+      "IMMEDIATE": "Immediately"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "Critical",
+      "HIGH": "High or above",
+      "MEDIUM": "Medium or above",
+      "LOW": "Low or above",
+      "NONE": "Never"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "Workflow runs",
+      "PULL_REQUESTS": "Pull requests",
+      "ISSUES": "Issues",
+      "SECURITY_ALERTS": "Security alerts",
+      "PACKAGE_UPDATES": "Package updates",
+      "INBOX": "Inbox"
     }
   },
   "notificationDeliveryStatus": {

@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "البريد الإلكتروني",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "إضافة قناة",
@@ -791,7 +792,9 @@
       "target": "الهدف",
       "type": "النوع",
       "updatedAt": "تاريخ التحديث",
-      "workflow": "سير العمل"
+      "workflow": "سير العمل",
+      "deliveryMode": "التسليم",
+      "digest": "الملخص"
     },
     "deliveryKinds": {
       "EVENT": "حدث",
@@ -828,7 +831,15 @@
       "username": "اسم المستخدم",
       "webhookUrl": "عنوان URL لخطاف الويب",
       "workflowPattern": "نمط سير العمل",
-      "workflowPatterns": "أنماط سير العمل"
+      "workflowPatterns": "أنماط سير العمل",
+      "botToken": "رمز البوت",
+      "botTokenHelp": "أنشئ بوتًا باستخدام {'@'}BotFather في Telegram للحصول على رمز.",
+      "chatId": "معرّف الدردشة",
+      "chatIdHelp": "المعرّف الرقمي لدردشة مع البوت، أو {'@'}اسم قناة عامة.",
+      "deliveryMode": "التسليم",
+      "deliveryModeHelp": "تُرسل الملخصات عند رأس كل ساعة أو يوميًا في الساعة 8:00 صباحًا بتوقيت الخادم.",
+      "urgentSeverity": "الإرسال فورًا ابتداءً من درجة الخطورة",
+      "urgentSeverityHelp": "لا تنتظر التنبيهات الأمنية بهذه الدرجة أو أعلى الملخص. تُعدّ الأسرار المكشوفة بلا درجة خطورة عالية."
     },
     "events": {
       "CODE_ALERT_OPENED": "فتح تنبيه فحص الشفرة",
@@ -846,7 +857,12 @@
       "SECRET_ALERT_RESOLVED": "حل تنبيه فحص الأسرار",
       "WORKFLOW_RUN_FAILED": "فشل سير العمل",
       "WORKFLOW_RUN_RECOVERED": "تعافي سير العمل بعد الفشل",
-      "WORKFLOW_RUN_SUCCEEDED": "نجاح سير العمل"
+      "WORKFLOW_RUN_SUCCEEDED": "نجاح سير العمل",
+      "PACKAGE_UPDATE_AVAILABLE": "يتوفر إصدار جديد من حزمة",
+      "UPDATE_ACTION_REQUIRED": "تحديث يحتاج إلى قرارك",
+      "UPDATE_COMPLETED": "اكتمل التحديث",
+      "WORK_ITEM_ACTION_REQUIRED": "مشكلة أو طلب سحب يحتاج إلى قرارك",
+      "WORK_ITEM_STATUS_CHANGED": "تغيّرت حالة مشكلة أو طلب سحب تلقائيًا"
     },
     "historyView": {
       "attemptNumber": "المحاولة {count}",
@@ -959,6 +975,43 @@
       "checking": "جارٍ التحقق من توفر إشعارات المتصفح…",
       "unconfigured": "قم بإعداد Web Push (VAPID) على الخادم قبل تحديد هذا النوع.",
       "failed": "تعذر التحقق من توفر إشعارات المتصفح."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "القناة معطّلة. فعّلها أولًا.",
+      "credentialsRejected": "رفضت الخدمة بيانات الاعتماد. تحقق من الرمز أو كلمة المرور.",
+      "invalidConfiguration": "وجهة القناة غير صالحة. استبدل إعداداتها.",
+      "notAllowed": "لا تسمح الخدمة بهذه الرسالة. تحقق من صلاحيات الرمز أو البوت.",
+      "rateLimited": "تلقّت الخدمة رسائل كثيرة جدًا. حاول مرة أخرى لاحقًا.",
+      "recipientNotFound": "لم تعثر الخدمة على المستلم. تحقق من معرّف الدردشة أو الموضوع أو العنوان.",
+      "rejected": "رفضت الخدمة الرسالة.",
+      "serviceError": "أبلغت الخدمة عن خطأ داخلي. حاول مرة أخرى لاحقًا.",
+      "timeout": "لم تستجب الخدمة في الوقت المحدد.",
+      "unknown": "فشل التسليم لسبب غير معروف.",
+      "unreachable": "يتعذّر الوصول إلى الخدمة. تحقق من العنوان والاتصال بالشبكة.",
+      "noDevices": "لا يوجد متصفح مسجّل لهذا المستلم. فعّل أولًا إشعارات المتصفح على أحد الأجهزة.",
+      "pushFailed": "لم تقبل خدمة الدفع الرسالة. حاول مرة أخرى لاحقًا.",
+      "pushNotConfigured": "لم تُعدّ إشعارات المتصفح على الخادم.",
+      "subscriptionExpired": "انتهت صلاحية تسجيل هذا المتصفح. فعّل إشعارات المتصفح فيه مرة أخرى."
+    },
+    "deliveryModes": {
+      "DAILY": "ملخص يومي",
+      "HOURLY": "ملخص كل ساعة",
+      "IMMEDIATE": "فورًا"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "حرجة",
+      "HIGH": "عالية أو أعلى",
+      "MEDIUM": "متوسطة أو أعلى",
+      "LOW": "منخفضة أو أعلى",
+      "NONE": "أبدًا"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "عمليات تشغيل سير العمل",
+      "PULL_REQUESTS": "طلبات السحب",
+      "ISSUES": "المشكلات",
+      "SECURITY_ALERTS": "التنبيهات الأمنية",
+      "PACKAGE_UPDATES": "تحديثات الحزم",
+      "INBOX": "صندوق الوارد"
     }
   },
   "notificationDeliveryStatus": {

@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "E-Mail",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "Kanal hinzufügen",
@@ -791,7 +792,9 @@
       "target": "Ziel",
       "type": "Typ",
       "updatedAt": "Aktualisiert",
-      "workflow": "Workflow"
+      "workflow": "Workflow",
+      "deliveryMode": "Zustellung",
+      "digest": "Sammelmeldung"
     },
     "deliveryKinds": {
       "EVENT": "Ereignis",
@@ -828,7 +831,15 @@
       "username": "Benutzername",
       "webhookUrl": "Webhook-URL",
       "workflowPattern": "Workflow-Muster",
-      "workflowPatterns": "Workflow-Muster"
+      "workflowPatterns": "Workflow-Muster",
+      "botToken": "Bot-Token",
+      "botTokenHelp": "Erstelle in Telegram mit {'@'}BotFather einen Bot, um ein Token zu erhalten.",
+      "chatId": "Chat-ID",
+      "chatIdHelp": "Numerische ID eines Chats mit dem Bot oder der {'@'}Name eines öffentlichen Kanals.",
+      "deliveryMode": "Zustellung",
+      "deliveryModeHelp": "Sammelmeldungen kommen zur vollen Stunde oder täglich um 8:00 Uhr Serverzeit.",
+      "urgentSeverity": "Sofort senden ab Schweregrad",
+      "urgentSeverityHelp": "Sicherheitswarnungen ab diesem Schweregrad warten nicht auf die Sammelmeldung. Offengelegte Secrets ohne Schweregrad gelten als hoch."
     },
     "events": {
       "CODE_ALERT_OPENED": "Code-Scanning-Warnung geöffnet",
@@ -846,7 +857,12 @@
       "SECRET_ALERT_RESOLVED": "Secret-Scanning-Warnung behoben",
       "WORKFLOW_RUN_FAILED": "Workflow fehlgeschlagen",
       "WORKFLOW_RUN_RECOVERED": "Workflow nach Fehler wieder erfolgreich",
-      "WORKFLOW_RUN_SUCCEEDED": "Workflow erfolgreich"
+      "WORKFLOW_RUN_SUCCEEDED": "Workflow erfolgreich",
+      "PACKAGE_UPDATE_AVAILABLE": "Neue Paketversion verfügbar",
+      "UPDATE_ACTION_REQUIRED": "Update braucht deine Entscheidung",
+      "UPDATE_COMPLETED": "Update abgeschlossen",
+      "WORK_ITEM_ACTION_REQUIRED": "Issue oder Pull Request braucht deine Entscheidung",
+      "WORK_ITEM_STATUS_CHANGED": "Status eines Issues oder Pull Requests automatisch geändert"
     },
     "historyView": {
       "attemptNumber": "Versuch {count}",
@@ -959,6 +975,43 @@
       "checking": "Browser-Push-Verfügbarkeit wird geprüft…",
       "unconfigured": "Konfiguriere Web Push (VAPID) auf dem Server, bevor du diesen Typ auswählst.",
       "failed": "Die Browser-Push-Verfügbarkeit konnte nicht geprüft werden."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "Der Kanal ist deaktiviert. Aktiviere ihn zuerst.",
+      "credentialsRejected": "Der Dienst hat die Zugangsdaten abgelehnt. Prüfe das Token oder Passwort.",
+      "invalidConfiguration": "Das Ziel des Kanals ist ungültig. Ersetze die Konfiguration.",
+      "notAllowed": "Der Dienst erlaubt diese Nachricht nicht. Prüfe die Berechtigungen des Tokens oder Bots.",
+      "rateLimited": "Der Dienst hat zu viele Nachrichten erhalten. Versuche es später erneut.",
+      "recipientNotFound": "Der Dienst hat den Empfänger nicht gefunden. Prüfe Chat-ID, Topic oder Adresse.",
+      "rejected": "Der Dienst hat die Nachricht abgelehnt.",
+      "serviceError": "Der Dienst hat einen internen Fehler gemeldet. Versuche es später erneut.",
+      "timeout": "Der Dienst hat nicht rechtzeitig geantwortet.",
+      "unknown": "Die Zustellung ist aus einem unbekannten Grund fehlgeschlagen.",
+      "unreachable": "Der Dienst ist nicht erreichbar. Prüfe die Adresse und die Netzwerkverbindung.",
+      "noDevices": "Für diesen Empfänger ist kein Browser registriert. Aktiviere zuerst Browser-Benachrichtigungen auf einem Gerät.",
+      "pushFailed": "Der Push-Dienst hat die Nachricht nicht angenommen. Versuche es später erneut.",
+      "pushNotConfigured": "Browser-Benachrichtigungen sind auf dem Server nicht eingerichtet.",
+      "subscriptionExpired": "Die Registrierung dieses Browsers ist abgelaufen. Aktiviere dort die Browser-Benachrichtigungen erneut."
+    },
+    "deliveryModes": {
+      "DAILY": "Täglich gesammelt",
+      "HOURLY": "Stündlich gesammelt",
+      "IMMEDIATE": "Sofort"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "Kritisch",
+      "HIGH": "Hoch oder höher",
+      "MEDIUM": "Mittel oder höher",
+      "LOW": "Niedrig oder höher",
+      "NONE": "Nie"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "Workflow-Ausführungen",
+      "PULL_REQUESTS": "Pull Requests",
+      "ISSUES": "Issues",
+      "SECURITY_ALERTS": "Sicherheitswarnungen",
+      "PACKAGE_UPDATES": "Paket-Updates",
+      "INBOX": "Inbox"
     }
   },
   "notificationDeliveryStatus": {

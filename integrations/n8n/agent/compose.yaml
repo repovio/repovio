@@ -1,0 +1,85 @@
+# Isolated environment for the agent. The agent has a shell, so the network rules must not depend on the agent.
+#
+# "isolated" has no route to the internet, the local network, or the host. The only way out is the gateway, which connects
+# to the public hosts in allowlist.txt. Run check.sh after every change.
+name: repovio-agent
+
+services:
+  agent:
+    build: .
+    init: true
+    restart: unless-stopped
+    networks: [isolated]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 2048
+    mem_limit: ${AGENT_MEMORY:-8g}
+    # The key of the model provider and the password of OpenCode.
+    env_file: agent.env
+    environment:
+      HTTPS_PROXY: http://gateway:3128
+      HTTP_PROXY: http://gateway:3128
+      NODE_USE_ENV_PROXY: '1'
+      NO_PROXY: localhost,127.0.0.1
+      https_proxy: http://gateway:3128
+      http_proxy: http://gateway:3128
+      no_proxy: localhost,127.0.0.1
+    volumes:
+      # Chats and the settings of the tools.
+      - home:/home/node
+      # One local clone per project, and one worktree per issue.
+      - projects:/projects
+      - ./agent-session.mjs:/runner/agent-session.mjs:ro
+    depends_on: [gateway]
+
+  # Shows the chats of OpenCode. It runs in the same isolated network, because it also offers a terminal.
+  # Start it with: docker compose --profile openchamber up --detach
+  openchamber:
+    build: .
+    profiles: [openchamber]
+    init: true
+    restart: unless-stopped
+    command: [openchamber, serve, --foreground, --host, 0.0.0.0, --port, '3000']
+    networks: [isolated]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    # OPENCODE_PASSWORD and OPENCHAMBER_UI_PASSWORD.
+    env_file: openchamber.env
+    environment:
+      OPENCODE_HOST: http://agent:4096
+      OPENCODE_SKIP_START: 'true'
+    volumes:
+      - openchamber:/home/node
+      - projects:/projects
+    depends_on: [agent]
+
+  gateway:
+    image: node:24-alpine
+    init: true
+    restart: unless-stopped
+    command: [node, /gateway/gateway.mjs]
+    user: node
+    read_only: true
+    networks: [isolated, outside]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    ports:
+      # OpenChamber. Only the host can reach it by default.
+      - ${OPENCHAMBER_LISTEN:-127.0.0.1:3000}:3000
+    volumes:
+      - ./gateway.mjs:/gateway/gateway.mjs:ro
+      - ./allowlist.txt:/gateway/allowlist.txt:ro
+
+networks:
+  isolated:
+    internal: true
+    driver_opts:
+      # Without these options, the container could reach services of the host. They need Docker 28 or later.
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+      com.docker.network.bridge.gateway_mode_ipv6: isolated
+  outside:
+
+volumes:
+  home:
+  openchamber:
+  projects:

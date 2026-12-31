@@ -1,0 +1,9 @@
+# Public hosts that the agent can reach with HTTPS. A leading dot also allows all subdomains.
+# Every host here is a way to send data out. Keep only the model provider and the registries that your projects need.
+
+# Model providers
+api.anthropic.com
+api.openai.com
+
+# Package registries
+registry.npmjs.org

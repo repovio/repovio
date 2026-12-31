@@ -1,8 +1,9 @@
-# n8n workflows for package updates
+# n8n workflows for package updates and labels
 
 These files run on your own infrastructure. They look for newer package versions, report them to Repovio, and apply the
-updates that you approve there. Users find the description of the approval in the handbook under
-[Package updates](https://repovio.de/docs/next/package-updates).
+updates that you approve there. They can also show the status of issues and pull requests as labels. Users find the
+description of the approvals in the handbook under [Package updates](https://repovio.de/docs/next/package-updates) and
+[Inbox](https://repovio.de/docs/next/inbox).
 
 ## How it works
 
@@ -196,11 +197,53 @@ This step requires OpenCode 2 with a configured model provider. Prepare the host
 Each session works in its own directory in `/srv/projects/repository.repovio`, on a local branch named `repovio-ai/…`. The
 runner removes it after a week when the next AI repair starts.
 
+## Show the status as labels
+
+The runner can show the status of each issue and pull request from the inbox as a label in GitHub. Labels are only a
+display: if someone changes one in GitHub, Repovio keeps its status. The default labels start with `repovio-`.
+
+### Prepare the host
+
+1. Copy `work-item.sh` and `work-item.mjs` to `/opt/repovio-runner` and make `work-item.sh` executable.
+2. Create a fine-grained personal access token for the allowed repositories only, with read and write access to
+   **Issues** and **Pull requests**. Use a separate account if possible, because its owner appears as the author.
+3. Save the token as `/opt/repovio-runner/work-item-token`, readable only for the runner's user.
+4. Create `/opt/repovio-runner/work-items.json`. A repository that is missing in this file is never changed:
+
+```json
+{
+  "owner/repository": {
+    "kinds": ["LABEL"],
+    "labelPrefixes": ["repovio-"]
+  }
+}
+```
+
+The runner only sets and removes labels that start with one of the `labelPrefixes`. If you choose other names in Repovio,
+adapt the prefixes. Without this setting, only `repovio-` is allowed.
+
+### Import the label workflow
+
+1. In Repovio, open **Settings** > **API tokens** and create a token for this runner with the permission **Set status
+   labels**. You can also use one token for all workflows of the runner.
+2. Import `labels.json` into n8n.
+3. In **Settings**, enter the URL of Repovio, the allowed repositories, and the path of `work-item.sh`.
+4. In **List assigned repositories**, **Claim task**, and **Report result**, select a **Bearer Auth** credential with the
+   token.
+5. In **Perform task**, select the **SSH Private Key** credential.
+6. Activate the workflow.
+7. In Repovio, a system administrator turns on the labels in the tab **Updates and automation** of the repository.
+
+Existing entries receive a label with their next status change. If GitHub is not available, Repovio offers the task again
+after ten minutes. A task that the runner refuses is not repeated; the next status change creates a new one.
+
 ## Problems
 
 - **No package data yet**: No runner has reported packages for your repositories. Check that the workflow in n8n is active
   and that the repository is assigned to the runner.
 - **Outdated data**: The last check is more than 48 hours old. Check the executions of the workflow in n8n.
+- **No labels**: Check that labels are turned on for the repository, that its status changed afterward, and that the name
+  starts with an allowed prefix. An empty name in **Settings** turns off the label of a status.
 - **Approval is not available everywhere**: The message names the reason, such as a missing runner, missing checks, or a
   provider other than GitHub. See [Prepare the repository](#prepare-the-repository).
 

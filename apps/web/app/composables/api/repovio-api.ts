@@ -7,6 +7,7 @@ import { apiEndpoints } from '~/types/api/endpoints';
 import type {
   ApiToken,
   ApplicationSettings,
+  AvailableWorkItemDecision,
   BrowserPushEnrollment,
   BrowserPushStatus,
   ConnectGitHubApp,
@@ -44,6 +45,7 @@ import type {
   PullRequest,
   PullRequestSummary,
   RecentNotifications,
+  RejectedWorkItems,
   Repository,
   RepositoryDetail,
   RepositoryGroup,
@@ -73,7 +75,12 @@ import type {
   WorkflowRun,
   WorkflowRunTrendBucket,
   WorkflowRunTrendQuery,
+  WorkItem,
+  WorkItemComments,
+  WorkItemDetail,
   WorkItemFilterOptions,
+  WorkItemQuery,
+  WorkItemSummary,
 } from '~/types/api/resources';
 import { useApi } from './api';
 
@@ -109,6 +116,28 @@ export function useRepovioApi() {
         }),
       /** Fetches the counts and the state of all visible package inventories. */
       overview: (): Promise<AxiosResponse<PackageUpdateOverview>> => api.get(`${apiEndpoints.packageUpdates}/overview`),
+    },
+    workItems: {
+      /** Reads the comments of an inbox entry from its provider. */
+      comments: (id: string): Promise<AxiosResponse<WorkItemComments>> =>
+        api.get(`${apiEndpoints.workItems}/${id}/comments`),
+      /** Decides on exactly the displayed content. */
+      decide: (
+        id: string,
+        kind: AvailableWorkItemDecision,
+        fingerprint: string,
+      ): Promise<AxiosResponse<WorkItemDetail>> =>
+        api.post(`${apiEndpoints.workItems}/${id}/decisions`, { fingerprint, kind }),
+      /** Fetches an inbox entry with its content and history. */
+      get: (id: string): Promise<AxiosResponse<WorkItemDetail>> => api.get(`${apiEndpoints.workItems}/${id}`),
+      /** Lists the first entries of an inbox view. */
+      list: (query: WorkItemQuery, perPage: number): Promise<AxiosResponse<PaginatedResource<WorkItem>>> =>
+        api.get(apiEndpoints.workItems, { params: { ...query, page: 1, perPage } }),
+      /** Rejects several entries together. */
+      reject: (ids: string[]): Promise<AxiosResponse<RejectedWorkItems>> =>
+        api.post(`${apiEndpoints.workItems}/reject`, { ids }),
+      /** Counts the entries of every inbox view. */
+      summary: (): Promise<AxiosResponse<WorkItemSummary>> => api.get(`${apiEndpoints.workItems}/summary`),
     },
     updateRequests: {
       /** Allows one AI repair of the displayed commit. */
@@ -403,9 +432,9 @@ export function useRepovioApi() {
             | 'pullRequestRetentionDays'
             | 'updatesEnabled'
             | 'workflowRunRetentionDays'
-          >
+          > & { labelsEnabled: boolean }
         >,
-      ): Promise<AxiosResponse<void>> => api.patch(`${apiEndpoints.repositories}/${id}`, input),
+      ): Promise<AxiosResponse<Repository>> => api.patch(`${apiEndpoints.repositories}/${id}`, input),
       /** Creates or replaces a user role on the selected repository. */
       upsertMembership: (
         id: string,

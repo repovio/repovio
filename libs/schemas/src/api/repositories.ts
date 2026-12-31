@@ -27,6 +27,8 @@ export const ApiRepositorySchema = z.strictObject({
   enabled: z.boolean(),
   /** Whether the runner may apply approved package updates. */
   updatesEnabled: z.boolean(),
+  /** Time since which the runner mirrors the status of issues and pull requests as labels. */
+  labelsEnabledAt: z.iso.datetime({ offset: true }).nullable(),
   /** Program that the runner uses for coding tasks. */
   codingAgent: z.enum(codingAgents),
   /** Name of the project that the coding agent uses. */
@@ -127,6 +129,7 @@ export const ApiRepositoryWebhookConfigurationSchema = z.strictObject({
 export const ApiUpdateRepositorySchema = z.strictObject({
   enabled: optionalInput(z.boolean()),
   updatesEnabled: z.boolean().optional(),
+  labelsEnabled: z.boolean().optional(),
   codingAgent: z.enum(codingAgents).optional(),
   codingProjectKey: z
     .string()

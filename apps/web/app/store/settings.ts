@@ -8,6 +8,16 @@ export const defaultApplicationSettings: ApplicationSettings = {
   dateTimeFormat: 'LOCALE_MEDIUM',
   issueRetentionDays: 90,
   pullRequestRetentionDays: 90,
+  statusLabels: {
+    APPROVED: 'repovio-approved',
+    DONE: 'repovio-done',
+    FAILED: 'repovio-failed',
+    IN_PROGRESS: 'repovio-in-progress',
+    IN_REVIEW: 'repovio-in-review',
+    NEW: '',
+    PLANNED: 'repovio-planned',
+    REJECTED: 'repovio-rejected',
+  },
   workflowRunRetentionDays: 90,
 };
 
@@ -32,7 +42,7 @@ export const useSettingsStore = defineStore(
         .settings.get()
         .then(
           /** Stores the loaded settings and marks initialization complete. */ (response) => {
-            settings.value = response.data;
+            settings.value = { ...defaultApplicationSettings, ...response.data };
             initialized.value = true;
           },
         )

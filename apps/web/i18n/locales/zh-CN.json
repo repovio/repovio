@@ -458,7 +458,19 @@
     "usernameHelp": "修改登录用户名需要输入当前密码。",
     "workflowRunRetention": "工作流运行保留期限",
     "workflowRunRetentionHelp": "已完成的工作流运行将在指定天数后删除，除非仓库设置了单独的保留期限。",
-    "title": "设置"
+    "title": "设置",
+    "statusLabels": {
+      "title": "状态标签",
+      "description": "在启用此自动化的仓库中，运行器 会设置当前状态的标签。将名称留空则不设置标签。运行器 只接受带有其配置前缀的名称，默认为 repovio-。",
+      "none": "无标签",
+      "problems": {
+        "comma": "标签名称不能包含逗号。",
+        "duplicate": "另一个状态已使用此名称。",
+        "length": "最多使用 50 个字符。"
+      },
+      "enable": "将状态显示为标签",
+      "repositoryDescription": "适用于从现在起的状态更改。运行器 需要具有更改标签权限的令牌。"
+    }
   },
   "roles": {
     "MANAGER": "仓库管理员",
@@ -1552,5 +1564,98 @@
     "invalid": "请使用字母、数字、句点、连字符和下划线。",
     "save": "保存代理",
     "error": "无法保存该代理。"
+  },
+  "inbox": {
+    "title": "收件箱",
+    "kinds": {
+      "ISSUE": "议题",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "待决定",
+      "IN_PROGRESS": "进行中",
+      "FINISHED": "已结束"
+    },
+    "filters": {
+      "type": "类型",
+      "allTypes": "所有类型",
+      "allRepositories": "所有仓库"
+    },
+    "states": {
+      "NEW": "新建",
+      "APPROVED": "已批准",
+      "PLANNED": "已计划",
+      "IN_PROGRESS": "进行中",
+      "IN_REVIEW": "审查中",
+      "DONE": "已完成",
+      "REJECTED": "已拒绝",
+      "FAILED": "失败"
+    },
+    "packageUpdate": "软件包更新",
+    "empty": {
+      "NEEDS_DECISION": "没有等待您决定的内容。",
+      "IN_PROGRESS": "没有正在进行的内容。",
+      "FINISHED": "还没有已结束的内容。"
+    },
+    "emptyFiltered": "没有符合这些筛选条件的条目。",
+    "clearFilters": "清除筛选",
+    "retry": "重试",
+    "loadMore": "加载更多",
+    "select": "选择 {title}",
+    "selected": "已选择 {count} 项",
+    "clearSelection": "清除选择",
+    "actions": {
+      "REJECT": "拒绝",
+      "APPROVE": "批准",
+      "WITHDRAW": "撤回批准",
+      "RECONSIDER": "重新考虑"
+    },
+    "rejected": "已拒绝：{count}",
+    "rejectSkipped": "因内容已更改而未拒绝：{count}",
+    "decisionError": "无法保存决定。",
+    "decisions": {
+      "APPROVE": "已批准",
+      "REJECT": "已拒绝",
+      "WITHDRAW": "已撤回批准",
+      "RECONSIDER": "已重新等待决定",
+      "APPROVE_PLAN": "计划已批准",
+      "REQUEST_CHANGES": "已请求更改",
+      "RETRY": "已重新开始"
+    },
+    "reasons": {
+      "FOUND": "已发现",
+      "CONTENT_CHANGED": "内容已更改，批准失效",
+      "ACCESS_LOST": "用户失去访问权限，批准失效",
+      "CLOSED": "已在提供商处关闭",
+      "MERGED": "已合并",
+      "REOPENED": "已在提供商处重新打开"
+    },
+    "details": {
+      "select": "选择一个条目以阅读。",
+      "by": "作者：{name}",
+      "deletedUser": "已删除的用户",
+      "assignees": "受理人",
+      "changes": "更改",
+      "branches": "{source} 合并到 {target}",
+      "approveNote": "您的批准仅适用于此版本。内容更改后即失效。没有自动化时，它没有其他作用。",
+      "packageUpdate": "此拉取请求属于软件包更新。请在那里做出决定。",
+      "openPackageUpdate": "打开软件包更新",
+      "changedTitle": "此条目已更改",
+      "changedDescription": "您的决定未保存。请查看当前内容并重新决定。",
+      "history": "历史记录",
+      "openInInbox": "在收件箱中打开",
+      "loadError": "无法加载该条目。"
+    },
+    "comments": {
+      "title": "评论",
+      "empty": "还没有评论。",
+      "truncated": "未显示全部评论。请在提供商处阅读其余评论。",
+      "UNSUPPORTED": "尚不支持此提供商的评论。请在提供商处阅读。",
+      "RATE_LIMITED": "提供商目前限制请求。请稍后重试。",
+      "UNAVAILABLE": "无法加载评论。"
+    },
+    "undo": "撤消",
+    "undoError": "此操作已无法撤消。",
+    "loadError": "无法加载条目。"
   }
 }

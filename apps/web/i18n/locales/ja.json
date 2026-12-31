@@ -458,7 +458,19 @@
     "usernameHelp": "ログインユーザー名の変更には現在のパスワードが必要です。",
     "workflowRunRetention": "ワークフロー実行の保持期間",
     "workflowRunRetentionHelp": "リポジトリに独自の保持期間がない場合、完了したワークフロー実行は指定した日数後に削除されます。",
-    "title": "設定"
+    "title": "設定",
+    "statusLabels": {
+      "title": "ステータスラベル",
+      "description": "この自動化が有効なリポジトリで、ランナー が現在のステータスのラベルを設定します。ラベルを設定しない場合は名前を空にします。ランナー は設定されたプレフィックス（既定は repovio-）を持つ名前だけを受け付けます。",
+      "none": "ラベルなし",
+      "problems": {
+        "comma": "ラベル名にカンマは使えません。",
+        "duplicate": "この名前は別のステータスですでに使われています。",
+        "length": "50 文字以内で入力してください。"
+      },
+      "enable": "ステータスをラベルで表示",
+      "repositoryDescription": "今後のステータス変更に適用されます。ランナー にはラベルを変更できるトークンが必要です。"
+    }
   },
   "roles": {
     "MANAGER": "リポジトリ管理者",
@@ -1552,5 +1564,98 @@
     "invalid": "英数字、ピリオド、ハイフン、アンダースコアを使用してください。",
     "save": "エージェントを保存",
     "error": "エージェントを保存できませんでした。"
+  },
+  "inbox": {
+    "title": "受信トレイ",
+    "kinds": {
+      "ISSUE": "Issue",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "判断待ち",
+      "IN_PROGRESS": "進行中",
+      "FINISHED": "完了済み"
+    },
+    "filters": {
+      "type": "種類",
+      "allTypes": "すべての種類",
+      "allRepositories": "すべてのリポジトリ"
+    },
+    "states": {
+      "NEW": "新規",
+      "APPROVED": "承認済み",
+      "PLANNED": "計画済み",
+      "IN_PROGRESS": "進行中",
+      "IN_REVIEW": "レビュー中",
+      "DONE": "完了",
+      "REJECTED": "却下",
+      "FAILED": "失敗"
+    },
+    "packageUpdate": "パッケージ更新",
+    "empty": {
+      "NEEDS_DECISION": "判断待ちの項目はありません。",
+      "IN_PROGRESS": "進行中の項目はありません。",
+      "FINISHED": "完了した項目はまだありません。"
+    },
+    "emptyFiltered": "これらのフィルターに一致する項目はありません。",
+    "clearFilters": "フィルターをクリア",
+    "retry": "再試行",
+    "loadMore": "さらに読み込む",
+    "select": "{title} を選択",
+    "selected": "{count} 件を選択中",
+    "clearSelection": "選択を解除",
+    "actions": {
+      "REJECT": "却下",
+      "APPROVE": "承認",
+      "WITHDRAW": "承認を取り消す",
+      "RECONSIDER": "再検討"
+    },
+    "rejected": "却下: {count} 件",
+    "rejectSkipped": "変更されたため却下しなかった項目: {count} 件",
+    "decisionError": "判断を保存できませんでした。",
+    "decisions": {
+      "APPROVE": "承認済み",
+      "REJECT": "却下",
+      "WITHDRAW": "承認を取り消しました",
+      "RECONSIDER": "再び判断待ちになりました",
+      "APPROVE_PLAN": "計画を承認しました",
+      "REQUEST_CHANGES": "変更を依頼しました",
+      "RETRY": "再開しました"
+    },
+    "reasons": {
+      "FOUND": "検出",
+      "CONTENT_CHANGED": "内容が変更されたため承認が失効しました",
+      "ACCESS_LOST": "ユーザーがアクセス権を失ったため承認が失効しました",
+      "CLOSED": "プロバイダーでクローズされました",
+      "MERGED": "マージ済み",
+      "REOPENED": "プロバイダーで再オープンされました"
+    },
+    "details": {
+      "select": "項目を選択すると内容が表示されます。",
+      "by": "作成者: {name}",
+      "deletedUser": "削除されたユーザー",
+      "assignees": "担当者",
+      "changes": "変更",
+      "branches": "{source} から {target} へ",
+      "approveNote": "承認はこのバージョンにのみ適用されます。内容が変わると失効します。自動化がない場合、それ以上の効果はありません。",
+      "packageUpdate": "このプルリクエストはパッケージ更新の一部です。そちらで判断してください。",
+      "openPackageUpdate": "パッケージ更新を開く",
+      "changedTitle": "この項目は変更されました",
+      "changedDescription": "判断は保存されませんでした。現在の内容を確認して、もう一度判断してください。",
+      "history": "履歴",
+      "openInInbox": "受信トレイで開く",
+      "loadError": "項目を読み込めませんでした。"
+    },
+    "comments": {
+      "title": "コメント",
+      "empty": "コメントはまだありません。",
+      "truncated": "一部のコメントのみ表示しています。残りはプロバイダーで確認してください。",
+      "UNSUPPORTED": "このプロバイダーのコメントはまだサポートされていません。プロバイダーで確認してください。",
+      "RATE_LIMITED": "プロバイダーが現在リクエストを制限しています。後でもう一度お試しください。",
+      "UNAVAILABLE": "コメントを読み込めませんでした。"
+    },
+    "undo": "元に戻す",
+    "undoError": "これはもう元に戻せません。",
+    "loadError": "項目を読み込めませんでした。"
   }
 }

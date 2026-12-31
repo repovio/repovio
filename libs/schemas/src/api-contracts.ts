@@ -101,6 +101,7 @@ export {
   ApiWorkItemActorSchema,
   ApiWorkItemFilterOptionsSchema,
   ApiWorkItemLabelSchema,
+  ApiWorkItemStatusSchema,
 } from './api/work-items.js';
 export { ApiWorkflowRunQuerySchema, ApiWorkflowRunSchema } from './api/workflow-runs.js';
 
@@ -110,6 +111,9 @@ export * from './api/organization-webhooks.js';
 export * from './api/user-groups.js';
 
 export * from './api/api-tokens.js';
+export * from './api/inbox.js';
 export * from './api/package-updates.js';
 export * from './api/runners.js';
 export * from './api/update-requests.js';
+export * from './api/work-item-states.js';
+export * from './api/work-item-tasks.js';

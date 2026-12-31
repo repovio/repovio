@@ -3,10 +3,11 @@ import { computed, toValue, type MaybeRefOrGetter } from 'vue';
 
 import { useAuthStore } from '~/store/auth';
 
-/** Optional workflow attention counters displayed only by the sidebar. */
+/** Optional attention counters displayed only by the sidebar. */
 export interface NavigationAttentionCounts {
   awaitingApproval?: MaybeRefOrGetter<number | null>;
   needsAttention?: MaybeRefOrGetter<number | null>;
+  needsDecision?: MaybeRefOrGetter<number | null>;
 }
 
 /** Search-friendly representation of a reachable application destination. */
@@ -18,7 +19,7 @@ export interface NavigationSearchItem {
 
 interface AppNavigationItem extends NavigationSearchItem {
   active: boolean;
-  badge?: { color: 'error' | 'warning'; label: number; variant: 'soft' };
+  badge?: { color: 'error' | 'primary' | 'warning'; label: number; variant: 'soft' };
 }
 
 /** Retain a destination's visible label as its accessible name when the sidebar collapses to icons. */
@@ -43,6 +44,18 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
       icon: 'i-lucide-layout-dashboard',
       label: t('layout.dashboard'),
       to: '/',
+    }),
+  );
+  const inbox = computed<AppNavigationItem>(
+    /** Derives the inbox from the current reactive dependencies. */ () => ({
+      active: isActive('/inbox'),
+      badge:
+        (toValue(attentionCounts.needsDecision) ?? 0) > 0
+          ? { color: 'primary', label: toValue(attentionCounts.needsDecision)!, variant: 'soft' }
+          : undefined,
+      icon: 'i-lucide-inbox',
+      label: t('inbox.title'),
+      to: '/inbox',
     }),
   );
   const workflowRuns = computed<AppNavigationItem[]>(
@@ -185,6 +198,7 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
       const items: NavigationMenuItem[] = [
         { label: t('layout.overview'), type: 'label' },
         toMenuItem(dashboard.value),
+        toMenuItem(inbox.value),
         {
           'aria-label': t('layout.workflowRuns'),
           active: workflowRuns.value.some(
@@ -231,6 +245,7 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
   const navigationSearchItems = computed<NavigationSearchItem[]>(
     /** Derives navigation search items from the current reactive dependencies. */ () => [
       dashboard.value,
+      inbox.value,
       ...workflowRuns.value,
       issues.value,
       pullRequests.value,

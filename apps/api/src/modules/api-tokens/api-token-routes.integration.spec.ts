@@ -28,9 +28,16 @@ const openRoutes: Record<string, readonly ApiTokenPermission[]> = {
   'GET /update-requests/:id': ['packages:read'],
   'GET /workflow-runs': ['workflow-runs:read'],
   'GET /workflow-runs/needs-attention': ['workflow-runs:read'],
+  'GET /work-items': ['work-items:read'],
+  'GET /work-items/:id': ['work-items:read'],
+  'GET /work-items/:id/comments': ['work-items:read'],
+  'GET /work-items/summary': ['work-items:read'],
   'POST /runner/jobs/:id/heartbeat': ['runner:packages'],
   'POST /runner/jobs/:id/result': ['runner:packages'],
   'POST /runner/jobs/claim': ['runner:packages'],
+  'POST /runner/work-item-tasks/:id/heartbeat': ['runner:labels'],
+  'POST /runner/work-item-tasks/:id/result': ['runner:labels'],
+  'POST /runner/work-item-tasks/claim': ['runner:labels'],
   'PUT /runner/repositories/:id/inventory': ['runner:packages'],
 };
 
@@ -39,6 +46,9 @@ const writeStatus: Record<string, number> = {
   'POST /runner/jobs/:id/heartbeat': 400,
   'POST /runner/jobs/:id/result': 400,
   'POST /runner/jobs/claim': 204,
+  'POST /runner/work-item-tasks/:id/heartbeat': 400,
+  'POST /runner/work-item-tasks/:id/result': 400,
+  'POST /runner/work-item-tasks/claim': 400,
   'PUT /runner/repositories/:id/inventory': 400,
 };
 

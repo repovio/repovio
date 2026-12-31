@@ -458,7 +458,19 @@
     "usernameHelp": "Voor het wijzigen van je gebruikersnaam is je huidige wachtwoord vereist.",
     "workflowRunRetention": "Bewaartermijn workflow-runs",
     "workflowRunRetentionHelp": "Voltooide workflow-runs worden na dit aantal dagen verwijderd, tenzij de repository een eigen termijn heeft.",
-    "title": "Instellingen"
+    "title": "Instellingen",
+    "statusLabels": {
+      "title": "Statuslabels",
+      "description": "Een runner zet het label van de huidige status in repository’s met deze automatisering. Laat een naam leeg om geen label te zetten. De runner accepteert alleen namen met het ingestelde voorvoegsel, standaard repovio-.",
+      "none": "Geen label",
+      "problems": {
+        "comma": "Een labelnaam mag geen komma bevatten.",
+        "duplicate": "Een andere status gebruikt deze naam al.",
+        "length": "Gebruik maximaal 50 tekens."
+      },
+      "enable": "Status als label tonen",
+      "repositoryDescription": "Geldt voor statuswijzigingen vanaf nu. De runner heeft een token nodig met het recht om labels te wijzigen."
+    }
   },
   "roles": {
     "MANAGER": "Repositorybeheerder",
@@ -1552,5 +1564,98 @@
     "invalid": "Gebruik letters, cijfers, punten, koppeltekens en onderstrepingstekens.",
     "save": "Agent opslaan",
     "error": "De agent kon niet worden opgeslagen."
+  },
+  "inbox": {
+    "title": "Inbox",
+    "kinds": {
+      "ISSUE": "Issue",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "Te beslissen",
+      "IN_PROGRESS": "Bezig",
+      "FINISHED": "Afgerond"
+    },
+    "filters": {
+      "type": "Type",
+      "allTypes": "Alle typen",
+      "allRepositories": "Alle repositories"
+    },
+    "states": {
+      "NEW": "Nieuw",
+      "APPROVED": "Goedgekeurd",
+      "PLANNED": "Gepland",
+      "IN_PROGRESS": "Bezig",
+      "IN_REVIEW": "In review",
+      "DONE": "Klaar",
+      "REJECTED": "Afgewezen",
+      "FAILED": "Mislukt"
+    },
+    "packageUpdate": "Pakketupdate",
+    "empty": {
+      "NEEDS_DECISION": "Er wacht niets op je beslissing.",
+      "IN_PROGRESS": "Er is niets bezig.",
+      "FINISHED": "Er is nog niets afgerond."
+    },
+    "emptyFiltered": "Geen items voldoen aan deze filters.",
+    "clearFilters": "Filters wissen",
+    "retry": "Opnieuw proberen",
+    "loadMore": "Meer laden",
+    "select": "{title} selecteren",
+    "selected": "{count} geselecteerd",
+    "clearSelection": "Selectie wissen",
+    "actions": {
+      "REJECT": "Afwijzen",
+      "APPROVE": "Goedkeuren",
+      "WITHDRAW": "Goedkeuring intrekken",
+      "RECONSIDER": "Heroverwegen"
+    },
+    "rejected": "Afgewezen: {count}",
+    "rejectSkipped": "Niet afgewezen omdat ze zijn gewijzigd: {count}",
+    "decisionError": "De beslissing kon niet worden opgeslagen.",
+    "decisions": {
+      "APPROVE": "Goedgekeurd",
+      "REJECT": "Afgewezen",
+      "WITHDRAW": "Goedkeuring ingetrokken",
+      "RECONSIDER": "Opnieuw ter beslissing",
+      "APPROVE_PLAN": "Plan goedgekeurd",
+      "REQUEST_CHANGES": "Wijzigingen gevraagd",
+      "RETRY": "Opnieuw gestart"
+    },
+    "reasons": {
+      "FOUND": "Gevonden",
+      "CONTENT_CHANGED": "Goedkeuring vervallen omdat de inhoud is gewijzigd",
+      "ACCESS_LOST": "Goedkeuring vervallen omdat de gebruiker geen toegang meer heeft",
+      "CLOSED": "Gesloten bij de provider",
+      "MERGED": "Samengevoegd",
+      "REOPENED": "Heropend bij de provider"
+    },
+    "details": {
+      "select": "Selecteer een item om het te lezen.",
+      "by": "door {name}",
+      "deletedUser": "Verwijderde gebruiker",
+      "assignees": "Toegewezen aan",
+      "changes": "Wijzigingen",
+      "branches": "{source} naar {target}",
+      "approveNote": "Je goedkeuring geldt alleen voor deze versie. Ze vervalt als de inhoud verandert. Zonder automatisering heeft ze geen verder effect.",
+      "packageUpdate": "Deze pull request hoort bij een pakketupdate. Beslis daar.",
+      "openPackageUpdate": "Pakketupdate openen",
+      "changedTitle": "Dit item is gewijzigd",
+      "changedDescription": "Je beslissing is niet opgeslagen. Controleer de huidige inhoud en beslis opnieuw.",
+      "history": "Geschiedenis",
+      "openInInbox": "Openen in de inbox",
+      "loadError": "Het item kon niet worden geladen."
+    },
+    "comments": {
+      "title": "Reacties",
+      "empty": "Er zijn nog geen reacties.",
+      "truncated": "Niet alle reacties worden getoond. Lees de andere bij de provider.",
+      "UNSUPPORTED": "Reacties van deze provider worden nog niet ondersteund. Lees ze bij de provider.",
+      "RATE_LIMITED": "De provider beperkt momenteel het aantal verzoeken. Probeer het later opnieuw.",
+      "UNAVAILABLE": "De reacties konden niet worden geladen."
+    },
+    "undo": "Ongedaan maken",
+    "undoError": "Dit kan niet meer ongedaan worden gemaakt.",
+    "loadError": "De items konden niet worden geladen."
   }
 }

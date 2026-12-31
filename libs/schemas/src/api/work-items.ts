@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { resourceQuerySchemas } from '../queries.js';
 
 import { optionalInput } from './validation.js';
+import { workItemStates } from './work-item-states.js';
 
 /** Shared IssueQuery boundary schema. */
 export const ApiIssueQuerySchema = resourceQuerySchemas.Issue.extend({
@@ -31,6 +32,9 @@ export const ApiWorkItemLabelSchema = z.strictObject({
   color: z.union([z.null(), z.string()]),
   description: z.union([z.null(), z.string()]),
 });
+
+/** Approval state with the identifier of its inbox entry. */
+export const ApiWorkItemStatusSchema = z.strictObject({ id: z.uuid(), state: z.enum(workItemStates) });
 
 /** Shared Issue boundary schema. */
 export const ApiIssueSchema = z.strictObject({
@@ -72,6 +76,9 @@ export const ApiIssueSchema = z.strictObject({
       description: z.union([z.null(), z.string()]),
     }),
   ),
+  workItem: ApiWorkItemStatusSchema.nullable().meta({
+    description: 'Inbox entry, or null for entries that were closed before the first synchronization.',
+  }),
 });
 
 /** Shared PullRequest boundary schema. */
@@ -126,6 +133,9 @@ export const ApiPullRequestSchema = z.strictObject({
       description: z.union([z.null(), z.string()]),
     }),
   ),
+  workItem: ApiWorkItemStatusSchema.nullable().meta({
+    description: 'Inbox entry, or null for entries that were closed before the first synchronization.',
+  }),
 });
 
 /** Shared IssueSummary boundary schema. */

@@ -458,7 +458,19 @@
     "usernameHelp": "La modification du nom d’utilisateur nécessite votre mot de passe actuel.",
     "workflowRunRetention": "Conservation des exécutions",
     "workflowRunRetentionHelp": "Les exécutions terminées sont supprimées après ce nombre de jours, sauf durée propre au dépôt.",
-    "title": "Paramètres"
+    "title": "Paramètres",
+    "statusLabels": {
+      "title": "Étiquettes d’état",
+      "description": "Un runner applique l’étiquette de l’état actuel dans les dépôts avec cette automatisation. Laissez un nom vide pour n’appliquer aucune étiquette. Le runner accepte uniquement les noms avec son préfixe configuré, repovio- par défaut.",
+      "none": "Aucune étiquette",
+      "problems": {
+        "comma": "Le nom d’une étiquette ne peut pas contenir de virgule.",
+        "duplicate": "Un autre état utilise déjà ce nom.",
+        "length": "Utilisez 50 caractères au maximum."
+      },
+      "enable": "Afficher l’état comme étiquette",
+      "repositoryDescription": "S’applique aux changements d’état à partir de maintenant. Le runner a besoin d’un jeton autorisé à modifier les étiquettes."
+    }
   },
   "roles": {
     "MANAGER": "Gestionnaire de dépôts",
@@ -1552,5 +1564,98 @@
     "invalid": "Utilise des lettres, des chiffres, des points, des tirets et des tirets bas.",
     "save": "Enregistrer l’agent",
     "error": "L’agent n’a pas pu être enregistré."
+  },
+  "inbox": {
+    "title": "Boîte de réception",
+    "kinds": {
+      "ISSUE": "Ticket",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "À décider",
+      "IN_PROGRESS": "En cours",
+      "FINISHED": "Terminés"
+    },
+    "filters": {
+      "type": "Type",
+      "allTypes": "Tous les types",
+      "allRepositories": "Tous les dépôts"
+    },
+    "states": {
+      "NEW": "Nouveau",
+      "APPROVED": "Approuvé",
+      "PLANNED": "Planifié",
+      "IN_PROGRESS": "En cours",
+      "IN_REVIEW": "En revue",
+      "DONE": "Terminé",
+      "REJECTED": "Refusé",
+      "FAILED": "Échoué"
+    },
+    "packageUpdate": "Mise à jour de paquets",
+    "empty": {
+      "NEEDS_DECISION": "Rien n’attend votre décision.",
+      "IN_PROGRESS": "Rien n’est en cours.",
+      "FINISHED": "Rien n’est encore terminé."
+    },
+    "emptyFiltered": "Aucune entrée ne correspond à ces filtres.",
+    "clearFilters": "Effacer les filtres",
+    "retry": "Réessayer",
+    "loadMore": "Charger plus",
+    "select": "Sélectionner {title}",
+    "selected": "{count} sélectionnés",
+    "clearSelection": "Annuler la sélection",
+    "actions": {
+      "REJECT": "Refuser",
+      "APPROVE": "Approuver",
+      "WITHDRAW": "Retirer l’approbation",
+      "RECONSIDER": "Reconsidérer"
+    },
+    "rejected": "Refusés : {count}",
+    "rejectSkipped": "Non refusés car ils ont changé : {count}",
+    "decisionError": "La décision n’a pas pu être enregistrée.",
+    "decisions": {
+      "APPROVE": "Approuvé",
+      "REJECT": "Refusé",
+      "WITHDRAW": "Approbation retirée",
+      "RECONSIDER": "Remis à la décision",
+      "APPROVE_PLAN": "Plan approuvé",
+      "REQUEST_CHANGES": "Modifications demandées",
+      "RETRY": "Relancé"
+    },
+    "reasons": {
+      "FOUND": "Trouvé",
+      "CONTENT_CHANGED": "Approbation expirée car le contenu a changé",
+      "ACCESS_LOST": "Approbation expirée car l’utilisateur n’a plus accès",
+      "CLOSED": "Fermé chez le fournisseur",
+      "MERGED": "Fusionné",
+      "REOPENED": "Rouvert chez le fournisseur"
+    },
+    "details": {
+      "select": "Sélectionnez une entrée pour la lire.",
+      "by": "par {name}",
+      "deletedUser": "Utilisateur supprimé",
+      "assignees": "Assigné à",
+      "changes": "Modifications",
+      "branches": "{source} vers {target}",
+      "approveNote": "Votre approbation ne vaut que pour cette version. Elle expire si le contenu change. Sans automatisation, elle n’a pas d’autre effet.",
+      "packageUpdate": "Cette pull request fait partie d’une mise à jour de paquets. Décidez-en là-bas.",
+      "openPackageUpdate": "Ouvrir la mise à jour de paquets",
+      "changedTitle": "Cette entrée a changé",
+      "changedDescription": "Votre décision n’a pas été enregistrée. Vérifiez le contenu actuel et décidez à nouveau.",
+      "history": "Historique",
+      "openInInbox": "Ouvrir dans la boîte de réception",
+      "loadError": "L’entrée n’a pas pu être chargée."
+    },
+    "comments": {
+      "title": "Commentaires",
+      "empty": "Il n’y a pas encore de commentaires.",
+      "truncated": "Tous les commentaires ne sont pas affichés. Lisez les autres chez le fournisseur.",
+      "UNSUPPORTED": "Les commentaires de ce fournisseur ne sont pas encore pris en charge. Lisez-les chez le fournisseur.",
+      "RATE_LIMITED": "Le fournisseur limite actuellement les requêtes. Réessayez plus tard.",
+      "UNAVAILABLE": "Les commentaires n’ont pas pu être chargés."
+    },
+    "undo": "Annuler",
+    "undoError": "Cette action ne peut plus être annulée.",
+    "loadError": "Les entrées n’ont pas pu être chargées."
   }
 }

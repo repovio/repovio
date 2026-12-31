@@ -1,0 +1,15 @@
+meta {
+  name: read comments
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}/api/v1/work-items/{{workItemId}}/comments
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

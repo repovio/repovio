@@ -24,8 +24,9 @@ que você aprova. Outros tipos de tarefas virão em versões posteriores.
 
 Os tokens de um runner oferecem as permissões **Informar pacotes e aplicar atualizações aprovadas**, **Definir etiquetas
 de status**, **Mesclar solicitações de pull aprovadas** e **Trabalhar em problemas aprovados com um agente**. A primeira
-permissão também abrange os dados de pacotes e as tarefas de atualização. Por enquanto, as demais permissões abrem
-apenas a lista de repositórios. O token abrange somente os repositórios atribuídos ao runner.
+permissão também abrange os dados de pacotes e as tarefas de atualização. A segunda permissão abrange as tarefas de
+etiquetas da [caixa de entrada](/docs/next/inbox). Por enquanto, as duas últimas permissões abrem apenas a lista de
+repositórios. O token abrange somente os repositórios atribuídos ao runner.
 
 Um token depende da conta que o criou. Ele para de funcionar se essa conta for excluída ou perder a função de
 administrador.

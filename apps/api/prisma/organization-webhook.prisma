@@ -1,11 +1,11 @@
 model OrganizationWebhook {
-  id                     String   @id @default(uuid()) @db.Uuid
-  createdAt              DateTime @default(now())
-  updatedAt              DateTime @updatedAt
-  scope                  String   @db.VarChar(255)
-  encryptedWebhookSecret String   @db.Text
-  providerAccountId      String   @db.Uuid
-  providerAccount        ProviderAccount @relation(fields: [providerAccountId], references: [id], onDelete: Cascade)
+  id                     String                        @id @default(uuid()) @db.Uuid
+  createdAt              DateTime                      @default(now())
+  updatedAt              DateTime                      @updatedAt
+  scope                  String                        @db.VarChar(255)
+  encryptedWebhookSecret String                        @db.Text
+  providerAccountId      String                        @db.Uuid
+  providerAccount        ProviderAccount               @relation(fields: [providerAccountId], references: [id], onDelete: Cascade)
   deliveries             OrganizationWebhookDelivery[]
 
   @@unique([providerAccountId, scope])
@@ -13,10 +13,10 @@ model OrganizationWebhook {
 }
 
 model OrganizationWebhookDelivery {
-  id                    String   @id @default(uuid()) @db.Uuid
-  createdAt             DateTime @default(now())
-  deliveryId            String   @db.VarChar(255)
-  organizationWebhookId String   @db.Uuid
+  id                    String              @id @default(uuid()) @db.Uuid
+  createdAt             DateTime            @default(now())
+  deliveryId            String              @db.VarChar(255)
+  organizationWebhookId String              @db.Uuid
   organizationWebhook   OrganizationWebhook @relation(fields: [organizationWebhookId], references: [id], onDelete: Cascade)
 
   @@unique([organizationWebhookId, deliveryId])

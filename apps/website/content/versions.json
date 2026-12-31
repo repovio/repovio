@@ -65,6 +65,7 @@
         "workflow-runs",
         "awaiting-approval",
         "needs-attention",
+        "inbox",
         "guide-issues",
         "guide-pull-requests",
         "alerts-dependencies",

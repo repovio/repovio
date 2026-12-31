@@ -51,7 +51,7 @@ describe('CaslAbilityFactory', /** Groups scenarios for CaslAbilityFactory. */ (
   it.each([
     ['repositories:read', [CaslSubject.Repository]],
     ['workflow-runs:read', [CaslSubject.WorkflowRun]],
-    ['work-items:read', [CaslSubject.Issue, CaslSubject.PullRequest]],
+    ['work-items:read', [CaslSubject.Issue, CaslSubject.PullRequest, CaslSubject.WorkItem]],
     ['security-alerts:read', [CaslSubject.SecurityAlert]],
     ['packages:read', [CaslSubject.PackageUpdate, CaslSubject.UpdateRequest]],
     ['runner:packages', []],

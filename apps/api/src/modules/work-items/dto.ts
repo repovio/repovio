@@ -16,7 +16,23 @@ import { filterCaslFields } from '@querry-kit/nest/casl';
 import { CaslAction } from '../../casl/casl-action.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import type { AppAbility } from '../../casl/types.js';
-import type { Issue, ProviderAccount, PullRequest, Repository } from '../../generated/prisma/client.js';
+import type {
+  Issue,
+  Prisma,
+  ProviderAccount,
+  PullRequest,
+  Repository,
+  WorkItem,
+} from '../../generated/prisma/client.js';
+
+/** Relations required to describe an issue or a pull request. */
+export const workItemInclude = {
+  assignees: { include: { actor: true } },
+  author: true,
+  labels: { include: { label: true } },
+  repository: { select: { name: true, owner: true, providerAccount: { select: { providerType: true } } } },
+  workItem: { select: { id: true, state: true } },
+} satisfies Prisma.IssueInclude & Prisma.PullRequestInclude;
 
 /** Provider identity safe to expose with a tracked work item. */
 export class WorkItemActorDto extends createZodDto(ApiWorkItemActorSchema) {
@@ -56,6 +72,7 @@ interface WorkItemRelations {
   repository: Pick<Repository, 'name' | 'owner'> & {
     providerAccount: Pick<ProviderAccount, 'providerType'>;
   };
+  workItem?: Pick<WorkItem, 'id' | 'state'> | null;
 }
 
 /** Defines the issue resource model contract shared by its consumers. */ export type IssueResourceModel = Issue &
@@ -92,6 +109,7 @@ export class IssueDto extends createZodDto(ApiIssueSchema) {
             repositoryName: model.repository.name,
             repositoryOwner: model.repository.owner,
             providerType: model.repository.providerAccount.providerType,
+            workItem: model.workItem ? { id: model.workItem.id, state: model.workItem.state } : null,
             author: model.author ? WorkItemActorDto.fromModel(model.author) : null,
             assignees: model.assignees.map(
               /** Projects each entry using `WorkItemActorDto.fromModel(actor)`. */ ({ actor }) =>
@@ -145,6 +163,7 @@ export class PullRequestDto extends createZodDto(ApiPullRequestSchema) {
             repositoryName: model.repository.name,
             repositoryOwner: model.repository.owner,
             providerType: model.repository.providerAccount.providerType,
+            workItem: model.workItem ? { id: model.workItem.id, state: model.workItem.state } : null,
             author: model.author ? WorkItemActorDto.fromModel(model.author) : null,
             assignees: model.assignees.map(
               /** Projects each entry using `WorkItemActorDto.fromModel(actor)`. */ ({ actor }) =>

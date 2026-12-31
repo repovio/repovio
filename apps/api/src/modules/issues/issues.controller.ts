@@ -13,21 +13,19 @@ import {
 } from '../../util/resource-contract.js';
 import { createZodDto } from '../../util/schema-dto.js';
 
-import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import { IssueDto, type IssueResourceModel, IssueSummaryDto, WorkItemFilterOptionsDto } from '../work-items/dto.js';
+import {
+  IssueDto,
+  type IssueResourceModel,
+  IssueSummaryDto,
+  WorkItemFilterOptionsDto,
+  workItemInclude,
+} from '../work-items/dto.js';
 import { IssueQueryDto } from './dto/issue-query.dto.js';
 import { IssuesQueryService } from './issues-query.service.js';
-
-const issueInclude = {
-  assignees: { include: { actor: true } },
-  author: true,
-  labels: { include: { label: true } },
-  repository: { select: { name: true, owner: true, providerAccount: { select: { providerType: true } } } },
-} satisfies Prisma.IssueInclude;
 
 /** Validated single-field grouping request for issues. */
 class IssueGroupQueryDto extends createZodDto(tableGroups.Issue.query) {}
@@ -65,7 +63,7 @@ export class IssuesController {
     const ability = await this.issues.getReadAbility(request.user);
     return ResourceQuery.query({
       ability,
-      include: issueInclude,
+      include: workItemInclude,
       /** Maps map. */
       map: (issue: IssueResourceModel) => IssueDto.fromModel(issue, false, ability),
       query: this.issues.toQueryOptions(query),
@@ -160,7 +158,7 @@ export class IssuesController {
   async findById(@Req() request: { user: AuthenticatedUser }, @Param('id') id: string): Promise<IssueDto> {
     const ability = await this.issues.getReadAbility(request.user);
     return IssueDto.fromModel(
-      await this.issues.findById<IssueResourceModel>(id, { include: issueInclude }, ability),
+      await this.issues.findById<IssueResourceModel>(id, { include: workItemInclude }, ability),
       true,
       ability,
     );

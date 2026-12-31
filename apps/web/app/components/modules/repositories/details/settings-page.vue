@@ -40,6 +40,7 @@
         data-settings-section="automation"
       >
         <ModulesRepositoriesDetailsCodingAgentCard :repository="repository" @updated="handleRepositoryUpdated" />
+        <ModulesRepositoriesDetailsStatusLabelsCard :repository="repository" @updated="handleRepositoryUpdated" />
         <ModulesRepositoriesDetailsUpdatesCard :repository="repository" @updated="handleRepositoryUpdated" />
       </div>
       <div v-if="visited.has('members')" v-show="section === 'members'" data-settings-section="members">

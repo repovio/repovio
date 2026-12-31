@@ -2,6 +2,17 @@ import { DefaultDateTimeFormat } from '../../generated/prisma/client.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import { SettingsService } from './settings.service.js';
 
+const statusLabels = {
+  APPROVED: 'repovio-approved',
+  DONE: 'repovio-done',
+  FAILED: 'repovio-failed',
+  IN_PROGRESS: 'repovio-in-progress',
+  IN_REVIEW: 'repovio-in-review',
+  NEW: '',
+  PLANNED: 'repovio-planned',
+  REJECTED: 'repovio-rejected',
+};
+
 describe('SettingsService', /** Groups scenarios for SettingsService. */ () => {
   const applicationSettings = {
     findUnique: jest.fn(),
@@ -18,6 +29,7 @@ describe('SettingsService', /** Groups scenarios for SettingsService. */ () => {
       dateTimeFormat: DefaultDateTimeFormat.LOCALE_MEDIUM,
       issueRetentionDays: 90,
       pullRequestRetentionDays: 90,
+      statusLabels,
       workflowRunRetentionDays: 90,
     });
     expect(applicationSettings.findUnique).toHaveBeenCalledWith({ where: { key: 'global' } });
@@ -37,6 +49,7 @@ describe('SettingsService', /** Groups scenarios for SettingsService. */ () => {
       dateTimeFormat: DefaultDateTimeFormat.ISO,
       issueRetentionDays: 45,
       pullRequestRetentionDays: 60,
+      statusLabels,
       workflowRunRetentionDays: 180,
     });
   });
@@ -50,11 +63,18 @@ describe('SettingsService', /** Groups scenarios for SettingsService. */ () => {
     };
     applicationSettings.upsert.mockResolvedValue({ ...input, id: 'settings', key: 'global' });
 
-    await expect(service.update(input)).resolves.toEqual(input);
+    await expect(service.update(input)).resolves.toEqual({ ...input, statusLabels });
     expect(applicationSettings.upsert).toHaveBeenCalledWith({
       create: { key: 'global', ...input },
       update: input,
       where: { key: 'global' },
+    });
+  });
+
+  it('completes stored label names with their defaults', /** Verifies that new statuses keep a name. */ async () => {
+    applicationSettings.findUnique.mockResolvedValue({ statusLabels: { APPROVED: 'ready', DONE: '' } });
+    await expect(service.get()).resolves.toMatchObject({
+      statusLabels: { ...statusLabels, APPROVED: 'ready', DONE: '' },
     });
   });
 });

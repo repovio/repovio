@@ -458,7 +458,19 @@
     "usernameHelp": "Changing your login username requires your current password.",
     "workflowRunRetention": "Workflow run retention",
     "workflowRunRetentionHelp": "Completed workflow runs are deleted after this many days unless a repository has its own retention period.",
-    "title": "Settings"
+    "title": "Settings",
+    "statusLabels": {
+      "title": "Status labels",
+      "description": "A runner sets the label of the current status in repositories with this automation. Leave a name empty to set no label. The runner accepts only names with its configured prefix, repovio- by default.",
+      "none": "No label",
+      "problems": {
+        "comma": "A label name can’t contain a comma.",
+        "duplicate": "Another status already uses this name.",
+        "length": "Use at most 50 characters."
+      },
+      "enable": "Show the status as a label",
+      "repositoryDescription": "Applies to status changes from now on. The runner needs a token with the permission to update labels."
+    }
   },
   "roles": {
     "MANAGER": "Repository manager",
@@ -1552,5 +1564,98 @@
     "invalid": "Use letters, digits, periods, hyphens, and underscores.",
     "save": "Save agent",
     "error": "The agent could not be saved."
+  },
+  "inbox": {
+    "title": "Inbox",
+    "kinds": {
+      "ISSUE": "Issue",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "Needs decision",
+      "IN_PROGRESS": "In progress",
+      "FINISHED": "Finished"
+    },
+    "filters": {
+      "type": "Type",
+      "allTypes": "All types",
+      "allRepositories": "All repositories"
+    },
+    "states": {
+      "NEW": "New",
+      "APPROVED": "Approved",
+      "PLANNED": "Planned",
+      "IN_PROGRESS": "In progress",
+      "IN_REVIEW": "In review",
+      "DONE": "Done",
+      "REJECTED": "Rejected",
+      "FAILED": "Failed"
+    },
+    "packageUpdate": "Package update",
+    "empty": {
+      "NEEDS_DECISION": "Nothing is waiting for your decision.",
+      "IN_PROGRESS": "Nothing is in progress.",
+      "FINISHED": "Nothing is finished yet."
+    },
+    "emptyFiltered": "No entries match these filters.",
+    "clearFilters": "Clear filters",
+    "retry": "Try again",
+    "loadMore": "Load more",
+    "select": "Select {title}",
+    "selected": "{count} selected",
+    "clearSelection": "Clear selection",
+    "actions": {
+      "REJECT": "Reject",
+      "APPROVE": "Approve",
+      "WITHDRAW": "Withdraw approval",
+      "RECONSIDER": "Reconsider"
+    },
+    "rejected": "Rejected: {count}",
+    "rejectSkipped": "Not rejected because they changed: {count}",
+    "decisionError": "The decision could not be saved.",
+    "decisions": {
+      "APPROVE": "Approved",
+      "REJECT": "Rejected",
+      "WITHDRAW": "Approval withdrawn",
+      "RECONSIDER": "Reopened for a decision",
+      "APPROVE_PLAN": "Plan approved",
+      "REQUEST_CHANGES": "Changes requested",
+      "RETRY": "Started again"
+    },
+    "reasons": {
+      "FOUND": "Found",
+      "CONTENT_CHANGED": "Approval expired because the content changed",
+      "ACCESS_LOST": "Approval expired because the user lost access",
+      "CLOSED": "Closed at the provider",
+      "MERGED": "Merged",
+      "REOPENED": "Opened again at the provider"
+    },
+    "details": {
+      "select": "Select an entry to read it.",
+      "by": "by {name}",
+      "deletedUser": "Deleted user",
+      "assignees": "Assignees",
+      "changes": "Changes",
+      "branches": "{source} into {target}",
+      "approveNote": "Your approval applies to this version only. It expires when the content changes. Without automation, it has no further effect.",
+      "packageUpdate": "This pull request belongs to a package update. Decide on it there.",
+      "openPackageUpdate": "Open package update",
+      "changedTitle": "This entry has changed",
+      "changedDescription": "Your decision was not saved. Check the current content and decide again.",
+      "history": "History",
+      "openInInbox": "Open in the inbox",
+      "loadError": "The entry could not be loaded."
+    },
+    "comments": {
+      "title": "Comments",
+      "empty": "There are no comments yet.",
+      "truncated": "Not all comments are shown. Read the others at the provider.",
+      "UNSUPPORTED": "Comments of this provider are not supported yet. Read them at the provider.",
+      "RATE_LIMITED": "The provider limits requests at the moment. Try again later.",
+      "UNAVAILABLE": "The comments could not be loaded."
+    },
+    "undo": "Undo",
+    "undoError": "This can no longer be undone.",
+    "loadError": "The entries could not be loaded."
   }
 }

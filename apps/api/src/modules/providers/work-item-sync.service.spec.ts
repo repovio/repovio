@@ -4,6 +4,7 @@ import { issueLifecycleEvents, pullRequestLifecycleEvents, WorkItemSyncService }
 
 describe('WorkItemSyncService', /** Groups scenarios for WorkItemSyncService. */ () => {
   const notifications = { emitIssueEvent: jest.fn(), emitPullRequestEvent: jest.fn() };
+  const workItems = { synchronizeIssue: jest.fn(), synchronizePullRequest: jest.fn() };
   it('advances each cursor only after its complete provider page sequence succeeds', /** Verifies advances each cursor only after its complete provider page sequence succeeds. */ async () => {
     const prisma = {
       workItemSyncCursor: { findUnique: jest.fn().mockResolvedValue(null), upsert: jest.fn().mockResolvedValue({}) },
@@ -12,7 +13,11 @@ describe('WorkItemSyncService', /** Groups scenarios for WorkItemSyncService. */
       listIssues: jest.fn().mockResolvedValue([]),
       listPullRequests: jest.fn().mockResolvedValue([]),
     } as unknown as ProviderAdapter;
-    const service = new WorkItemSyncService(prisma as unknown as PrismaService, notifications as never);
+    const service = new WorkItemSyncService(
+      prisma as unknown as PrismaService,
+      notifications as never,
+      workItems as never,
+    );
     await service.synchronize(
       { accessToken: 'token', baseUrl: null, providerAccountId: 'account' },
       { id: 'repository', name: 'repovio', owner: 'repovio', providerAccountId: 'account', providerRepositoryId: '1' },
@@ -34,7 +39,11 @@ describe('WorkItemSyncService', /** Groups scenarios for WorkItemSyncService. */
       listIssues: jest.fn().mockRejectedValue(new Error('partial pagination failure')),
       listPullRequests: jest.fn(),
     } as unknown as ProviderAdapter;
-    const service = new WorkItemSyncService(prisma as unknown as PrismaService, notifications as never);
+    const service = new WorkItemSyncService(
+      prisma as unknown as PrismaService,
+      notifications as never,
+      workItems as never,
+    );
     await expect(
       service.synchronize(
         { accessToken: 'token', baseUrl: null, providerAccountId: 'account' },
@@ -61,7 +70,11 @@ describe('WorkItemSyncService', /** Groups scenarios for WorkItemSyncService. */
       listPullRequests: jest.fn().mockResolvedValue([]),
     } as unknown as ProviderAdapter;
     const reportProgress = jest.fn().mockResolvedValue(undefined);
-    const service = new WorkItemSyncService(prisma as unknown as PrismaService, notifications as never);
+    const service = new WorkItemSyncService(
+      prisma as unknown as PrismaService,
+      notifications as never,
+      workItems as never,
+    );
 
     await service.synchronize(
       { accessToken: 'token', baseUrl: null, providerAccountId: 'account' },
@@ -147,7 +160,11 @@ describe('WorkItemSyncService', /** Groups scenarios for WorkItemSyncService. */
         },
       ]),
     } as unknown as ProviderAdapter;
-    const service = new WorkItemSyncService(prisma as unknown as PrismaService, notifications as never);
+    const service = new WorkItemSyncService(
+      prisma as unknown as PrismaService,
+      notifications as never,
+      workItems as never,
+    );
 
     await service.synchronize(
       { accessToken: 'token', baseUrl: null, providerAccountId: 'account' },
@@ -204,7 +221,11 @@ describe('WorkItemSyncService', /** Groups scenarios for WorkItemSyncService. */
           ),
         },
       };
-      const service = new WorkItemSyncService(prisma as unknown as PrismaService, notifications as never);
+      const service = new WorkItemSyncService(
+        prisma as unknown as PrismaService,
+        notifications as never,
+        workItems as never,
+      );
       await service.refreshPullRequestWorkflowStatus('pull-request-id');
       expect(prisma.pullRequest.update).toHaveBeenCalledWith({
         data: { workflowApprovalRequired: String(statuses[0]) === 'QUEUED', workflowStatus: expected },
@@ -223,7 +244,11 @@ describe('WorkItemSyncService', /** Groups scenarios for WorkItemSyncService. */
         findMany: jest.fn().mockResolvedValue([{ awaitingApproval: true, status: 'QUEUED' }]),
       },
     };
-    const service = new WorkItemSyncService(prisma as unknown as PrismaService, notifications as never);
+    const service = new WorkItemSyncService(
+      prisma as unknown as PrismaService,
+      notifications as never,
+      workItems as never,
+    );
 
     await service.refreshPullRequestWorkflowStatus('pull-request-id');
 
@@ -285,7 +310,11 @@ describe('WorkItemSyncService', /** Groups scenarios for WorkItemSyncService. */
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
       },
     };
-    const service = new WorkItemSyncService(prisma as unknown as PrismaService, notifications as never);
+    const service = new WorkItemSyncService(
+      prisma as unknown as PrismaService,
+      notifications as never,
+      workItems as never,
+    );
 
     await service.reconcileWorkflowRunChangeRequests('repository');
 

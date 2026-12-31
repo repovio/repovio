@@ -24,8 +24,8 @@ approve. Other kinds of jobs follow in later versions.
 
 Tokens of a runner offer the permissions **Report packages and apply approved updates**, **Set status labels**, **Merge
 approved pull requests**, and **Work on approved issues with an agent**. The first permission also covers package data
-and update jobs. The other permissions currently open only the list of repositories. The token covers only repositories
-that are assigned to the runner.
+and update jobs. The second permission covers the label tasks of the [inbox](/docs/next/inbox). The last two permissions
+currently open only the list of repositories. The token covers only repositories that are assigned to the runner.
 
 A token depends on the account that created it. It stops working if this account is deleted or loses the administrator
 role.

@@ -33,6 +33,7 @@ import { HttpExceptionFilter } from '../filters/http-exception.filter.js';
 import { PrismaExceptionFilter } from '../prisma/prisma-exception.filter.js';
 import { ApiPaginatedResponse, PublicQueryPipe } from '../util/resource-contract.js';
 import { WireInterceptor } from '../util/wire.interceptor.js';
+import { getCorsOptions } from './http.js';
 
 const webhookSecret = 'synthetic-webhook-signing-key';
 const responseSecret = 'synthetic-secret-that-must-not-be-returned';
@@ -132,12 +133,29 @@ describe('Fastify HTTP transport integration', /** Groups scenarios for Fastify 
       app.useGlobalInterceptors(new ZodSerializerInterceptor(app.get(Reflector)), new WireInterceptor());
       // Nest asks the last filter first, so the general filter must come before the specific one.
       app.useGlobalFilters(new HttpExceptionFilter(), new PrismaExceptionFilter());
+      app.enableCors(getCorsOptions('https://app.example'));
       await app.listen(0, '127.0.0.1');
       baseUrl = await app.getUrl();
     },
   );
 
   afterAll(/** Restores shared test state for afterAll. */ async () => app?.close());
+
+  it.each(['PUT', 'PATCH', 'DELETE'])(
+    'permits %s from a configured origin only',
+    /** Verifies the preflight answer that browsers require before a change. */ async (method) => {
+      /** Send the preflight request of a browser. */
+      const preflight = (origin: string) =>
+        fetch(`${baseUrl}/fixture/profile`, {
+          headers: { 'access-control-request-method': method, origin },
+          method: 'OPTIONS',
+        });
+      const { headers } = await preflight('https://app.example');
+      expect(headers.get('access-control-allow-origin')).toBe('https://app.example');
+      expect(headers.get('access-control-allow-methods')).toContain(method);
+      expect((await preflight('https://other.example')).headers.get('access-control-allow-origin')).toBeNull();
+    },
+  );
 
   it('accepts and normalizes shared profile input through the actual request pipeline', /** Verifies accepts and normalizes shared profile input through the actual request pipeline. */ async () => {
     const response = await fetch(`${baseUrl}/fixture/profile`, {

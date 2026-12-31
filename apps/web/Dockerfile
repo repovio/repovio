@@ -1,14 +1,14 @@
-FROM node:26.15.0-bookworm-slim AS build
+FROM node:26.15.1-bookworm-slim AS build
 WORKDIR /workspace
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/package.json
 COPY libs/schemas/package.json libs/schemas/package.json
 COPY patches ./patches
-RUN npm install --global corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile
+RUN npm install --global corepack@0.37.0 && corepack enable && pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm --filter @repovio/web build
 
-FROM node:26.15.0-bookworm-slim AS runtime
+FROM node:26.15.1-bookworm-slim AS runtime
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 WORKDIR /app
 ENV NODE_ENV=production

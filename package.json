@@ -4,10 +4,10 @@
   "private": true,
   "description": "Read-only workflow status dashboard for GitHub, GitLab, Forgejo, and Gitea.",
   "license": "MIT",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
-    "node": ">=26.13.1 <27",
-    "pnpm": "12.21.0"
+    "node": ">=26.15.1 <27",
+    "pnpm": "12.31.0"
   },
   "scripts": {
     "build": "nx run-many -t build --all --exclude=repovio --parallel=2",
@@ -31,19 +31,19 @@
     "test:ci": "node --test scripts/ci-areas.test.mjs scripts/released-packages.test.mjs"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
+    "@playwright/test": "^1.66.1",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
-    "eslint-plugin-vue": "^10.12.1",
-    "nx": "^24.0.6",
-    "prettier": "^3.9.10",
+    "eslint-plugin-vue": "^10.14.0",
+    "nx": "^24.2.1",
+    "prettier": "~3.9.10",
     "prettier-plugin-organize-imports": "^4.3.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.18",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.72.2",
-    "@typescript/native": "npm:typescript@^7.0.2"
+    "typescript-eslint": "~8.72.2"
   }
 }

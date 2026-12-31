@@ -1,11 +1,11 @@
-FROM node:26.15.0-bookworm-slim AS build
+FROM node:26.15.1-bookworm-slim AS build
 WORKDIR /workspace
 RUN apt-get update && apt-get install --yes --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/api/package.json apps/api/package.json
 COPY libs/schemas/package.json libs/schemas/package.json
 COPY patches ./patches
-RUN npm install --global corepack@0.36.0 && corepack enable && pnpm install --frozen-lockfile
+RUN npm install --global corepack@0.37.0 && corepack enable && pnpm install --frozen-lockfile
 COPY . .
 RUN DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder \
   SHADOW_DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder_shadow \
@@ -13,10 +13,10 @@ RUN DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder
   && pnpm --filter @repovio/api build
 RUN pnpm --filter @repovio/api deploy --prod /production
 
-FROM node:26.15.0-bookworm-slim AS runtime
+FROM node:26.15.1-bookworm-slim AS runtime
 WORKDIR /app
 RUN apt-get update && apt-get install --yes --no-install-recommends openssl python3 python3-pip \
-  && python3 -m pip install --break-system-packages --no-cache-dir apprise==2.2.0 \
+  && python3 -m pip install --break-system-packages --no-cache-dir apprise==2.5.0 \
   && rm -rf /var/lib/apt/lists/* /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production
 COPY --from=build /workspace/apps/api/dist ./dist

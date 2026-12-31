@@ -13,7 +13,7 @@ Each task contains its code, tests, and documentation, passes its checks, and is
 - [x] T004 Group all tables by further fields and up to two levels. Check: web unit and browser tests pass.
 - [x] T005 Add the missing results and actions to the search. Check: browser tests pass.
 - [x] T006 Link settings areas to the handbook. Check: a test compares every link with the headings of all languages.
-- [ ] T007 Store guides per user and report the progress of the setup. Check: migration equals the original; API tests pass.
+- [x] T007 Store guides per user and report the progress of the setup. Check: migration equals the original; API tests pass.
 - [ ] T008 Add the guides, the help window, and the setup guide. Check: browser tests with keyboard, reduced motion, and
       360 pixels pass; screenshots are reviewed.
 - [ ] T009 Update the handbook in 13 languages. Check: documentation checks pass.

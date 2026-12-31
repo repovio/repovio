@@ -3,6 +3,7 @@ import { JobsModule } from './jobs/jobs.module.js';
 import { ApiTokensModule } from './modules/api-tokens/api-tokens.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { DashboardModule } from './modules/dashboard/dashboard.module.js';
+import { GuidesModule } from './modules/guides/guides.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { IssuesModule } from './modules/issues/issues.module.js';
 import { McpModule } from './modules/mcp/mcp.module.js';
@@ -43,6 +44,7 @@ export const featureModules = [
   AuthModule,
   UserGroupsModule,
   DashboardModule,
+  GuidesModule,
   HealthModule,
   WebhooksModule,
   VersionModule,

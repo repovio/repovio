@@ -26,8 +26,9 @@ You can reject several entries at once, but you approve each entry on its own. S
 **New** waits for your decision, and **Approved** means that you approved the displayed content. A **Rejected** entry
 stays open at the provider. **Done** means that the issue was closed or the pull request was merged or closed.
 
-The other states are reserved for automation in later versions. An entry that is opened again at the provider becomes
-**New** again.
+**Planned** means that the plan of an agent waits for your decision, and **In progress** that you approved the plan.
+**Failed** shows the reason of a failed step; select **Start again** after you fixed the cause. An entry that is opened
+again at the provider becomes **New** again.
 
 <a id="when-an-approval-expires"></a>
 
@@ -45,11 +46,26 @@ If the content changes while you read it, Repovio refuses your decision and show
 
 ## What an approval does
 
-Repovio only reads from your providers. An approval is stored in Repovio and does not merge, close, or comment on
-anything.
+Repovio only reads from your providers and stores the approval. In GitHub repositories, a [runner](/docs/next/runners)
+can act on it: it merges approved pull requests or lets an [agent plan approved issues](/docs/next/agent-plans). Both
+are off by default.
 
 You decide on pull requests of [package updates](/docs/next/package-updates) on the page of the update. The inbox links
 to it.
+
+<a id="merge-approved-pull-requests"></a>
+
+## Merge approved pull requests
+
+After your approval, the runner waits until all checks of the approved commit have passed and then merges the pull
+request. It never merges another commit or target branch and cannot bypass the protection of a branch.
+
+You cannot approve a draft or a pull request without any known check. If a check fails or none appears within an hour,
+the entry becomes **Failed**. Fix the cause and select **Start again**.
+
+Create a token for the runner with the permission **Merge approved pull requests** and follow the [setup guide for the
+n8n workflows](https://github.com/repovio/repovio/tree/main/integrations/n8n). Then turn on **Merge approved pull
+requests** under **Repository settings** > **Updates and automation**. Only approvals from then on lead to a merge.
 
 <a id="show-the-status-as-labels"></a>
 

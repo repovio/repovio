@@ -9,5 +9,5 @@ Each task contains its code, tests, and documentation, passes its checks, and is
 - [x] T002 Add the n8n workflows, runner scripts, and the container of the agent. Check: script and gateway tests pass.
 - [x] T003 Add plans, change requests, prompts, and the repository settings in 17 languages. Check: web unit and browser
       tests pass; screenshots are reviewed on desktop and mobile.
-- [ ] T004 Update the handbook in 13 languages. Check: documentation checks pass.
+- [x] T004 Update the handbook in 13 languages. Check: documentation checks pass.
 - [ ] T005 Run feature-wide checks and a walkthrough with a real API, then add the changesets.

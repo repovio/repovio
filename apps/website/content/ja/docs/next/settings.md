@@ -15,7 +15,7 @@ description: '個人設定、管理者のみの認証、システム制御を見
 が含まれます。 OIDC で管理されているユーザーには、ローカル プロファイル/パスワード フォームの代わりに ID 管理通知が表示されますが、アバターを編集することはできます。
 [MCP](/docs/next/mcp) は、個人の読み取り専用アクセス トークンを管理します。
 
-すべてのユーザーは [API トークン](/docs/next/api-tokens) も管理できます。システム管理者には [ランナー](/docs/next/runners) も表示されます。
+すべてのユーザーは [API トークン](/docs/next/api-tokens) も管理できます。システム管理者には [ランナー](/docs/next/runners) も表示されます。**プロンプト**では、[エージェントの計画](/docs/next/agent-plans)に使うテキストを変更できます。
 
 <a id="related-preferences"></a>
 

@@ -17,7 +17,8 @@ formulários de perfil/senha local, mas ainda podem editar seu avatar. [MCP](/do
 acesso somente leitura.
 
 Todos os usuários também podem gerenciar [Tokens de API](/docs/next/api-tokens). Os administradores do sistema veem
-ainda [Runners](/docs/next/runners).
+ainda [Runners](/docs/next/runners). Em **Prompts**, eles alteram os textos dos [planos de
+agentes](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 

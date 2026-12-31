@@ -29,8 +29,9 @@ podem decidir. Você pode rejeitar várias entradas de uma vez, mas aprova cada 
 **Rejeitado** continua aberta no provedor. **Concluído** significa que o problema foi fechado ou que a solicitação de
 pull foi mesclada ou fechada.
 
-Os demais status estão reservados para a automação em versões futuras. Uma entrada reaberta no provedor volta ao status
-**Novo**.
+**Planejado** significa que o plano de um agente aguarda sua decisão, e **Em andamento** que você aprovou o plano.
+**Falhou** mostra o motivo de uma etapa que falhou; corrija a causa e selecione **Iniciar novamente**. Uma entrada
+reaberta no provedor volta ao status **Novo**.
 
 <a id="when-an-approval-expires"></a>
 
@@ -48,10 +49,27 @@ Se o conteúdo mudar enquanto você lê, o Repovio recusa sua decisão e mostra 
 
 ## O que uma aprovação faz
 
-O Repovio apenas lê dos seus provedores. Uma aprovação é armazenada no Repovio e não mescla, não fecha nem comenta nada.
+O Repovio apenas lê dos seus provedores e armazena a aprovação. Em repositórios do GitHub, um
+[runner](/docs/next/runners) pode agir: ele mescla solicitações de pull aprovadas ou deixa um [agente planejar problemas
+aprovados](/docs/next/agent-plans). As duas opções vêm desativadas por padrão.
 
 Você decide sobre as solicitações de pull de [atualizações de pacotes](/docs/next/package-updates) na página da
 atualização. A caixa de entrada tem um link para ela.
+
+<a id="merge-approved-pull-requests"></a>
+
+## Mesclar solicitações de pull aprovadas
+
+Após sua aprovação, o runner espera que todas as verificações do commit aprovado passem e então mescla a solicitação de
+pull. Ele nunca mescla outro commit ou outra branch de destino e não pode contornar a proteção de uma branch.
+
+Você não pode aprovar um rascunho nem uma solicitação de pull sem verificações conhecidas. Se uma verificação falhar ou
+nenhuma aparecer em uma hora, a entrada passa a **Falhou**. Corrija a causa e selecione **Iniciar novamente**.
+
+Crie um token para o runner com a permissão **Mesclar solicitações de pull aprovadas** e siga o [guia dos workflows do
+n8n, em inglês](https://github.com/repovio/repovio/tree/main/integrations/n8n). Depois ative **Integrar solicitações de
+pull aprovadas** em **Configurações do repositório** > **Atualizações e automação**. Somente aprovações a partir daí
+levam a uma mesclagem.
 
 <a id="show-the-status-as-labels"></a>
 

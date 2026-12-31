@@ -17,7 +17,8 @@ formulaires de profil/mot de passe locaux, mais peuvent toujours modifier leur a
 jetons d'accès personnels en lecture seule.
 
 Chaque utilisateur peut aussi gérer les [Jetons d’API](/docs/next/api-tokens). Les administrateurs système voient en
-plus les [Runners](/docs/next/runners).
+plus les [Runners](/docs/next/runners). Sous **Prompts**, ils modifient les textes des [plans
+d’agents](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 

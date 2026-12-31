@@ -17,7 +17,7 @@ formulir profil/kata sandi lokal, namun masih dapat mengedit avatar mereka. [MCP
 baca-saja pribadi.
 
 Setiap pengguna juga dapat mengelola [Token API](/docs/next/api-tokens). Administrator sistem juga melihat
-[Runner](/docs/next/runners).
+[Runner](/docs/next/runners). Di **Prompt**, mereka mengubah teks untuk [rencana agen](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 

@@ -18,7 +18,7 @@ Hinweis zur Identitätsverwaltung, können ihren Avatar jedoch weiterhin bearbei
 persönliche Lesezugriffstoken.
 
 Jeder Benutzer kann außerdem [API-Tokens](/docs/next/api-tokens) verwalten. Systemadministratoren sehen zusätzlich
-[Runner](/docs/next/runners).
+[Runner](/docs/next/runners). Unter **Prompts** ändern sie die Texte für [Agenten-Pläne](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 

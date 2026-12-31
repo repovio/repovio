@@ -26,9 +26,9 @@ versions ultérieures.
 Les jetons d’un runner proposent les autorisations **Signaler les paquets et appliquer les mises à jour approuvées**,
 **Définir les étiquettes d’état**, **Fusionner les pull requests approuvées** et **Traiter les tickets approuvés avec un
 agent**. La première autorisation couvre aussi les données de paquets et les tâches de mise à jour. La deuxième
-autorisation couvre les tâches d’étiquettes de la [boîte de réception](/docs/next/inbox). Pour l’instant, les deux
-dernières autorisations ouvrent uniquement la liste des dépôts. Le jeton couvre seulement les dépôts attribués au
-runner.
+autorisation couvre les tâches d’étiquettes de la [boîte de réception](/docs/next/inbox). Les deux dernières
+autorisations couvrent les fusions et les [plans d’agents](/docs/next/agent-plans). Le jeton couvre seulement les dépôts
+attribués au runner.
 
 Un jeton dépend du compte qui l’a créé. Il cesse de fonctionner si ce compte est supprimé ou perd le rôle
 d’administrateur.

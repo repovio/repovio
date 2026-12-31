@@ -12,7 +12,7 @@ import { configureApiRoutes, createApiDocument } from '../../../openapi/document
 import { PrismaService } from '../../../prisma/prisma.service.js';
 import { TestDatabaseService } from '../../../prisma/test-database.service.js';
 import { CredentialEncryptionService } from '../../../security/credential-encryption.service.js';
-import { JwtAuthGuard } from '../../auth/jwt-auth.guard.js';
+import { ApiTokenGuard } from '../../api-tokens/api-token.guard.js';
 import { ProviderAccountsQueryService } from '../provider-accounts-query.service.js';
 import { ProviderAccountsController } from '../provider-accounts.controller.js';
 import { ProviderAccountsService } from '../provider-accounts.service.js';
@@ -54,7 +54,7 @@ describe('GitLab OAuth HTTP contract and in-place authorization', /** Exercise n
           { provide: ProviderOAuthService, useValue: oauth },
         ],
       })
-        .overrideGuard(JwtAuthGuard)
+        .overrideGuard(ApiTokenGuard)
         .useValue({
           /** Authenticate synthetic test identities; production JWT validation is covered by existing auth tests. */
           canActivate(context: ExecutionContext) {

@@ -11,7 +11,7 @@ import { configureApiRoutes, createApiDocument } from '../../../openapi/document
 import { PrismaService } from '../../../prisma/prisma.service.js';
 import { TestDatabaseService } from '../../../prisma/test-database.service.js';
 import { CredentialEncryptionService } from '../../../security/credential-encryption.service.js';
-import { JwtAuthGuard } from '../../auth/jwt-auth.guard.js';
+import { ApiTokenGuard } from '../../api-tokens/api-token.guard.js';
 import { GitHubAppController } from './github-app.controller.js';
 import { GitHubAppService } from './github-app.service.js';
 
@@ -36,7 +36,7 @@ describe('GitHub App HTTP contract', /** Groups scenarios for GitHub App HTTP co
         controllers: [GitHubAppController],
         providers: [{ provide: GitHubAppService, useValue: service }],
       })
-        .overrideGuard(JwtAuthGuard)
+        .overrideGuard(ApiTokenGuard)
         .useValue({
           /** Checks whether the caller can activate. */
           canActivate(context: ExecutionContext) {

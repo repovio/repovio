@@ -38,7 +38,7 @@ specification.
       to 100 characters after trimming; `permissions` has at least one unique entry; `expiresAt` is empty or a timestamp
       with time zone. Check: unit tests for every permission; an ability with `apiToken` ignores the memberships that
       are passed in.
-- [ ] T004 [US1] Implement creation, listing, revocation, and authentication in `apps/api/src/modules/api-tokens/` with
+- [x] T004 [US1] Implement creation, listing, revocation, and authentication in `apps/api/src/modules/api-tokens/` with
       service, controller, DTOs, and global module, plus Bruno requests in `apps/api/bruno/api-tokens/`. Resolve the
       owner's access with `resolveRepositoryAccess`. Refuse runner permissions until T008. Check: PostgreSQL integration
       tests for single disclosure, ownership, invalid grants, expiry, revocation, changed roles, deleted repositories,

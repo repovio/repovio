@@ -1,24 +1,17 @@
 import { subject } from '@casl/ability';
-import { Reflector } from '@nestjs/core';
-import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
-import { SchedulerRegistry } from '@nestjs/schedule';
-import { Test } from '@nestjs/testing';
 import type { ApiToken, CreateApiToken, CreatedApiToken } from '@repovio/schemas';
-import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 
 import { CaslAction } from '../../casl/casl-action.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
-import { featureModules } from '../../feature-modules.js';
 import type { User } from '../../generated/prisma/client.js';
-import { configureApiRoutes } from '../../openapi/document.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
-import { TestDatabaseService } from '../../prisma/test-database.service.js';
+import type { PrismaService } from '../../prisma/prisma.service.js';
 import { AuthService } from '../auth/auth.service.js';
+import { ApiFixture } from './api-token.fixture.js';
 import { ApiTokenService } from './api-token.service.js';
 
 /** Exercises token management and the current access of tokens through HTTP and PostgreSQL. */
 describe('API tokens', /** Shares one application with isolated records per scenario. */ () => {
-  let app: NestFastifyApplication;
+  let fixture: ApiFixture;
   let db: PrismaService;
   let service: ApiTokenService;
   let admin: User;
@@ -34,82 +27,29 @@ describe('API tokens', /** Shares one application with isolated records per scen
   };
 
   beforeAll(
-    /** Starts the complete API without a network listener. */ async () => {
-      const module = await Test.createTestingModule({ imports: featureModules }).compile();
-      app = module.createNestApplication<NestFastifyApplication>(new FastifyAdapter(), { logger: false });
-      configureApiRoutes(app);
-      app.useGlobalPipes(new ZodValidationPipe());
-      app.useGlobalInterceptors(new ZodSerializerInterceptor(app.get(Reflector)));
-      await app.init();
-      await app.getHttpAdapter().getInstance().ready();
-      for (const job of app.get(SchedulerRegistry).getCronJobs().values()) void job.stop();
-      db = app.get(PrismaService);
-      service = app.get(ApiTokenService);
+    /** Starts the complete API. */ async () => {
+      fixture = await ApiFixture.start();
+      db = fixture.db;
+      service = fixture.app.get(ApiTokenService);
     },
   );
   beforeEach(
     /** Creates two repositories and one owner per role. */ async () => {
-      await new TestDatabaseService(db).cleanup();
-      const account = await db.providerAccount.create({
-        data: { displayName: 'fixture', encryptedAccessToken: 'synthetic', providerType: 'GITHUB' },
-      });
-      [first, second] = (await Promise.all(
-        ['first', 'second'].map(
-          /** Creates one repository. */ async (name) =>
-            (
-              await db.repository.create({
-                data: {
-                  name,
-                  owner: 'fixture',
-                  providerAccountId: account.id,
-                  providerRepositoryId: name,
-                  url: `https://example.com/${name}`,
-                },
-              })
-            ).id,
-        ),
-      )) as [string, string];
-      admin = await db.user.create({ data: { passwordHash: 'synthetic', role: 'SYSTEM_ADMIN', username: 'admin' } });
-      manager = await db.user.create({
-        data: {
-          passwordHash: 'synthetic',
-          repositoryMemberships: { create: [first, second].map(managedRepository) },
-          role: 'MANAGER',
-          username: 'manager',
-        },
-      });
-      viewer = await db.user.create({
-        data: {
-          passwordHash: 'synthetic',
-          repositoryMemberships: { create: { repositoryId: first } },
-          role: 'VIEWER',
-          username: 'viewer',
-        },
-      });
+      await fixture.reset();
+      first = await fixture.createRepository('first');
+      second = await fixture.createRepository('second');
+      admin = await fixture.createUser('admin', 'SYSTEM_ADMIN');
+      manager = await fixture.createUser('manager', 'MANAGER', [first, second]);
+      viewer = await fixture.createUser('viewer', 'VIEWER', [first]);
     },
   );
-  afterAll(
-    /** Removes the records and closes the application. */ async () => {
-      await new TestDatabaseService(db).cleanup();
-      await app.close();
-    },
-  );
-
-  /** Describe a direct manager membership. */
-  function managedRepository(repositoryId: string) {
-    return { repositoryId, role: 'MANAGER' as const };
-  }
+  afterAll(/** Closes the application. */ async () => fixture.stop());
 
   /** Send a management request with a session of a user or a given bearer value. */
-  async function send(caller: User | string, method: 'DELETE' | 'GET' | 'POST', payload?: object, id = '') {
+  async function send(caller: User | string, method: 'DELETE' | 'GET' | 'POST', payload?: object, id?: string) {
     const bearer =
-      typeof caller === 'string' ? caller : (await app.get(AuthService).createSession(caller.id)).accessToken;
-    return app.inject({
-      headers: { authorization: `Bearer ${bearer}` },
-      method,
-      payload,
-      url: `/api/v1/api-tokens${id && `/${id}`}`,
-    });
+      typeof caller === 'string' ? caller : (await fixture.app.get(AuthService).createSession(caller.id)).accessToken;
+    return fixture.call(`${method} /api-tokens${id ? '/:id' : ''}`, bearer, { id, payload });
   }
 
   it('discloses the secret once and stores only its hash', /** Verifies creation, listing, and stored data. */ async () => {

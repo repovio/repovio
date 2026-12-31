@@ -10,4 +10,4 @@ Each task contains its code, tests, and documentation, passes its checks, and is
       API tests pass.
 - [x] T004 Keep the page while the server does not answer, and name the switch for OIDC sign-in. Check: browser tests pass;
       screenshots are reviewed.
-- [ ] T005 Run feature-wide checks and add the changesets.
+- [x] T005 Run feature-wide checks and add the changesets.

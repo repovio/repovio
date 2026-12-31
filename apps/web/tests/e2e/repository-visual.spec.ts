@@ -77,7 +77,7 @@ for (const locale of ['en', 'de']) {
           name: locale === 'de' ? 'Bereiche der Repository-Einstellungen' : 'Repository settings sections',
           exact: true,
         });
-        await expect(sections.getByRole('link')).toHaveCount(5);
+        await expect(sections.getByRole('link')).toHaveCount(6);
         await expect(
           page.locator('[data-settings-section="general"]').getByRole('heading', { name: /^team\// }),
         ).toHaveCount(0);

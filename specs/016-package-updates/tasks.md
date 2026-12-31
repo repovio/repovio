@@ -6,7 +6,7 @@ Each task contains its code, tests, and documentation, passes its checks, and is
 
 - [x] T001 Add the migrations, Prisma models, contracts, and API modules for inventories, update requests, and runner
       jobs, with Bruno requests. Check: migrations equal the originals, no schema drift, API and schema tests pass.
-- [ ] T002 Add the n8n workflows and runner scripts for lookup, apply, repair, AI repair, and merge. Check: script tests
+- [x] T002 Add the n8n workflows and runner scripts for lookup, apply, repair, AI repair, and merge. Check: script tests
       against a provider double pass.
 - [ ] T003 Add the **Package updates** page, approval dialogs, request details, and repository settings in 17 languages.
       Check: web unit and browser tests pass; screenshots are reviewed on desktop and mobile.

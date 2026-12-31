@@ -575,6 +575,7 @@ export class WorkItemSyncService {
       body: pullRequest.body,
       closedAt: pullRequest.closedAt,
       draft: pullRequest.draft,
+      headSha: pullRequest.headSha,
       mergedAt: pullRequest.mergedAt,
       number: pullRequest.number,
       providerCreatedAt: pullRequest.providerCreatedAt,
@@ -595,15 +596,17 @@ export class WorkItemSyncService {
    * @returns A promise that resolves when the operation completes.
    */
   async refreshPullRequestWorkflowStatus(pullRequestId: string): Promise<void> {
-    const [pullRequest, runs] = await Promise.all([
-      this.prisma.pullRequest.findUniqueOrThrow({ select: { state: true }, where: { id: pullRequestId } }),
-      this.prisma.workflowRun.findMany({
-        distinct: ['workflowId', 'scopeKey'],
-        orderBy: [{ providerCreatedAt: 'desc' }, { id: 'desc' }],
-        select: { awaitingApproval: true, status: true },
-        where: { pullRequestId },
-      }),
-    ]);
+    const pullRequest = await this.prisma.pullRequest.findUniqueOrThrow({
+      select: { headSha: true, state: true },
+      where: { id: pullRequestId },
+    });
+    const runs = await this.prisma.workflowRun.findMany({
+      distinct: ['workflowId', 'scopeKey'],
+      orderBy: [{ providerCreatedAt: 'desc' }, { id: 'desc' }],
+      select: { awaitingApproval: true, status: true },
+      // Runs of an earlier commit say nothing about the current one.
+      where: { headSha: pullRequest.headSha ?? undefined, pullRequestId },
+    });
     await this.prisma.pullRequest.update({
       data: {
         workflowApprovalRequired:

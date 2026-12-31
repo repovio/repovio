@@ -60,6 +60,9 @@ class UpsertRepositoryMembershipDto extends createZodDto(ApiUpsertRepositoryMemb
 class SetRepositoryWebhookSecretDto extends createZodDto(ApiSetRepositoryWebhookSecretSchema) {}
 
 const repositoryFieldSchema = {
+  aiTimeLimitMinutes: true,
+  codingAgent: true,
+  codingProjectKey: true,
   enabled: true,
   id: true,
   issueRetentionDays: true,
@@ -70,6 +73,7 @@ const repositoryFieldSchema = {
   providerAccountId: true,
   providerRepositoryId: true,
   pullRequestRetentionDays: true,
+  updatesEnabled: true,
   url: true,
   workflowRunCount: true,
   workflowRunRetentionDays: true,

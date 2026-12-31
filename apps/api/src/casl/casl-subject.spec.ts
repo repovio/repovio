@@ -14,6 +14,8 @@ describe('CASL authorization contract', /** Groups scenarios for CASL authorizat
       'Issue',
       'PullRequest',
       'SecurityAlert',
+      'PackageUpdate',
+      'UpdateRequest',
       'NotificationChannel',
       'NotificationDelivery',
       'Settings',

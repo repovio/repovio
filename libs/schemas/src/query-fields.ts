@@ -1,5 +1,28 @@
+import { packageUpdateTypes, updateRequestStates } from './api/package-updates.js';
+
 /** Explicit fields supported by public resource-query contracts. Credentials and internal model data are excluded. */
 export const queryFields = {
+  PackageUpdate: {
+    id: { type: 'String', list: false, nullable: false },
+    createdAt: { type: 'DateTime', list: false, nullable: false },
+    manager: { type: 'String', list: false, nullable: false },
+    manifest: { type: 'String', list: false, nullable: false },
+    packageName: { type: 'String', list: false, nullable: false },
+    currentVersion: { type: 'String', list: false, nullable: false },
+    newVersion: { type: 'String', list: false, nullable: false },
+    updateType: { type: 'PackageUpdateType', list: false, nullable: false },
+    fixesSecurityAlert: { type: 'Boolean', list: false, nullable: true },
+    repositoryId: { type: 'String', list: false, nullable: false },
+  },
+  UpdateRequest: {
+    id: { type: 'String', list: false, nullable: false },
+    createdAt: { type: 'DateTime', list: false, nullable: false },
+    finishedAt: { type: 'DateTime', list: false, nullable: true },
+    repositoryId: { type: 'String', list: false, nullable: false },
+    state: { type: 'UpdateRequestState', list: false, nullable: false },
+    stateChangedAt: { type: 'DateTime', list: false, nullable: false },
+    updateType: { type: 'PackageUpdateType', list: false, nullable: false },
+  },
   UserGroup: {
     id: { type: 'String', list: false, nullable: false },
     name: { type: 'String', list: false, nullable: false },
@@ -1037,6 +1060,8 @@ export const queryFields = {
 
 /** Enum values accepted by the public resource filters. */
 export const queryEnums = {
+  PackageUpdateType: packageUpdateTypes,
+  UpdateRequestState: updateRequestStates,
   AuthProvider: ['LOCAL', 'OIDC'],
   IssueState: ['OPEN', 'CLOSED'],
   NotificationChannelType: ['EMAIL', 'GOTIFY', 'NTFY', 'DISCORD', 'CUSTOM_APPRISE', 'BROWSER_PUSH'],

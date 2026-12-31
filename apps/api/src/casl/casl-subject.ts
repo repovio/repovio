@@ -10,6 +10,8 @@ export enum CaslSubject {
   Issue = 'Issue',
   PullRequest = 'PullRequest',
   SecurityAlert = 'SecurityAlert',
+  PackageUpdate = 'PackageUpdate',
+  UpdateRequest = 'UpdateRequest',
   NotificationChannel = 'NotificationChannel',
   NotificationDelivery = 'NotificationDelivery',
   Settings = 'Settings',

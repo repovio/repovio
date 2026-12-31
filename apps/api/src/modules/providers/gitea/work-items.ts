@@ -118,6 +118,7 @@ export function toProviderPullRequest(pullRequest: GiteaPullRequestResponse): Pr
     body: pullRequest.body ?? null,
     closedAt: pullRequest.closed_at ? new Date(pullRequest.closed_at) : null,
     draft: pullRequest.draft ?? false,
+    headSha: null,
     labels: (pullRequest.labels ?? []).map(toLabel),
     mergedAt,
     number: String(pullRequest.number),

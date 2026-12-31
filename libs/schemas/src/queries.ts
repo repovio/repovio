@@ -215,6 +215,10 @@ function groupQuery<const F extends string>(model: string, field: F) {
 
 /** Public count-only group requests and responses, keyed by read resource. */
 export const tableGroups = {
+  PackageUpdate: {
+    query: groupQuery('PackageUpdate', 'updateType').extend({ orderBy: z.strictObject({ updateType: direction }) }),
+    result: z.array(z.strictObject({ updateType: z.enum(queryEnums.PackageUpdateType), _count: countResult })),
+  },
   Issue: {
     query: groupQuery('Issue', 'state').extend({ orderBy: z.strictObject({ state: direction }) }),
     result: z.array(z.strictObject({ state: z.enum(queryEnums.IssueState), _count: countResult })),
@@ -263,6 +267,8 @@ export const resourceQuerySchemas = {
   Issue: createResourceQuerySchema('Issue'),
   PullRequest: createResourceQuerySchema('PullRequest'),
   SecurityAlert: createResourceQuerySchema('SecurityAlert'),
+  PackageUpdate: createResourceQuerySchema('PackageUpdate'),
+  UpdateRequest: createResourceQuerySchema('UpdateRequest'),
   NotificationChannel: createResourceQuerySchema('NotificationChannel'),
   NotificationDelivery: createResourceQuerySchema('NotificationDelivery'),
 };

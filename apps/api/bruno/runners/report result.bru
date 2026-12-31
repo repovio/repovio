@@ -1,0 +1,23 @@
+meta {
+  name: report result
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/api/v1/runner/jobs/{{runnerJobId}}/result
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{apiToken}}
+}
+
+body:json {
+  {
+    "leaseId": "{{runnerLeaseId}}",
+    "outcome": "FAILED",
+    "errorCode": "INTERNAL"
+  }
+}

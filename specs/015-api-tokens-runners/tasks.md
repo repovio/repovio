@@ -43,7 +43,7 @@ specification.
       owner's access with `resolveRepositoryAccess`. Refuse runner permissions until T008. Check: PostgreSQL integration
       tests for single disclosure, ownership, invalid grants, expiry, revocation, changed roles, deleted repositories,
       and direct and group access, including a group grant that must not extend a selection.
-- [ ] T005 [US1] Add `AcceptsApiToken` and `ApiTokenGuard` in `apps/api/src/modules/api-tokens/`, and use the guard in
+- [x] T005 [US1] Add `AcceptsApiToken` and `ApiTokenGuard` in `apps/api/src/modules/api-tokens/`, and use the guard in
       `apps/api/src/modules/auth/authenticated.decorator.ts`. No route accepts a token yet. Check:
       `api-token-routes.integration.spec.ts` calls every registered Fastify route with a token of an administrator and
       finds none open; sessions and MCP tokens behave as before.

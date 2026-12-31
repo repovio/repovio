@@ -36,6 +36,10 @@ Invalid combinations answer 400, grants beyond the caller's rights 403.
 Accepted routes carry `x-api-token-permissions` in the OpenAPI document. Responses: 401 for an invalid token or a route
 that does not accept tokens, 403 for a missing permission, 404 for a record outside the token's repositories.
 
+Filters, sorting, and selections of API tokens may use only fields and relations of the queried resource. Relations that
+reach further, such as repository members or the other repositories of a provider account, are refused with 400, because
+a filter discloses whether a record matches.
+
 ## Runner interface
 
 `GET /runner/repositories` returns `id`, `providerType`, `baseUrl`, `owner`, and `name` of enabled repositories.

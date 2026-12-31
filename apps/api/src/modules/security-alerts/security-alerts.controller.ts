@@ -15,6 +15,7 @@ import { createZodDto } from '../../util/schema-dto.js';
 
 import type { Prisma, SecurityAlertKind, SecurityAlertSeverity } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { SecurityAlertQueryDto } from './dto/security-alert-query.dto.js';
@@ -57,6 +58,7 @@ export class SecurityAlertsController {
    * @returns Permission-scoped alert page.
    */
   @Get()
+  @AcceptsApiToken('security-alerts:read')
   @ApiOperation({ summary: 'Query visible security alerts' })
   @ApiResourceQuery()
   @ApiPaginatedResponse({ description: 'Visible normalized security alerts.', model: SecurityAlertDto })
@@ -100,6 +102,7 @@ export class SecurityAlertsController {
    */
   @ZodSerializerDto(SecurityAlertSummaryDto)
   @Get('summary')
+  @AcceptsApiToken('security-alerts:read')
   @ApiOkResponse({ type: SecurityAlertSummaryDto })
   async summary(@Req() request: { user: AuthenticatedUser }): Promise<SecurityAlertSummaryDto> {
     const ability = await this.alerts.getReadAbility(request.user);
@@ -157,6 +160,7 @@ export class SecurityAlertsController {
    */
   @ZodSerializerDto(SecurityAlertFilterOptionsDto)
   @Get('filter-options')
+  @AcceptsApiToken('security-alerts:read')
   @ApiOkResponse({ type: SecurityAlertFilterOptionsDto })
   async filterOptions(@Req() request: { user: AuthenticatedUser }): Promise<SecurityAlertFilterOptionsDto> {
     const ability = await this.alerts.getReadAbility(request.user);
@@ -252,6 +256,7 @@ export class SecurityAlertsController {
    */
   @ZodSerializerDto(SecurityAlertDto)
   @Get(':id')
+  @AcceptsApiToken('security-alerts:read')
   @ApiOkResponse({ type: SecurityAlertDto })
   async findById(@Req() request: { user: AuthenticatedUser }, @Param('id') id: string): Promise<SecurityAlertDto> {
     const ability = await this.alerts.getReadAbility(request.user);

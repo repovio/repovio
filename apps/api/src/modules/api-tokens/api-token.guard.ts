@@ -5,10 +5,12 @@ import type { ApiTokenPermission } from '@repovio/schemas';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { API_TOKEN_PERMISSIONS_KEY } from './accepts-api-token.decorator.js';
+import { assertApiTokenQuery } from './api-token-query.js';
 import { apiTokenPrefix, ApiTokenService } from './api-token.service.js';
 
 interface AuthenticatedRequest {
   headers: { authorization?: string };
+  query?: unknown;
   user?: AuthenticatedUser;
 }
 
@@ -35,6 +37,7 @@ export class ApiTokenGuard extends JwtAuthGuard {
    * @returns True when the caller may continue to the policies of the route.
    * @throws UnauthorizedException - The credential is invalid, or the route does not accept API tokens.
    * @throws ForbiddenException - The API token lacks the permission of the route.
+   * @throws BadRequestException - The query reaches beyond the resource of the route.
    */
   override async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
@@ -50,6 +53,7 @@ export class ApiTokenGuard extends JwtAuthGuard {
     const { permissions } = user.apiToken;
     if (!accepted.some(/** Checks one sufficient permission. */ (permission) => permissions.includes(permission)))
       throw new ForbiddenException();
+    assertApiTokenQuery(request.query);
     request.user = user;
     return true;
   }

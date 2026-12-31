@@ -56,6 +56,8 @@ test('exports the real application deterministically without any network access 
       document.components.schemas.WorkflowRunDtoPage.properties.items.items.properties.workflowLifecycleCheckedAt,
     );
     assert.ok(!document.paths['/api/v1/mcp']);
+    assert.deepEqual(document.paths['/api/v1/issues'].get['x-api-token-permissions'], ['work-items:read']);
+    assert.ok(!('x-api-token-permissions' in document.paths['/api/v1/api-tokens'].get));
     assert.ok(!first.includes('private-deployment.example.invalid'));
     assert.ok(!first.includes('inherited-secret-must-not-appear'));
     /** Visits visit. */

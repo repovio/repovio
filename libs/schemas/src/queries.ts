@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 import { queryEnums, queryFields } from './query-fields.js';
 
+export { queryFields };
+
 /** Nested JSON resource filter validated before the API maps it to query-service types. */
 export type Filter = Record<string, unknown>;
 type Field = { type: string; list: boolean; nullable: boolean };

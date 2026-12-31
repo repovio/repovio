@@ -95,10 +95,10 @@ specification.
 
 ## Phase 6: Documentation and completion
 
-- [ ] T012 Add the handbook pages `api-tokens.md` and `runners.md` for all languages in
+- [x] T012 Add the handbook pages `api-tokens.md` and `runners.md` for all languages in
       `apps/website/content/*/docs/next/`, update `api-access.md`, `settings.md`, `navigation.json`, and `COVERAGE.md`.
       State that runners receive work only with later versions. Check: website content checks and links.
-- [ ] T013 Run every check in [quickstart.md](quickstart.md), repair regressions in scoped commits, record the results
+- [x] T013 Run every check in [quickstart.md](quickstart.md), repair regressions in scoped commits, record the results
       in issue #140, and then commit one minor changeset for `repovio` and one changeset for `@repovio/website` in
       `.changeset/`.
 

@@ -66,10 +66,14 @@ export class ApiTokenService {
   async create(user: AuthenticatedUser, input: CreateApiTokenDto): Promise<CreatedApiTokenDto> {
     const expiresAt = input.expiresAt ? new Date(input.expiresAt) : null;
     if (expiresAt && expiresAt <= new Date()) throw new BadRequestException('Token expiration must be in the future.');
-    if (input.permissions.some(isRunnerPermission)) throw new ForbiddenException('Runners are not available.');
 
     const { allRepositories, permissions, repositoryIds } = input;
-    const scope = await this.resolveScope(user, allRepositories, repositoryIds);
+    const runnerId = input.runnerId ?? null;
+    if (runnerId) {
+      const runner = await this.prisma.runner.count({ where: { id: runnerId, revokedAt: null } });
+      if (user.role !== 'SYSTEM_ADMIN' || runner === 0) throw new ForbiddenException('The runner is not available.');
+    }
+    const scope = await this.resolveScope(user, allRepositories, repositoryIds, runnerId);
     if (!allRepositories && scope.repositoryIds.length !== repositoryIds.length)
       throw new ForbiddenException('A selected repository is not available.');
     if (
@@ -86,6 +90,7 @@ export class ApiTokenService {
         expiresAt,
         name: input.name,
         permissions,
+        runnerId,
         repositories: {
           create: repositoryIds.map(/** Selects one repository. */ (repositoryId) => ({ repositoryId })),
         },
@@ -117,20 +122,27 @@ export class ApiTokenService {
    *
    * @param token - Bearer secret, which must never be logged.
    * @returns Identity of the owner with the reduced role Viewer and the access of the token.
-   * @throws UnauthorizedException - The token is unknown, expired, or revoked.
+   * @throws UnauthorizedException - The token is unknown, expired, or revoked, or its runner is not available.
    */
   async authenticate(token: string): Promise<AuthenticatedUser & { apiToken: ApiTokenAccess }> {
     if (!tokenPattern.test(token)) throw new UnauthorizedException();
     const record = await this.prisma.apiToken.findUnique({
-      select: { ...apiTokenSelect, user: { select: { authProvider: true, id: true, role: true, username: true } } },
+      select: {
+        ...apiTokenSelect,
+        runner: { select: { name: true, revokedAt: true } },
+        user: { select: { authProvider: true, id: true, role: true, username: true } },
+      },
       where: { tokenHash: this.hash(token) },
     });
     if (!record) throw new UnauthorizedException();
     const { permissions, repositoryIds: selected, runnerId, status } = ApiTokenDto.fromModel(record);
-    if (status !== 'ACTIVE' || permissions.some(isRunnerPermission)) throw new UnauthorizedException();
+    const { runner, user } = record;
+    if (status !== 'ACTIVE') throw new UnauthorizedException();
+    // A runner token needs an active runner and an owner who is still an administrator.
+    if (runnerId ? runner?.revokedAt !== null || user.role !== 'SYSTEM_ADMIN' : permissions.some(isRunnerPermission))
+      throw new UnauthorizedException();
 
-    const { user } = record;
-    const scope = await this.resolveScope(user, record.allRepositories, selected);
+    const scope = await this.resolveScope(user, record.allRepositories, selected, runnerId);
     // Repeating the conditions refuses a token that was revoked while its access was resolved.
     const now = new Date();
     const used = await this.prisma.apiToken.updateMany({
@@ -160,12 +172,14 @@ export class ApiTokenService {
    * @param user - Owner with the current role.
    * @param allRepositories - Whether the token follows the access of its owner.
    * @param selected - Repositories selected for the token. An empty selection permits nothing.
+   * @param runnerId - Runner whose assignments also limit the token, if it belongs to one.
    * @returns Permitted repositories and those that the owner manages.
    */
   private async resolveScope(
     user: AuthenticatedUser,
     allRepositories: boolean,
     selected: string[],
+    runnerId: string | null,
   ): Promise<ApiTokenScope> {
     const owner = this.abilities.createForUser(user, await resolveRepositoryAccess(this.prisma, user.id));
     const visible = accessibleBy(owner, CaslAction.Read).ofType(
@@ -173,7 +187,13 @@ export class ApiTokenService {
     ) as Prisma.RepositoryWhereInput;
     const repositories = await this.prisma.repository.findMany({
       select: { id: true },
-      where: { AND: [visible, allRepositories ? {} : { id: { in: selected } }] },
+      where: {
+        AND: [
+          visible,
+          allRepositories ? {} : { id: { in: selected } },
+          runnerId ? { runnerAssignment: { runnerId } } : {},
+        ],
+      },
     });
     const repositoryIds = repositories.map(/** Projects the identifier. */ ({ id }) => id);
     return {

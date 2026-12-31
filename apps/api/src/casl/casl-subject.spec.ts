@@ -9,6 +9,7 @@ describe('CASL authorization contract', /** Groups scenarios for CASL authorizat
       'UserGroup',
       'ProviderAccount',
       'Repository',
+      'Runner',
       'WorkflowRun',
       'Issue',
       'PullRequest',

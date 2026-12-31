@@ -130,7 +130,8 @@ describe('Fastify HTTP transport integration', /** Groups scenarios for Fastify 
       await app.register(cookie);
       app.useGlobalPipes(new PublicQueryPipe(), new ZodValidationPipe());
       app.useGlobalInterceptors(new ZodSerializerInterceptor(app.get(Reflector)), new WireInterceptor());
-      app.useGlobalFilters(new PrismaExceptionFilter(), new HttpExceptionFilter());
+      // Nest asks the last filter first, so the general filter must come before the specific one.
+      app.useGlobalFilters(new HttpExceptionFilter(), new PrismaExceptionFilter());
       await app.listen(0, '127.0.0.1');
       baseUrl = await app.getUrl();
     },

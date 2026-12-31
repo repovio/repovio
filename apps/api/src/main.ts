@@ -30,7 +30,8 @@ export async function bootstrap(): Promise<void> {
   app.enableCors({ origin: getCorsOrigins(ENV.CORS_ORIGIN) });
   app.useGlobalPipes(new PublicQueryPipe(), new ZodValidationPipe());
   app.useGlobalInterceptors(new ZodSerializerInterceptor(app.get(Reflector)), new WireInterceptor());
-  app.useGlobalFilters(new PrismaExceptionFilter(), new HttpExceptionFilter());
+  // Nest asks the last filter first, so the general filter must come before the specific one.
+  app.useGlobalFilters(new HttpExceptionFilter(), new PrismaExceptionFilter());
 
   const document = createApiDocument(app, ENV.PUBLIC_URL);
 

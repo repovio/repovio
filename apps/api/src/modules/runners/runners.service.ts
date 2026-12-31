@@ -1,0 +1,143 @@
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+
+import type { Prisma } from '../../generated/prisma/client.js';
+import { PrismaService } from '../../prisma/prisma.service.js';
+import { type CreateRunnerDto, RunnerDto, runnerSelect, type UpdateRunnerDto } from './runner.dto.js';
+
+/** Registers external runners and assigns their repositories. */
+@Injectable()
+export class RunnersService {
+  /**
+   * Initialize RunnersService with its required dependencies.
+   *
+   * @param prisma - Database client used for persisted application state.
+   */
+  constructor(private readonly prisma: PrismaService) {}
+
+  /**
+   * List all runners, including revoked ones.
+   *
+   * @returns Safe runner metadata, newest first.
+   */
+  async list(): Promise<RunnerDto[]> {
+    const runners = await this.prisma.runner.findMany({
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      select: runnerSelect,
+    });
+    return runners.map(/** Maps safe metadata. */ (runner) => RunnerDto.fromModel(runner));
+  }
+
+  /**
+   * Register a runner. It authenticates with API tokens that administrators create for it.
+   *
+   * @param input - Name and assigned repositories.
+   * @returns The runner metadata.
+   * @throws BadRequestException - One or more repositories do not exist.
+   * @throws ConflictException - A repository is already assigned to another runner.
+   */
+  async create(input: CreateRunnerDto): Promise<RunnerDto> {
+    const runner = await this.prisma.$transaction(
+      /** Checks and assigns the repositories together. */ async (transaction) => {
+        await this.assertAssignable(transaction, input.repositoryIds);
+        return transaction.runner.create({
+          data: {
+            name: input.name,
+            repositories: {
+              create: input.repositoryIds.map(
+                /** Assigns one repository. */ (repositoryId) => ({ repairRules: [], repositoryId }),
+              ),
+            },
+          },
+          select: runnerSelect,
+        });
+      },
+    );
+    return RunnerDto.fromModel(runner);
+  }
+
+  /**
+   * Rename an active runner or replace its assigned repositories.
+   *
+   * @param id - Local identifier of the runner.
+   * @param input - Fields to replace. Omitted fields stay unchanged.
+   * @returns The updated runner metadata.
+   * @throws NotFoundException - The runner does not exist or is revoked.
+   * @throws BadRequestException - One or more repositories do not exist.
+   * @throws ConflictException - A repository is already assigned to another runner.
+   */
+  async update(id: string, input: UpdateRunnerDto): Promise<RunnerDto> {
+    const runner = await this.prisma.$transaction(
+      /** Replaces the assignments of a runner that cannot be revoked meanwhile. */ async (transaction) => {
+        // The write locks the row, so that a parallel revocation cannot leave new assignments behind.
+        const active = await transaction.runner.updateMany({
+          data: { name: input.name },
+          where: { id, revokedAt: null },
+        });
+        if (active.count === 0) throw new NotFoundException('Runner not found.');
+        if (input.repositoryIds) {
+          await this.assertAssignable(transaction, input.repositoryIds, id);
+          await transaction.runnerRepository.deleteMany({
+            where: { repositoryId: { notIn: input.repositoryIds }, runnerId: id },
+          });
+          const kept = await transaction.runnerRepository.findMany({
+            select: { repositoryId: true },
+            where: { runnerId: id },
+          });
+          const assigned = new Set(kept.map(/** Projects the identifier. */ ({ repositoryId }) => repositoryId));
+          await transaction.runnerRepository.createMany({
+            data: input.repositoryIds
+              .filter(/** Keeps new assignments. */ (repositoryId) => !assigned.has(repositoryId))
+              .map(/** Assigns one repository. */ (repositoryId) => ({ repairRules: [], repositoryId, runnerId: id })),
+          });
+        }
+        return transaction.runner.findUniqueOrThrow({ select: runnerSelect, where: { id } });
+      },
+    );
+    return RunnerDto.fromModel(runner);
+  }
+
+  /**
+   * Revoke a runner with all its tokens and release its repositories for another runner.
+   *
+   * @param id - Local identifier of the runner.
+   * @returns A promise that resolves when no token of the runner authenticates.
+   */
+  async revoke(id: string): Promise<void> {
+    const revokedAt = new Date();
+    await this.prisma.$transaction([
+      this.prisma.runner.updateMany({ data: { revokedAt }, where: { id, revokedAt: null } }),
+      this.prisma.apiToken.updateMany({ data: { revokedAt }, where: { revokedAt: null, runnerId: id } }),
+      this.prisma.runnerRepository.deleteMany({ where: { runnerId: id } }),
+    ]);
+  }
+
+  /**
+   * Require existing repositories that no other runner uses. The unique assignment settles parallel requests.
+   *
+   * @param transaction - Transaction in which the repositories are assigned.
+   * @param repositoryIds - Local identifiers of the requested repositories.
+   * @param runnerId - Runner that keeps its current assignments, if it already exists.
+   * @returns A promise that resolves when every repository can be assigned.
+   * @throws BadRequestException - One or more repositories do not exist.
+   * @throws ConflictException - A repository is already assigned to another runner.
+   */
+  private async assertAssignable(
+    transaction: Prisma.TransactionClient,
+    repositoryIds: string[],
+    runnerId?: string,
+  ): Promise<void> {
+    const repositories = await transaction.repository.findMany({
+      select: { runnerAssignment: { select: { runnerId: true } } },
+      where: { id: { in: repositoryIds } },
+    });
+    if (repositories.length !== repositoryIds.length)
+      throw new BadRequestException('One or more repositories do not exist.');
+    if (
+      repositories.some(
+        /** Finds an assignment to another runner. */ ({ runnerAssignment }) =>
+          runnerAssignment && runnerAssignment.runnerId !== runnerId,
+      )
+    )
+      throw new ConflictException('A repository is already assigned to another runner.');
+  }
+}

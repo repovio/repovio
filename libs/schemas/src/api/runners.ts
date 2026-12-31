@@ -1,0 +1,34 @@
+import { z } from 'zod';
+
+const nameSchema = z.string().trim().min(1).max(100);
+const repositoryIdsSchema = z
+  .array(z.uuid())
+  .max(1_000)
+  .refine(
+    /** Checks that each repository occurs once. */ (ids) => new Set(ids).size === ids.length,
+    'Expected unique repositories.',
+  );
+const timestampSchema = z.iso.datetime({ offset: true });
+
+/** Registration of an external program that works on assigned repositories. */
+export const ApiCreateRunnerSchema = z.strictObject({ name: nameSchema, repositoryIds: repositoryIdsSchema });
+
+/** Changes to an active runner. Omitted fields stay unchanged; repositories are replaced as a whole. */
+export const ApiUpdateRunnerSchema = ApiCreateRunnerSchema.partial();
+
+/** Runner with its assigned repositories. It holds no credential of its own. */
+export const ApiRunnerSchema = z.strictObject({
+  id: z.uuid(),
+  name: z.string(),
+  createdAt: timestampSchema,
+  lastSeenAt: timestampSchema.nullable(),
+  revokedAt: timestampSchema.nullable(),
+  repositories: z.array(z.strictObject({ id: z.uuid(), name: z.string(), owner: z.string() })),
+});
+
+/** Validated input for a new runner. */
+export type CreateRunner = z.output<typeof ApiCreateRunnerSchema>;
+/** Validated changes to a runner. */
+export type UpdateRunner = z.output<typeof ApiUpdateRunnerSchema>;
+/** Runner with its assigned repositories. */
+export type Runner = z.infer<typeof ApiRunnerSchema>;

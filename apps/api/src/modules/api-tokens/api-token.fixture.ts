@@ -58,7 +58,8 @@ export class ApiFixture {
     configureApiRoutes(app);
     app.useGlobalPipes(new PublicQueryPipe(), new ZodValidationPipe());
     app.useGlobalInterceptors(new ZodSerializerInterceptor(app.get(Reflector)), new WireInterceptor());
-    app.useGlobalFilters(new PrismaExceptionFilter(), new HttpExceptionFilter());
+    // Nest asks the last filter first, so the general filter must come before the specific one.
+    app.useGlobalFilters(new HttpExceptionFilter(), new PrismaExceptionFilter());
     await app.init();
     await app.getHttpAdapter().getInstance().ready();
     for (const job of app.get(SchedulerRegistry).getCronJobs().values()) void job.stop();

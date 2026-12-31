@@ -10,6 +10,7 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
 import { ProvidersModule } from './modules/providers/providers.module.js';
 import { PullRequestsModule } from './modules/pull-requests/pull-requests.module.js';
 import { RepositoriesModule } from './modules/repositories/repositories.module.js';
+import { RunnersModule } from './modules/runners/runners.module.js';
 import { SecurityAlertsModule } from './modules/security-alerts/security-alerts.module.js';
 import { SettingsModule } from './modules/settings/settings.module.js';
 import { UserGroupsModule } from './modules/user-groups/user-groups.module.js';
@@ -27,6 +28,7 @@ export const featureModules = [
   IssuesModule,
   NotificationsModule,
   RepositoriesModule,
+  RunnersModule,
   SettingsModule,
   SecurityAlertsModule,
   ProvidersModule,

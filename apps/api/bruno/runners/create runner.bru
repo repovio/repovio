@@ -1,0 +1,26 @@
+meta {
+  name: create runner
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/api/v1/runners
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Bruno runner",
+    "repositoryIds": []
+  }
+}
+
+script:post-response {
+  bru.setEnvVar('runnerId', res.body.id);
+}

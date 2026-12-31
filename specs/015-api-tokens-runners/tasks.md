@@ -53,7 +53,7 @@ specification.
       `x-api-token-permissions` in OpenAPI. Check: the route test finds exactly the declared routes, 403 without the
       permission, and 404 outside the scope; security alerts only for managed repositories; filters reveal no other
       data.
-- [ ] T007 [US1] Add `/admin/settings/api-tokens` with components in `apps/web/app/components/modules/api-tokens/`, the
+- [x] T007 [US1] Add `/admin/settings/api-tokens` with components in `apps/web/app/components/modules/api-tokens/`, the
       API client and types, navigation, and texts in all 17 files of `apps/web/i18n/locales/`. Check: unit tests and
       `apps/web/tests/e2e/api-tokens.spec.ts` for creation, copying, single display, revocation, loading errors, and
       offered permissions by role; browser check at 390 and 1440 pixels and right to left.

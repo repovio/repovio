@@ -20,6 +20,8 @@ description: 'インストールされている API ドキュメントを開き�
 を参照してください。 MCP アクセス トークンは、一般的な REST ベアラー トークンとしてではなく、[MCP クライアント](/docs/next/mcp)
 を対象としています。
 
+[API トークン](/docs/next/api-tokens) を使うと、他のプログラムが REST API でデータを読み取れます。インストール済みのリファレンスでは、パスが受け付ける権限が `x-api-token-permissions` に示されます。
+
 <a id="static-release-reference"></a>
 
 ## 静的リリースのリファレンス

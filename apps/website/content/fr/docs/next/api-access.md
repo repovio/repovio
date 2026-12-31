@@ -20,6 +20,9 @@ interactive utilisent votre instance et nécessitent l'authentification et les a
 opération. Voir [Authentification](/docs/next/authentication) pour la connexion et la configuration du compte. Les
 jetons d'accès MCP sont destinés au [Clients MCP](/docs/next/mcp), et non en tant que jetons de support REST généraux.
 
+Avec les [Jetons d’API](/docs/next/api-tokens), d’autres programmes lisent des données avec l’API REST. La référence
+installée indique les autorisations acceptées d’un chemin dans `x-api-token-permissions`.
+
 <a id="static-release-reference"></a>
 
 ## Référence de la version statique

@@ -20,6 +20,9 @@ tersebut menggunakan instans Anda dan memerlukan autentikasi serta izin yang did
 Lihat [Otentikasi](/docs/next/authentication) untuk masuk dan konfigurasi akun. Token akses MCP ditujukan untuk
 [Klien MCP](/docs/next/mcp), bukan sebagai token pembawa REST pada umumnya.
 
+Dengan [Token API](/docs/next/api-tokens), program lain membaca data melalui REST API. Referensi yang terpasang
+mencantumkan izin yang diterima suatu jalur dalam `x-api-token-permissions`.
+
 <a id="static-release-reference"></a>
 
 ## Referensi rilis statis

@@ -10,7 +10,7 @@ import { configureApiRoutes, createApiDocument } from '../../openapi/document.js
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { TestDatabaseService } from '../../prisma/test-database.service.js';
 import type { CredentialEncryptionService } from '../../security/credential-encryption.service.js';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { ApiTokenGuard } from '../api-tokens/api-token.guard.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { ProviderSyncQueueService } from '../providers/sync-queue.service.js';
 import type { ProviderSyncService } from '../providers/sync.service.js';
@@ -75,7 +75,7 @@ describe('repository deletion integration', /** Verify local deletion and its co
         ],
       })
         .useMocker(/** Supply unused constructor dependencies without mocking deletion. */ () => ({}))
-        .overrideGuard(JwtAuthGuard)
+        .overrideGuard(ApiTokenGuard)
         .useValue({
           /** Authenticate only the explicit synthetic identity supplied by this test. */
           canActivate(context: ExecutionContext): boolean {

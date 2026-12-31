@@ -7,8 +7,8 @@ import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 import { randomUUID } from 'node:crypto';
 
 import { HttpExceptionFilter } from '../filters/http-exception.filter.js';
+import { ApiTokenGuard } from '../modules/api-tokens/api-token.guard.js';
 import { AuthModule } from '../modules/auth/auth.module.js';
-import { JwtAuthGuard } from '../modules/auth/jwt-auth.guard.js';
 import type { AuthenticatedUser } from '../modules/auth/types.js';
 import { IssuesModule } from '../modules/issues/issues.module.js';
 import { NotificationsModule } from '../modules/notifications/notifications.module.js';
@@ -305,7 +305,7 @@ describe('resource query isolation', /** Groups scenarios for resource query iso
           WorkflowRunsModule,
         ],
       })
-        .overrideGuard(JwtAuthGuard)
+        .overrideGuard(ApiTokenGuard)
         .useValue({
           /** Resolves the synthetic session named by the authorization header. */
           canActivate(context: ExecutionContext) {

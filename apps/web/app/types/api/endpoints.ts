@@ -42,6 +42,8 @@ export const apiEndpoints = {
     summary: '/dashboard/summary',
     trend: '/dashboard/trend',
   },
+  apiTokens: '/api-tokens',
+  runners: '/runners',
   health: '/health',
   mcpTokens: '/mcp-tokens',
   notificationChannels: '/notification-channels',

@@ -1,0 +1,47 @@
+---
+title: 'Runners'
+description: 'Register programs in your own network and assign repositories to them.'
+---
+
+A runner is a program in your own network that works on assigned repositories. It opens every connection itself and
+never receives the credentials of your provider accounts.
+
+Runners receive no jobs yet. They can only list their repositories. Jobs follow in later versions.
+
+<a id="add-a-runner"></a>
+
+## Add a runner
+
+1. As a system administrator, open **Settings** > **Runners** and select **Add runner**.
+2. Enter a name and select the repositories. Each repository can belong to only one runner.
+3. Create a token with the required permissions and copy it into the secret store of the runner. You can add further
+   tokens later with **Create token**.
+
+<a id="token-permissions"></a>
+
+## Token permissions
+
+Tokens of a runner offer the permissions **Report packages and apply approved updates**, **Set status labels**, **Merge
+approved pull requests**, and **Work on approved issues with an agent**. Each of them currently opens only the list of
+repositories. The token covers only repositories that are assigned to the runner.
+
+A token depends on the account that created it. It stops working if this account is deleted or loses the administrator
+role.
+
+<a id="connect-a-runner"></a>
+
+## Connect a runner
+
+```bash
+curl --header "Authorization: Bearer $REPOVIO_TOKEN" https://repovio.example.com/api/v1/runner/repositories
+```
+
+The answer contains the identifier, provider, address, owner, and name of each enabled repository. Repovio shows the
+time of the last contact in the list of runners.
+
+<a id="revoke-a-runner"></a>
+
+## Revoke a runner
+
+Select **Revoke** next to the runner. All its tokens stop working immediately, and its repositories become available for
+another runner.

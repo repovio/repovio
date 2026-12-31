@@ -16,6 +16,9 @@ Général contient [Profil](/docs/next/profile), [Avatar](/docs/next/avatar) et,
 formulaires de profil/mot de passe locaux, mais peuvent toujours modifier leur avatar. [MCP](/docs/next/mcp) gère les
 jetons d'accès personnels en lecture seule.
 
+Chaque utilisateur peut aussi gérer les [Jetons d’API](/docs/next/api-tokens). Les administrateurs système voient en
+plus les [Runners](/docs/next/runners).
+
 <a id="related-preferences"></a>
 
 ## Préférences associées

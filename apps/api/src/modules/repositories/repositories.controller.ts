@@ -32,7 +32,9 @@ import { ResourceQuery } from '@querry-kit/nest/core';
 import { ApiErrorResponses, ApiPaginatedResponse, ApiResourceQuery } from '../../util/resource-contract.js';
 
 import { ENV } from '../../config/env.js';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { RepositoryQueryDto } from './dto/repository-query.dto.js';
@@ -72,6 +74,23 @@ const repositoryFieldSchema = {
   workflowRunCount: true,
   workflowRunRetentionDays: true,
 } as const;
+
+/** Members of a repository, which only sessions may read. */
+const memberInclude = {
+  orderBy: { user: { username: 'asc' } },
+  select: {
+    userId: true,
+    user: {
+      select: {
+        avatar: { select: { updatedAt: true } },
+        oidcAvatar: { select: { updatedAt: true } },
+        firstName: true,
+        lastName: true,
+        username: true,
+      },
+    },
+  },
+} satisfies Prisma.Repository$membershipsArgs;
 
 /** Provides permission-scoped repository reads and administrator-only configuration. */
 @Authenticated()
@@ -121,6 +140,7 @@ export class RepositoriesController {
    * @returns The visible resource page and its query metadata.
    */
   @Get()
+  @AcceptsApiToken('repositories:read')
   @ApiResourceQuery()
   @ApiPaginatedResponse({ description: 'Tracked repositories.', model: RepositoryDto })
   @ApiErrorResponses({ badRequestDescription: 'Invalid repository query.' })
@@ -130,21 +150,7 @@ export class RepositoriesController {
       ability,
       include: {
         _count: { select: { workflowRuns: true } },
-        memberships: {
-          orderBy: { user: { username: 'asc' } },
-          select: {
-            userId: true,
-            user: {
-              select: {
-                avatar: { select: { updatedAt: true } },
-                oidcAvatar: { select: { updatedAt: true } },
-                firstName: true,
-                lastName: true,
-                username: true,
-              },
-            },
-          },
-        },
+        memberships: request.user.apiToken ? false : memberInclude,
       },
       /** Maps map. */
       map: (repository: RepositoryResourceModel, currentAbility) => RepositoryDto.fromModel(repository, currentAbility),
@@ -180,6 +186,7 @@ export class RepositoriesController {
    */
   @ZodSerializerDto(RepositoryDetailDto)
   @Get(':id')
+  @AcceptsApiToken('repositories:read')
   @ApiOkResponse({ type: RepositoryDetailDto })
   async findById(@Req() request: { user: AuthenticatedUser }, @Param('id') id: string): Promise<RepositoryDetailDto> {
     const ability = await this.repositories.getReadAbility(request.user);
@@ -189,21 +196,7 @@ export class RepositoriesController {
         {
           include: {
             _count: { select: { workflowRuns: true } },
-            memberships: {
-              orderBy: { user: { username: 'asc' } },
-              select: {
-                userId: true,
-                user: {
-                  select: {
-                    avatar: { select: { updatedAt: true } },
-                    oidcAvatar: { select: { updatedAt: true } },
-                    firstName: true,
-                    lastName: true,
-                    username: true,
-                  },
-                },
-              },
-            },
+            memberships: request.user.apiToken ? false : memberInclude,
             securityAlertSyncStates: { select: { availability: true, kind: true } },
             syncRequest: true,
           },

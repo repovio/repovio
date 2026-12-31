@@ -13,6 +13,7 @@ import {
 import { createZodDto } from '../../util/schema-dto.js';
 
 import type { Prisma } from '../../generated/prisma/client.js';
+import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { WorkflowRunDto, type WorkflowRunResourceModel } from '../repositories/dto/resource.dto.js';
@@ -57,6 +58,7 @@ export class WorkflowRunsController {
    * @returns A projected, paginated workflow-run response.
    */
   @Get()
+  @AcceptsApiToken('workflow-runs:read')
   @ApiOperation({ summary: 'Query visible workflow runs' })
   @ApiResourceQuery()
   @ApiPaginatedResponse({ description: 'Visible workflow runs.', model: WorkflowRunDto })
@@ -123,6 +125,7 @@ export class WorkflowRunsController {
    * @returns A projected, paginated needs-attention response.
    */
   @Get('needs-attention')
+  @AcceptsApiToken('workflow-runs:read')
   @ApiOperation({ summary: 'Query visible workflow runs that need attention' })
   @ApiResourceQuery()
   @ApiPaginatedResponse({ description: 'Visible latest terminal workflow failures.', model: WorkflowRunDto })

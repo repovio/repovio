@@ -19,6 +19,9 @@ description: 'افتح وثائق واجهة برمجة التطبيقات ال�
 والأذونات الموثقة لكل عملية. راجع [المصادقة](/docs/next/authentication) لتسجيل الدخول وتكوين الحساب. رموز الوصول MCP
 مخصصة لـ [عملاء MCP](/docs/next/mcp)، وليس كرموز حاملة REST عامة.
 
+باستخدام [رموز API](/docs/next/api-tokens) تقرأ برامج أخرى البيانات عبر REST API. يذكر المرجع المثبّت الأذونات المقبولة
+لكل مسار في `x-api-token-permissions`.
+
 <a id="static-release-reference"></a>
 
 ## مرجع الإصدار الثابت

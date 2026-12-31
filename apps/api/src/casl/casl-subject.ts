@@ -5,6 +5,7 @@ export enum CaslSubject {
   UserGroup = 'UserGroup',
   ProviderAccount = 'ProviderAccount',
   Repository = 'Repository',
+  Runner = 'Runner',
   WorkflowRun = 'WorkflowRun',
   Issue = 'Issue',
   PullRequest = 'PullRequest',

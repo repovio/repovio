@@ -1,5 +1,6 @@
 import { AbilityBuilder } from '@casl/ability';
 import { Injectable } from '@nestjs/common';
+import type { ApiTokenPermission } from '@repovio/schemas';
 
 import type { AuthenticatedUser } from '../modules/auth/types.js';
 import { CaslAction } from './casl-action.js';
@@ -11,17 +12,46 @@ import type { AppAbility, RepositoryAccess } from './types.js';
 @Injectable()
 export class CaslAbilityFactory {
   /**
+   * Create the ability for one request of an API token. It never permits more than reading.
+   *
+   * @param permissions - Permissions stored with the token.
+   * @param repositoryIds - Repositories permitted by both the token and its owner.
+   * @param managedRepositoryIds - Permitted repositories that the owner manages.
+   * @returns The CASL ability limited to the granted resources and repositories.
+   */
+  createForApiToken(
+    permissions: readonly ApiTokenPermission[],
+    repositoryIds: string[],
+    managedRepositoryIds: string[],
+  ): AppAbility {
+    const { build, can } = new AbilityBuilder<AppAbility>(createPrismaAbility);
+    const scope = { repositoryId: { in: repositoryIds } };
+    if (permissions.includes('repositories:read'))
+      can(CaslAction.Read, CaslSubject.Repository, { id: { in: repositoryIds } });
+    if (permissions.includes('workflow-runs:read')) can(CaslAction.Read, CaslSubject.WorkflowRun, scope);
+    if (permissions.includes('work-items:read')) {
+      can(CaslAction.Read, CaslSubject.Issue, scope);
+      can(CaslAction.Read, CaslSubject.PullRequest, scope);
+    }
+    if (permissions.includes('security-alerts:read'))
+      can(CaslAction.Read, CaslSubject.SecurityAlert, { repositoryId: { in: managedRepositoryIds } });
+    return build();
+  }
+
+  /**
    * Create an ability for one authenticated user and their repository memberships.
    *
    * A global manager role grants configuration access only where a corresponding
    * manager membership also exists. This keeps system-wide and repository-level
-   * authorization scopes explicit.
+   * authorization scopes explicit. Requests of an API token keep the ability of the
+   * token, so memberships loaded by a query service cannot widen it.
    *
    * @param user - Authenticated user whose identity and permissions apply to the operation.
    * @param memberships - Current repository assignments used to restrict access.
    * @returns The CASL ability for the user role and current repository assignments.
    */
   createForUser(user: AuthenticatedUser, memberships: RepositoryAccess[]): AppAbility {
+    if (user.apiToken) return user.apiToken.ability;
     const { build, can } = new AbilityBuilder<AppAbility>(createPrismaAbility);
 
     if (user.role === 'SYSTEM_ADMIN') {

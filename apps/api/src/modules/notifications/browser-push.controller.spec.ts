@@ -6,7 +6,7 @@ import { ApiBrowserPushEnrollmentSchema } from '@repovio/schemas';
 import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 
 import { PoliciesGuard } from '../../casl/policies.guard.js';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { ApiTokenGuard } from '../api-tokens/api-token.guard.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { BrowserPushController } from './browser-push.controller.js';
 import { BrowserPushService } from './browser-push.service.js';
@@ -31,7 +31,7 @@ describe('BrowserPushController enrollment HTTP', /** Group safe current-device 
         controllers: [BrowserPushController],
         providers: [{ provide: BrowserPushService, useValue: service }],
       })
-        .overrideGuard(JwtAuthGuard)
+        .overrideGuard(ApiTokenGuard)
         .useValue({
           /** Require authentication before any endpoint can inspect enrollment. */
           canActivate(context: ExecutionContext): boolean {

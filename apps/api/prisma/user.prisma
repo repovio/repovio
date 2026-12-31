@@ -14,6 +14,7 @@ model User {
   role                            UserRole                       @default(VIEWER)
   oidcAvatar                      OidcUserAvatar?
   avatar                          UserAvatar?
+  apiTokens                       ApiToken[]
   mcpAccessTokens                 McpAccessToken[]
   groupMemberships                UserGroupMember[]
   repositoryMemberships           RepositoryMembership[]

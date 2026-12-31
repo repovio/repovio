@@ -12,7 +12,7 @@ import { configureApiRoutes, createApiDocument } from '../../openapi/document.js
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { TestDatabaseService } from '../../prisma/test-database.service.js';
 import { CredentialEncryptionService } from '../../security/credential-encryption.service.js';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { ApiTokenGuard } from '../api-tokens/api-token.guard.js';
 import { ForgejoActionsAdapter } from '../providers/forgejo/forgejo-actions.adapter.js';
 import { GiteaActionsAdapter } from '../providers/gitea/gitea-actions.adapter.js';
 import { GitHubActionsAdapter } from '../providers/github/github-actions.adapter.js';
@@ -62,7 +62,7 @@ describe('Organization webhook HTTP and persistence', /** Group isolated synthet
           { provide: GitHubAppWebhookService, useValue: {} },
         ],
       })
-        .overrideGuard(JwtAuthGuard)
+        .overrideGuard(ApiTokenGuard)
         .useValue({
           /** Authenticate synthetic callers while leaving service authorization intact. */
           canActivate(context: ExecutionContext): boolean {

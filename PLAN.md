@@ -48,7 +48,7 @@ Do not copy Machine Admin domain models or endpoints.
 Implement these feature modules:
 
 - `auth`, `users`, `provider-accounts`, `repositories`, `workflow-runs`, `dashboard`, `jobs`, `notifications`, `webhooks`,
-  `sync`, `init`, and `health`.
+  `sync`, `init`, `health`, `api-tokens`, and `runners`.
 
 Persist at least:
 
@@ -60,7 +60,9 @@ Persist at least:
 - workflow whitelist and blacklist glob patterns, with blacklist precedence;
 - provider run ID, repository, workflow name, URL, start time, completion time, duration, and normalized status;
 - global retention policy and optional repository override;
-- notification channels, rules, delivery attempts, and delivery outcome.
+- notification channels, rules, delivery attempts, and delivery outcome;
+- API tokens with a hashed secret, selected permissions, and a repository scope;
+- runners with their repository assignments and last contact.
 
 Normalize provider statuses into:
 
@@ -77,6 +79,23 @@ Provider integration must be read-only:
 - Support optional GitHub App installations with automatically renewed, read-only installation tokens and a central
   signed webhook. Token issuance is an authentication-only exception to outbound read requests; it must never mutate
   repositories, workflows, or webhook registrations. Preserve PAT/OAuth connections and polling reconciliation.
+
+Repovio stays read-only when approved work is performed at a provider. It records approvals and exposes approved work,
+but a separate, opt-in runner with its own provider credentials performs every provider write:
+
+- The runner starts all connections and enforces its own repository allowlist. Repovio never connects to a runner and
+  never sends it commands or provider credentials.
+- Work is handed out through expiring leases, so that an interrupted runner neither blocks work nor repeats a finished
+  result.
+- A decision needs a signed-in user who manages the repository, directly or through a user group. API tokens and provider
+  labels cannot make decisions.
+- An approval applies only to the content that the user saw. It expires when this content changes.
+- Automation is off by default and is enabled for each repository.
+
+API tokens give external programs access to selected permissions and repositories. Their access is the intersection of
+the token's grant and the current access of its owner, and user groups never extend a selection of repositories. Every
+endpoint refuses API tokens unless it explicitly accepts one of their permissions. Tokens never manage tokens, runners,
+users, settings, or credentials. Store only their hashes and show a secret only once.
 
 Encrypt provider tokens and Gotify/ntfy credentials at rest. Never return secrets from API responses.
 
@@ -105,6 +124,7 @@ Create these pages:
 - Notification channel, rule, and delivery-history management.
 - User administration for system administrators, including local account creation and local password resets.
 - Local user-group administration and repository group grants; Manager grants still require the global Manager role.
+- API token management for every user, and runner administration for system administrators.
 
 All pages, navigation items, API calls, charts, and tables must respect repository-level permissions.
 

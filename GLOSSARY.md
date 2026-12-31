@@ -1,6 +1,7 @@
 # Repovio glossary
 
-Canonical domain language for Repovio's read-only monitoring of GitHub, GitLab, Forgejo, and Gitea.
+Canonical domain language for Repovio's read-only monitoring of GitHub, GitLab, Forgejo, and Gitea, and for the approved
+work that it offers to external runners.
 Provider-specific names below describe equivalent concepts, not resources that Repovio creates or modifies.
 
 ## Providers and repositories
@@ -99,6 +100,26 @@ It gives group members repository access without requiring individual Repository
 **MCP Access Token**:
 A User-owned credential for accessing Repovio's read-only Model Context Protocol interface with that User's permissions.
 It is distinct from provider credentials and a browser sign-in token.
+
+**API Token**:
+A User-owned credential that gives an external program access to the Repovio API with selected permissions and
+Repositories. It never exceeds the current access of its owner and cannot make decisions.
+It is distinct from an MCP Access Token, provider credentials, and a browser sign-in token.
+
+## Approvals and runners
+
+**Approval**:
+A recorded decision of a signed-in User who manages the Repository that permits exactly the content that the User saw.
+It expires when this content changes. It is distinct from Approval Required, which describes a state at the Provider.
+
+**Runner**:
+An external program, registered by a System Administrator, that performs approved work for its assigned Repositories.
+It uses its own provider credentials and starts every connection to Repovio. A Repository has at most one Runner.
+_Avoid_: Runner for the provider-side machines that execute Workflow Runs.
+
+**Lease**:
+A temporary, exclusive reservation of one piece of approved work for a Runner. It expires without a heartbeat, after
+which the work can be offered again.
 
 ## Notifications
 

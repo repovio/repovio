@@ -9,4 +9,4 @@ Each task contains its code, tests, and documentation, passes its checks, and is
 - [x] T002 Add delivery mode, Telegram, grouped events, and the new subjects to the web application in 17 languages.
       Check: web unit and browser tests pass; screenshots are reviewed on desktop and mobile.
 - [x] T003 Update the handbook in 13 languages. Check: documentation checks pass.
-- [ ] T004 Run feature-wide checks and a walkthrough with a real API, then add the changesets.
+- [x] T004 Run feature-wide checks and a walkthrough with a real API, then add the changesets.

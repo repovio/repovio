@@ -1340,7 +1340,7 @@
   "runners": {
     "createToken": "إنشاء رمز",
     "retry": "إعادة المحاولة",
-    "revoke": "إلغاء الرمز",
+    "revoke": "إلغاء",
     "repositories": "المستودعات",
     "active": "نشط",
     "revoked": "ملغى",

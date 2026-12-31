@@ -75,7 +75,7 @@ specification.
       `apps/api/src/modules/runners/`. Check: tests that sessions, MCP tokens, and read-only tokens are refused, that
       both assignment and token scope apply, that disabled repositories and credentials are missing, and that the last
       contact is stored. The route test from T005 contains the new route.
-- [ ] T010 [US2] Add `/admin/settings/runners` with components in `apps/web/app/components/modules/runners/`, reuse the
+- [x] T010 [US2] Add `/admin/settings/runners` with components in `apps/web/app/components/modules/runners/`, reuse the
       dialog from T007 for runner tokens, and add texts in all 17 languages. Check: unit tests and
       `apps/web/tests/e2e/runners.spec.ts` for administration, conflicts, token creation, and hidden access for other
       roles; browser check as in T007.

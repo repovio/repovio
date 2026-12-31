@@ -38,6 +38,8 @@ import type {
   PackageUpdate,
   PackageUpdateOverview,
   PaginatedResource,
+  PromptKind,
+  PromptTemplate,
   ProviderAccount,
   ProviderAuthenticationOptions,
   ProviderOAuthAuthorization,
@@ -117,6 +119,20 @@ export function useRepovioApi() {
       /** Fetches the counts and the state of all visible package inventories. */
       overview: (): Promise<AxiosResponse<PackageUpdateOverview>> => api.get(`${apiEndpoints.packageUpdates}/overview`),
     },
+    prompts: {
+      /** Lists the prompts of a repository, or those for all repositories. */
+      list: (repositoryId?: string): Promise<AxiosResponse<PromptTemplate[]>> =>
+        api.get(apiEndpoints.promptTemplates, { params: { repositoryId } }),
+      /** Shows a text with the values of an example issue. */
+      preview: (kind: PromptKind, body: string): Promise<AxiosResponse<{ prompt: string }>> =>
+        api.post(`${apiEndpoints.promptTemplates}/preview`, { body, kind }),
+      /** Removes the own text of one scope. */
+      reset: (kind: PromptKind, repositoryId?: string): Promise<AxiosResponse<void>> =>
+        api.delete(`${apiEndpoints.promptTemplates}/${kind}`, { params: { repositoryId } }),
+      /** Stores the own text of one scope. */
+      update: (kind: PromptKind, body: string, repositoryId?: string): Promise<AxiosResponse<void>> =>
+        api.put(`${apiEndpoints.promptTemplates}/${kind}`, { body }, { params: { repositoryId } }),
+    },
     workItems: {
       /** Reads the comments of an inbox entry from its provider. */
       comments: (id: string): Promise<AxiosResponse<WorkItemComments>> =>
@@ -126,8 +142,9 @@ export function useRepovioApi() {
         id: string,
         kind: AvailableWorkItemDecision,
         fingerprint: string,
+        comment?: string,
       ): Promise<AxiosResponse<WorkItemDetail>> =>
-        api.post(`${apiEndpoints.workItems}/${id}/decisions`, { fingerprint, kind }),
+        api.post(`${apiEndpoints.workItems}/${id}/decisions`, { comment, fingerprint, kind }),
       /** Fetches an inbox entry with its content and history. */
       get: (id: string): Promise<AxiosResponse<WorkItemDetail>> => api.get(`${apiEndpoints.workItems}/${id}`),
       /** Lists the first entries of an inbox view. */

@@ -8,6 +8,7 @@ import type { AvailableWorkItemDecision, WorkItemDetail } from '~/types/api/reso
 const oppositeDecisions: Partial<Record<AvailableWorkItemDecision, AvailableWorkItemDecision>> = {
   APPROVE: 'WITHDRAW',
   REJECT: 'RECONSIDER',
+  RETRY: 'WITHDRAW',
 };
 
 /** Recognize a decision that was refused because the entry has changed. */
@@ -102,13 +103,13 @@ export function useInboxDetails(
   }
 
   /** Decide on the displayed content. */
-  async function decide(kind: AvailableWorkItemDecision): Promise<void> {
+  async function decide(kind: AvailableWorkItemDecision, comment?: string): Promise<void> {
     const current = item.value;
     if (!current || pending.value) return;
     pending.value = { id: current.id, kind };
     outdated.value = false;
     try {
-      const { data } = await api.workItems.decide(current.id, kind, current.fingerprint);
+      const { data } = await api.workItems.decide(current.id, kind, current.fingerprint, comment);
       announce(data, kind);
       await onChanged(current.id);
       if (item.value?.id === current.id) item.value = data;

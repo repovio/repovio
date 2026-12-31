@@ -13,6 +13,8 @@
         :repository-id="repository.id"
       />
     </div>
+    <!-- System administrators find the prompts in the settings of the repository. -->
+    <ModulesPromptsCard v-if="auth.user?.role === 'MANAGER'" :repository-id="repository.id" />
   </div>
 </template>
 

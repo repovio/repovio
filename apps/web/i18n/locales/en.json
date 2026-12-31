@@ -451,7 +451,8 @@
       "mcp": "MCP access",
       "system": "System",
       "apiTokens": "API tokens",
-      "runners": "Runners"
+      "runners": "Runners",
+      "prompts": "Prompts"
     },
     "username": "Username",
     "usernameConflict": "This username is already in use.",
@@ -467,9 +468,7 @@
         "comma": "A label name can’t contain a comma.",
         "duplicate": "Another status already uses this name.",
         "length": "Use at most 50 characters."
-      },
-      "enable": "Show the status as a label",
-      "repositoryDescription": "Applies to status changes from now on. The runner needs a token with the permission to update labels."
+      }
     }
   },
   "roles": {
@@ -1137,7 +1136,20 @@
     "general": "General",
     "webhook": "Webhook",
     "settingsNavigation": "Repository settings sections",
-    "automationTab": "Updates and automation"
+    "automationTab": "Updates and automation",
+    "automation": {
+      "title": "Automation",
+      "description": "A runner in your network performs these steps. Repovio itself stays read-only.",
+      "merges": "Merge approved pull requests",
+      "mergesDescription": "Applies to approvals from now on. The runner merges only the approved commit after all checks have passed.",
+      "agent": "Let an agent plan approved issues",
+      "agentDescription": "Applies to approvals from now on. The agent runs in an isolated environment, and the runner publishes the plan on its own branch and as a comment on the issue.",
+      "agentProject": "Enter the project under “Coding agent” first. Until then, issues cannot be approved.",
+      "agentTimeLimit": "Time limit per task in minutes",
+      "agentSave": "Save time limit",
+      "labels": "Show the status as a label",
+      "labelsDescription": "Applies to status changes from now on. The runner needs a token with the permission to update labels."
+    }
   },
   "securityAlerts": {
     "code": "Code scanning",
@@ -1608,7 +1620,12 @@
       "REJECT": "Reject",
       "APPROVE": "Approve",
       "WITHDRAW": "Withdraw approval",
-      "RECONSIDER": "Reconsider"
+      "RECONSIDER": "Reconsider",
+      "APPROVE_AND_MERGE": "Approve and merge",
+      "APPROVE_AND_PLAN": "Approve and create plan",
+      "APPROVE_PLAN": "Approve plan",
+      "REQUEST_CHANGES": "Request changes",
+      "RETRY": "Start again"
     },
     "rejected": "Rejected: {count}",
     "rejectSkipped": "Not rejected because they changed: {count}",
@@ -1628,7 +1645,18 @@
       "ACCESS_LOST": "Approval expired because the user lost access",
       "CLOSED": "Closed at the provider",
       "MERGED": "Merged",
-      "REOPENED": "Opened again at the provider"
+      "REOPENED": "Opened again at the provider",
+      "CHECKS_FAILED": "A check failed",
+      "CHECKS_MISSING": "No check appeared within an hour",
+      "HEAD_CHANGED": "The branch has a new commit",
+      "TARGET_CHANGED": "The target branch changed",
+      "CONFLICT": "The pull request has conflicts with the target branch",
+      "CHECKS_NOT_PASSED": "Not all checks have passed, or a required review is missing",
+      "NO_CHANGE": "The agent delivered no result",
+      "NOT_ALLOWED": "The runner does not allow this step",
+      "SESSION_FAILED": "The chat with the agent failed",
+      "TIME_LIMIT": "The time limit was reached",
+      "INTERNAL": "The runner reported an error"
     },
     "details": {
       "select": "Select an entry to read it.",
@@ -1644,7 +1672,15 @@
       "changedDescription": "Your decision was not saved. Check the current content and decide again.",
       "history": "History",
       "openInInbox": "Open in the inbox",
-      "loadError": "The entry could not be loaded."
+      "loadError": "The entry could not be loaded.",
+      "mergeNote": "Your approval applies to this version only. The runner merges it as soon as all checks have passed.",
+      "mergeFailed": "The pull request was not merged",
+      "failed": "The last step failed",
+      "approvalUnavailable": "Approval is not possible yet",
+      "planNote": "Your approval applies to this version only. An agent creates a plan, and you decide about it afterward. Nothing is implemented yet.",
+      "approvePlanNote": "Your approval applies to this plan only. The agent does not implement it automatically yet.",
+      "agentWaiting": "The plan is waiting for the runner.",
+      "agentWorking": "The agent is working on the plan. If you withdraw the approval, it stops."
     },
     "comments": {
       "title": "Comments",
@@ -1656,6 +1692,63 @@
     },
     "undo": "Undo",
     "undoError": "This can no longer be undone.",
-    "loadError": "The entries could not be loaded."
+    "loadError": "The entries could not be loaded.",
+    "blockers": {
+      "DRAFT": "The pull request is a draft. Mark it as ready for review at the provider first.",
+      "NO_CHECKS": "No checks are known for this commit yet. Only pull requests with passed checks are merged.",
+      "NO_PROJECT": "No project of a coding agent is set for this repository. A system administrator can add it in the settings of the repository."
+    },
+    "changeRequest": {
+      "description": "The agent revises the plan in the same chat.",
+      "label": "What should change?",
+      "submit": "Send to agent"
+    },
+    "plan": {
+      "title": "Plan",
+      "revision": "Revision {revision}",
+      "select": "Choose a revision",
+      "comment": "Comment on the issue",
+      "outdated": "This is an older revision. Your decision applies to the newest one.",
+      "earlier": "This plan belongs to an earlier approval."
+    },
+    "session": {
+      "title": "Chat with the agent",
+      "description": "You can open the chat only in your local network, in the program of the agent.",
+      "chat": "Chat ID",
+      "copy": "Copy chat ID",
+      "lastUsed": "Last used",
+      "branch": "Branch"
+    }
+  },
+  "prompts": {
+    "title": "Prompts for agents",
+    "globalDescription": "These texts apply to new tasks in all repositories without their own prompt.",
+    "repositoryDescription": "A changed text applies only to new tasks in this repository.",
+    "loadError": "The prompts could not be loaded.",
+    "kind": "Task",
+    "kinds": {
+      "PLAN": "Create a plan",
+      "IMPLEMENT": "Implement the plan",
+      "REQUEST_CHANGES": "Request changes"
+    },
+    "body": "Prompt",
+    "sources": {
+      "BUILT_IN": "Default text of Repovio",
+      "GLOBAL": "Text for all repositories",
+      "REPOSITORY": "Own text of this repository"
+    },
+    "updated": "Changed by {user} on {date}",
+    "insert": "Insert a placeholder",
+    "unknown": "Unknown placeholders: {names}",
+    "missing": "The text must contain {names}.",
+    "preview": "Preview",
+    "previewTitle": "Preview with an example issue",
+    "previewError": "The preview could not be created.",
+    "save": "Save prompt",
+    "saved": "The prompt was saved.",
+    "saveError": "The prompt could not be saved.",
+    "reset": "Reset",
+    "resetTitle": "Remove your changed text?",
+    "resetDescription": "The inherited text applies again."
   }
 }

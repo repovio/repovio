@@ -451,7 +451,8 @@
       "mcp": "Dostęp MCP",
       "system": "System",
       "apiTokens": "Tokeny API",
-      "runners": "Runnery"
+      "runners": "Runnery",
+      "prompts": "Prompty"
     },
     "username": "Nazwa użytkownika",
     "usernameConflict": "Ta nazwa użytkownika jest już używana.",
@@ -467,9 +468,7 @@
         "comma": "Nazwa etykiety nie może zawierać przecinka.",
         "duplicate": "Inny status używa już tej nazwy.",
         "length": "Użyj maksymalnie 50 znaków."
-      },
-      "enable": "Pokazuj status jako etykietę",
-      "repositoryDescription": "Dotyczy zmian statusu od teraz. Runner potrzebuje tokenu z uprawnieniem do zmiany etykiet."
+      }
     }
   },
   "roles": {
@@ -1137,7 +1136,20 @@
     "general": "Ogólne",
     "webhook": "Webhook",
     "settingsNavigation": "Sekcje ustawień repozytorium",
-    "automationTab": "Aktualizacje i automatyzacja"
+    "automationTab": "Aktualizacje i automatyzacja",
+    "automation": {
+      "title": "Automatyzacja",
+      "description": "Runner w Twojej sieci wykonuje te kroki. Sam Repovio pozostaje tylko do odczytu.",
+      "merges": "Scalaj zatwierdzone pull requesty",
+      "mergesDescription": "Dotyczy zatwierdzeń od teraz. Runner scala tylko zatwierdzony commit po zaliczeniu wszystkich kontroli.",
+      "agent": "Pozwól agentowi planować zatwierdzone zgłoszenia",
+      "agentDescription": "Dotyczy zatwierdzeń od teraz. Agent działa w izolowanym środowisku, a runner publikuje plan na osobnej gałęzi i jako komentarz w zgłoszeniu.",
+      "agentProject": "Najpierw podaj projekt w sekcji „Agent programujący”. Do tego czasu nie można zatwierdzać zgłoszeń.",
+      "agentTimeLimit": "Limit czasu na zadanie w minutach",
+      "agentSave": "Zapisz limit",
+      "labels": "Pokazuj status jako etykietę",
+      "labelsDescription": "Dotyczy zmian statusu od teraz. Runner potrzebuje tokenu z uprawnieniem do zmiany etykiet."
+    }
   },
   "securityAlerts": {
     "code": "Skanowanie kodu",
@@ -1608,7 +1620,12 @@
       "REJECT": "Odrzuć",
       "APPROVE": "Zatwierdź",
       "WITHDRAW": "Cofnij zatwierdzenie",
-      "RECONSIDER": "Rozpatrz ponownie"
+      "RECONSIDER": "Rozpatrz ponownie",
+      "APPROVE_AND_MERGE": "Zatwierdź i scal",
+      "APPROVE_AND_PLAN": "Zatwierdź i utwórz plan",
+      "APPROVE_PLAN": "Zatwierdź plan",
+      "REQUEST_CHANGES": "Poproś o zmiany",
+      "RETRY": "Uruchom ponownie"
     },
     "rejected": "Odrzucono: {count}",
     "rejectSkipped": "Nie odrzucono z powodu zmian: {count}",
@@ -1628,7 +1645,18 @@
       "ACCESS_LOST": "Zatwierdzenie wygasło, ponieważ użytkownik stracił dostęp",
       "CLOSED": "Zamknięto u dostawcy",
       "MERGED": "Scalono",
-      "REOPENED": "Ponownie otwarto u dostawcy"
+      "REOPENED": "Ponownie otwarto u dostawcy",
+      "CHECKS_FAILED": "Kontrola nie powiodła się",
+      "CHECKS_MISSING": "W ciągu godziny nie pojawiła się żadna kontrola",
+      "HEAD_CHANGED": "Gałąź ma nowy commit",
+      "TARGET_CHANGED": "Gałąź docelowa się zmieniła",
+      "CONFLICT": "Pull request ma konflikty z gałęzią docelową",
+      "CHECKS_NOT_PASSED": "Nie wszystkie kontrole zostały zaliczone lub brakuje wymaganej recenzji",
+      "NO_CHANGE": "Agent nie dostarczył wyniku",
+      "NOT_ALLOWED": "Runner nie zezwala na ten krok",
+      "SESSION_FAILED": "Czat z agentem nie powiódł się",
+      "TIME_LIMIT": "Osiągnięto limit czasu",
+      "INTERNAL": "Runner zgłosił błąd"
     },
     "details": {
       "select": "Wybierz wpis, aby go przeczytać.",
@@ -1644,7 +1672,15 @@
       "changedDescription": "Twoja decyzja nie została zapisana. Sprawdź bieżącą treść i zdecyduj ponownie.",
       "history": "Historia",
       "openInInbox": "Otwórz w skrzynce",
-      "loadError": "Nie udało się wczytać wpisu."
+      "loadError": "Nie udało się wczytać wpisu.",
+      "mergeNote": "Twoje zatwierdzenie dotyczy tylko tej wersji. Runner scali ją, gdy wszystkie kontrole zostaną zaliczone.",
+      "mergeFailed": "Pull request nie został scalony",
+      "failed": "Ostatni krok nie powiódł się",
+      "approvalUnavailable": "Zatwierdzenie nie jest jeszcze możliwe",
+      "planNote": "Zatwierdzenie dotyczy tylko tej wersji. Agent tworzy plan, o którym potem decydujesz. Nic nie jest jeszcze wdrażane.",
+      "approvePlanNote": "Zatwierdzenie dotyczy tylko tego planu. Agent nie wdraża go jeszcze automatycznie.",
+      "agentWaiting": "Plan czeka na runnera.",
+      "agentWorking": "Agent pracuje nad planem. Jeśli wycofasz zatwierdzenie, przerwie pracę."
     },
     "comments": {
       "title": "Komentarze",
@@ -1656,6 +1692,63 @@
     },
     "undo": "Cofnij",
     "undoError": "Nie można już tego cofnąć.",
-    "loadError": "Nie udało się wczytać wpisów."
+    "loadError": "Nie udało się wczytać wpisów.",
+    "blockers": {
+      "DRAFT": "Pull request jest szkicem. Najpierw oznacz go u dostawcy jako gotowy do recenzji.",
+      "NO_CHECKS": "Dla tego commita nie są jeszcze znane żadne kontrole. Scalane są tylko pull requesty z zaliczonymi kontrolami.",
+      "NO_PROJECT": "Dla tego repozytorium nie ustawiono projektu agenta programującego. Administrator systemu może go dodać w ustawieniach repozytorium."
+    },
+    "changeRequest": {
+      "description": "Agent poprawia plan w tym samym czacie.",
+      "label": "Co ma się zmienić?",
+      "submit": "Wyślij do agenta"
+    },
+    "plan": {
+      "title": "Plan",
+      "revision": "Wersja {revision}",
+      "select": "Wybierz wersję",
+      "comment": "Komentarz w zgłoszeniu",
+      "outdated": "To starsza wersja. Decyzja dotyczy najnowszej.",
+      "earlier": "Ten plan należy do wcześniejszego zatwierdzenia."
+    },
+    "session": {
+      "title": "Czat z agentem",
+      "description": "Czat możesz otworzyć tylko w sieci lokalnej, w programie agenta.",
+      "chat": "ID czatu",
+      "copy": "Kopiuj ID czatu",
+      "lastUsed": "Ostatnio używany",
+      "branch": "Gałąź"
+    }
+  },
+  "prompts": {
+    "title": "Prompty dla agentów",
+    "globalDescription": "Te teksty dotyczą nowych zadań we wszystkich repozytoriach bez własnego promptu.",
+    "repositoryDescription": "Zmieniony tekst dotyczy tylko nowych zadań w tym repozytorium.",
+    "loadError": "Nie udało się wczytać promptów.",
+    "kind": "Zadanie",
+    "kinds": {
+      "PLAN": "Utwórz plan",
+      "IMPLEMENT": "Wdróż plan",
+      "REQUEST_CHANGES": "Poproś o zmiany"
+    },
+    "body": "Prompt",
+    "sources": {
+      "BUILT_IN": "Domyślny tekst Repovio",
+      "GLOBAL": "Tekst dla wszystkich repozytoriów",
+      "REPOSITORY": "Własny tekst tego repozytorium"
+    },
+    "updated": "Zmienione przez {user}: {date}",
+    "insert": "Wstaw symbol zastępczy",
+    "unknown": "Nieznane symbole zastępcze: {names}",
+    "missing": "Tekst musi zawierać {names}.",
+    "preview": "Podgląd",
+    "previewTitle": "Podgląd z przykładowym zgłoszeniem",
+    "previewError": "Nie udało się utworzyć podglądu.",
+    "save": "Zapisz prompt",
+    "saved": "Prompt został zapisany.",
+    "saveError": "Nie udało się zapisać promptu.",
+    "reset": "Przywróć",
+    "resetTitle": "Usunąć zmieniony tekst?",
+    "resetDescription": "Znów będzie obowiązywać tekst odziedziczony."
   }
 }

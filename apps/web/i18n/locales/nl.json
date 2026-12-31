@@ -451,7 +451,8 @@
       "mcp": "MCP-toegang",
       "system": "Systeem",
       "apiTokens": "API-tokens",
-      "runners": "Runners"
+      "runners": "Runners",
+      "prompts": "Prompts"
     },
     "username": "Gebruikersnaam",
     "usernameConflict": "Deze gebruikersnaam is al in gebruik.",
@@ -467,9 +468,7 @@
         "comma": "Een labelnaam mag geen komma bevatten.",
         "duplicate": "Een andere status gebruikt deze naam al.",
         "length": "Gebruik maximaal 50 tekens."
-      },
-      "enable": "Status als label tonen",
-      "repositoryDescription": "Geldt voor statuswijzigingen vanaf nu. De runner heeft een token nodig met het recht om labels te wijzigen."
+      }
     }
   },
   "roles": {
@@ -1137,7 +1136,20 @@
     "general": "Algemeen",
     "webhook": "Webhook",
     "settingsNavigation": "Onderdelen van repository-instellingen",
-    "automationTab": "Updates en automatisering"
+    "automationTab": "Updates en automatisering",
+    "automation": {
+      "title": "Automatisering",
+      "description": "Een runner in je netwerk voert deze stappen uit. Repovio zelf blijft alleen-lezen.",
+      "merges": "Goedgekeurde pull requests samenvoegen",
+      "mergesDescription": "Geldt voor goedkeuringen vanaf nu. De runner voegt alleen de goedgekeurde commit samen nadat alle controles zijn geslaagd.",
+      "agent": "Goedgekeurde issues door een agent laten plannen",
+      "agentDescription": "Geldt voor goedkeuringen vanaf nu. De agent draait in een geïsoleerde omgeving en de runner publiceert het plan op een eigen branch en als reactie bij de issue.",
+      "agentProject": "Vul eerst het project in onder ‘Coding-agent’. Tot die tijd kunnen issues niet worden goedgekeurd.",
+      "agentTimeLimit": "Tijdslimiet per taak in minuten",
+      "agentSave": "Tijdslimiet opslaan",
+      "labels": "Status als label tonen",
+      "labelsDescription": "Geldt voor statuswijzigingen vanaf nu. De runner heeft een token nodig met het recht om labels te wijzigen."
+    }
   },
   "securityAlerts": {
     "code": "Codescans",
@@ -1608,7 +1620,12 @@
       "REJECT": "Afwijzen",
       "APPROVE": "Goedkeuren",
       "WITHDRAW": "Goedkeuring intrekken",
-      "RECONSIDER": "Heroverwegen"
+      "RECONSIDER": "Heroverwegen",
+      "APPROVE_AND_MERGE": "Goedkeuren en samenvoegen",
+      "APPROVE_AND_PLAN": "Goedkeuren en plan maken",
+      "APPROVE_PLAN": "Plan goedkeuren",
+      "REQUEST_CHANGES": "Wijzigingen vragen",
+      "RETRY": "Opnieuw starten"
     },
     "rejected": "Afgewezen: {count}",
     "rejectSkipped": "Niet afgewezen omdat ze zijn gewijzigd: {count}",
@@ -1628,7 +1645,18 @@
       "ACCESS_LOST": "Goedkeuring vervallen omdat de gebruiker geen toegang meer heeft",
       "CLOSED": "Gesloten bij de provider",
       "MERGED": "Samengevoegd",
-      "REOPENED": "Heropend bij de provider"
+      "REOPENED": "Heropend bij de provider",
+      "CHECKS_FAILED": "Een controle is mislukt",
+      "CHECKS_MISSING": "Er verscheen binnen een uur geen controle",
+      "HEAD_CHANGED": "De branch heeft een nieuwe commit",
+      "TARGET_CHANGED": "De doelbranch is gewijzigd",
+      "CONFLICT": "De pull request heeft conflicten met de doelbranch",
+      "CHECKS_NOT_PASSED": "Niet alle controles zijn geslaagd of een vereiste review ontbreekt",
+      "NO_CHANGE": "De agent heeft geen resultaat geleverd",
+      "NOT_ALLOWED": "De runner staat deze stap niet toe",
+      "SESSION_FAILED": "De chat met de agent is mislukt",
+      "TIME_LIMIT": "De tijdslimiet is bereikt",
+      "INTERNAL": "De runner meldde een fout"
     },
     "details": {
       "select": "Selecteer een item om het te lezen.",
@@ -1644,7 +1672,15 @@
       "changedDescription": "Je beslissing is niet opgeslagen. Controleer de huidige inhoud en beslis opnieuw.",
       "history": "Geschiedenis",
       "openInInbox": "Openen in de inbox",
-      "loadError": "Het item kon niet worden geladen."
+      "loadError": "Het item kon niet worden geladen.",
+      "mergeNote": "Je goedkeuring geldt alleen voor deze versie. De runner voegt die samen zodra alle controles zijn geslaagd.",
+      "mergeFailed": "De pull request is niet samengevoegd",
+      "failed": "De laatste stap is mislukt",
+      "approvalUnavailable": "Goedkeuren is nog niet mogelijk",
+      "planNote": "Je goedkeuring geldt alleen voor deze versie. Een agent maakt een plan, waarover je daarna beslist. Er wordt nog niets uitgevoerd.",
+      "approvePlanNote": "Je goedkeuring geldt alleen voor dit plan. De agent voert het nog niet automatisch uit.",
+      "agentWaiting": "Het plan wacht op de runner.",
+      "agentWorking": "De agent werkt aan het plan. Als je de goedkeuring intrekt, stopt hij."
     },
     "comments": {
       "title": "Reacties",
@@ -1656,6 +1692,63 @@
     },
     "undo": "Ongedaan maken",
     "undoError": "Dit kan niet meer ongedaan worden gemaakt.",
-    "loadError": "De items konden niet worden geladen."
+    "loadError": "De items konden niet worden geladen.",
+    "blockers": {
+      "DRAFT": "De pull request is een concept. Markeer hem eerst bij de provider als klaar voor review.",
+      "NO_CHECKS": "Voor deze commit zijn nog geen controles bekend. Alleen pull requests met geslaagde controles worden samengevoegd.",
+      "NO_PROJECT": "Voor deze repository is geen project van een coding-agent ingesteld. Een systeembeheerder kan het toevoegen in de repository-instellingen."
+    },
+    "changeRequest": {
+      "description": "De agent herziet het plan in dezelfde chat.",
+      "label": "Wat moet er veranderen?",
+      "submit": "Naar agent sturen"
+    },
+    "plan": {
+      "title": "Plan",
+      "revision": "Versie {revision}",
+      "select": "Versie kiezen",
+      "comment": "Reactie bij de issue",
+      "outdated": "Dit is een oudere versie. Je beslissing geldt voor de nieuwste.",
+      "earlier": "Dit plan hoort bij een eerdere goedkeuring."
+    },
+    "session": {
+      "title": "Chat met de agent",
+      "description": "Je kunt de chat alleen openen in je lokale netwerk, in het programma van de agent.",
+      "chat": "Chat-ID",
+      "copy": "Chat-ID kopiëren",
+      "lastUsed": "Laatst gebruikt",
+      "branch": "Branch"
+    }
+  },
+  "prompts": {
+    "title": "Prompts voor agents",
+    "globalDescription": "Deze teksten gelden voor nieuwe taken in alle repositories zonder eigen prompt.",
+    "repositoryDescription": "Een gewijzigde tekst geldt alleen voor nieuwe taken in deze repository.",
+    "loadError": "De prompts konden niet worden geladen.",
+    "kind": "Taak",
+    "kinds": {
+      "PLAN": "Plan maken",
+      "IMPLEMENT": "Plan uitvoeren",
+      "REQUEST_CHANGES": "Wijzigingen vragen"
+    },
+    "body": "Prompt",
+    "sources": {
+      "BUILT_IN": "Standaardtekst van Repovio",
+      "GLOBAL": "Tekst voor alle repositories",
+      "REPOSITORY": "Eigen tekst van deze repository"
+    },
+    "updated": "Gewijzigd door {user} op {date}",
+    "insert": "Placeholder invoegen",
+    "unknown": "Onbekende placeholders: {names}",
+    "missing": "De tekst moet {names} bevatten.",
+    "preview": "Voorbeeld",
+    "previewTitle": "Voorbeeld met een voorbeeldissue",
+    "previewError": "Het voorbeeld kon niet worden gemaakt.",
+    "save": "Prompt opslaan",
+    "saved": "De prompt is opgeslagen.",
+    "saveError": "De prompt kon niet worden opgeslagen.",
+    "reset": "Herstellen",
+    "resetTitle": "Gewijzigde tekst verwijderen?",
+    "resetDescription": "Daarna geldt weer de overgenomen tekst."
   }
 }

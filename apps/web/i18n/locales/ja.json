@@ -451,7 +451,8 @@
       "mcp": "MCP アクセス",
       "system": "システム",
       "apiTokens": "API トークン",
-      "runners": "ランナー"
+      "runners": "ランナー",
+      "prompts": "プロンプト"
     },
     "username": "ユーザー名",
     "usernameConflict": "このユーザー名は既に使用されています。",
@@ -467,9 +468,7 @@
         "comma": "ラベル名にカンマは使えません。",
         "duplicate": "この名前は別のステータスですでに使われています。",
         "length": "50 文字以内で入力してください。"
-      },
-      "enable": "ステータスをラベルで表示",
-      "repositoryDescription": "今後のステータス変更に適用されます。ランナー にはラベルを変更できるトークンが必要です。"
+      }
     }
   },
   "roles": {
@@ -1137,7 +1136,20 @@
     "general": "一般",
     "webhook": "Webhook",
     "settingsNavigation": "リポジトリ設定のセクション",
-    "automationTab": "更新と自動化"
+    "automationTab": "更新と自動化",
+    "automation": {
+      "title": "自動化",
+      "description": "お使いのネットワーク内のランナーがこれらの手順を実行します。Repovio 自体は読み取り専用のままです。",
+      "merges": "承認済みのプルリクエストをマージ",
+      "mergesDescription": "今後の承認に適用されます。すべてのチェックに合格した後、ランナーは承認されたコミットだけをマージします。",
+      "agent": "承認済みの Issue の計画をエージェントに任せる",
+      "agentDescription": "今後の承認に適用されます。エージェントは隔離された環境で動作し、ランナーは計画を専用のブランチと Issue のコメントとして公開します。",
+      "agentProject": "先に「コーディングエージェント」でプロジェクトを入力してください。それまで Issue は承認できません。",
+      "agentTimeLimit": "タスクごとの制限時間（分）",
+      "agentSave": "制限時間を保存",
+      "labels": "ステータスをラベルで表示",
+      "labelsDescription": "今後のステータス変更に適用されます。ランナーにはラベルを変更できるトークンが必要です。"
+    }
   },
   "securityAlerts": {
     "code": "コードスキャン",
@@ -1608,7 +1620,12 @@
       "REJECT": "却下",
       "APPROVE": "承認",
       "WITHDRAW": "承認を取り消す",
-      "RECONSIDER": "再検討"
+      "RECONSIDER": "再検討",
+      "APPROVE_AND_MERGE": "承認してマージ",
+      "APPROVE_AND_PLAN": "承認して計画を作成",
+      "APPROVE_PLAN": "計画を承認",
+      "REQUEST_CHANGES": "変更を依頼",
+      "RETRY": "やり直す"
     },
     "rejected": "却下: {count} 件",
     "rejectSkipped": "変更されたため却下しなかった項目: {count} 件",
@@ -1628,7 +1645,18 @@
       "ACCESS_LOST": "ユーザーがアクセス権を失ったため承認が失効しました",
       "CLOSED": "プロバイダーでクローズされました",
       "MERGED": "マージ済み",
-      "REOPENED": "プロバイダーで再オープンされました"
+      "REOPENED": "プロバイダーで再オープンされました",
+      "CHECKS_FAILED": "チェックが失敗しました",
+      "CHECKS_MISSING": "1 時間以内にチェックが開始されませんでした",
+      "HEAD_CHANGED": "ブランチに新しいコミットがあります",
+      "TARGET_CHANGED": "ターゲットブランチが変わりました",
+      "CONFLICT": "プルリクエストがターゲットブランチと競合しています",
+      "CHECKS_NOT_PASSED": "合格していないチェックがあるか、必要なレビューがありません",
+      "NO_CHANGE": "エージェントから結果が得られませんでした",
+      "NOT_ALLOWED": "ランナーがこの手順を許可していません",
+      "SESSION_FAILED": "エージェントとのチャットに失敗しました",
+      "TIME_LIMIT": "制限時間に達しました",
+      "INTERNAL": "ランナーがエラーを報告しました"
     },
     "details": {
       "select": "項目を選択すると内容が表示されます。",
@@ -1644,7 +1672,15 @@
       "changedDescription": "判断は保存されませんでした。現在の内容を確認して、もう一度判断してください。",
       "history": "履歴",
       "openInInbox": "受信トレイで開く",
-      "loadError": "項目を読み込めませんでした。"
+      "loadError": "項目を読み込めませんでした。",
+      "mergeNote": "承認はこのバージョンにのみ適用されます。すべてのチェックに合格すると、ランナーがマージします。",
+      "mergeFailed": "プルリクエストはマージされませんでした",
+      "failed": "最後の手順が失敗しました",
+      "approvalUnavailable": "まだ承認できません",
+      "planNote": "承認はこのバージョンにのみ適用されます。エージェントが計画を作成し、その後あなたが判断します。まだ何も実装されません。",
+      "approvePlanNote": "承認はこの計画にのみ適用されます。エージェントはまだ自動的には実装しません。",
+      "agentWaiting": "計画はランナーを待っています。",
+      "agentWorking": "エージェントが計画を作成しています。承認を取り消すと停止します。"
     },
     "comments": {
       "title": "コメント",
@@ -1656,6 +1692,63 @@
     },
     "undo": "元に戻す",
     "undoError": "これはもう元に戻せません。",
-    "loadError": "項目を読み込めませんでした。"
+    "loadError": "項目を読み込めませんでした。",
+    "blockers": {
+      "DRAFT": "プルリクエストは下書きです。先にプロバイダーでレビュー可能にしてください。",
+      "NO_CHECKS": "このコミットのチェックはまだ確認されていません。チェックに合格したプルリクエストだけがマージされます。",
+      "NO_PROJECT": "このリポジトリにはコーディングエージェントのプロジェクトが設定されていません。システム管理者がリポジトリ設定で追加できます。"
+    },
+    "changeRequest": {
+      "description": "エージェントが同じチャットで計画を修正します。",
+      "label": "何を変更しますか？",
+      "submit": "エージェントに送信"
+    },
+    "plan": {
+      "title": "計画",
+      "revision": "リビジョン {revision}",
+      "select": "リビジョンを選択",
+      "comment": "Issue のコメント",
+      "outdated": "これは古いリビジョンです。判断は最新のものに適用されます。",
+      "earlier": "この計画は以前の承認のものです。"
+    },
+    "session": {
+      "title": "エージェントとのチャット",
+      "description": "チャットは、ローカルネットワーク内のエージェントのプログラムでのみ開けます。",
+      "chat": "チャット ID",
+      "copy": "チャット ID をコピー",
+      "lastUsed": "最終使用",
+      "branch": "ブランチ"
+    }
+  },
+  "prompts": {
+    "title": "エージェント用プロンプト",
+    "globalDescription": "これらのテキストは、独自のプロンプトがないすべてのリポジトリの新しいタスクに適用されます。",
+    "repositoryDescription": "変更したテキストは、このリポジトリの新しいタスクにのみ適用されます。",
+    "loadError": "プロンプトを読み込めませんでした。",
+    "kind": "タスク",
+    "kinds": {
+      "PLAN": "計画の作成",
+      "IMPLEMENT": "計画の実装",
+      "REQUEST_CHANGES": "変更の依頼"
+    },
+    "body": "プロンプト",
+    "sources": {
+      "BUILT_IN": "Repovio の既定のテキスト",
+      "GLOBAL": "すべてのリポジトリ用のテキスト",
+      "REPOSITORY": "このリポジトリ独自のテキスト"
+    },
+    "updated": "{user} が {date} に変更",
+    "insert": "プレースホルダーを挿入",
+    "unknown": "不明なプレースホルダー: {names}",
+    "missing": "テキストには {names} が必要です。",
+    "preview": "プレビュー",
+    "previewTitle": "Issue の例を使ったプレビュー",
+    "previewError": "プレビューを作成できませんでした。",
+    "save": "プロンプトを保存",
+    "saved": "プロンプトを保存しました。",
+    "saveError": "プロンプトを保存できませんでした。",
+    "reset": "リセット",
+    "resetTitle": "変更したテキストを削除しますか？",
+    "resetDescription": "継承されたテキストが再び適用されます。"
   }
 }

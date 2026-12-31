@@ -241,3 +241,57 @@ test('saves the coding agent and turns on package updates', /** Exercise the set
       { labelsEnabled: true },
     ]);
 });
+
+for (const width of [360, 1440])
+  test(`turns on merges and agent tasks at ${width} pixels`, /** Exercise the opt-ins and the time limit. */ async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize({ height: 900, width });
+    await mockRepositoryApplication(page);
+    const changes: unknown[] = [];
+    let repository: object = {
+      ...testRepository(),
+      agentTasksEnabledAt: null,
+      agentTimeLimitMinutes: 120,
+      aiTimeLimitMinutes: 30,
+      codingAgent: 'OPENCODE',
+      codingProjectKey: null,
+      labelsEnabledAt: null,
+      mergesEnabledAt: null,
+      updatesEnabled: false,
+    };
+    await page.route(
+      '**/api/v1/repositories/repository-1',
+      /** Return the settings, and collect every change. */ (route) => {
+        if (route.request().method() === 'PATCH') {
+          const change = route.request().postDataJSON() as Record<string, unknown>;
+          changes.push(change);
+          const enabledAt = '2026-12-29T08:00:00.000Z';
+          repository = {
+            ...repository,
+            ...(change.mergesEnabled ? { mergesEnabledAt: enabledAt } : {}),
+            ...(change.agentTasksEnabled ? { agentTasksEnabledAt: enabledAt } : {}),
+            ...(change.agentTimeLimitMinutes ? { agentTimeLimitMinutes: change.agentTimeLimitMinutes } : {}),
+          };
+        }
+        return route.fulfill({ json: repository });
+      },
+    );
+    await page.goto('/repositories/repository-1/settings?tab=automation');
+    const merges = page.getByRole('switch', { name: 'Merge approved pull requests' });
+    await merges.click();
+    await expect(merges).toBeChecked();
+    await page.getByRole('switch', { name: 'Let an agent plan approved issues' }).click();
+    await expect(page.getByText(/Enter the project under “Coding agent” first/u)).toBeVisible();
+    const save = page.getByRole('button', { name: 'Save time limit' });
+    await expect(save).toBeDisabled();
+    await page.getByLabel('Time limit per task in minutes').fill('60');
+    await page.getByLabel('Time limit per task in minutes').blur();
+    await merges.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: testInfo.outputPath(`automation-${width}.png`) });
+    await save.click();
+    await expect(save).toBeDisabled();
+    await expect
+      .poll(/** Read the collected changes. */ () => changes)
+      .toEqual([{ mergesEnabled: true }, { agentTasksEnabled: true }, { agentTimeLimitMinutes: 60 }]);
+  });

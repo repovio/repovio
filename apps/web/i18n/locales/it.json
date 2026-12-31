@@ -451,7 +451,8 @@
       "mcp": "Accesso MCP",
       "system": "Sistema",
       "apiTokens": "Token API",
-      "runners": "Runner"
+      "runners": "Runner",
+      "prompts": "Prompt"
     },
     "username": "Nome utente",
     "usernameConflict": "Questo nome utente è già in uso.",
@@ -467,9 +468,7 @@
         "comma": "Il nome di un’etichetta non può contenere virgole.",
         "duplicate": "Un altro stato usa già questo nome.",
         "length": "Usa al massimo 50 caratteri."
-      },
-      "enable": "Mostra lo stato come etichetta",
-      "repositoryDescription": "Si applica ai cambi di stato da ora in poi. Il runner ha bisogno di un token con l’autorizzazione a modificare le etichette."
+      }
     }
   },
   "roles": {
@@ -1137,7 +1136,20 @@
     "general": "Generale",
     "webhook": "Webhook",
     "settingsNavigation": "Sezioni delle impostazioni del repository",
-    "automationTab": "Aggiornamenti e automazione"
+    "automationTab": "Aggiornamenti e automazione",
+    "automation": {
+      "title": "Automazione",
+      "description": "Un runner nella tua rete esegue questi passaggi. Repovio resta in sola lettura.",
+      "merges": "Unisci le pull request approvate",
+      "mergesDescription": "Vale per le approvazioni da ora in poi. Il runner unisce solo il commit approvato dopo che tutti i controlli sono superati.",
+      "agent": "Far pianificare a un agente le issue approvate",
+      "agentDescription": "Vale per le approvazioni da ora in poi. L’agente viene eseguito in un ambiente isolato e il runner pubblica il piano su un branch proprio e come commento sulla issue.",
+      "agentProject": "Inserisci prima il progetto in «Agente di programmazione». Fino ad allora le issue non possono essere approvate.",
+      "agentTimeLimit": "Limite di tempo per attività in minuti",
+      "agentSave": "Salva limite",
+      "labels": "Mostra lo stato come etichetta",
+      "labelsDescription": "Si applica ai cambi di stato da ora in poi. Il runner ha bisogno di un token con l’autorizzazione a modificare le etichette."
+    }
   },
   "securityAlerts": {
     "code": "Scansione del codice",
@@ -1608,7 +1620,12 @@
       "REJECT": "Rifiuta",
       "APPROVE": "Approva",
       "WITHDRAW": "Revoca approvazione",
-      "RECONSIDER": "Riconsidera"
+      "RECONSIDER": "Riconsidera",
+      "APPROVE_AND_MERGE": "Approva e unisci",
+      "APPROVE_AND_PLAN": "Approva e crea piano",
+      "APPROVE_PLAN": "Approva piano",
+      "REQUEST_CHANGES": "Richiedi modifiche",
+      "RETRY": "Riavvia"
     },
     "rejected": "Rifiutati: {count}",
     "rejectSkipped": "Non rifiutati perché modificati: {count}",
@@ -1628,7 +1645,18 @@
       "ACCESS_LOST": "Approvazione scaduta perché l’utente non ha più accesso",
       "CLOSED": "Chiuso presso il provider",
       "MERGED": "Unito",
-      "REOPENED": "Riaperto presso il provider"
+      "REOPENED": "Riaperto presso il provider",
+      "CHECKS_FAILED": "Un controllo non è riuscito",
+      "CHECKS_MISSING": "Nessun controllo è comparso entro un’ora",
+      "HEAD_CHANGED": "Il branch ha un nuovo commit",
+      "TARGET_CHANGED": "Il branch di destinazione è cambiato",
+      "CONFLICT": "La pull request è in conflitto con il branch di destinazione",
+      "CHECKS_NOT_PASSED": "Non tutti i controlli sono superati o manca una revisione obbligatoria",
+      "NO_CHANGE": "L’agente non ha fornito alcun risultato",
+      "NOT_ALLOWED": "Il runner non consente questo passaggio",
+      "SESSION_FAILED": "La chat con l’agente non è riuscita",
+      "TIME_LIMIT": "Il limite di tempo è stato raggiunto",
+      "INTERNAL": "Il runner ha segnalato un errore"
     },
     "details": {
       "select": "Seleziona una voce per leggerla.",
@@ -1644,7 +1672,15 @@
       "changedDescription": "La tua decisione non è stata salvata. Controlla il contenuto attuale e decidi di nuovo.",
       "history": "Cronologia",
       "openInInbox": "Apri nella posta in arrivo",
-      "loadError": "Impossibile caricare la voce."
+      "loadError": "Impossibile caricare la voce.",
+      "mergeNote": "La tua approvazione vale solo per questa versione. Il runner la unisce non appena tutti i controlli sono superati.",
+      "mergeFailed": "La pull request non è stata unita",
+      "failed": "L’ultimo passaggio non è riuscito",
+      "approvalUnavailable": "L’approvazione non è ancora possibile",
+      "planNote": "La tua approvazione vale solo per questa versione. Un agente crea un piano, su cui decidi in seguito. Non viene ancora implementato nulla.",
+      "approvePlanNote": "La tua approvazione vale solo per questo piano. L’agente non lo implementa ancora automaticamente.",
+      "agentWaiting": "Il piano è in attesa del runner.",
+      "agentWorking": "L’agente sta lavorando al piano. Se ritiri l’approvazione, si ferma."
     },
     "comments": {
       "title": "Commenti",
@@ -1656,6 +1692,63 @@
     },
     "undo": "Annulla",
     "undoError": "Non è più possibile annullare.",
-    "loadError": "Impossibile caricare le voci."
+    "loadError": "Impossibile caricare le voci.",
+    "blockers": {
+      "DRAFT": "La pull request è una bozza. Contrassegnala prima come pronta per la revisione presso il provider.",
+      "NO_CHECKS": "Per questo commit non sono ancora noti controlli. Vengono unite solo le pull request con controlli superati.",
+      "NO_PROJECT": "Per questo repository non è impostato alcun progetto di un agente di programmazione. Un amministratore di sistema può aggiungerlo nelle impostazioni del repository."
+    },
+    "changeRequest": {
+      "description": "L’agente rivede il piano nella stessa chat.",
+      "label": "Che cosa deve cambiare?",
+      "submit": "Invia all’agente"
+    },
+    "plan": {
+      "title": "Piano",
+      "revision": "Versione {revision}",
+      "select": "Scegli una versione",
+      "comment": "Commento sulla issue",
+      "outdated": "Questa è una versione precedente. La tua decisione vale per la più recente.",
+      "earlier": "Questo piano appartiene a un’approvazione precedente."
+    },
+    "session": {
+      "title": "Chat con l’agente",
+      "description": "Puoi aprire la chat solo nella tua rete locale, nel programma dell’agente.",
+      "chat": "ID chat",
+      "copy": "Copia ID chat",
+      "lastUsed": "Ultimo utilizzo",
+      "branch": "Branch"
+    }
+  },
+  "prompts": {
+    "title": "Prompt per gli agenti",
+    "globalDescription": "Questi testi valgono per le nuove attività di tutti i repository senza un prompt proprio.",
+    "repositoryDescription": "Un testo modificato vale solo per le nuove attività di questo repository.",
+    "loadError": "Impossibile caricare i prompt.",
+    "kind": "Attività",
+    "kinds": {
+      "PLAN": "Crea un piano",
+      "IMPLEMENT": "Implementa il piano",
+      "REQUEST_CHANGES": "Richiedi modifiche"
+    },
+    "body": "Prompt",
+    "sources": {
+      "BUILT_IN": "Testo predefinito di Repovio",
+      "GLOBAL": "Testo per tutti i repository",
+      "REPOSITORY": "Testo proprio di questo repository"
+    },
+    "updated": "Modificato da {user} il {date}",
+    "insert": "Inserisci un segnaposto",
+    "unknown": "Segnaposto sconosciuti: {names}",
+    "missing": "Il testo deve contenere {names}.",
+    "preview": "Anteprima",
+    "previewTitle": "Anteprima con una issue di esempio",
+    "previewError": "Impossibile creare l’anteprima.",
+    "save": "Salva prompt",
+    "saved": "Il prompt è stato salvato.",
+    "saveError": "Impossibile salvare il prompt.",
+    "reset": "Ripristina",
+    "resetTitle": "Rimuovere il testo modificato?",
+    "resetDescription": "Tornerà a valere il testo ereditato."
   }
 }

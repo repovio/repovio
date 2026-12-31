@@ -3,6 +3,7 @@ import {
   ApiRepositorySyncJobSchema,
   ApiRepositorySyncJobStartSchema,
   ApiRepositorySyncJobSummarySchema,
+  groupQuerySchemas,
 } from '@repovio/schemas';
 import { createZodDto } from '../../../util/schema-dto.js';
 
@@ -70,3 +71,6 @@ export class RepositorySyncJobSummaryDto extends createZodDto(ApiRepositorySyncJ
 
 /** Number of repository synchronization jobs accepted by a manual start request. */
 export class RepositorySyncJobStartDto extends createZodDto(ApiRepositorySyncJobStartSchema) {}
+
+/** Request for the groups of the synchronization jobs. */
+export class RepositorySyncJobGroupQueryDto extends createZodDto(groupQuerySchemas['jobs/repository-sync']) {}

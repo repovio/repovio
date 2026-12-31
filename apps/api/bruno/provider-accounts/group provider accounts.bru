@@ -1,0 +1,15 @@
+meta {
+  name: group provider accounts
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/api/v1/provider-accounts/group-by?by[0]=providerType&_count[_all]=true&orderBy[providerType]=asc
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

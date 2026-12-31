@@ -1,0 +1,15 @@
+meta {
+  name: group deliveries
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{host}}/api/v1/notification-deliveries/query/group-by?by[0]=status&_count[_all]=true&orderBy[status]=asc
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

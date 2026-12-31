@@ -1,0 +1,15 @@
+meta {
+  name: group synchronization jobs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/api/v1/jobs/repository-sync/group-by?by[0]=status&_count[_all]=true&orderBy[status]=asc
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

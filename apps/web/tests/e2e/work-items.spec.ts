@@ -96,7 +96,7 @@ test('opens a server-counted issue group and keeps issue links', /** Checks grou
   await page.route(
     '**/api/v1/issues/group-by?**',
     /** Supply the complete server count. */ (route) =>
-      route.fulfill({ json: [{ state: 'OPEN', _count: { _all: 42 } }] }),
+      route.fulfill({ json: { items: [{ state: 'OPEN', _count: { _all: 42 } }] } }),
   );
   await page.goto('/issues');
   await page.getByRole('button', { name: 'Group by', exact: true }).click();

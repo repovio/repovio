@@ -1,0 +1,15 @@
+meta {
+  name: runs that wait for an approval
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{host}}/api/v1/workflow-runs/awaiting-approval?page=1&perPage=25
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

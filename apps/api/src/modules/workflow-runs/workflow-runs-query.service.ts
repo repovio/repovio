@@ -1,16 +1,21 @@
 import { Injectable } from '@nestjs/common';
-import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
 import { QueryService, type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
-import { CaslAction } from '../../casl/casl-action.js';
+import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma, WorkflowRun } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { workflowRunGroupFields } from '../../util/grouping/group-fields.js';
+import { queryGroups, type GroupResult } from '../../util/grouping/group-query.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import type { WorkflowRunQueryDto } from './dto/workflow-run-query.dto.js';
+import type {
+  AwaitingApprovalGroupQueryDto,
+  WorkflowRunGroupQueryDto,
+  WorkflowRunQueryDto,
+} from './dto/workflow-run-query.dto.js';
 import { actionableWorkflowRunWhere } from './workflow-lifecycle.js';
 
 const terminalWorkflowRunStatuses = ['SUCCESS', 'FAILED', 'CANCELLED', 'SKIPPED', 'UNKNOWN'] as const;
@@ -74,10 +79,9 @@ export class WorkflowRunsQueryService extends QueryService<
     private readonly abilityFactory: CaslAbilityFactory,
   ) {
     super(prisma.workflowRun, {
+      preserveJsonWhereTypes: true,
       subject: CaslSubject.WorkflowRun,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.WorkflowRun, CaslAction>({
-        action: CaslAction.Read,
-      }),
+      accessibleWhere: readableWhere,
     });
   }
 
@@ -99,7 +103,21 @@ export class WorkflowRunsQueryService extends QueryService<
    * @returns Query Kit options with a case-insensitive workflow-name search.
    */
   toQueryOptions(query: WorkflowRunQueryDto): QueryOptionsMap<WorkflowRunTypeMap>['query'] {
-    const { search, where, ...options } = query;
+    return {
+      ...query,
+      where: this.toWhere(query),
+      orderBy: query.orderBy ?? [{ providerCreatedAt: 'desc' }, { id: 'desc' }],
+    } as QueryOptionsMap<WorkflowRunTypeMap>['query'];
+  }
+
+  /**
+   * Combine the filter of a list request with its search.
+   *
+   * @param query - Validated list or group request.
+   * @returns The condition for the requested records.
+   */
+  private toWhere(query: Pick<WorkflowRunQueryDto, 'search' | 'where'>): Prisma.WorkflowRunWhereInput | undefined {
+    const { search, where } = query;
     const searchWhere: Prisma.WorkflowRunWhereInput | undefined = search
       ? {
           OR: [
@@ -111,12 +129,30 @@ export class WorkflowRunsQueryService extends QueryService<
           ],
         }
       : undefined;
+    return searchWhere ? { AND: [where ?? {}, searchWhere] } : (where as Prisma.WorkflowRunWhereInput | undefined);
+  }
 
-    return {
-      ...options,
-      where: searchWhere ? { AND: [where ?? {}, searchWhere] } : where,
-      orderBy: query.orderBy ?? [{ providerCreatedAt: 'desc' }, { id: 'desc' }],
-    } as QueryOptionsMap<WorkflowRunTypeMap>['query'];
+  /**
+   * Count the readable workflow runs for every value of one field.
+   *
+   * @param query - Validated grouping field, filters, order, and range.
+   * @param ability - CASL ability that restricts the counted records.
+   * @param view - Optional view that contains only some of the current runs.
+   * @returns One page of groups with the names of related records.
+   */
+  async queryGroups(
+    query: AwaitingApprovalGroupQueryDto | WorkflowRunGroupQueryDto,
+    ability: AppAbility,
+    view?: 'awaitingApproval' | 'needsAttention',
+  ): Promise<GroupResult> {
+    const requested = this.toWhere(query);
+    const where =
+      view === 'awaitingApproval'
+        ? this.combineWhere(await this.getAwaitingApprovalWhere(ability), requested)
+        : view === 'needsAttention'
+          ? this.combineWhere(await this.getNeedsAttentionWhere(ability), requested)
+          : requested;
+    return queryGroups(this.prisma, { ability, fields: workflowRunGroupFields, query, service: this, where });
   }
 
   /**
@@ -135,6 +171,21 @@ export class WorkflowRunsQueryService extends QueryService<
       ...options,
       where: this.combineWhere(await this.getNeedsAttentionWhere(ability), options.where),
     };
+  }
+
+  /**
+   * Build a Query Kit query for the current runs that wait for an approval.
+   *
+   * @param query - Parsed public Query Kit request.
+   * @param ability - Repository-scoped read ability.
+   * @returns Query options constrained to the approval queue.
+   */
+  async toAwaitingApprovalQueryOptions(
+    query: WorkflowRunQueryDto,
+    ability: AppAbility,
+  ): Promise<QueryOptionsMap<WorkflowRunTypeMap>['query']> {
+    const options = this.toQueryOptions(query);
+    return { ...options, where: this.combineWhere(await this.getAwaitingApprovalWhere(ability), options.where) };
   }
 
   /**
@@ -257,6 +308,16 @@ export class WorkflowRunsQueryService extends QueryService<
           .map(/** Projects each entry using `run.id`. */ (run) => run.id),
       },
     };
+  }
+
+  /**
+   * Resolve the current runs that wait for an approval and can still be acted upon.
+   *
+   * @param ability - CASL ability used to restrict resource access or exposed fields.
+   * @returns An authorized predicate selecting the approval queue.
+   */
+  private async getAwaitingApprovalWhere(ability: AppAbility): Promise<Prisma.WorkflowRunWhereInput> {
+    return this.combineWhere(await this.getCurrentWhere(ability), awaitingApprovalWhere);
   }
 
   /**

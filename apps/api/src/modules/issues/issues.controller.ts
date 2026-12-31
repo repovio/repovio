@@ -1,9 +1,9 @@
 import { Controller, Get, Param, Query, Req } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
-import { tableGroups } from '@repovio/schemas';
+import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
-import type { z } from 'zod';
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import {
   ApiErrorResponses,
   ApiPaginatedResponse,
@@ -11,7 +11,6 @@ import {
   resourceFields,
   SchemaResponse,
 } from '../../util/resource-contract.js';
-import { createZodDto } from '../../util/schema-dto.js';
 
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
@@ -24,11 +23,8 @@ import {
   WorkItemFilterOptionsDto,
   workItemInclude,
 } from '../work-items/dto.js';
-import { IssueQueryDto } from './dto/issue-query.dto.js';
+import { IssueGroupQueryDto, IssueQueryDto } from './dto/issue-query.dto.js';
 import { IssuesQueryService } from './issues-query.service.js';
-
-/** Validated single-field grouping request for issues. */
-class IssueGroupQueryDto extends createZodDto(tableGroups.Issue.query) {}
 
 /** Provides permission-aware issue overview, detail, summary, and filter data. */
 @ApiTags('issues')
@@ -73,21 +69,18 @@ export class IssuesController {
   }
 
   /**
-   * Count matching issues by state within the caller's repository scope.
-   * @param request - Authenticated caller.
-   * @param query - Validated group dimension, filtering, ordering, and batch limits.
-   * @returns Authorized group keys and record counts.
+   * Count the visible issues for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
    */
   @Get('group-by')
-  @ApiOperation({ summary: 'Count visible issues by state' })
-  @SchemaResponse(tableGroups.Issue.result)
+  @ApiOperation({ summary: 'Count visible issues by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
   @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
-  async groupBy(
-    @Req() request: { user: AuthenticatedUser },
-    @Query() query: IssueGroupQueryDto,
-  ): Promise<z.infer<typeof tableGroups.Issue.result>> {
-    const ability = await this.issues.getReadAbility(request.user);
-    return this.issues.groupBy(query, ability);
+  async groupBy(@Req() request: { user: AuthenticatedUser }, @Query() query: IssueGroupQueryDto): Promise<GroupResult> {
+    return this.issues.queryGroups(query, await this.issues.getReadAbility(request.user));
   }
 
   /**

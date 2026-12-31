@@ -13,7 +13,13 @@ import {
   Query,
   Req,
 } from '@nestjs/common';
-import { ApiConflictResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse } from '@nestjs/swagger';
+import {
+  ApiConflictResponse,
+  ApiNoContentResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+} from '@nestjs/swagger';
 import {
   ApiCreateWorkflowFilterSchema,
   ApiRepositoryMembershipSchema,
@@ -22,9 +28,11 @@ import {
   ApiUpdateRepositorySchema,
   ApiUpsertRepositoryMembershipSchema,
   ApiWorkflowFilterSchema,
+  GroupResultSchema,
 } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
 import { z } from 'zod';
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import { SchemaResponse } from '../../util/resource-contract.js';
 import { createZodDto } from '../../util/schema-dto.js';
 
@@ -37,7 +45,7 @@ import { PrismaService } from '../../prisma/prisma.service.js';
 import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import { RepositoryQueryDto } from './dto/repository-query.dto.js';
+import { RepositoryGroupQueryDto, RepositoryQueryDto } from './dto/repository-query.dto.js';
 import { RepositoryWebhookConfigurationDto } from './dto/repository-webhook-configuration.dto.js';
 import {
   RepositoryDetailDto,
@@ -178,6 +186,24 @@ export class RepositoriesController {
       schema: repositoryFieldSchema,
       service: this.repositories,
     });
+  }
+
+  /**
+   * Count the visible repositories for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('group-by')
+  @ApiOperation({ summary: 'Count visible repositories by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupBy(
+    @Req() request: { user: AuthenticatedUser },
+    @Query() query: RepositoryGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.repositories.queryGroups(query, await this.repositories.getReadAbility(request.user));
   }
 
   /**

@@ -242,12 +242,16 @@ describe('package updates integration', /** Groups scenarios for package updates
     const group = async (filter = '') =>
       (await get(token, `/group-by?by[0]=updateType&_count[_all]=true&orderBy[updateType]=asc${filter}`)).json();
 
-    expect(await group()).toEqual([
-      { _count: { _all: 2 }, updateType: 'MAJOR' },
-      { _count: { _all: 2 }, updateType: 'PATCH' },
-    ]);
+    expect(await group()).toEqual({
+      items: [
+        { _count: { _all: 2 }, updateType: 'MAJOR' },
+        { _count: { _all: 2 }, updateType: 'PATCH' },
+      ],
+    });
     const marked = encodeURIComponent(JSON.stringify({ fixesSecurityAlert: true }));
-    expect(await group(`&where=${marked}`)).toEqual([{ _count: { _all: 1 }, updateType: 'PATCH' }]);
+    expect(await group(`&where=${marked}`)).toEqual({
+      items: [{ _count: { _all: 1 }, updateType: 'PATCH' }],
+    });
   });
 
   it('hides the security marker from an API token without access to alerts', /** Verifies token permissions. */ async () => {

@@ -1,14 +1,15 @@
 import { ForbiddenException, Injectable } from '@nestjs/common';
-import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
 import { QueryService, type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
-import { CaslAction } from '../../casl/casl-action.js';
+import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
-import type { UserQueryDto } from './dto/user-query.dto.js';
+import { scalarField, type GroupFields } from '../../util/grouping/group-fields.js';
+import { queryGroups, type GroupResult } from '../../util/grouping/group-query.js';
+import type { UserGroupQueryDto, UserQueryDto } from './dto/user-query.dto.js';
 import type { AuthenticatedUser } from './types.js';
 
 /** Prisma delegate type map used by Query Kit for system users. */
@@ -28,6 +29,8 @@ export interface UserTypeMap extends BaseDelegateTypeMap {
   aggregateInputType: Prisma.UserAggregateArgs;
 }
 
+const groupFields: GroupFields<'users'> = { authProvider: scalarField, role: scalarField };
+
 /** Query Kit service that exposes users only to system administrators. */
 @Injectable()
 export class UsersQueryService extends QueryService<
@@ -45,12 +48,13 @@ export class UsersQueryService extends QueryService<
    * @param abilityFactory - Factory for role- and membership-aware CASL abilities.
    */
   constructor(
-    prisma: PrismaService,
+    private readonly prisma: PrismaService,
     private readonly abilityFactory: CaslAbilityFactory,
   ) {
     super(prisma.user, {
+      preserveJsonWhereTypes: true,
       subject: CaslSubject.User,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.User, CaslAction>({ action: CaslAction.Read }),
+      accessibleWhere: readableWhere,
     });
   }
 
@@ -77,5 +81,16 @@ export class UsersQueryService extends QueryService<
       ...query,
       orderBy: query.orderBy ?? [{ username: 'asc' }, { id: 'asc' }],
     } as QueryOptionsMap<UserTypeMap>['query'];
+  }
+
+  /**
+   * Count the readable users for every value of one field.
+   *
+   * @param query - Validated grouping field, filters, order, and range.
+   * @param ability - CASL ability that restricts the counted records.
+   * @returns One page of groups with the names of related records.
+   */
+  async queryGroups(query: UserGroupQueryDto, ability: AppAbility): Promise<GroupResult> {
+    return queryGroups(this.prisma, { ability, fields: groupFields, query, service: this, where: query.where });
   }
 }

@@ -1,5 +1,5 @@
 import { andWhere, filteringToWhere } from '@querry-kit/nuxt/utils';
-import { tableGroups } from '@repovio/schemas';
+import { GroupResultSchema } from '@repovio/schemas';
 import { computed, onScopeDispose, ref, watch } from 'vue';
 import type { Endpoint } from '~/types/api/endpoints';
 import { useApi } from './api';
@@ -16,7 +16,7 @@ const dimensions = {
 
 /** Keep the ordinary row renderer and paginate the open group independently of server-side group counts. */
 export function useMonitoringTable<E extends keyof typeof dimensions & Endpoint>(options: UseTableOptions<E>) {
-  const [model, field] = dimensions[options.endpoint];
+  const [, field] = dimensions[options.endpoint];
   const grouping = ref<string[]>([]);
   const selected = ref<string>();
   const grouped = computed(/** Test whether grouping is enabled for this view. */ () => grouping.value.includes(field));
@@ -68,16 +68,9 @@ export function useMonitoringTable<E extends keyof typeof dimensions & Endpoint>
         signal: lifetime.signal,
       });
       if (version !== generation) return;
-      groups.value = tableGroups[model].result.parse(response.data).map(
-        /** Normalize the resource-specific enum key for presentation. */ (row) => ({
-          value:
-            'state' in row
-              ? row.state
-              : 'status' in row
-                ? row.status
-                : 'updateType' in row
-                  ? row.updateType
-                  : row.severity,
+      groups.value = GroupResultSchema.parse(response.data).items.map(
+        /** Read the value under the name of its field. */ (row) => ({
+          value: String((row as Record<string, unknown>)[field]),
           count: row._count._all,
         }),
       );

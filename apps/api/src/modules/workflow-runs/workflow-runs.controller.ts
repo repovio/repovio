@@ -1,8 +1,8 @@
 import { Controller, Get, Query, Req } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
-import { tableGroups } from '@repovio/schemas';
-import type { z } from 'zod';
+import { GroupResultSchema } from '@repovio/schemas';
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import {
   ApiErrorResponses,
   ApiPaginatedResponse,
@@ -10,14 +10,17 @@ import {
   resourceFields,
   SchemaResponse,
 } from '../../util/resource-contract.js';
-import { createZodDto } from '../../util/schema-dto.js';
 
 import type { Prisma } from '../../generated/prisma/client.js';
 import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { WorkflowRunDto, type WorkflowRunResourceModel } from '../repositories/dto/resource.dto.js';
-import { WorkflowRunQueryDto } from './dto/workflow-run-query.dto.js';
+import {
+  AwaitingApprovalGroupQueryDto,
+  WorkflowRunGroupQueryDto,
+  WorkflowRunQueryDto,
+} from './dto/workflow-run-query.dto.js';
 import { WorkflowRunsQueryService } from './workflow-runs-query.service.js';
 
 interface AuthenticatedRequest {
@@ -34,9 +37,6 @@ const workflowRunContextInclude = {
     },
   },
 } satisfies Prisma.WorkflowRunInclude;
-
-/** Validated single-field grouping request for workflow-runs. */
-class WorkflowRunGroupQueryDto extends createZodDto(tableGroups.WorkflowRun.query) {}
 
 /** Provides paginated workflow-run history and needs-attention views for repositories visible to the caller. */
 @ApiTags('workflow-runs')
@@ -78,43 +78,21 @@ export class WorkflowRunsController {
   }
 
   /**
-   * Count matching workflow-runs by status within the caller's repository scope.
-   * @param request - Authenticated caller.
-   * @param query - Validated group dimension, filtering, ordering, and batch limits.
-   * @returns Authorized group keys and record counts.
+   * Count the visible workflow runs for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
    */
   @Get('group-by')
-  @ApiOperation({ summary: 'Count visible workflow-runs by status' })
-  @SchemaResponse(tableGroups.WorkflowRun.result)
+  @ApiOperation({ summary: 'Count visible workflow runs by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
   @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
   async groupBy(
     @Req() request: { user: AuthenticatedUser },
     @Query() query: WorkflowRunGroupQueryDto,
-  ): Promise<z.infer<typeof tableGroups.WorkflowRun.result>> {
-    const ability = await this.workflowRuns.getReadAbility(request.user);
-    return this.workflowRuns.groupBy(query, ability);
-  }
-
-  /**
-   * Count matching workflow-runs by status within the caller's repository scope.
-   * @param request - Authenticated caller.
-   * @param query - Validated group dimension, filtering, ordering, and batch limits.
-   * @returns Authorized group keys and record counts.
-   */
-  @Get('needs-attention/group-by')
-  @ApiOperation({ summary: 'Count visible workflow-runs by status' })
-  @SchemaResponse(tableGroups.WorkflowRun.result)
-  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
-  async groupNeedsAttention(
-    @Req() request: { user: AuthenticatedUser },
-    @Query() query: WorkflowRunGroupQueryDto,
-  ): Promise<z.infer<typeof tableGroups.WorkflowRun.result>> {
-    const ability = await this.workflowRuns.getReadAbility(request.user);
-    const { where } = await this.workflowRuns.toNeedsAttentionQueryOptions(
-      { where: query.where, page: 1, perPage: 1 },
-      ability,
-    );
-    return this.workflowRuns.groupBy({ ...query, where }, ability);
+  ): Promise<GroupResult> {
+    return this.workflowRuns.queryGroups(query, await this.workflowRuns.getReadAbility(request.user));
   }
 
   /**
@@ -142,5 +120,72 @@ export class WorkflowRunsController {
       schema: resourceFields(WorkflowRunDto),
       service: this.workflowRuns,
     });
+  }
+
+  /**
+   * Count the visible workflow runs that need attention for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('needs-attention/group-by')
+  @ApiOperation({ summary: 'Count visible workflow runs that need attention by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupNeedsAttention(
+    @Req() request: AuthenticatedRequest,
+    @Query() query: WorkflowRunGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.workflowRuns.queryGroups(query, await this.workflowRuns.getReadAbility(request.user), 'needsAttention');
+  }
+
+  /**
+   * Query the current visible workflow runs that wait for an approval.
+   *
+   * @param request - Authenticated request user.
+   * @param query - Query Kit resource query parameters.
+   * @returns A projected, paginated approval queue.
+   */
+  @Get('awaiting-approval')
+  @AcceptsApiToken('workflow-runs:read')
+  @ApiOperation({ summary: 'Query visible workflow runs that wait for an approval' })
+  @ApiResourceQuery()
+  @ApiPaginatedResponse({ description: 'Visible current runs that wait for an approval.', model: WorkflowRunDto })
+  @ApiErrorResponses({ badRequestDescription: 'Invalid workflow-run query.' })
+  async queryAwaitingApproval(@Req() request: AuthenticatedRequest, @Query() query: WorkflowRunQueryDto) {
+    const ability = await this.workflowRuns.getReadAbility(request.user);
+    return ResourceQuery.query({
+      ability,
+      include: workflowRunContextInclude,
+      /** Maps map. */
+      map: (workflowRun: WorkflowRunResourceModel, currentAbility) =>
+        WorkflowRunDto.fromModel(workflowRun, currentAbility),
+      query: await this.workflowRuns.toAwaitingApprovalQueryOptions(query, ability),
+      schema: resourceFields(WorkflowRunDto),
+      service: this.workflowRuns,
+    });
+  }
+
+  /**
+   * Count the visible workflow runs that wait for an approval for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('awaiting-approval/group-by')
+  @ApiOperation({ summary: 'Count visible workflow runs that wait for an approval by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupAwaitingApproval(
+    @Req() request: AuthenticatedRequest,
+    @Query() query: AwaitingApprovalGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.workflowRuns.queryGroups(
+      query,
+      await this.workflowRuns.getReadAbility(request.user),
+      'awaitingApproval',
+    );
   }
 }

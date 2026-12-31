@@ -18,6 +18,13 @@ export const queryFields = {
     updateType: { type: 'PackageUpdateType', list: false, nullable: false },
     fixesSecurityAlert: { type: 'Boolean', list: false, nullable: true },
     repositoryId: { type: 'String', list: false, nullable: false },
+    repository: { type: 'PackageUpdateRepository', list: false, nullable: false },
+  },
+  PackageUpdateRepository: {
+    providerAccount: { type: 'PackageUpdateProviderAccount', list: false, nullable: false },
+  },
+  PackageUpdateProviderAccount: {
+    providerType: { type: 'ProviderType', list: false, nullable: false },
   },
   UpdateRequest: {
     id: { type: 'String', list: false, nullable: false },

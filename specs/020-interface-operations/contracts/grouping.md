@@ -28,3 +28,10 @@ of the list. For the second level, the filter also contains the value of the fir
 | `notification-deliveries/query`      | `status`, `kind`, `eventType`, `notificationChannelId`, `repositoryId`                                          |
 | `users`                              | `role`, `authProvider`                                                                                          |
 | `provider-accounts`                  | `providerType`, `enabled`                                                                                       |
+
+## Notes
+
+- `groupValueWhere` in `@repovio/schemas` translates a group into the filter of its list. The web application and the
+  tests of the API use the same function.
+- `fixesSecurityAlert` requires access to security alerts. Other users receive status 400.
+- API tokens cannot read groups.

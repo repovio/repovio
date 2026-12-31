@@ -36,15 +36,18 @@ teil.
 
 ## Bereiche der Repository-Einstellungen
 
-Die Repository-Einstellungen bieten fünf zusätzliche Tabs. Jeder Bereich nutzt die verfügbare Breite; auf schmalen Bildschirmen stehen Formularfelder untereinander. Tab-Links lassen sich teilen sowie durch Neuladen und Vor/Zurück wiederherstellen. Allgemein ist die Standardauswahl.
+Die Repository-Einstellungen bieten sechs zusätzliche Tabs. Jeder Bereich nutzt die verfügbare Breite; auf schmalen
+Bildschirmen stehen Formularfelder untereinander. Tab-Links lassen sich teilen sowie durch Neuladen und Vor/Zurück
+wiederherstellen. Allgemein ist die Standardauswahl.
 
-| Bereich         | Zweck                               | Adresse                      |
-| --------------- | ----------------------------------- | ---------------------------- |
-| Allgemein       | Aufbewahrungsfristen                | `/repositories/:id/settings` |
-| Webhook         | Repository-Webhook konfigurieren    | `?tab=webhook`               |
-| Workflow-Filter | Erlaubnis- und Ausschlussmuster     | `?tab=workflow-filters`      |
-| Mitglieder      | Direkte Benutzerzugriffe und Rollen | `?tab=members`               |
-| Gruppenzugriff  | Zusätzliche lokale Gruppenrechte    | `?tab=groups`                |
+| Bereich                     | Zweck                               | Adresse                      |
+| --------------------------- | ----------------------------------- | ---------------------------- |
+| Allgemein                   | Aufbewahrungsfristen                | `/repositories/:id/settings` |
+| Webhook                     | Repository-Webhook konfigurieren    | `?tab=webhook`               |
+| Workflow-Filter             | Erlaubnis- und Ausschlussmuster     | `?tab=workflow-filters`      |
+| Updates und Automatisierung | Was der zugewiesene Runner darf     | `?tab=automation`            |
+| Mitglieder                  | Direkte Benutzerzugriffe und Rollen | `?tab=members`               |
+| Gruppenzugriff              | Zusätzliche lokale Gruppenrechte    | `?tab=groups`                |
 
 Nicht gespeicherte Eingaben und laufende Anfragen bleiben beim Tabwechsel innerhalb desselben Einstellungsbesuchs erhalten. Beim Verlassen der Einstellungen oder Wechsel des Repositorys werden diese Entwürfe einschließlich erzeugter Webhook-Geheimnisse verworfen. Zum Speichern die jeweilige Speicher- oder Zuweisungsaktion verwenden.
 

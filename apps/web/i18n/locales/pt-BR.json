@@ -1124,7 +1124,8 @@
     "navigation": "Navegação do repositório",
     "general": "Geral",
     "webhook": "Webhook",
-    "settingsNavigation": "Seções das configurações do repositório"
+    "settingsNavigation": "Seções das configurações do repositório",
+    "automationTab": "Atualizações e automação"
   },
   "securityAlerts": {
     "code": "Análise de código",
@@ -1362,5 +1363,194 @@
     "revokeDescription": "Revogar o runner “{name}”? Todos os tokens dele param de funcionar e os repositórios dele voltam a ficar disponíveis.",
     "loadError": "Não foi possível carregar os runners.",
     "createDescription": "Escolha um nome e os repositórios que este runner pode acessar."
+  },
+  "packageUpdates": {
+    "title": "Atualizações de pacotes",
+    "search": "Pesquisar pacotes",
+    "loadError": "Não foi possível carregar as atualizações de pacotes.",
+    "summary": "Atualizações disponíveis",
+    "available": "Disponíveis",
+    "major": "Major",
+    "security": "Atualizações de segurança",
+    "securityOnly": "Somente atualizações de segurança",
+    "securityBadge": "Segurança",
+    "securityHint": "Esta atualização corrige uma vulnerabilidade aberta.",
+    "repositories": "Repositórios verificados",
+    "empty": "Nenhuma atualização de pacote corresponde.",
+    "noInventoryTitle": "Ainda não há dados de pacotes",
+    "noInventoryDescription": "Nenhum runner informou pacotes para os seus repositórios.",
+    "outdatedTitle": "Dados desatualizados",
+    "outdatedDescription": "A última verificação tem mais de 48 horas: {repositories}.",
+    "clearRepository": "Mostrar todos os repositórios",
+    "columns": {
+      "currentVersion": "Versão atual",
+      "manager": "Gerenciador de pacotes",
+      "manifest": "Arquivo",
+      "newVersion": "Nova versão",
+      "package": "Pacote",
+      "repository": "Repositório",
+      "found": "Encontrada",
+      "updateType": "Tipo"
+    },
+    "types": {
+      "MAJOR": "Major",
+      "MINOR": "Minor",
+      "PATCH": "Patch"
+    }
+  },
+  "updateRequests": {
+    "approve": "Aprovar",
+    "approveBundle": "Aprovar atualizações patch e minor",
+    "bundleTitle": "Aprovar atualizações patch e minor",
+    "bundleDescription": "Todas as atualizações selecionadas vão para uma única solicitação de pull. Ela é mesclada quando todas as verificações passam.",
+    "planTitle": "Aprovar atualizações",
+    "planDescription": "O runner cria uma solicitação de pull por entrada. Ela é mesclada quando todas as verificações passam.",
+    "planMajor": "Atualização major: depois que as verificações passarem, você confirma a mesclagem novamente.",
+    "plannedPullRequests": "Solicitações de pull planejadas",
+    "planError": "Não foi possível aprovar estas atualizações. Talvez já estejam em andamento ou não estejam mais disponíveis.",
+    "selection": "Seleção",
+    "selected": "{count} selecionadas",
+    "clearSelection": "Limpar seleção",
+    "approveSelection": "Aprovar seleção",
+    "selectUpdate": "Selecionar {package} {version}",
+    "selectShown": "Selecionar todas as atualizações exibidas",
+    "approved": "Atualizações aprovadas: {count}",
+    "selectAll": "Selecionar tudo",
+    "noBundle": "Não há atualizações patch ou minor para este repositório.",
+    "confirm": "Aprovar {count} atualizações",
+    "approveError": "Não foi possível aprovar a atualização. Talvez já esteja em andamento ou não esteja mais disponível.",
+    "unavailableTitle": "A aprovação não está disponível em todos os repositórios",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "As atualizações são compatíveis apenas com repositórios do GitHub.",
+      "NOT_ENABLED": "As atualizações não estão ativadas nas configurações do repositório.",
+      "NO_RUNNER": "Nenhum runner foi atribuído.",
+      "NO_CHECKS": "Nenhuma solicitação de pull com verificações foi encontrada."
+    },
+    "listTitle": "Atualizações aprovadas",
+    "listDescription": "Progresso e resultados das aprovações mais recentes.",
+    "bundleName": "{count} atualizações de pacotes",
+    "back": "Atualizações de pacotes",
+    "state": "Status",
+    "states": {
+      "QUEUED": "Aguardando o runner",
+      "CHECKING": "Verificações em andamento",
+      "REPAIRING": "Em reparo",
+      "NEEDS_HELP": "Precisa de ajuda",
+      "AI_REPAIRING": "Reparo por IA em andamento",
+      "AWAITING_MERGE": "Aguardando confirmação",
+      "MERGING": "Mesclando",
+      "COMPLETED": "Concluída",
+      "CANCELLED": "Cancelada"
+    },
+    "descriptions": {
+      "QUEUED": "O runner busca a tarefa no próximo contato.",
+      "CHECKING": "O Repovio aguarda até que todas as verificações do commit atual passem.",
+      "REPAIRING": "Uma verificação falhou. O runner aplica uma regra de reparo e as verificações são executadas novamente.",
+      "NEEDS_HELP": "Não foi possível concluir a atualização automaticamente. Corrija a solicitação de pull e envie um commit, ou cancele a atualização.",
+      "AI_REPAIRING": "Uma tentativa por IA está trabalhando na solicitação de pull.",
+      "AWAITING_MERGE": "Todas as verificações passaram. Confirme a mesclagem para concluir esta atualização.",
+      "MERGING": "O runner mescla a solicitação de pull. Depois, o Repovio aguarda a próxima sincronização.",
+      "COMPLETED": "A solicitação de pull foi mesclada.",
+      "CANCELLED": "Nenhuma outra etapa será executada."
+    },
+    "cancelReasons": {
+      "USER": "Cancelada por um usuário. Uma solicitação de pull existente continua aberta.",
+      "ACCESS_LOST": "O usuário que aprovou não gerencia mais este repositório.",
+      "PULL_REQUEST_CLOSED": "A solicitação de pull foi fechada.",
+      "VERSION_MISMATCH": "As versões aprovadas não correspondem mais ao repositório."
+    },
+    "runnerLastSeen": "Último contato do runner: {date}",
+    "runnerNeverSeen": "O runner ainda não contatou o Repovio.",
+    "pullRequest": "Abrir solicitação de pull {number}",
+    "failedCheck": "Abrir verificação com falha",
+    "confirmMerge": "Confirmar mesclagem",
+    "confirmMergeTitle": "Mesclar esta atualização?",
+    "confirmMergeDescription": "O runner mescla exatamente este commit. Se a solicitação de pull mudar, você será consultado novamente.",
+    "commit": "Commit",
+    "cancel": "Cancelar atualização",
+    "cancelConfirm": "Cancelar esta atualização? Uma solicitação de pull existente continua aberta.",
+    "close": "Fechar",
+    "actionError": "A ação falhou. A atualização pode ter mudado nesse meio-tempo.",
+    "changes": "Alterações",
+    "history": "Histórico",
+    "decisions": {
+      "APPLY": "Aprovada",
+      "MERGE": "Mesclagem confirmada",
+      "AI_REPAIR": "Reparo por IA aprovado",
+      "CANCEL": "Cancelada"
+    },
+    "jobs": {
+      "APPLY": "Criar solicitação de pull",
+      "REPAIR": "Reparo: {rule}",
+      "AI_REPAIR": "Reparo por IA",
+      "MERGE": "Mesclar solicitação de pull"
+    },
+    "loadError": "Não foi possível carregar as atualizações de pacotes.",
+    "jobStatus": {
+      "AVAILABLE": "Aguardando",
+      "LEASED": "Em execução",
+      "SUCCEEDED": "Concluído",
+      "NO_CHANGE": "Sem alterações",
+      "FAILED": "Falhou",
+      "CANCELLED": "Cancelada"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "As versões não correspondem mais.",
+      "HEAD_CHANGED": "A solicitação de pull mudou.",
+      "CHECKS_NOT_PASSED": "As verificações obrigatórias não passaram.",
+      "RULE_FAILED": "O reparo falhou.",
+      "TIME_LIMIT": "O limite de tempo foi atingido.",
+      "NOT_ALLOWED": "O runner não permite este repositório.",
+      "INTERNAL": "O runner informou um erro interno."
+    },
+    "settingsTitle": "Atualizações de pacotes",
+    "settingsDescription": "Gerentes podem aprovar atualizações. Um runner separado cria a solicitação de pull, e o próprio Repovio continua somente leitura.",
+    "settingsLabel": "Permitir atualizações neste repositório",
+    "settingsError": "Não foi possível salvar a configuração.",
+    "allowAiRepair": "Permitir reparo por IA",
+    "aiRepairTitle": "Permitir um reparo por IA?",
+    "aiRepairDescription": "Uma sessão de programação recebe as verificações com falha e os arquivos deste commit e pode alterar a solicitação de pull por até {minutes} minutos. Apenas uma tentativa é possível. Depois, você confirma a mesclagem.",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "A tentativa por IA para esta atualização já foi usada.",
+      "NO_PULL_REQUEST": "Um reparo por IA precisa de uma solicitação de pull.",
+      "NO_CODING_PROJECT": "O reparo por IA não está disponível porque nenhum projeto de programação está vinculado nas configurações do repositório.",
+      "AGENT_NOT_SUPPORTED": "O reparo por IA não está disponível porque é compatível apenas com o OpenCode. O repositório usa outro agente."
+    },
+    "aiSettingsTitle": "Reparo por IA",
+    "aiSettingsDescription": "Se as regras de reparo falharem, um gerente pode permitir uma tentativa no projeto de programação vinculado.",
+    "aiTimeLimit": "Limite de tempo em minutos",
+    "saveSettings": "Salvar configurações de IA"
+  },
+  "codingAgent": {
+    "title": "Agente de programação",
+    "description": "O runner usa este agente e este projeto para reparos por IA e tarefas de agente.",
+    "agent": "Agente",
+    "agents": {
+      "CUSTOM": "Script personalizado",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "Projeto do OpenChamber",
+        "help": "O nome do projeto no OpenChamber e na configuração do runner."
+      },
+      "CLAUDE": {
+        "label": "Projeto do Claude Code",
+        "help": "O nome da pasta em que o Claude Code é executado, não o caminho."
+      },
+      "CODEX": {
+        "label": "Projeto do Codex",
+        "help": "O nome da pasta em que o Codex é executado, não o caminho."
+      },
+      "CUSTOM": {
+        "label": "Referência do projeto",
+        "help": "Um nome que o seu próprio script no runner aceita."
+      }
+    },
+    "invalid": "Use letras, números, pontos, hifens e sublinhados.",
+    "save": "Salvar agente",
+    "error": "Não foi possível salvar o agente."
   }
 }

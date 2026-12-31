@@ -7,12 +7,15 @@ import { HealthModule } from './modules/health/health.module.js';
 import { IssuesModule } from './modules/issues/issues.module.js';
 import { McpModule } from './modules/mcp/mcp.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module.js';
+import { PackageUpdatesModule } from './modules/package-updates/package-updates.module.js';
 import { ProvidersModule } from './modules/providers/providers.module.js';
 import { PullRequestsModule } from './modules/pull-requests/pull-requests.module.js';
 import { RepositoriesModule } from './modules/repositories/repositories.module.js';
 import { RunnersModule } from './modules/runners/runners.module.js';
 import { SecurityAlertsModule } from './modules/security-alerts/security-alerts.module.js';
 import { SettingsModule } from './modules/settings/settings.module.js';
+import { UpdateRequestProgressModule } from './modules/update-requests/update-request-progress.module.js';
+import { UpdateRequestsModule } from './modules/update-requests/update-requests.module.js';
 import { UserGroupsModule } from './modules/user-groups/user-groups.module.js';
 import { VersionModule } from './modules/version/version.module.js';
 import { WebhooksModule } from './modules/webhooks/webhooks.module.js';
@@ -41,4 +44,7 @@ export const featureModules = [
   WebhooksModule,
   VersionModule,
   WorkflowRunsModule,
+  PackageUpdatesModule,
+  UpdateRequestsModule,
+  UpdateRequestProgressModule,
 ];

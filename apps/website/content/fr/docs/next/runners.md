@@ -6,7 +6,8 @@ description: 'Enregistrez des programmes de votre propre réseau et attribuez-le
 Un runner est un programme de votre propre réseau qui travaille sur les dépôts attribués. Il ouvre lui-même chaque
 connexion et ne reçoit jamais les identifiants de vos comptes fournisseur.
 
-Les runners ne reçoivent pas encore de tâches. Ils peuvent seulement lister leurs dépôts. Les tâches suivront dans des
+Avec l’autorisation appropriée, un runner signale les paquets et applique les
+[mises à jour de paquets](/docs/next/package-updates) que vous approuvez. D’autres types de tâches suivront dans des
 versions ultérieures.
 
 <a id="add-a-runner"></a>
@@ -24,8 +25,8 @@ versions ultérieures.
 
 Les jetons d’un runner proposent les autorisations **Signaler les paquets et appliquer les mises à jour approuvées**,
 **Définir les étiquettes d’état**, **Fusionner les pull requests approuvées** et **Traiter les tickets approuvés avec un
-agent**. Pour l’instant, chacune ouvre uniquement la liste des dépôts. Le jeton couvre seulement les dépôts attribués au
-runner.
+agent**. La première autorisation couvre aussi les données de paquets et les tâches de mise à jour. Pour l’instant, les
+autres autorisations ouvrent uniquement la liste des dépôts. Le jeton couvre seulement les dépôts attribués au runner.
 
 Un jeton dépend du compte qui l’a créé. Il cesse de fonctionner si ce compte est supprimé ou perd le rôle
 d’administrateur.

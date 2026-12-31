@@ -1,0 +1,7 @@
+/// Program that the runner uses for AI repairs and agent tasks.
+enum CodingAgent {
+  CLAUDE
+  CODEX
+  OPENCODE
+  CUSTOM
+}

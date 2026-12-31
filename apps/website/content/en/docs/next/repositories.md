@@ -34,16 +34,17 @@ repositories retain stored data but stop participating in synchronization.
 
 ## Repository Settings sections
 
-Repository Settings has five secondary tabs. Each section uses the available content width; forms stack on narrow
+Repository Settings has six secondary tabs. Each section uses the available content width; forms stack on narrow
 screens. Tab links can be shared and restored with reload or browser Back/Forward. General is the default.
 
-| Section          | Purpose                                 | Address                      |
-| ---------------- | --------------------------------------- | ---------------------------- |
-| General          | General retention overrides             | `/repositories/:id/settings` |
-| Webhook          | Repository webhook configuration        | `?tab=webhook`               |
-| Workflow filters | Allow/deny workflow patterns            | `?tab=workflow-filters`      |
-| Members          | Direct user access and repository roles | `?tab=members`               |
-| Group access     | Additive local group access             | `?tab=groups`                |
+| Section                | Purpose                                 | Address                      |
+| ---------------------- | --------------------------------------- | ---------------------------- |
+| General                | General retention overrides             | `/repositories/:id/settings` |
+| Webhook                | Repository webhook configuration        | `?tab=webhook`               |
+| Workflow filters       | Allow/deny workflow patterns            | `?tab=workflow-filters`      |
+| Updates and automation | What the assigned runner may do         | `?tab=automation`            |
+| Members                | Direct user access and repository roles | `?tab=members`               |
+| Group access           | Additive local group access             | `?tab=groups`                |
 
 Unsubmitted inputs and pending requests remain attached to their section while switching tabs during the same Settings
 visit. Leaving Settings or opening another Repository clears those drafts, including generated webhook secrets. Do not

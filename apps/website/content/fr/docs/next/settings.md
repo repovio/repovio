@@ -33,5 +33,6 @@ application/utilisateur. Les administrateurs configurent [Authentification OIDC]
 
 ## Paramètres du dépôt
 
-La configuration du dépôt est distincte des paramètres personnels. Les administrateurs y trouvent Général, Webhook, Filtres de flux, Membres et Accès des groupes. Pour les adresses directes et la durée des brouillons, consultez
-[Sections des paramètres du dépôt](/docs/next/repositories#repository-settings-sections).
+La configuration du dépôt est distincte des paramètres personnels. Les administrateurs y trouvent Général, Webhook,
+Filtres de flux, Mises à jour et automatisation, Membres et Accès des groupes. Pour les adresses directes et la durée
+des brouillons, consultez [Sections des paramètres du dépôt](/docs/next/repositories#repository-settings-sections).

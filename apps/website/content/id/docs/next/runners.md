@@ -6,8 +6,8 @@ description: 'Daftarkan program di jaringan Anda sendiri dan tetapkan repositori
 Runner adalah program di jaringan Anda sendiri yang bekerja pada repositori yang ditetapkan. Runner membuka setiap
 koneksi sendiri dan tidak pernah menerima kredensial akun penyedia Anda.
 
-Runner belum menerima tugas. Runner hanya dapat menampilkan daftar repositorinya. Tugas akan tersedia pada versi
-berikutnya.
+Dengan izin yang sesuai, runner melaporkan paket dan menerapkan [pembaruan paket](/docs/next/package-updates) yang Anda
+setujui. Jenis tugas lain akan tersedia pada versi berikutnya.
 
 <a id="add-a-runner"></a>
 
@@ -23,8 +23,9 @@ berikutnya.
 ## Izin token
 
 Token runner menawarkan izin **Melaporkan paket dan menerapkan pembaruan yang disetujui**, **Mengatur label status**,
-**Menggabungkan permintaan tarik yang disetujui**, dan **Mengerjakan isu yang disetujui dengan agen**. Saat ini
-masing-masing hanya membuka daftar repositori. Token hanya mencakup repositori yang ditetapkan untuk runner.
+**Menggabungkan permintaan tarik yang disetujui**, dan **Mengerjakan isu yang disetujui dengan agen**. Izin pertama juga
+mencakup data paket dan tugas pembaruan. Izin lainnya saat ini hanya membuka daftar repositori. Token hanya mencakup
+repositori yang ditetapkan untuk runner.
 
 Token bergantung pada akun yang membuatnya. Token berhenti berfungsi jika akun itu dihapus atau kehilangan peran
 administrator.

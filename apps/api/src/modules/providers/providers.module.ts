@@ -4,6 +4,7 @@ import { CaslModule } from '../../casl/casl.module.js';
 import { JobsModule } from '../../jobs/jobs.module.js';
 import { SecurityModule } from '../../security/security.module.js';
 import { NotificationsModule } from '../notifications/notifications.module.js';
+import { SecurityUpdateModule } from '../package-updates/security-update.module.js';
 import { RepositoriesModule } from '../repositories/repositories.module.js';
 import { SystemStatusModule } from '../system-status/system-status.module.js';
 import { ForgejoActionsAdapter } from './forgejo/forgejo-actions.adapter.js';
@@ -32,7 +33,15 @@ import { ProviderSyncService } from './sync.service.js';
 import { WorkItemSyncService } from './work-item-sync.service.js';
 
 /** Registers the providers module providers and imports with Nest. */ @Module({
-  imports: [CaslModule, JobsModule, NotificationsModule, RepositoriesModule, SecurityModule, SystemStatusModule],
+  imports: [
+    CaslModule,
+    JobsModule,
+    NotificationsModule,
+    RepositoriesModule,
+    SecurityModule,
+    SecurityUpdateModule,
+    SystemStatusModule,
+  ],
   controllers: [
     GitHubAppController,
     ProviderAccountsController,

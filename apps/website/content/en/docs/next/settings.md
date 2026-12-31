@@ -32,5 +32,6 @@ changing a URL does not grant authorization. Retry failed settings requests only
 ## Repository Settings
 
 Repository configuration is separate from personal Settings. System administrators open a Repository's Settings to
-switch between General, Webhook, Workflow filters, Members, and Group access. See
-[Repository Settings sections](/docs/next/repositories#repository-settings-sections) for direct addresses and draft lifetime.
+switch between General, Webhook, Workflow filters, Updates and automation, Members, and Group access. See
+[Repository Settings sections](/docs/next/repositories#repository-settings-sections) for direct addresses and draft
+lifetime.

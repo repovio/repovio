@@ -53,7 +53,7 @@ describe('CaslAbilityFactory', /** Groups scenarios for CaslAbilityFactory. */ (
     ['workflow-runs:read', [CaslSubject.WorkflowRun]],
     ['work-items:read', [CaslSubject.Issue, CaslSubject.PullRequest]],
     ['security-alerts:read', [CaslSubject.SecurityAlert]],
-    ['packages:read', []],
+    ['packages:read', [CaslSubject.PackageUpdate, CaslSubject.UpdateRequest]],
     ['runner:packages', []],
     ['runner:labels', []],
     ['runner:merge', []],

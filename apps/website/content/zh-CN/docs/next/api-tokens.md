@@ -18,12 +18,13 @@ description: '允许其他程序通过 REST API 读取选定的数据。'
 
 ## 权限
 
-| 权限                   | 路径                                              |
-| ---------------------- | ------------------------------------------------- |
-| **读取仓库**           | `GET /api/v1/repositories`                        |
-| **读取议题和拉取请求** | `GET /api/v1/issues`, `GET /api/v1/pull-requests` |
-| **读取工作流运行**     | `GET /api/v1/workflow-runs`                       |
-| **读取安全警报**       | `GET /api/v1/security-alerts`                     |
+| 权限                   | 路径                                                         |
+| ---------------------- | ------------------------------------------------------------ |
+| **读取仓库**           | `GET /api/v1/repositories`                                   |
+| **读取议题和拉取请求** | `GET /api/v1/issues`, `GET /api/v1/pull-requests`            |
+| **读取工作流运行**     | `GET /api/v1/workflow-runs`                                  |
+| **读取软件包更新**     | `GET /api/v1/package-updates`, `GET /api/v1/update-requests` |
+| **读取安全警报**       | `GET /api/v1/security-alerts`                                |
 
 Repovio 会在每次请求时检查您当前的权限。如果您失去对某个仓库的访问权限，您的令牌也会失去。只有经理和管理员可以授予安全警报的访问权限，并且仅限于他们管理的仓库。
 

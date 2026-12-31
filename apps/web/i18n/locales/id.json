@@ -1124,7 +1124,8 @@
     "navigation": "Navigasi repositori",
     "general": "Umum",
     "webhook": "Webhook",
-    "settingsNavigation": "Bagian pengaturan repositori"
+    "settingsNavigation": "Bagian pengaturan repositori",
+    "automationTab": "Pembaruan dan otomatisasi"
   },
   "securityAlerts": {
     "code": "Pemindaian kode",
@@ -1362,5 +1363,194 @@
     "revokeDescription": "Cabut runner ‘{name}’? Semua tokennya berhenti berfungsi dan repositorinya tersedia kembali.",
     "loadError": "Runner tidak dapat dimuat.",
     "createDescription": "Pilih nama dan repositori yang boleh diakses runner ini."
+  },
+  "packageUpdates": {
+    "title": "Pembaruan paket",
+    "search": "Cari paket",
+    "loadError": "Pembaruan paket tidak dapat dimuat.",
+    "summary": "Pembaruan yang tersedia",
+    "available": "Tersedia",
+    "major": "Major",
+    "security": "Pembaruan keamanan",
+    "securityOnly": "Hanya pembaruan keamanan",
+    "securityBadge": "Keamanan",
+    "securityHint": "Pembaruan ini memperbaiki kerentanan yang masih terbuka.",
+    "repositories": "Repositori yang diperiksa",
+    "empty": "Tidak ada pembaruan paket yang cocok.",
+    "noInventoryTitle": "Belum ada data paket",
+    "noInventoryDescription": "Belum ada runner yang melaporkan paket untuk repositori Anda.",
+    "outdatedTitle": "Data sudah usang",
+    "outdatedDescription": "Pemeriksaan terakhir sudah lebih dari 48 jam: {repositories}.",
+    "clearRepository": "Tampilkan semua repositori",
+    "columns": {
+      "currentVersion": "Versi saat ini",
+      "manager": "Pengelola paket",
+      "manifest": "Berkas",
+      "newVersion": "Versi baru",
+      "package": "Paket",
+      "repository": "Repositori",
+      "found": "Ditemukan",
+      "updateType": "Jenis"
+    },
+    "types": {
+      "MAJOR": "Major",
+      "MINOR": "Minor",
+      "PATCH": "Patch"
+    }
+  },
+  "updateRequests": {
+    "approve": "Setujui",
+    "approveBundle": "Setujui pembaruan patch dan minor",
+    "bundleTitle": "Setujui pembaruan patch dan minor",
+    "bundleDescription": "Semua pembaruan yang dipilih masuk ke satu permintaan tarik. Permintaan itu digabungkan setelah semua pemeriksaan lulus.",
+    "planTitle": "Setujui pembaruan",
+    "planDescription": "Runner membuat satu permintaan tarik per entri. Permintaan itu digabungkan setelah semua pemeriksaan lulus.",
+    "planMajor": "Pembaruan major: setelah pemeriksaan lulus, Anda mengonfirmasi penggabungan sekali lagi.",
+    "plannedPullRequests": "Permintaan tarik yang direncanakan",
+    "planError": "Pembaruan ini tidak dapat disetujui. Mungkin sudah berjalan atau tidak lagi tersedia.",
+    "selection": "Pilihan",
+    "selected": "{count} dipilih",
+    "clearSelection": "Hapus pilihan",
+    "approveSelection": "Setujui pilihan",
+    "selectUpdate": "Pilih {package} {version}",
+    "selectShown": "Pilih semua pembaruan yang ditampilkan",
+    "approved": "Pembaruan yang disetujui: {count}",
+    "selectAll": "Pilih semua",
+    "noBundle": "Tidak ada pembaruan patch atau minor untuk repositori ini.",
+    "confirm": "Setujui {count} pembaruan",
+    "approveError": "Pembaruan tidak dapat disetujui. Mungkin sudah berjalan atau tidak lagi tersedia.",
+    "unavailableTitle": "Persetujuan tidak tersedia di semua repositori",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "Pembaruan hanya didukung untuk repositori GitHub.",
+      "NOT_ENABLED": "Pembaruan tidak diaktifkan di pengaturan repositori.",
+      "NO_RUNNER": "Tidak ada runner yang ditetapkan.",
+      "NO_CHECKS": "Tidak ditemukan permintaan tarik dengan pemeriksaan."
+    },
+    "listTitle": "Pembaruan yang disetujui",
+    "listDescription": "Kemajuan dan hasil persetujuan terbaru.",
+    "bundleName": "{count} pembaruan paket",
+    "back": "Pembaruan paket",
+    "state": "Status",
+    "states": {
+      "QUEUED": "Menunggu runner",
+      "CHECKING": "Pemeriksaan berjalan",
+      "REPAIRING": "Sedang diperbaiki",
+      "NEEDS_HELP": "Perlu bantuan",
+      "AI_REPAIRING": "Perbaikan AI berjalan",
+      "AWAITING_MERGE": "Menunggu konfirmasi",
+      "MERGING": "Sedang digabungkan",
+      "COMPLETED": "Selesai",
+      "CANCELLED": "Dibatalkan"
+    },
+    "descriptions": {
+      "QUEUED": "Runner mengambil tugas pada kontak berikutnya.",
+      "CHECKING": "Repovio menunggu hingga semua pemeriksaan pada commit saat ini lulus.",
+      "REPAIRING": "Satu pemeriksaan gagal. Runner menerapkan aturan perbaikan, lalu pemeriksaan berjalan lagi.",
+      "NEEDS_HELP": "Pembaruan tidak dapat diselesaikan secara otomatis. Perbaiki permintaan tarik lalu kirim commit, atau batalkan pembaruan.",
+      "AI_REPAIRING": "Satu percobaan AI sedang mengerjakan permintaan tarik.",
+      "AWAITING_MERGE": "Semua pemeriksaan lulus. Konfirmasikan penggabungan untuk menyelesaikan pembaruan ini.",
+      "MERGING": "Runner menggabungkan permintaan tarik. Setelah itu Repovio menunggu sinkronisasi berikutnya.",
+      "COMPLETED": "Permintaan tarik telah digabungkan.",
+      "CANCELLED": "Tidak ada langkah lain yang akan dijalankan."
+    },
+    "cancelReasons": {
+      "USER": "Dibatalkan oleh pengguna. Permintaan tarik yang sudah ada tetap terbuka.",
+      "ACCESS_LOST": "Pengguna yang menyetujui tidak lagi mengelola repositori ini.",
+      "PULL_REQUEST_CLOSED": "Permintaan tarik telah ditutup.",
+      "VERSION_MISMATCH": "Versi yang disetujui tidak lagi cocok dengan repositori."
+    },
+    "runnerLastSeen": "Kontak terakhir runner: {date}",
+    "runnerNeverSeen": "Runner belum pernah menghubungi Repovio.",
+    "pullRequest": "Buka permintaan tarik {number}",
+    "failedCheck": "Buka pemeriksaan yang gagal",
+    "confirmMerge": "Konfirmasi penggabungan",
+    "confirmMergeTitle": "Gabungkan pembaruan ini?",
+    "confirmMergeDescription": "Runner menggabungkan tepat commit ini. Jika permintaan tarik berubah, Anda akan ditanya lagi.",
+    "commit": "Commit",
+    "cancel": "Batalkan pembaruan",
+    "cancelConfirm": "Batalkan pembaruan ini? Permintaan tarik yang sudah ada tetap terbuka.",
+    "close": "Tutup",
+    "actionError": "Tindakan gagal. Pembaruan mungkin sudah berubah sementara itu.",
+    "changes": "Perubahan",
+    "history": "Riwayat",
+    "decisions": {
+      "APPLY": "Disetujui",
+      "MERGE": "Penggabungan dikonfirmasi",
+      "AI_REPAIR": "Perbaikan AI disetujui",
+      "CANCEL": "Dibatalkan"
+    },
+    "jobs": {
+      "APPLY": "Buat permintaan tarik",
+      "REPAIR": "Perbaikan: {rule}",
+      "AI_REPAIR": "Perbaikan AI",
+      "MERGE": "Gabungkan permintaan tarik"
+    },
+    "loadError": "Pembaruan paket tidak dapat dimuat.",
+    "jobStatus": {
+      "AVAILABLE": "Menunggu",
+      "LEASED": "Berjalan",
+      "SUCCEEDED": "Selesai",
+      "NO_CHANGE": "Tidak ada perubahan",
+      "FAILED": "Gagal",
+      "CANCELLED": "Dibatalkan"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "Versi tidak lagi cocok.",
+      "HEAD_CHANGED": "Permintaan tarik berubah.",
+      "CHECKS_NOT_PASSED": "Pemeriksaan wajib belum lulus.",
+      "RULE_FAILED": "Perbaikan gagal.",
+      "TIME_LIMIT": "Batas waktu tercapai.",
+      "NOT_ALLOWED": "Runner tidak mengizinkan repositori ini.",
+      "INTERNAL": "Runner melaporkan kesalahan internal."
+    },
+    "settingsTitle": "Pembaruan paket",
+    "settingsDescription": "Pengelola dapat menyetujui pembaruan. Runner terpisah membuat permintaan tarik, sedangkan Repovio sendiri tetap hanya-baca.",
+    "settingsLabel": "Izinkan pembaruan untuk repositori ini",
+    "settingsError": "Pengaturan tidak dapat disimpan.",
+    "allowAiRepair": "Izinkan perbaikan AI",
+    "aiRepairTitle": "Izinkan satu perbaikan AI?",
+    "aiRepairDescription": "Sesi pengodean menerima pemeriksaan yang gagal serta berkas commit ini dan dapat mengubah permintaan tarik hingga {minutes} menit. Hanya satu percobaan yang dimungkinkan. Setelah itu Anda mengonfirmasi penggabungan.",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "Percobaan AI untuk pembaruan ini sudah digunakan.",
+      "NO_PULL_REQUEST": "Perbaikan AI memerlukan permintaan tarik.",
+      "NO_CODING_PROJECT": "Perbaikan AI tidak tersedia karena tidak ada proyek pengodean yang ditautkan di pengaturan repositori.",
+      "AGENT_NOT_SUPPORTED": "Perbaikan AI tidak tersedia karena hanya mendukung OpenCode. Repositori ini menggunakan agen lain."
+    },
+    "aiSettingsTitle": "Perbaikan AI",
+    "aiSettingsDescription": "Jika aturan perbaikan gagal, pengelola dapat mengizinkan satu percobaan di proyek pengodean yang ditautkan.",
+    "aiTimeLimit": "Batas waktu dalam menit",
+    "saveSettings": "Simpan pengaturan AI"
+  },
+  "codingAgent": {
+    "title": "Agen pengodean",
+    "description": "Runner menggunakan agen dan proyek ini untuk perbaikan AI dan tugas agen.",
+    "agent": "Agen",
+    "agents": {
+      "CUSTOM": "Skrip khusus",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "Proyek OpenChamber",
+        "help": "Nama proyek di OpenChamber dan di konfigurasi runner."
+      },
+      "CLAUDE": {
+        "label": "Proyek Claude Code",
+        "help": "Nama folder tempat Claude Code berjalan, bukan jalurnya."
+      },
+      "CODEX": {
+        "label": "Proyek Codex",
+        "help": "Nama folder tempat Codex berjalan, bukan jalurnya."
+      },
+      "CUSTOM": {
+        "label": "Referensi proyek",
+        "help": "Nama yang diterima skrip Anda sendiri di runner."
+      }
+    },
+    "invalid": "Gunakan huruf, angka, titik, tanda hubung, dan garis bawah.",
+    "save": "Simpan agen",
+    "error": "Agen tidak dapat disimpan."
   }
 }

@@ -82,6 +82,7 @@ export {
   ApiUpdateRepositorySchema,
   ApiUpsertRepositoryMembershipSchema,
   ApiWorkflowFilterSchema,
+  codingAgents,
 } from './api/repositories.js';
 export {
   ApiSecurityAlertFilterOptionsSchema,
@@ -109,4 +110,6 @@ export * from './api/organization-webhooks.js';
 export * from './api/user-groups.js';
 
 export * from './api/api-tokens.js';
+export * from './api/package-updates.js';
 export * from './api/runners.js';
+export * from './api/update-requests.js';

@@ -2,8 +2,14 @@ import { CommonDialogsDestructiveAction } from '#components';
 
 /** Optional context and safe error presentation for a destructive confirmation. */
 export interface DestructiveActionOptions {
+  /** Label of the button that closes the dialog, when “Cancel” could mean the action itself. */
+  cancelLabel?: string;
+  /** Label of the button that runs the action, unless it removes something. */
+  confirmLabel?: string;
   description?: string;
   errorMessage?: (error: unknown) => string;
+  /** Title of the dialog, unless the action removes something. */
+  title?: string;
 }
 
 /** Open an accessible confirmation and retain the initiating element for focus restoration. */

@@ -19,12 +19,13 @@ hak Anda. Klien MCP memerlukan [token MCP](/docs/next/mcp).
 
 ## Izin
 
-| Izin                                 | Jalur                                             |
-| ------------------------------------ | ------------------------------------------------- |
-| **Membaca repositori**               | `GET /api/v1/repositories`                        |
-| **Membaca isu dan permintaan tarik** | `GET /api/v1/issues`, `GET /api/v1/pull-requests` |
-| **Membaca eksekusi alur kerja**      | `GET /api/v1/workflow-runs`                       |
-| **Membaca peringatan keamanan**      | `GET /api/v1/security-alerts`                     |
+| Izin                                 | Jalur                                                        |
+| ------------------------------------ | ------------------------------------------------------------ |
+| **Membaca repositori**               | `GET /api/v1/repositories`                                   |
+| **Membaca isu dan permintaan tarik** | `GET /api/v1/issues`, `GET /api/v1/pull-requests`            |
+| **Membaca eksekusi alur kerja**      | `GET /api/v1/workflow-runs`                                  |
+| **Membaca pembaruan paket**          | `GET /api/v1/package-updates`, `GET /api/v1/update-requests` |
+| **Membaca peringatan keamanan**      | `GET /api/v1/security-alerts`                                |
 
 Repovio memeriksa hak Anda saat ini pada setiap permintaan. Jika Anda kehilangan akses ke repositori, token Anda juga
 kehilangan akses itu. Hanya manajer dan administrator yang dapat memberikan akses ke peringatan keamanan, dan hanya

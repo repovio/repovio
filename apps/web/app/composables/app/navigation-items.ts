@@ -83,6 +83,14 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
       to: '/repositories',
     }),
   );
+  const updates = computed<AppNavigationItem>(
+    /** Derives package updates from the current reactive dependencies. */ () => ({
+      active: isActive('/updates'),
+      icon: 'i-lucide-package-open',
+      label: t('packageUpdates.title'),
+      to: '/updates',
+    }),
+  );
   const jobs = computed<AppNavigationItem>(
     /** Derives jobs from the current reactive dependencies. */ () => ({
       active: isActive('/jobs'),
@@ -207,6 +215,7 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
           : []),
         { label: t('layout.operations'), type: 'label' },
         toMenuItem(repositories.value),
+        toMenuItem(updates.value),
         toMenuItem(jobs.value),
         toMenuItem(notifications.value),
       ];
@@ -227,6 +236,7 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
       pullRequests.value,
       ...alerts.value,
       repositories.value,
+      updates.value,
       jobs.value,
       notifications.value,
       ...administration.value,

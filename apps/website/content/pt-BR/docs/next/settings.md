@@ -33,5 +33,6 @@ verificar a conectividade da API.
 
 ## Configurações do repositório
 
-A configuração do repositório é separada das preferências pessoais. Administradores podem alternar entre Geral, Webhook, Filtros de fluxos, Membros e Acesso de grupos. Para endereços diretos e duração dos rascunhos, consulte
-[Seções das configurações do repositório](/docs/next/repositories#repository-settings-sections).
+A configuração do repositório é separada das preferências pessoais. Administradores podem alternar entre Geral, Webhook,
+Filtros de fluxos, Atualizações e automação, Membros e Acesso de grupos. Para endereços diretos e duração dos rascunhos,
+consulte [Seções das configurações do repositório](/docs/next/repositories#repository-settings-sections).

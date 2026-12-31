@@ -1,3 +1,4 @@
+import { maximumUpdateBundle } from '@repovio/schemas';
 import type { AxiosResponse } from 'axios';
 import { userSearchWhere } from '~/util/user-search';
 
@@ -33,6 +34,8 @@ import type {
   NotificationRulePreview,
   OrganizationWebhook,
   OrganizationWebhookDraft,
+  PackageUpdate,
+  PackageUpdateOverview,
   PaginatedResource,
   ProviderAccount,
   ProviderAuthenticationOptions,
@@ -60,6 +63,9 @@ import type {
   UpdateApplicationSettings,
   UpdateNotificationChannel,
   UpdateProviderAccount,
+  UpdateRepositoryStatus,
+  UpdateRequest,
+  UpdateRequestDetail,
   UpdateRunner,
   User,
   UserGroup,
@@ -90,6 +96,43 @@ export function useRepovioApi() {
       /** Creates a local provider account for the selected App installation. */
       connect: (input: ConnectGitHubApp): Promise<AxiosResponse<ProviderAccount>> =>
         api.post(`${apiEndpoints.githubApp}/installations`, input),
+    },
+    packageUpdates: {
+      /** Lists the patch and minor updates of one repository. */
+      listBundle: (repositoryId: string): Promise<AxiosResponse<PaginatedResource<PackageUpdate>>> =>
+        api.get(apiEndpoints.packageUpdates, {
+          params: {
+            page: 1,
+            perPage: maximumUpdateBundle,
+            where: JSON.stringify({ repositoryId, updateType: { in: ['MINOR', 'PATCH'] } }),
+          },
+        }),
+      /** Fetches the counts and the state of all visible package inventories. */
+      overview: (): Promise<AxiosResponse<PackageUpdateOverview>> => api.get(`${apiEndpoints.packageUpdates}/overview`),
+    },
+    updateRequests: {
+      /** Allows one AI repair of the displayed commit. */
+      allowAiRepair: (id: string, headSha: string): Promise<AxiosResponse<UpdateRequestDetail>> =>
+        api.post(`${apiEndpoints.updateRequests}/${id}/ai-repair`, { headSha }),
+      /** Approves exact versions, which a runner applies in one pull request. */
+      approve: (packageUpdateIds: string[]): Promise<AxiosResponse<UpdateRequestDetail>> =>
+        api.post(apiEndpoints.updateRequests, { packageUpdateIds }),
+      /** Stops an approved update. */
+      cancel: (id: string): Promise<AxiosResponse<UpdateRequestDetail>> =>
+        api.post(`${apiEndpoints.updateRequests}/${id}/cancel`),
+      /** Confirms the merge of the displayed commit by a runner. */
+      confirmMerge: (id: string, headSha: string): Promise<AxiosResponse<UpdateRequestDetail>> =>
+        api.post(`${apiEndpoints.updateRequests}/${id}/merge`, { headSha }),
+      /** Fetches one update with its decisions and jobs. */
+      get: (id: string): Promise<AxiosResponse<UpdateRequestDetail>> => api.get(`${apiEndpoints.updateRequests}/${id}`),
+      /** Lists the latest approvals, optionally of one repository. */
+      listRecent: (repositoryId?: string): Promise<AxiosResponse<PaginatedResource<UpdateRequest>>> =>
+        api.get(apiEndpoints.updateRequests, {
+          params: { page: 1, perPage: 5, where: repositoryId ? JSON.stringify({ repositoryId }) : undefined },
+        }),
+      /** Lists the visible repositories with the reasons why updates cannot be approved. */
+      repositories: (): Promise<AxiosResponse<UpdateRepositoryStatus[]>> =>
+        api.get(`${apiEndpoints.updateRequests}/repositories`),
     },
     dashboard: {
       /** Retrieves awaiting approval. */
@@ -350,7 +393,17 @@ export function useRepovioApi() {
       update: (
         id: string,
         input: Partial<
-          Pick<Repository, 'enabled' | 'issueRetentionDays' | 'pullRequestRetentionDays' | 'workflowRunRetentionDays'>
+          Pick<
+            Repository,
+            | 'aiTimeLimitMinutes'
+            | 'codingAgent'
+            | 'codingProjectKey'
+            | 'enabled'
+            | 'issueRetentionDays'
+            | 'pullRequestRetentionDays'
+            | 'updatesEnabled'
+            | 'workflowRunRetentionDays'
+          >
         >,
       ): Promise<AxiosResponse<void>> => api.patch(`${apiEndpoints.repositories}/${id}`, input),
       /** Creates or replaces a user role on the selected repository. */

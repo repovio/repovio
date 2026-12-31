@@ -72,6 +72,7 @@
         "alerts-secrets",
         "repositories",
         "provider-webhooks",
+        "package-updates",
         "guide-jobs",
         "notifications",
         "notification-rules",

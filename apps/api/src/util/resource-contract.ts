@@ -114,7 +114,7 @@ export class PublicQueryPipe implements PipeTransform {
         structured.by = [item];
         continue;
       }
-      const groupOption = /^(orderBy)\[(state|status|severity)\]$|^(_count)\[(_all)\]$/.exec(key);
+      const groupOption = /^(orderBy)\[(state|status|severity|updateType)\]$|^(_count)\[(_all)\]$/.exec(key);
       if (groupOption) {
         structured[`${groupOption[1] ?? groupOption[3]}.${groupOption[2] ?? groupOption[4]}`] = item;
         continue;

@@ -47,8 +47,18 @@ const navigation = computed<NavigationMenuItem[][]>(
         label: t('settings.tabs.mcp'),
         to: '/admin/settings/mcp',
       },
+      {
+        icon: 'i-lucide-braces',
+        label: t('settings.tabs.apiTokens'),
+        to: '/admin/settings/api-tokens',
+      },
       ...(auth.user?.role === 'SYSTEM_ADMIN'
         ? [
+            {
+              icon: 'i-lucide-server',
+              label: t('settings.tabs.runners'),
+              to: '/admin/settings/runners',
+            },
             {
               icon: 'i-lucide-shield-check',
               label: t('settings.tabs.authentication'),

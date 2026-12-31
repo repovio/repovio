@@ -20,6 +20,9 @@ description: 'ইনস্টল করা API ডকুমেন্টেশন
 [প্রমাণীকরণ](/docs/next/authentication) দেখুন। MCP অ্যাক্সেস টোকেনগুলি [MCP ক্লায়েন্ট](/docs/next/mcp) এর জন্য, সাধারণ
 REST বহনকারী টোকেন হিসাবে নয়।
 
+[API টোকেন](/docs/next/api-tokens) দিয়ে অন্য প্রোগ্রাম REST API থেকে ডেটা পড়ে। ইনস্টল করা রেফারেন্সে কোনো পাথের
+গ্রহণযোগ্য অনুমতি `x-api-token-permissions` এ থাকে।
+
 <a id="static-release-reference"></a>
 
 ## স্ট্যাটিক রিলিজ রেফারেন্স

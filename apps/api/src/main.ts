@@ -8,7 +8,7 @@ import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 
 import { AppModule } from './app.module.js';
 import { ENV } from './config/env.js';
-import { getCorsOrigins } from './config/http.js';
+import { getCorsOptions } from './config/http.js';
 import { HttpExceptionFilter } from './filters/http-exception.filter.js';
 import { configureApiRoutes, createApiDocument } from './openapi/document.js';
 import { PrismaExceptionFilter } from './prisma/prisma-exception.filter.js';
@@ -27,10 +27,11 @@ export async function bootstrap(): Promise<void> {
 
   configureApiRoutes(app);
   app.enableShutdownHooks();
-  app.enableCors({ origin: getCorsOrigins(ENV.CORS_ORIGIN) });
+  app.enableCors(getCorsOptions(ENV.CORS_ORIGIN));
   app.useGlobalPipes(new PublicQueryPipe(), new ZodValidationPipe());
   app.useGlobalInterceptors(new ZodSerializerInterceptor(app.get(Reflector)), new WireInterceptor());
-  app.useGlobalFilters(new PrismaExceptionFilter(), new HttpExceptionFilter());
+  // Nest asks the last filter first, so the general filter must come before the specific one.
+  app.useGlobalFilters(new HttpExceptionFilter(), new PrismaExceptionFilter());
 
   const document = createApiDocument(app, ENV.PUBLIC_URL);
 

@@ -15,6 +15,7 @@ import { createZodDto } from '../../util/schema-dto.js';
 
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import {
@@ -60,6 +61,7 @@ export class PullRequestsController {
    * @returns The visible resource page and its query metadata.
    */
   @Get()
+  @AcceptsApiToken('work-items:read')
   @ApiOperation({ summary: 'Query visible pull requests' })
   @ApiResourceQuery()
   @ApiPaginatedResponse({ description: 'Visible provider pull requests.', model: PullRequestDto })
@@ -103,6 +105,7 @@ export class PullRequestsController {
    */
   @ZodSerializerDto(PullRequestSummaryDto)
   @Get('summary')
+  @AcceptsApiToken('work-items:read')
   @ApiOkResponse({ type: PullRequestSummaryDto })
   async summary(@Req() request: { user: AuthenticatedUser }): Promise<PullRequestSummaryDto> {
     const ability = await this.pullRequests.getReadAbility(request.user);
@@ -124,6 +127,7 @@ export class PullRequestsController {
    */
   @ZodSerializerDto(WorkItemFilterOptionsDto)
   @Get('filter-options')
+  @AcceptsApiToken('work-items:read')
   @ApiOkResponse({ type: WorkItemFilterOptionsDto })
   async filterOptions(@Req() request: { user: AuthenticatedUser }): Promise<WorkItemFilterOptionsDto> {
     const ability = await this.pullRequests.getReadAbility(request.user);
@@ -167,6 +171,7 @@ export class PullRequestsController {
    */
   @ZodSerializerDto(PullRequestDto)
   @Get(':id')
+  @AcceptsApiToken('work-items:read')
   @ApiOkResponse({ type: PullRequestDto })
   async findById(@Req() request: { user: AuthenticatedUser }, @Param('id') id: string): Promise<PullRequestDto> {
     const ability = await this.pullRequests.getReadAbility(request.user);

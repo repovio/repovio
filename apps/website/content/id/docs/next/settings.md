@@ -16,6 +16,9 @@ Umum berisi [Profil](/docs/next/profile), [Avatar](/docs/next/avatar), dan, untu
 formulir profil/kata sandi lokal, namun masih dapat mengedit avatar mereka. [MCP](/docs/next/mcp) mengelola token akses
 baca-saja pribadi.
 
+Setiap pengguna juga dapat mengelola [Token API](/docs/next/api-tokens). Administrator sistem juga melihat
+[Runner](/docs/next/runners).
+
 <a id="related-preferences"></a>
 
 ## Preferensi terkait

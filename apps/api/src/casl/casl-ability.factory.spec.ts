@@ -47,4 +47,45 @@ describe('CaslAbilityFactory', /** Groups scenarios for CaslAbilityFactory. */ (
     expect(ability.can(CaslAction.Update, subject(CaslSubject.Repository, { id: 'repository-a' }))).toBe(false);
     expect(ability.can(CaslAction.Update, subject(CaslSubject.Repository, { id: 'repository-c' }))).toBe(false);
   });
+
+  it.each([
+    ['repositories:read', [CaslSubject.Repository]],
+    ['workflow-runs:read', [CaslSubject.WorkflowRun]],
+    ['work-items:read', [CaslSubject.Issue, CaslSubject.PullRequest]],
+    ['security-alerts:read', [CaslSubject.SecurityAlert]],
+    ['packages:read', []],
+    ['runner:packages', []],
+    ['runner:labels', []],
+    ['runner:merge', []],
+    ['runner:agent', []],
+  ] as const)(
+    'limits an API token with %s to its reads',
+    /** Verifies that no permission opens another resource or a write. */ (permission, allowed) => {
+      const ability = factory.createForApiToken([permission], ['repository-a'], ['repository-a']);
+      for (const resource of Object.values(CaslSubject)) {
+        expect(ability.can(CaslAction.Read, resource)).toBe((allowed as readonly CaslSubject[]).includes(resource));
+        for (const action of [CaslAction.Create, CaslAction.Update, CaslAction.Delete, CaslAction.Manage])
+          expect(ability.can(action, resource)).toBe(false);
+      }
+    },
+  );
+
+  it('keeps the ability of an API token when memberships are loaded later', /** Verifies that neither memberships nor an administrator role widen a token. */ () => {
+    const ability = factory.createForApiToken(['repositories:read', 'security-alerts:read'], ['repository-a'], []);
+    const user = {
+      apiToken: { ability, managedRepositoryIds: [], permissions: [], repositoryIds: ['repository-a'], runnerId: null },
+      authProvider: 'LOCAL' as const,
+      id: 'owner',
+      role: 'SYSTEM_ADMIN' as const,
+      username: 'owner',
+    };
+
+    const resolved = factory.createForUser(user, memberships);
+    expect(resolved).toBe(ability);
+    expect(resolved.can(CaslAction.Read, subject(CaslSubject.Repository, { id: 'repository-a' }))).toBe(true);
+    expect(resolved.can(CaslAction.Read, subject(CaslSubject.Repository, { id: 'repository-b' }))).toBe(false);
+    expect(resolved.can(CaslAction.Read, subject(CaslSubject.SecurityAlert, { repositoryId: 'repository-a' }))).toBe(
+      false,
+    );
+  });
 });

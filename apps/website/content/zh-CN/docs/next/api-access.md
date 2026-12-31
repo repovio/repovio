@@ -17,6 +17,8 @@ description: '打开已安装的 API 文档并使用特定于版本的静态 API
 安装的参考描述了正在运行的应用程序。从该交互式参考发出的请求使用您的实例，并且需要为每个操作记录的身份验证和权限。有关登录和帐户配置，请参阅
 [验证](/docs/next/authentication)。 MCP 访问令牌适用于 [MCP 客户](/docs/next/mcp)，而不是一般的 REST 不记名令牌。
 
+借助 [API 令牌](/docs/next/api-tokens)，其他程序可以通过 REST API 读取数据。已安装的参考文档在 `x-api-token-permissions` 中列出路径接受的权限。
+
 <a id="static-release-reference"></a>
 
 ## 静态释放参考

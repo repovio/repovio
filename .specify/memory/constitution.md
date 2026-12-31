@@ -20,6 +20,11 @@
 - Integrations MUST use configurable polling and manually configured, signature-validated webhooks for synchronization.
   GitHub App installation-token issuance and renewal are authentication-only exceptions to outbound read requests;
   tokens MUST remain read-only. PAT/OAuth connections and polling reconciliation MUST remain supported.
+- Provider writes for approved work MUST be performed only by a separate, opt-in runner with its own credentials and
+  repository allowlist. Runners MUST start every connection. Repovio MUST NOT send them commands or provider credentials.
+  Automation MUST be off by default and enabled for each repository.
+- Approvals MUST be made by a signed-in user who manages the repository, MUST apply only to the content that the user
+  saw, and MUST expire when it changes. API tokens and provider labels MUST NOT make decisions.
 - Agent tooling MAY create GitHub Issues, sub-issues, and milestones only on explicit user request. This exception
   MUST NOT enter application integrations. Local Repovio configuration and sync jobs are distinct from provider writes.
 
@@ -31,6 +36,10 @@
   assigned repositories. Group grants MUST remain additive; Manager grants require the global Manager role.
 - Pages, navigation, API calls, charts, tables, sync jobs, and notification history MUST respect repository permissions.
   Manual sync starts MUST remain administrator-only as defined in `PLAN.md`.
+- API tokens MUST be limited to the intersection of their grant and the owner's current access; user groups MUST NOT
+  extend a selection of repositories. Endpoints MUST refuse API tokens unless they explicitly accept a permission.
+  Tokens MUST NOT manage tokens, runners, users, settings, or credentials. Token secrets MUST be stored only as hashes
+  and shown only once.
 - Provider tokens, GitHub App private keys/webhook secrets, and notification-channel credentials MUST be encrypted at
   rest. Secrets MUST NOT be logged, exposed in responses, snapshotted, or committed. Bruno credentials MUST use secret
   variables. Runtime configuration and secrets MUST come from environment variables.
@@ -38,7 +47,8 @@
 ### IV. Durable Synchronization and Notifications
 
 - Polling, webhooks, and notification delivery MUST be idempotent. Retriable operations MUST use durable records
-  so repeated events and restarts do not duplicate effects.
+  so repeated events and restarts do not duplicate effects. Runner work MUST be handed out through exclusive, expiring
+  leases, and a repeated result MUST NOT change anything.
 - Provider statuses MUST normalize to `queued`, `running`, `success`, `failed`, `cancelled`, `skipped`, or `unknown`.
   Workflow blacklist patterns MUST override whitelist matches; repository retention overrides MUST preserve the global
   fallback.
@@ -144,4 +154,4 @@ MINOR for new principles or materially expanded guidance, PATCH for non-semantic
 date for amendments and preserve the original ratification date. Version 1.0.0 is the first adoption; the previous file
 contained only an unratified template.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-08 | **Last Amended**: 2026-11-08
+**Version**: 1.1.0 | **Ratified**: 2026-11-08 | **Last Amended**: 2026-12-31

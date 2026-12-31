@@ -61,7 +61,7 @@
       "tab": "get-started",
       "section": "getting-started",
       "group": null,
-      "order": 40
+      "order": 42
     },
     {
       "slug": "guide-dashboard",
@@ -246,46 +246,60 @@
       "order": 33
     },
     {
-      "slug": "authentication",
+      "slug": "api-tokens",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
       "order": 34
     },
     {
-      "slug": "settings-system",
+      "slug": "runners",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
       "order": 35
     },
     {
-      "slug": "localization",
+      "slug": "authentication",
       "tab": "guides",
       "section": "administration",
       "group": "settings",
       "order": 36
     },
     {
+      "slug": "settings-system",
+      "tab": "guides",
+      "section": "administration",
+      "group": "settings",
+      "order": 37
+    },
+    {
+      "slug": "localization",
+      "tab": "guides",
+      "section": "administration",
+      "group": "settings",
+      "order": 38
+    },
+    {
       "slug": "api-access",
       "tab": "api",
       "section": "api",
       "group": null,
-      "order": 37
+      "order": 39
     },
     {
       "slug": "api-reference",
       "tab": "api",
       "section": "api",
       "group": null,
-      "order": 38
+      "order": 40
     },
     {
       "slug": "github-app",
       "tab": "guides",
       "section": "administration",
       "group": "providerAccounts",
-      "order": 39
+      "order": 41
     }
   ],
   "redirects": {

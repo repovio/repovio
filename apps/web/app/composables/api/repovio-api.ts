@@ -4,15 +4,19 @@ import { userSearchWhere } from '~/util/user-search';
 import type { OidcCheckResult, OidcConfig, UpdateOidcConfig } from '~/types/api/auth';
 import { apiEndpoints } from '~/types/api/endpoints';
 import type {
+  ApiToken,
   ApplicationSettings,
   BrowserPushEnrollment,
   BrowserPushStatus,
   ConnectGitHubApp,
+  CreateApiToken,
+  CreatedApiToken,
   CreatedMcpAccessToken,
   CreateMcpAccessToken,
   CreateNotificationChannel,
   CreateOrganizationWebhook,
   CreateProviderAccount,
+  CreateRunner,
   CreateUser,
   DashboardPeriodQuery,
   DashboardSummary,
@@ -46,6 +50,7 @@ import type {
   RepositoryWebhookConfiguration,
   ResetUserPassword,
   RotateOrganizationWebhook,
+  Runner,
   SaveGitHubApp,
   SaveUserGroup,
   SecurityAlert,
@@ -55,6 +60,7 @@ import type {
   UpdateApplicationSettings,
   UpdateNotificationChannel,
   UpdateProviderAccount,
+  UpdateRunner,
   User,
   UserGroup,
   WorkflowFilter,
@@ -135,6 +141,26 @@ export function useRepovioApi() {
       /** Fetches aggregate repository synchronization job counts and status. */
       summary: (): Promise<AxiosResponse<RepositorySyncJobSummary>> =>
         api.get(`${apiEndpoints.repositorySyncJobs}/summary`),
+    },
+    apiTokens: {
+      /** Creates an API token and returns its secret once. */
+      create: (input: CreateApiToken): Promise<AxiosResponse<CreatedApiToken>> =>
+        api.post(apiEndpoints.apiTokens, input),
+      /** Lists own API tokens, or all tokens for administrators. */
+      list: (): Promise<AxiosResponse<ApiToken[]>> => api.get(apiEndpoints.apiTokens),
+      /** Revokes the selected API token. */
+      revoke: (id: string): Promise<AxiosResponse<void>> => api.delete(`${apiEndpoints.apiTokens}/${id}`),
+    },
+    runners: {
+      /** Registers a runner for the given repositories. */
+      create: (input: CreateRunner): Promise<AxiosResponse<Runner>> => api.post(apiEndpoints.runners, input),
+      /** Lists all runners, including revoked ones. */
+      list: (): Promise<AxiosResponse<Runner[]>> => api.get(apiEndpoints.runners),
+      /** Revokes a runner with its tokens. */
+      revoke: (id: string): Promise<AxiosResponse<void>> => api.delete(`${apiEndpoints.runners}/${id}`),
+      /** Renames a runner or replaces its repositories. */
+      update: (id: string, input: UpdateRunner): Promise<AxiosResponse<Runner>> =>
+        api.patch(`${apiEndpoints.runners}/${id}`, input),
     },
     mcpTokens: {
       /** Creates a MCP access token from validated input. */

@@ -6,7 +6,7 @@ import { ApiRecentNotificationsSchema } from '@repovio/schemas';
 import { ZodSerializerInterceptor } from 'nestjs-zod';
 
 import { PoliciesGuard } from '../../casl/policies.guard.js';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { ApiTokenGuard } from '../api-tokens/api-token.guard.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { RecentNotificationsController } from './recent-notifications.controller.js';
 import { RecentNotificationsService } from './recent-notifications.service.js';
@@ -29,7 +29,7 @@ describe('RecentNotificationsController HTTP', /** Group authenticated personal-
         controllers: [RecentNotificationsController],
         providers: [{ provide: RecentNotificationsService, useValue: service }],
       })
-        .overrideGuard(JwtAuthGuard)
+        .overrideGuard(ApiTokenGuard)
         .useValue({
           /** Require an explicit synthetic bearer header and attach its own identity to the HTTP request. */
           canActivate(context: ExecutionContext): boolean {

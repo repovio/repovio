@@ -1,0 +1,21 @@
+meta {
+  name: change prompt
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{host}}/api/v1/prompt-templates/PLAN
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "body": "Plan issue {{issue.number}} of {{repository}}: {{issue.body}}"
+  }
+}

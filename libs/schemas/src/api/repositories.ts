@@ -29,6 +29,12 @@ export const ApiRepositorySchema = z.strictObject({
   updatesEnabled: z.boolean(),
   /** Time since which the runner mirrors the status of issues and pull requests as labels. */
   labelsEnabledAt: z.iso.datetime({ offset: true }).nullable(),
+  /** Time since which approvals let the runner merge pull requests. */
+  mergesEnabledAt: z.iso.datetime({ offset: true }).nullable(),
+  /** Time since which approvals of issues let the runner start an agent. */
+  agentTasksEnabledAt: z.iso.datetime({ offset: true }).nullable(),
+  /** Longest duration of an agent task. */
+  agentTimeLimitMinutes: z.number().int(),
   /** Program that the runner uses for coding tasks. */
   codingAgent: z.enum(codingAgents),
   /** Name of the project that the coding agent uses. */
@@ -130,6 +136,9 @@ export const ApiUpdateRepositorySchema = z.strictObject({
   enabled: optionalInput(z.boolean()),
   updatesEnabled: z.boolean().optional(),
   labelsEnabled: z.boolean().optional(),
+  mergesEnabled: z.boolean().optional(),
+  agentTasksEnabled: z.boolean().optional(),
+  agentTimeLimitMinutes: z.number().int().min(5).max(480).optional(),
   codingAgent: z.enum(codingAgents).optional(),
   codingProjectKey: z
     .string()

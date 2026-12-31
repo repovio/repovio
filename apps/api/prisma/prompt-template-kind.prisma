@@ -1,0 +1,5 @@
+enum PromptTemplateKind {
+  PLAN
+  IMPLEMENT
+  REQUEST_CHANGES
+}

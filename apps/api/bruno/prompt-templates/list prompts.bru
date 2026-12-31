@@ -1,0 +1,15 @@
+meta {
+  name: list prompts
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/api/v1/prompt-templates
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -32,7 +32,7 @@ export class WorkItemTasksController {
    * @throws ForbiddenException - The token lacks the permission for a requested kind.
    */
   @Post('claim')
-  @AcceptsApiToken('runner:labels')
+  @AcceptsApiToken('runner:labels', 'runner:merge', 'runner:agent')
   @HttpCode(200)
   @ApiOperation({ summary: 'Lease the oldest available task for an issue or pull request' })
   @ApiOkResponse({ type: WorkItemTaskDto })
@@ -59,7 +59,7 @@ export class WorkItemTasksController {
    * @throws ConflictException - The lease is wrong or expired, or the task was cancelled.
    */
   @Post(':id/heartbeat')
-  @AcceptsApiToken('runner:labels')
+  @AcceptsApiToken('runner:labels', 'runner:merge', 'runner:agent')
   @HttpCode(204)
   @ApiOperation({ summary: 'Extend the lease of a task' })
   @ApiErrorResponses()
@@ -84,7 +84,7 @@ export class WorkItemTasksController {
    * @throws BadRequestException - The result does not fit the task.
    */
   @Post(':id/result')
-  @AcceptsApiToken('runner:labels')
+  @AcceptsApiToken('runner:labels', 'runner:merge', 'runner:agent')
   @HttpCode(204)
   @ApiOperation({ summary: 'Report the result of a task' })
   @ApiErrorResponses()

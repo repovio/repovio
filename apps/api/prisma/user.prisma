@@ -25,6 +25,7 @@ model User {
   requestedNotificationDeliveries NotificationDelivery[]         @relation("NotificationDeliveryRequester")
   oidcSessionExchanges            OidcSessionExchange[]
   workItemDecisions               WorkItemDecision[]
+  promptTemplates                 PromptTemplate[]
 
   @@unique([oidcIssuer, oidcSubject])
   @@map("users")

@@ -94,7 +94,10 @@ describe('work items during the provider synchronization', /** Groups scenarios 
           transaction,
           locked!,
           { type: 'APPROVE' },
-          { approvedFingerprint: fingerprint, decisionId: decision.id },
+          {
+            approved: { approvedFingerprint: fingerprint, approvedHeadSha: null, approvedTargetBranch: null },
+            decisionId: decision.id,
+          },
         );
       },
     );

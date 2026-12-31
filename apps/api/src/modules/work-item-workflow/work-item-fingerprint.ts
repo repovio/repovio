@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { Issue, PullRequest } from '../../generated/prisma/client.js';
+import type { Issue, PullRequest, WorkItemPlan, WorkItemState } from '../../generated/prisma/client.js';
 
 /** Issue fields covered by an approval. */
 export type IssueContent = Pick<Issue, 'body' | 'title'>;
@@ -37,6 +37,28 @@ export function fingerprintIssue(issue: IssueContent): string {
  */
 export function fingerprintPullRequest(pullRequest: PullRequestContent): string {
   return hash([pullRequest.headSha ?? pullRequest.providerUpdatedAt.toISOString(), pullRequest.targetBranch]);
+}
+
+/**
+ * Identify everything that a user decides about: the content of the item, and its plan while it waits for approval.
+ *
+ * @param item - Work item with its issue or pull request, status, and plans.
+ * @returns Fingerprint of the displayed content.
+ */
+export function fingerprintDisplayed(
+  item: Parameters<typeof fingerprintWorkItem>[0] & {
+    plans: Pick<WorkItemPlan, 'commitSha' | 'revision'>[];
+    state: WorkItemState;
+  },
+): string {
+  const content = fingerprintWorkItem(item);
+  if (item.state !== 'PLANNED') return content;
+  const plan = item.plans.reduce<Pick<WorkItemPlan, 'commitSha' | 'revision'> | undefined>(
+    /** Combines two entries. */ (latest, candidate) =>
+      latest && latest.revision > candidate.revision ? latest : candidate,
+    undefined,
+  );
+  return hash([content, plan?.commitSha ?? null, plan?.revision ?? null]);
 }
 
 /**

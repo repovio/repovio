@@ -3,9 +3,11 @@ import type { workItemTaskKinds } from '@repovio/schemas';
 
 import { Prisma, WorkItemTaskKind } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { AgentTaskService, type AgentTaskPayload } from '../work-item-workflow/agent-task.service.js';
 import type { LabelTaskPayload } from '../work-item-workflow/label-mirror.service.js';
+import { WorkItemProgressService } from '../work-item-workflow/work-item-progress.service.js';
 import { WorkItemTransitionService } from '../work-item-workflow/work-item-transition.service.js';
-import { type RunnerAccess, whereRunnerRepository } from './runner-access.js';
+import { whereRunnerRepository, type RunnerAccess } from './runner-access.js';
 import { assertLease, extendLease, leaseNext } from './runner-lease.js';
 import { WorkItemTaskDto, workItemTaskInclude, type WorkItemTaskResultDto } from './work-item-task.dto.js';
 
@@ -13,7 +15,12 @@ import { WorkItemTaskDto, workItemTaskInclude, type WorkItemTaskResultDto } from
 type RunnerTaskKind = (typeof workItemTaskKinds)[number];
 
 /** Permission that a token needs for each kind of task. */
-const kindPermissions = { LABEL: 'runner:labels' } as const satisfies Record<RunnerTaskKind, string>;
+const kindPermissions = {
+  IMPLEMENT: 'runner:agent',
+  LABEL: 'runner:labels',
+  MERGE: 'runner:merge',
+  PLAN: 'runner:agent',
+} as const satisfies Record<RunnerTaskKind, string>;
 
 /** Leases tasks for issues and pull requests to external runners and applies their results. */
 @Injectable()
@@ -22,17 +29,21 @@ export class WorkItemTasksService {
    * Initialize WorkItemTasksService with its required dependencies.
    *
    * @param prisma - Database client used for persisted application state.
-   * @param transitions - Service locking items while their tasks change.
+   * @param progress - Service returning items without a valid approval to the inbox.
+   * @param transitions - Service applying status changes.
+   * @param agentTasks - Service storing the results of agents.
    */
   constructor(
     private readonly prisma: PrismaService,
+    private readonly progress: WorkItemProgressService,
     private readonly transitions: WorkItemTransitionService,
+    private readonly agentTasks: AgentTaskService,
   ) {}
 
   /**
    * Lease the oldest available task of the assigned repositories.
    *
-   * A label only shows a status, so that a task with an expired lease can run again.
+   * An agent task is never leased twice, because a repeated prompt could do its work again.
    *
    * @param runner - Authenticated runner with the grants of its token.
    * @param kinds - Kinds of tasks that the caller can perform.
@@ -42,6 +53,8 @@ export class WorkItemTasksService {
   async claim(runner: RunnerAccess, kinds: readonly RunnerTaskKind[]): Promise<WorkItemTaskDto | null> {
     const permitted = this.permittedKinds(runner);
     if (kinds.some(/** Checks one entry. */ (kind) => !permitted.includes(kind))) throw new ForbiddenException();
+    if (kinds.some(/** Checks one entry. */ (kind) => kind !== WorkItemTaskKind.LABEL))
+      await this.progress.revokeWithoutAccess(runner.repositoryIds);
 
     const now = new Date();
     // Locking the item as well keeps a withdrawal from passing a step that starts at the same time.
@@ -59,16 +72,32 @@ export class WorkItemTasksService {
           AND "repository"."id" = ANY(${runner.repositoryIds}::uuid[])
           AND "task"."kind"::text IN (${Prisma.join([...kinds])})
           AND "repository"."enabled"
-          AND "repository"."labelsEnabledAt" IS NOT NULL
-          -- The label to remove is known only after the previous task of the item ended.
-          AND NOT EXISTS (
-            SELECT 1 FROM "work_item_tasks" AS "running"
-            WHERE "running"."workItemId" = "item"."id" AND "running"."id" <> "task"."id"
-              AND "running"."kind" = 'LABEL' AND "running"."status" = 'LEASED'
+          AND (
+            "task"."kind" <> 'LABEL'
+            OR (
+              "repository"."labelsEnabledAt" IS NOT NULL
+              -- The label to remove is known only after the previous task of the item ended.
+              AND NOT EXISTS (
+                SELECT 1 FROM "work_item_tasks" AS "running"
+                WHERE "running"."workItemId" = "item"."id" AND "running"."id" <> "task"."id"
+                  AND "running"."kind" = 'LABEL' AND "running"."status" = 'LEASED'
+              )
+            )
+          )
+          AND (
+            "task"."kind" = 'LABEL'
+            -- Tasks from before the activation stay unused, also when it was disabled in the meantime.
+            OR EXISTS (
+              SELECT 1 FROM "work_item_decisions" AS "decision"
+              WHERE "decision"."id" = "task"."decisionId" AND "decision"."createdAt" >=
+                CASE "task"."kind" WHEN 'MERGE' THEN "repository"."mergesEnabledAt" ELSE "repository"."agentTasksEnabledAt" END
+            )
           )
           AND (
             "task"."status" = 'AVAILABLE'
-            OR ("task"."status" = 'LEASED' AND "task"."leaseExpiresAt" <= ${now})
+            OR (
+              "task"."status" = 'LEASED' AND "task"."leaseExpiresAt" <= ${now} AND "task"."kind" IN ('LABEL', 'MERGE')
+            )
           )
         ORDER BY "task"."createdAt", "task"."id"
         LIMIT 1
@@ -98,7 +127,7 @@ export class WorkItemTasksService {
   }
 
   /**
-   * Finish a task. A failed label does not change the status of its item. Repeating a result changes nothing.
+   * Finish a task. A failed merge or agent task also fails its item, but a failed label does not. Repeating a result changes nothing.
    *
    * @param runner - Authenticated runner with the grants of its token.
    * @param id - Local identifier of the task.
@@ -130,9 +159,22 @@ export class WorkItemTasksService {
           },
           where: { id },
         });
-        if (failed) return;
-        const { addLabel } = task.payload as unknown as LabelTaskPayload;
-        await transaction.workItem.update({ data: { appliedLabel: addLabel }, where: { id: item.id } });
+        if (task.kind === WorkItemTaskKind.LABEL) {
+          const { addLabel } = task.payload as unknown as LabelTaskPayload;
+          if (!failed) await transaction.workItem.update({ data: { appliedLabel: addLabel }, where: { id: item.id } });
+          return;
+        }
+        const isPlan = task.kind === WorkItemTaskKind.PLAN;
+        if (!isPlan && (result.headSha || result.plan || result.session))
+          throw new BadRequestException('Only an agent task has a commit, a plan, or a chat.');
+        const payload = task.payload as unknown as AgentTaskPayload;
+        if (isPlan && result.session) await this.agentTasks.storeSession(transaction, item.id, payload, result.session);
+        if (failed) {
+          await this.transitions.apply(transaction, item, { type: 'TASK_FAILED' }, { reason: result.errorCode! });
+        } else if (isPlan) {
+          await this.agentTasks.storePlan(transaction, item, payload, result);
+          await this.transitions.apply(transaction, item, { type: 'PLAN_REPORTED' }, {});
+        }
       },
     );
   }
@@ -166,7 +208,7 @@ export class WorkItemTasksService {
    * @returns The permitted kinds of tasks.
    */
   private permittedKinds(runner: RunnerAccess): RunnerTaskKind[] {
-    return [WorkItemTaskKind.LABEL].filter(
+    return Object.values(WorkItemTaskKind).filter(
       /** Keeps matching entries. */ (kind) => runner.permissions.includes(kindPermissions[kind]),
     );
   }

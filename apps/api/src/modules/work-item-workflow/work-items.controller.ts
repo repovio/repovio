@@ -153,6 +153,7 @@ export class WorkItemsController {
    * @param id - Local identifier of the work item.
    * @param body - Decision and fingerprint of the displayed content.
    * @returns The changed item.
+   * @throws BadRequestException - The comment is missing or does not belong to the decision.
    * @throws NotFoundException - The item does not exist or is not visible.
    * @throws ForbiddenException - The user does not manage the repository.
    * @throws ConflictException - The content or status changed, or the item is not decided in the inbox.
@@ -169,7 +170,7 @@ export class WorkItemsController {
     @Body() body: DecideWorkItemDto,
   ): Promise<WorkItemDetailDto> {
     const ability = await this.queries.getAbility(request.user);
-    await this.decisions.decide(request.user, ability, id, body.kind, body.fingerprint);
+    await this.decisions.decide(request.user, ability, id, body.kind, body.fingerprint, body.comment);
     return this.queries.findDetail(id, ability);
   }
 }

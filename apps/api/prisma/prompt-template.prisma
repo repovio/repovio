@@ -1,0 +1,21 @@
+/// Changed text for one kind of agent task. Without a row, the text of the next wider scope applies.
+model PromptTemplate {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  kind     PromptTemplateKind
+  /// "global" or the ID of a repository. A nullable repository could not be unique.
+  scopeKey String             @db.VarChar(36)
+  body     String             @db.VarChar(20000)
+
+  repositoryId    String?     @db.Uuid
+  repository      Repository? @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  updatedByUserId String?     @db.Uuid
+  updatedByUser   User?       @relation(fields: [updatedByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([kind, scopeKey])
+  @@index([repositoryId])
+  @@index([updatedByUserId])
+  @@map("prompt_templates")
+}

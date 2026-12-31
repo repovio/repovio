@@ -46,37 +46,28 @@
     </template>
 
     <template v-if="hasNotice" #before-table>
-      <UAlert
-        v-if="oauthStatus === 'connected' && !oauthActionError"
-        class="mx-4 mt-4"
-        color="success"
-        :title="$t('providers.oauthConnected')"
-      />
-      <UAlert
-        v-else-if="oauthStatus === 'failed' || oauthActionError"
-        role="alert"
-        class="mx-4 mt-4"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('providers.oauthError')"
-      />
-
-      <UAlert
-        v-if="oauthStatus === 'cancelled' && !oauthActionError"
-        class="mx-4 mt-4"
-        color="neutral"
-        :title="$t('providers.oauthCancelled')"
-      />
-
-      <UAlert
-        v-if="tableError"
-        class="m-4"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('providers.loadError')"
-      />
+      <div class="p-4 sm:px-6">
+        <UAlert
+          v-if="oauthStatus === 'connected' && !oauthActionError"
+          color="success"
+          variant="subtle"
+          :title="$t('providers.oauthConnected')"
+        />
+        <UAlert
+          v-else-if="oauthStatus === 'cancelled' && !oauthActionError"
+          color="neutral"
+          variant="subtle"
+          :title="$t('providers.oauthCancelled')"
+        />
+        <UAlert
+          v-else
+          color="error"
+          icon="i-lucide-circle-alert"
+          role="alert"
+          variant="subtle"
+          :title="$t('providers.oauthError')"
+        />
+      </div>
     </template>
     <UTable
       sticky
@@ -84,7 +75,7 @@
       class="min-h-0 flex-1"
       :columns="columns"
       :data="items"
-      :empty="$t('providers.empty')"
+      :empty="$t(tableError ? 'pageErrors.unavailable' : 'providers.empty')"
       :loading="loading"
       :ui="{
         th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20',
@@ -164,6 +155,7 @@ import { useDestructiveAction } from '~/composables/app/destructive-action';
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useTable } from '~/composables/api/table';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useProviderType } from '~/composables/enums/provider-type';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
@@ -269,11 +261,7 @@ const {
 } = providerTable;
 const hasNotice = computed(
   /** Keep provider feedback above the table controls while visible. */ () =>
-    Boolean(
-      tableError.value ||
-      oauthActionError.value ||
-      ['connected', 'failed', 'cancelled'].includes(String(oauthStatus.value)),
-    ),
+    Boolean(oauthActionError.value || ['connected', 'failed', 'cancelled'].includes(String(oauthStatus.value))),
 );
 const columnPinning = computed({
   /** Reads the column pinning binding. */
@@ -368,6 +356,13 @@ async function startOAuth(provider: ProviderAccount): Promise<void> {
   }
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('providers.title'),
+    retry: providerTable.refresh,
+  },
+]);
 onMounted(
   /** Initialize table state and OAuth availability without making either depend on the other. */ async () => {
     await Promise.all([

@@ -305,8 +305,7 @@ test('renders dashboard values, reloads for range filters, and presents request 
 
   failDashboardRequest = true;
   await page.getByRole('button', { name: 'Refresh', exact: true }).click();
-  await expect(page.getByText('Some dashboard data is unavailable')).toBeVisible();
-  await expect(page.getByText('Available sections remain visible. Refresh to retry the missing data.')).toBeVisible();
+  await expect(page.getByText(/^Could not load: /)).toBeVisible();
   await expect(page.getByText('CI', { exact: true }).first()).toBeVisible();
 
   await page.setViewportSize({ height: 844, width: 390 });

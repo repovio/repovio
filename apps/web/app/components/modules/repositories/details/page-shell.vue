@@ -53,15 +53,6 @@
         <USkeleton v-for="index in 3" :key="index" class="h-72 w-full" />
       </div>
     </div>
-    <div v-else-if="loadError" class="space-y-4 p-4">
-      <UAlert
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t(forbidden ? 'repositoryDetails.unauthorized' : 'repositoryDetails.loadError')"
-      />
-      <UButton v-if="!forbidden" color="neutral" :label="$t('dashboard.refresh')" @click="reload" />
-    </div>
     <slot v-else-if="repository" />
   </LayoutPage>
 </template>
@@ -69,6 +60,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRepositoryDetail } from '~/composables/api/repository-detail';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useAuthStore } from '~/store/auth';
 const {
   repositoryId,
@@ -138,4 +130,16 @@ useHead({ title: repositoryName });
 async function handleRepositoryDeleted(): Promise<void> {
   await navigateTo('/repositories');
 }
+usePageErrors([
+  {
+    failed: /** Checks a repository that the user may read. */ () => loadError.value && !forbidden.value,
+    label: repositoryName,
+    retry: reload,
+  },
+  {
+    failed: /** Checks a repository without access. */ () => loadError.value && forbidden.value,
+    label: repositoryName,
+    message: /** Explains the missing access. */ () => t('repositoryDetails.unauthorized'),
+  },
+]);
 </script>

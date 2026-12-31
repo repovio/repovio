@@ -61,5 +61,5 @@ test('dashboard remains busy until a delayed sibling settles after another read 
   expect(counts['dashboard/latest-runs']).toBe(before);
   finish();
   await expect(refresh).toBeEnabled();
-  await expect(page.getByText('Some dashboard data is unavailable', { exact: true })).toBeVisible();
+  await expect(page.getByText(/^Could not load: .*Success and errors/)).toBeVisible();
 });

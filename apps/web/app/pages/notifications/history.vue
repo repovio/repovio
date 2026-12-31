@@ -33,22 +33,13 @@
         </template>
       </QTableOptions>
     </template>
-    <template v-if="tableError" #before-table>
-      <UAlert
-        class="m-4"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('notifications.loadError')"
-      />
-    </template>
     <UTable
       sticky
       v-model:column-pinning="columnPinning"
       class="min-h-0 flex-1"
       :columns="columns"
       :data="items"
-      :empty="$t('notifications.historyView.empty')"
+      :empty="$t(tableError ? 'pageErrors.unavailable' : 'notifications.historyView.empty')"
       :loading="loading"
       :ui="{ th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20', td: 'first:pl-8' }"
     >
@@ -147,6 +138,7 @@ import { FilterFieldType, type FilterField, type SortingField } from '@querry-ki
 import { computed, onMounted, ref } from 'vue';
 import { useTable } from '~/composables/api/table';
 import { useNotificationError } from '~/composables/app/notification-error';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import type { NotificationDelivery, NotificationDeliveryStatus } from '~/types/api/resources';
 import type { ColumnDefinition } from '~/types/table';
@@ -274,5 +266,12 @@ function openDetails(delivery: NotificationDelivery): void {
   selectedDelivery.value = delivery;
   detailsOpen.value = true;
 }
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('notifications.tabs.history'),
+    retry: deliveryTable.refresh,
+  },
+]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void deliveryTable.initialize());
 </script>

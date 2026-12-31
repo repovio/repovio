@@ -172,9 +172,9 @@ test('explains conflicts and recovers from errors', /** Verifies visible errors 
   const state = await mockRunners(page);
   state.failList = true;
   await page.goto('/admin/settings/runners');
-  await expect(page.getByText('Runners could not be loaded.')).toBeVisible();
+  await expect(page.getByText('Could not load: Runners')).toBeVisible();
   state.failList = false;
-  await page.getByRole('button', { name: 'Retry' }).click();
+  await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByText('No runners exist.')).toBeVisible();
 
   await page.getByRole('button', { name: 'Add runner' }).click();

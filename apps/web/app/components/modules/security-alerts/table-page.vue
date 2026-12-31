@@ -76,7 +76,7 @@
         />
       </div>
     </template>
-    <template v-if="unavailableCount > 0 || unknownAvailability || tableError || supportingError" #before-table>
+    <template v-if="unavailableCount > 0 || unknownAvailability" #before-table>
       <div v-if="unavailableCount > 0 || unknownAvailability" class="space-y-4 p-4 sm:p-6">
         <UAlert
           v-if="unavailableCount > 0"
@@ -93,15 +93,6 @@
           :title="$t('securityAlerts.unknownAvailability')"
         />
       </div>
-
-      <UAlert
-        v-if="tableError || supportingError"
-        class="mx-4 mb-4 sm:mx-6"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('securityAlerts.loadError')"
-      />
     </template>
     <CommonTableGroups
       label-prefix="securityAlerts.severities"
@@ -201,6 +192,7 @@ import { useTableRowNavigation } from '~/composables/app/table-row-navigation';
 import { defineProps, onScopeDispose } from 'vue';
 import { useMonitoringTable } from '~/composables/api/monitoring-table';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 import { useProviderType } from '~/composables/enums/provider-type';
 import { useDateTime } from '~/composables/use-date-time';
@@ -245,7 +237,8 @@ const filterOptions = ref<SecurityAlertFilterOptions>({
   secretTypes: [],
 });
 const supportingLoading = ref(true);
-const supportingError = ref(false);
+const summaryError = ref(false);
+const filterOptionsError = ref(false);
 const pageTitle = computed(
   /** Derives page title from the current reactive dependencies. */ () => t(`securityAlerts.kindTitles.${props.kind}`),
 );
@@ -271,7 +264,7 @@ const unknownAvailability = computed(
   /** Missing metadata must not be interpreted as successful zero findings. */ () =>
     !!props.repositoryId &&
     !supportingLoading.value &&
-    !supportingError.value &&
+    !filterOptionsError.value &&
     !filterOptions.value.availability.some(
       /** Match availability to this Repository/category pair. */ (item) =>
         item.repositoryId === props.repositoryId &&
@@ -282,8 +275,8 @@ const unknownAvailability = computed(
 const scopedEmpty = computed(
   /** Do not label unsupported or unknown security coverage as no findings. */ () =>
     t(
-      props.repositoryId && supportingError.value
-        ? 'securityAlerts.loadError'
+      tableError.value || (props.repositoryId && filterOptionsError.value)
+        ? 'pageErrors.unavailable'
         : props.repositoryId && unavailableCount.value > 0
           ? 'securityAlerts.unavailable'
           : unknownAvailability.value
@@ -552,7 +545,8 @@ async function loadSupportingData(): Promise<void> {
   if (generation !== supportingGeneration) return;
   if (summaryResult.status === 'fulfilled') summary.value = summaryResult.value.data;
   if (optionsResult.status === 'fulfilled') filterOptions.value = optionsResult.value.data;
-  supportingError.value = summaryResult.status === 'rejected' || optionsResult.status === 'rejected';
+  summaryError.value = summaryResult.status === 'rejected';
+  filterOptionsError.value = optionsResult.status === 'rejected';
   supportingLoading.value = false;
 }
 /** Refreshes all. */
@@ -566,6 +560,23 @@ function severityColor(severity: SecurityAlertSeverity): 'error' | 'warning' | '
   if (severity === 'LOW' || severity === 'INFO') return 'info';
   return 'neutral';
 }
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('securityAlerts.title'),
+    retry: refresh,
+  },
+  {
+    failed: summaryError,
+    label: /** Names the part. */ () => t('pageErrors.parts.summary'),
+    retry: loadSupportingData,
+  },
+  {
+    failed: filterOptionsError,
+    label: /** Names the part. */ () => t('pageErrors.parts.filterOptions'),
+    retry: loadSupportingData,
+  },
+]);
 onMounted(
   /** Initializes component subscriptions and data after mounting. */ () => {
     void initialize();

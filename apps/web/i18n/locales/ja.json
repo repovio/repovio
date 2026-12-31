@@ -32,14 +32,14 @@
     "signOut": "サインアウト",
     "username": "ユーザー名",
     "usernamePlaceholder": "ユーザー名を入力",
-    "validationError": "ユーザー名とパスワードを入力して続行してください。"
+    "validationError": "ユーザー名とパスワードを入力して続行してください。",
+    "signInUnavailable": "現在サインインできません。しばらくしてからもう一度お試しください。"
   },
   "awaitingApproval": {
     "approveInProvider": "プロバイダーで承認",
     "count": "{count} 件のワークフローが承認待ち",
     "description": "続行するために手動承認が必要なワークフローを確認します。",
     "empty": "現在、承認待ちのワークフローはありません。",
-    "loadError": "承認待ちのワークフローを読み込めませんでした。",
     "openReview": "プルリクエストを開く",
     "providerApprovalDescription": "Repovio のプロバイダー接続は読み取り専用です。プロバイダー側でワークフローを承認するか、プルリクエストを開いて詳細を確認してください。",
     "providerApprovalTitle": "承認はプロバイダー側で行います",
@@ -89,8 +89,6 @@
     "last7Days": "過去 7 日間",
     "last90Days": "過去 90 日間",
     "latestRuns": "最近の実行",
-    "loadError": "ダッシュボードのデータを読み込めませんでした。しばらくしてから再試行してください。",
-    "loadErrorTitle": "一部のダッシュボードデータを利用できません",
     "medianDuration": "所要時間の中央値",
     "needsAttention": "要対応",
     "needsAttentionDescription": "直近の完了した実行が失敗したワークフロー。",
@@ -100,7 +98,6 @@
     "noStatusData": "状態分布の集計に使用できる完了済みの実行はありません。",
     "noTrendData": "この期間に完了した実行はありません。",
     "openProvider": "プロバイダーで開く",
-    "partialLoadError": "利用可能なセクションは引き続き表示されます。更新して不足しているデータを再取得してください。",
     "period": "ダッシュボードの期間",
     "refresh": "更新",
     "repositoryHealth": "リポジトリの健全性",
@@ -161,7 +158,6 @@
     "description": "説明",
     "empty": "一致する作業項目はありません。",
     "labels": "ラベル",
-    "loadError": "作業項目を読み込めませんでした。",
     "milestone": "マイルストーン",
     "noDescription": "説明はありません。",
     "openProvider": "プロバイダーで開く",
@@ -209,7 +205,6 @@
       "rateLimit": "プロバイダーのレート制限に達しました。同期は自動的に再開します。",
       "unknown": "リポジトリの同期に失敗しました。"
     },
-    "loadError": "リポジトリ同期ジョブを読み込めませんでした。",
     "phases": {
       "FETCHING_WORKFLOWS": "ワークフローを取得中",
       "LOADING_REPOSITORY": "リポジトリのメタデータを読み込み中",
@@ -321,7 +316,6 @@
     "namePlaceholder": "例：ノート PC の VS Code",
     "neverExpires": "無期限",
     "neverUsed": "未使用",
-    "retry": "再試行",
     "revoke": "失効",
     "revokeConfirm": "MCP トークン「{name}」を失効させますか？この操作は取り消せません。",
     "secretDescription": "今すぐこのトークンをコピーしてください。再表示はできません。",
@@ -337,7 +331,6 @@
   "needsAttention": {
     "description": "直近の完了した実行が失敗し、対応が必要なワークフローのコンテキストを確認します。クローズ済みの変更と正常にマージされた変更は自動的に除外されます。",
     "empty": "現在、対応が必要なワークフローはありません。",
-    "loadError": "対応が必要なワークフロー実行を読み込めませんでした。",
     "title": "要対応"
   },
   "settings": {
@@ -383,7 +376,6 @@
     "generalDescription": "個別の設定がないすべてのユーザーとリポジトリに適用されます。",
     "issueRetention": "クローズ済み Issue の保持期間",
     "issueRetentionHelp": "リポジトリに独自の保持期間がない場合、クローズ済み Issue は指定した日数後に削除されます。",
-    "loadError": "グローバル設定を読み込めませんでした。",
     "lastName": "姓",
     "oidcManagedDescription": "名前、ユーザー名、ロール、パスワードは ID プロバイダーが管理しています。ローカルのプロフィール画像は引き続き編集できます。",
     "oidcManagedTitle": "シングルサインオンによる ID 管理",
@@ -410,7 +402,6 @@
       "httpWarning": "HTTP は認可コード、認証情報、クレームを漏えいさせる可能性があります。隔離された実験用ネットワークでのみ使用してください。",
       "issuer": "発行者 URL",
       "issuerHelp": "ディスカバリードキュメントの発行者と完全に一致する必要があります。",
-      "loadError": "OIDC 設定を読み込めませんでした。",
       "managerGroups": "管理者グループ（1 行に 1 つ）",
       "observedGroups": "サインイン成功時に確認されたグループ",
       "providerName": "プロバイダーの表示名",
@@ -441,7 +432,6 @@
     "pullRequestRetentionHelp": "リポジトリに独自の保持期間がない場合、クローズ済みまたはマージ済みのプルリクエストは指定した日数後に削除されます。",
     "retention": "ワークフロー実行の保持期間",
     "retentionHelp": "リポジトリに独自の保持期間がない場合、完了したワークフロー実行は指定した日数後に削除されます。",
-    "retry": "再試行",
     "save": "設定を保存",
     "saveError": "グローバル設定を保存できませんでした。",
     "saved": "グローバル設定を保存しました。",
@@ -507,7 +497,6 @@
     "empty": "プロバイダーアカウントが設定されていません。",
     "enabled": "有効",
     "enable": "有効にする",
-    "loadError": "プロバイダーアカウントを読み込めませんでした。",
     "filterPlaceholder": "プロバイダーアカウントを絞り込み",
     "name": "名前",
     "namePlaceholder": "例：本番環境の GitHub",
@@ -700,7 +689,6 @@
     "delete": "削除",
     "description": "システムユーザーの管理。",
     "empty": "システムユーザーが設定されていません。",
-    "loadError": "システムユーザーを読み込めませんでした。",
     "title": "ユーザー"
   },
   "workflowStatus": {
@@ -732,9 +720,7 @@
       "provider": "プロバイダー",
       "repository": "リポジトリ"
     },
-    "loadError": "ワークフロー実行を読み込めませんでした。",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "リポジトリのフィルターオプションを読み込めませんでした。",
     "search": "ワークフロー実行を検索",
     "searchPlaceholder": "ワークフローまたはリポジトリを検索",
     "title": "ワークフロー実行",
@@ -1050,7 +1036,6 @@
     "empty": "追跡中のリポジトリはありません。",
     "enabled": "有効",
     "enable": "有効にする",
-    "loadError": "リポジトリを読み込めませんでした。",
     "neverSynced": "未実施",
     "next": "次へ",
     "noAvailableRepositories": "このプロバイダーには追加可能なリポジトリがありません。",
@@ -1087,7 +1072,6 @@
         "GITLAB": "このプロジェクト用に Pipeline イベントの Webhook を作成し、署名トークンをそのまま下に貼り付けてください。"
       },
       "lastDelivery": "最後に受け付けた配信",
-      "loadError": "Webhook 設定を読み込めませんでした。",
       "neverDelivered": "未配信",
       "notConfigured": "未設定",
       "providerSetup": "プロバイダー側の設定",
@@ -1119,7 +1103,6 @@
       "workflowRuns": "ワークフロー実行"
     },
     "activityEmpty": "このリポジトリの{resource}は見つかりませんでした。",
-    "activityLoadError": "{resource}を読み込めませんでした。",
     "settings": "リポジトリ設定",
     "syncStatus": {
       "activeJob": "同期中：{scopes}",
@@ -1154,7 +1137,6 @@
     "filterPlaceholder": "例：build-*",
     "generalDescription": "追跡中のリポジトリの保持期間とアクセス権を設定します。",
     "issueRetention": "クローズ済み Issue の保持期間（日）",
-    "loadError": "リポジトリ設定を読み込めませんでした。",
     "memberPlaceholder": "ユーザーを選択",
     "members": "メンバー",
     "membersDescription": "ユーザーに読み取り専用またはリポジトリ管理のアクセス権を付与します。",
@@ -1229,7 +1211,6 @@
       "DEPENDENCY": "依存関係アラート",
       "SECRET": "シークレットスキャンアラート"
     },
-    "loadError": "セキュリティアラートを読み込めませんでした。",
     "open": "未解決のアラート",
     "openSummary": "未解決のセキュリティアラート",
     "search": "アラートを検索",
@@ -1371,7 +1352,6 @@
     "name": "トークン名",
     "neverExpires": "無期限",
     "neverUsed": "未使用",
-    "retry": "再試行",
     "revoke": "失効",
     "secretDescription": "今すぐこのトークンをコピーしてください。再表示はできません。",
     "secretTitle": "トークンを作成しました",
@@ -1386,7 +1366,6 @@
     "createTitle": "API トークンを作成",
     "createDescription": "トークンで読み取れるデータを選択してください。",
     "createError": "トークンを作成できませんでした。有効期限とリポジトリへのアクセス権を確認してください。",
-    "loadError": "API トークンを読み込めませんでした。",
     "empty": "API トークンはありません。",
     "namePlaceholder": "例: ステータス用スクリプト",
     "permissions": "権限",
@@ -1417,7 +1396,6 @@
   },
   "runners": {
     "createToken": "トークンを作成",
-    "retry": "再試行",
     "revoke": "失効",
     "repositories": "リポジトリ",
     "active": "有効",
@@ -1438,7 +1416,6 @@
     "neverSeen": "まだ接続がありません",
     "createdAt": "追加日 {date}",
     "revokeDescription": "ランナー「{name}」を失効させますか？すべてのトークンが使用できなくなり、リポジトリは再び割り当て可能になります。",
-    "loadError": "ランナーを読み込めませんでした。",
     "createDescription": "名前と、このランナーがアクセスできるリポジトリを選択してください。"
   },
   "packageUpdates": {
@@ -1562,7 +1539,6 @@
       "AI_REPAIR": "AI 修復",
       "MERGE": "プルリクエストをマージ"
     },
-    "loadError": "パッケージの更新を読み込めませんでした。",
     "jobStatus": {
       "AVAILABLE": "待機中",
       "LEASED": "実行中",
@@ -1664,7 +1640,6 @@
     },
     "emptyFiltered": "これらのフィルターに一致する項目はありません。",
     "clearFilters": "フィルターをクリア",
-    "retry": "再試行",
     "loadMore": "さらに読み込む",
     "select": "{title} を選択",
     "selected": "{count} 件を選択中",
@@ -1725,7 +1700,6 @@
       "changedDescription": "判断は保存されませんでした。現在の内容を確認して、もう一度判断してください。",
       "history": "履歴",
       "openInInbox": "受信トレイで開く",
-      "loadError": "項目を読み込めませんでした。",
       "mergeNote": "承認はこのバージョンにのみ適用されます。すべてのチェックに合格すると、ランナーがマージします。",
       "mergeFailed": "プルリクエストはマージされませんでした",
       "failed": "最後の手順が失敗しました",
@@ -1745,7 +1719,6 @@
     },
     "undo": "元に戻す",
     "undoError": "これはもう元に戻せません。",
-    "loadError": "項目を読み込めませんでした。",
     "blockers": {
       "DRAFT": "プルリクエストは下書きです。先にプロバイダーでレビュー可能にしてください。",
       "NO_CHECKS": "このコミットのチェックはまだ確認されていません。チェックに合格したプルリクエストだけがマージされます。",
@@ -1777,7 +1750,6 @@
     "title": "エージェント用プロンプト",
     "globalDescription": "これらのテキストは、独自のプロンプトがないすべてのリポジトリの新しいタスクに適用されます。",
     "repositoryDescription": "変更したテキストは、このリポジトリの新しいタスクにのみ適用されます。",
-    "loadError": "プロンプトを読み込めませんでした。",
     "kind": "タスク",
     "kinds": {
       "PLAN": "計画の作成",
@@ -1803,5 +1775,24 @@
     "reset": "リセット",
     "resetTitle": "変更したテキストを削除しますか？",
     "resetDescription": "継承されたテキストが再び適用されます。"
+  },
+  "pageErrors": {
+    "title": "読み込めませんでした: {parts}",
+    "retry": "再試行",
+    "unavailable": "利用できません",
+    "parts": {
+      "filterOptions": "フィルターの選択肢",
+      "repositoryFilter": "リポジトリフィルター",
+      "summary": "概要",
+      "webhooks": "Webhook の状態",
+      "channelOptions": "受信者とリポジトリ",
+      "entry": "選択中の項目"
+    }
+  },
+  "databaseUpdate": {
+    "title": "データベースの更新が未適用です",
+    "description": "データベースが更新されるまで、Repovio はデータを読み込めません。管理者に連絡してください。",
+    "administratorDescription": "Repovio は更新されましたが、データベースは更新されていません。保留中の更新が適用されるまでデータを読み込めません。",
+    "retry": "再確認"
   }
 }

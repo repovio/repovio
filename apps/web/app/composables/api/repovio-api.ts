@@ -199,7 +199,9 @@ export function useRepovioApi() {
         api.get(apiEndpoints.dashboard.trend, { params: query }),
     },
     /** Fetches the API, database, and provider health snapshot. */
-    health: (): Promise<AxiosResponse<HealthResponse>> => api.get(apiEndpoints.health),
+    health: (): Promise<AxiosResponse<HealthResponse>> =>
+      // The health endpoint has no version in its address.
+      api.get(apiEndpoints.health, { baseURL: api.defaults.baseURL?.replace(/\/v\d+\/?$/, '') }),
     issues: {
       /** Fetches available issue filter values. */
       filterOptions: (): Promise<AxiosResponse<WorkItemFilterOptions>> =>

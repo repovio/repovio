@@ -59,13 +59,6 @@
 
     <template v-if="hasNotice" #before-table>
       <div class="space-y-4 px-4 pb-4 sm:px-6">
-        <UAlert
-          v-if="tableError || overviewError || requestsError"
-          color="error"
-          icon="i-lucide-circle-alert"
-          variant="subtle"
-          :title="$t('packageUpdates.loadError')"
-        />
         <ModulesUpdatesInventoryAlert v-if="overview" :inventories="overview.inventories" />
         <ModulesUpdatesAvailabilityAlert :repositories="blockedRepositories" />
         <UButton
@@ -97,7 +90,7 @@
         class="min-h-0 flex-1 overflow-x-auto"
         :columns="tableColumns"
         :data="items"
-        :empty="$t('packageUpdates.empty')"
+        :empty="$t(tableError ? 'pageErrors.unavailable' : 'packageUpdates.empty')"
         :loading="loading"
         :meta="rowMeta"
         :ui="{
@@ -233,6 +226,7 @@ import { refDebounced } from '@vueuse/core';
 
 import { useMonitoringTable } from '~/composables/api/monitoring-table';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 import { useTableRowNavigation } from '~/composables/app/table-row-navigation';
 import { useUpdateSelection } from '~/composables/app/update-selection';
@@ -408,9 +402,6 @@ const { loading: refreshLoading, refresh: refreshView } = useAutoRefresh(
 const hasNotice = computed(
   /** Derives the current value. */ () =>
     Boolean(
-      tableError.value ||
-      overviewError.value ||
-      requestsError.value ||
       repositoryId.value ||
       blockedRepositories.value.length > 0 ||
       (overview.value &&
@@ -526,6 +517,15 @@ async function refreshAll(): Promise<void> {
   await Promise.all([refresh(), loadOverview(), loadRequests()]);
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('packageUpdates.title'),
+    retry: refresh,
+  },
+  { failed: overviewError, label: /** Names the part. */ () => t('pageErrors.parts.summary'), retry: loadOverview },
+  { failed: requestsError, label: /** Names the part. */ () => t('updateRequests.listTitle'), retry: loadRequests },
+]);
 onMounted(
   /** Starts the browser-side behavior. */ () => {
     void initialize();

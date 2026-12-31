@@ -12,7 +12,7 @@
       :placeholder="$t(kind === 'users' ? 'userGroups.searchUsers' : 'userGroups.searchGroups')"
       :disabled="disabled"
     />
-    <UAlert v-if="error" color="error" :title="$t('userGroups.loadError')" />
+    <UAlert v-if="error && !labeled" color="error" :title="$t('userGroups.loadError')" />
     <label v-if="labeled" class="block text-sm font-medium text-highlighted" :for="selectionId">
       {{ $t(kind === 'users' ? 'userGroups.selectUser' : 'userGroups.selectGroup') }}
     </label>
@@ -53,6 +53,7 @@
 <script setup lang="ts">
 import { ref, useId, watch } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { getUserIdentityLabel } from '~/utils/user-identity';
 const props = defineProps<{
   kind: 'users' | 'groups';
@@ -64,6 +65,7 @@ const searchId = useId();
 const selectionId = useId();
 const selected = defineModel<string>();
 const api = useRepovioApi();
+const { t } = useI18n();
 const search = ref('');
 const page = ref(1);
 const pageCount = ref(1);
@@ -71,6 +73,16 @@ const items = ref<Array<{ id: string; label: string }>>([]);
 const loading = ref(false);
 const error = ref(false);
 let generation = 0;
+// Dialogs cover the page, so only the picker inside a page reports to its message.
+if (props.labeled)
+  usePageErrors([
+    {
+      failed: error,
+      label: /** Names the part. */ () =>
+        t(props.kind === 'users' ? 'userGroups.selectUser' : 'userGroups.selectGroup'),
+      retry: load,
+    },
+  ]);
 watch(
   search,
   /** Restarts a changed search at its first page. */ () => {

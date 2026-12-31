@@ -37,7 +37,7 @@
       {{ $t('userGroups.loading') }}
     </p>
     <p v-else-if="!grants.length" class="text-sm text-muted">
-      {{ $t('userGroups.noGrants') }}
+      {{ $t(loadError ? 'pageErrors.unavailable' : 'userGroups.noGrants') }}
     </p>
     <ul v-else class="divide-y divide-default">
       <li v-for="grant in grants" :key="grant.id" class="flex flex-wrap items-center justify-between gap-2 py-2">
@@ -71,6 +71,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDestructiveAction } from '~/composables/app/destructive-action';
 import type { RepositoryGroup } from '~/types/api/resources';
 const { confirmDestructiveAction } = useDestructiveAction();
@@ -83,6 +84,7 @@ const grants = ref<RepositoryGroup[]>([]);
 const loading = ref(false);
 const pending = ref('');
 const error = ref(false);
+const loadError = ref(false);
 let generation = 0;
 const roles = computed(
   /** Localizes the two existing repository roles. */ () =>
@@ -90,6 +92,9 @@ const roles = computed(
       /** Labels a repository role. */ (value) => ({ value, label: t(`roles.${value}`) }),
     ),
 );
+usePageErrors([
+  { failed: loadError, label: /** Names the part. */ () => t('userGroups.repositoryTitle'), retry: load },
+]);
 watch(
   /** Observes repository changes without retaining grants from another detail route. */ () => props.repositoryId,
   load,
@@ -100,13 +105,13 @@ watch(
 async function load(): Promise<void> {
   const current = ++generation;
   loading.value = true;
-  error.value = false;
+  loadError.value = false;
   try {
     const response = await api.userGroups.repositoryGrants(props.repositoryId);
     if (current === generation) grants.value = response.data;
   } catch {
     if (current === generation) {
-      error.value = true;
+      loadError.value = true;
       grants.value = [];
     }
   } finally {

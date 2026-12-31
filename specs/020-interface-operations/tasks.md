@@ -6,7 +6,7 @@ Each task contains its code, tests, and documentation, passes its checks, and is
 
 - [x] T001 Detect missing migrations in the API, refuse dependent requests, pause background jobs, and hide database
       details in errors. Check: integration tests with a separate PostgreSQL schema pass.
-- [ ] T002 Show one banner for missing migrations and one message for all loading errors of a page. Check: browser tests
+- [x] T002 Show one banner for missing migrations and one message for all loading errors of a page. Check: browser tests
       fail each request alone and together; screenshots are reviewed.
 - [ ] T003 Extend the grouping API to all lists of the contract. Check: for every field, the counts add up to the total for
       an administrator and for a member of a user group.

@@ -36,16 +36,8 @@
       </div>
     </template>
 
-    <template v-if="tableError || activeDashboardPreset" #before-table>
-      <UAlert
-        v-if="tableError"
-        class="m-4"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="loadError"
-      />
-      <div v-if="activeDashboardPreset" class="mx-4 mb-4">
+    <template v-if="activeDashboardPreset" #before-table>
+      <div class="mx-4 mb-4">
         <UButton
           color="primary"
           icon="i-tabler-filter"
@@ -74,7 +66,7 @@
         class="min-h-0 flex-1 overflow-x-auto"
         :columns="columns"
         :data="items"
-        :empty="empty"
+        :empty="tableError ? $t('pageErrors.unavailable') : empty"
         :loading="loading"
         :ui="{
           th: 'first:ps-6 whitespace-nowrap bg-neutral-100 data-[pinned=right]:bg-neutral-100 dark:bg-neutral-950/20 dark:data-[pinned=right]:bg-neutral-950',
@@ -177,6 +169,7 @@ import { refDebounced } from '@vueuse/core';
 import { defineProps } from 'vue';
 import { useMonitoringTable } from '~/composables/api/monitoring-table';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useSystemStatusState } from '~/composables/api/system-status';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 import { useProviderType } from '~/composables/enums/provider-type';
@@ -212,7 +205,6 @@ const props = defineProps<{
   detailedTimestamps?: boolean;
   empty: string;
   endpoint: 'workflow-runs' | 'workflow-runs/needs-attention';
-  loadError: string;
   name: string;
   title: string;
 }>();
@@ -222,13 +214,13 @@ const route = useRoute();
 const router = useRouter();
 const { formatDateTime } = useDateTime();
 const api = useRepovioApi();
-const toast = useToast();
 const { snapshot: systemStatus } = useSystemStatusState();
 const { getLabel: getProviderTypeLabel } = useProviderType();
 const search = ref('');
 const debouncedSearch = refDebounced(search, 250);
 const initialDashboardPreset = props.repositoryId ? null : resolveWorkflowRunDashboardPreset(route.query.preset);
 const activeDashboardPreset = ref<WorkflowRunDashboardPresetName | null>(initialDashboardPreset?.name ?? null);
+const repositoryFilterError = ref(false);
 const repositoryFilterLoading = ref(true);
 const repositoryFilterOptions = ref<WorkflowRunRepositoryFilterOption[]>([]);
 const workflowStatuses: WorkflowRunStatus[] = [
@@ -433,6 +425,7 @@ watch(
 /** Load all repositories visible to the current user for the repository filter. */
 async function loadRepositoryFilterOptions(): Promise<void> {
   repositoryFilterLoading.value = true;
+  repositoryFilterError.value = false;
   try {
     repositoryFilterOptions.value = await loadWorkflowRunRepositoryFilterOptions(
       /** Fetches the next repository-options page for the workflow filter. */ async (repositoryPage) => {
@@ -442,7 +435,7 @@ async function loadRepositoryFilterOptions(): Promise<void> {
     );
   } catch {
     repositoryFilterOptions.value = [];
-    toast.add({ color: 'error', title: t('workflowRuns.repositoryFilterLoadError') });
+    repositoryFilterError.value = true;
   } finally {
     repositoryFilterLoading.value = false;
   }
@@ -493,6 +486,18 @@ function statusColor(status: WorkflowRunStatus): 'error' | 'info' | 'neutral' | 
   return 'neutral';
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => props.title,
+    retry: refresh,
+  },
+  {
+    failed: repositoryFilterError,
+    label: /** Names the part. */ () => t('pageErrors.parts.repositoryFilter'),
+    retry: loadRepositoryFilterOptions,
+  },
+]);
 onMounted(
   /** Initializes component subscriptions and data after mounting. */ () => {
     void workflowRunTable.initialize();

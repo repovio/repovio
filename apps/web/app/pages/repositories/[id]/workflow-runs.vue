@@ -8,7 +8,6 @@
     :breadcrumbs="[]"
     :title="$t('workflowRuns.title')"
     :empty="$t('workflowRuns.empty')"
-    :load-error="$t('workflowRuns.loadError')"
   />
 </template>
 

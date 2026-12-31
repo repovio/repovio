@@ -495,13 +495,13 @@ for (const locale of ['en', 'de'] as const) {
             notifications: 'Benachrichtigungen',
             navigation: 'Hauptnavigation',
             history: 'Zustellverlauf',
-            error: 'Die Benachrichtigungsdaten konnten nicht geladen werden.',
+            error: 'Konnte nicht geladen werden: ',
           }
         : {
             notifications: 'Notifications',
             navigation: 'Primary navigation',
             history: 'Delivery history',
-            error: 'Notification data could not be loaded.',
+            error: 'Could not load: ',
           };
     let failChannels = false;
     await page.route(
@@ -555,7 +555,7 @@ for (const locale of ['en', 'de'] as const) {
     await expect(notifications).toHaveAttribute('aria-current', 'page');
     failChannels = true;
     await page.locator('[data-page-toolbar]').getByRole('link', { name: labels.notifications, exact: true }).click();
-    await expect(page.getByText(labels.error, { exact: true })).toBeVisible();
+    await expect(page.locator('[data-page-error]').filter({ hasText: labels.error })).toBeVisible();
     await expect(history).toBeVisible();
     await history.click();
     await expect(page).toHaveURL(/\/notifications\/history$/);

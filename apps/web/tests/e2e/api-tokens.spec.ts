@@ -145,9 +145,9 @@ test('keeps the input after a refusal and recovers from a loading error', /** Ve
   state.failList = true;
   state.failCreation = true;
   await page.goto('/admin/settings/api-tokens');
-  await expect(page.getByText('API tokens could not be loaded.')).toBeVisible();
+  await expect(page.getByText('Could not load: API tokens')).toBeVisible();
   state.failList = false;
-  await page.getByRole('button', { name: 'Retry' }).click();
+  await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByText('You have no API tokens.')).toBeVisible();
 
   await page.getByRole('button', { name: 'Create token' }).click();

@@ -32,14 +32,14 @@
     "signOut": "Abmelden",
     "username": "Benutzername",
     "usernamePlaceholder": "Benutzernamen eingeben",
-    "validationError": "Gib Benutzername und Passwort ein, um fortzufahren."
+    "validationError": "Gib Benutzername und Passwort ein, um fortzufahren.",
+    "signInUnavailable": "Die Anmeldung ist momentan nicht möglich. Versuche es gleich noch einmal."
   },
   "awaitingApproval": {
     "approveInProvider": "Beim Anbieter freigeben",
     "count": "{count} Workflows warten auf Freigabe",
     "description": "Prüfe Workflows, die erst nach einer manuellen Freigabe fortgesetzt werden können.",
     "empty": "Derzeit warten keine Workflows auf eine Freigabe.",
-    "loadError": "Die auf Freigabe wartenden Workflows konnten nicht geladen werden.",
     "openReview": "Pull Request öffnen",
     "providerApprovalDescription": "Repovio greift nur lesend auf Anbieter zu. Gib den Workflow beim Anbieter frei oder öffne den Pull Request für weitere Informationen.",
     "providerApprovalTitle": "Die Freigabe erfolgt beim Anbieter",
@@ -89,8 +89,6 @@
     "last7Days": "Letzte 7 Tage",
     "last90Days": "Letzte 90 Tage",
     "latestRuns": "Letzte Ausführungen",
-    "loadError": "Dashboard-Daten konnten nicht geladen werden. Versuche es gleich noch einmal.",
-    "loadErrorTitle": "Einige Dashboard-Daten sind nicht verfügbar",
     "medianDuration": "Mediane Laufzeit",
     "needsAttention": "Benötigt Aufmerksamkeit",
     "needsAttentionDescription": "Workflows, deren letzte abgeschlossene Ausführung fehlgeschlagen ist.",
@@ -100,7 +98,6 @@
     "noStatusData": "Für die Statusverteilung sind keine abgeschlossenen Ausführungen verfügbar.",
     "noTrendData": "Für diesen Zeitraum sind keine abgeschlossenen Ausführungen verfügbar.",
     "openProvider": "Beim Anbieter öffnen",
-    "partialLoadError": "Verfügbare Bereiche bleiben sichtbar. Aktualisiere, um die fehlenden Daten erneut zu laden.",
     "period": "Dashboard-Zeitraum",
     "refresh": "Aktualisieren",
     "repositoryHealth": "Repository-Gesundheit",
@@ -161,7 +158,6 @@
     "description": "Beschreibung",
     "empty": "Keine passenden Arbeitselemente.",
     "labels": "Labels",
-    "loadError": "Arbeitselemente konnten nicht geladen werden.",
     "milestone": "Meilenstein",
     "noDescription": "Keine Beschreibung vorhanden.",
     "openProvider": "Beim Anbieter öffnen",
@@ -209,7 +205,6 @@
       "rateLimit": "Das Rate-Limit des Anbieters wurde erreicht. Die Synchronisierung wird automatisch fortgesetzt.",
       "unknown": "Die Repository-Synchronisierung ist fehlgeschlagen."
     },
-    "loadError": "Repository-Synchronisierungsjobs konnten nicht geladen werden.",
     "phases": {
       "FETCHING_WORKFLOWS": "Workflows abrufen",
       "LOADING_REPOSITORY": "Repository-Metadaten laden",
@@ -321,7 +316,6 @@
     "namePlaceholder": "z. B. VS Code auf dem Laptop",
     "neverExpires": "Läuft nie ab",
     "neverUsed": "Nie verwendet",
-    "retry": "Erneut versuchen",
     "revoke": "Widerrufen",
     "revokeConfirm": "MCP-Token „{name}“ widerrufen? Dies kann nicht rückgängig gemacht werden.",
     "secretDescription": "Kopiere dieses Token jetzt. Es wird nicht erneut angezeigt.",
@@ -337,7 +331,6 @@
   "needsAttention": {
     "description": "Durchsuche relevante Workflow-Kontexte, deren letzte abgeschlossene Ausführung fehlgeschlagen ist. Geschlossene und erfolgreich gemergte Changes werden automatisch entfernt.",
     "empty": "Derzeit benötigt kein Workflow Aufmerksamkeit.",
-    "loadError": "Workflows, die Aufmerksamkeit benötigen, konnten nicht geladen werden.",
     "title": "Benötigt Aufmerksamkeit"
   },
   "settings": {
@@ -383,7 +376,6 @@
     "generalDescription": "Diese Einstellungen gelten für alle Benutzer und Repositories ohne eigene Abweichung.",
     "issueRetention": "Aufbewahrung geschlossener Issues",
     "issueRetentionHelp": "Geschlossene Issues werden nach dieser Anzahl an Tagen gelöscht, sofern ein Repository keine eigene Aufbewahrungsdauer hat.",
-    "loadError": "Die globalen Einstellungen konnten nicht geladen werden.",
     "lastName": "Nachname",
     "oidcManagedDescription": "Name, Benutzername, Rolle und Passwort werden vom Identitätsanbieter verwaltet. Dein lokales Profilbild bleibt bearbeitbar.",
     "oidcManagedTitle": "Identität wird per Single Sign-on verwaltet",
@@ -410,7 +402,6 @@
       "httpWarning": "HTTP kann Autorisierungscodes, Zugangsdaten und Claims offenlegen. Nur in einem isolierten Labornetz verwenden.",
       "issuer": "Issuer-URL",
       "issuerHelp": "Der Wert muss exakt dem Issuer im Discovery-Dokument entsprechen.",
-      "loadError": "Die OIDC-Einstellungen konnten nicht geladen werden.",
       "managerGroups": "Verwaltungsgruppen, eine pro Zeile",
       "observedGroups": "Bei erfolgreichen Anmeldungen beobachtete Gruppen",
       "providerName": "Anzeigename des Anbieters",
@@ -441,7 +432,6 @@
     "pullRequestRetentionHelp": "Geschlossene oder zusammengeführte Pull Requests werden nach dieser Anzahl an Tagen gelöscht, sofern ein Repository keine eigene Aufbewahrungsdauer hat.",
     "retention": "Aufbewahrung von Workflow-Ausführungen",
     "retentionHelp": "Abgeschlossene Workflow-Ausführungen werden nach dieser Anzahl an Tagen gelöscht, sofern ein Repository keine eigene Aufbewahrungsdauer hat.",
-    "retry": "Erneut versuchen",
     "save": "Einstellungen speichern",
     "saveError": "Die globalen Einstellungen konnten nicht gespeichert werden.",
     "saved": "Globale Einstellungen gespeichert.",
@@ -507,7 +497,6 @@
     "empty": "Es sind keine Anbieter-Konten konfiguriert.",
     "enabled": "Aktiviert",
     "enable": "Aktivieren",
-    "loadError": "Anbieter-Konten konnten nicht geladen werden.",
     "filterPlaceholder": "Anbieter-Konten filtern",
     "name": "Name",
     "namePlaceholder": "z. B. Produktion GitHub",
@@ -700,7 +689,6 @@
     "delete": "Löschen",
     "description": "System-Benutzerverwaltung.",
     "empty": "Es sind keine System-Benutzer konfiguriert.",
-    "loadError": "System-Benutzer konnten nicht geladen werden.",
     "title": "Benutzer"
   },
   "workflowStatus": {
@@ -732,9 +720,7 @@
       "provider": "Anbieter",
       "repository": "Repository"
     },
-    "loadError": "Workflow-Ausführungen konnten nicht geladen werden.",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "Repository-Filteroptionen konnten nicht geladen werden.",
     "search": "Workflow-Ausführungen durchsuchen",
     "searchPlaceholder": "Workflows oder Repositories durchsuchen",
     "title": "Workflow-Ausführungen",
@@ -1050,7 +1036,6 @@
     "empty": "Es werden keine Repositories getrackt.",
     "enabled": "Aktiviert",
     "enable": "Aktivieren",
-    "loadError": "Repositories konnten nicht geladen werden.",
     "neverSynced": "Nie",
     "next": "Weiter",
     "noAvailableRepositories": "Für diesen Anbieter sind keine Repositories zum Hinzufügen verfügbar.",
@@ -1087,7 +1072,6 @@
         "GITLAB": "Erstelle für dieses Projekt einen Webhook mit Pipeline events und füge unten dessen exakten Signing-Token ein."
       },
       "lastDelivery": "Letzte akzeptierte Zustellung",
-      "loadError": "Die Webhook-Konfiguration konnte nicht geladen werden.",
       "neverDelivered": "Nie",
       "notConfigured": "Nicht konfiguriert",
       "providerSetup": "Einrichtung beim Anbieter",
@@ -1119,7 +1103,6 @@
       "workflowRuns": "Workflow-Runs"
     },
     "activityEmpty": "Für dieses Repository wurden keine {resource} gefunden.",
-    "activityLoadError": "{resource} konnten nicht geladen werden.",
     "settings": "Repository-Einstellungen",
     "syncStatus": {
       "activeJob": "Aktive Synchronisierung: {scopes}",
@@ -1154,7 +1137,6 @@
     "filterPlaceholder": "z. B. build-*",
     "generalDescription": "Konfiguriere Aufbewahrung und Zugriffe für dieses getrackte Repository.",
     "issueRetention": "Aufbewahrung geschlossener Issues (Tage)",
-    "loadError": "Repository-Einstellungen konnten nicht geladen werden.",
     "memberPlaceholder": "Benutzer auswählen",
     "members": "Mitglieder",
     "membersDescription": "Vergib Lese- oder Repository-Verwaltungszugriff für Benutzer.",
@@ -1229,7 +1211,6 @@
       "DEPENDENCY": "Abhängigkeitswarnungen",
       "SECRET": "Secret-Scanning-Warnungen"
     },
-    "loadError": "Sicherheitswarnungen konnten nicht geladen werden.",
     "open": "Offene Warnungen",
     "openSummary": "Offene Sicherheitswarnungen",
     "search": "Warnungen durchsuchen",
@@ -1371,7 +1352,6 @@
     "name": "Token-Name",
     "neverExpires": "Läuft nie ab",
     "neverUsed": "Nie verwendet",
-    "retry": "Erneut versuchen",
     "revoke": "Widerrufen",
     "secretDescription": "Kopiere dieses Token jetzt. Es wird nicht erneut angezeigt.",
     "secretTitle": "Token erstellt",
@@ -1386,7 +1366,6 @@
     "createTitle": "API-Token erstellen",
     "createDescription": "Wähle aus, was der Token lesen darf.",
     "createError": "Der Token konnte nicht erstellt werden. Prüfe das Ablaufdatum und deinen Zugriff auf die Repositories.",
-    "loadError": "API-Tokens konnten nicht geladen werden.",
     "empty": "Du hast keine API-Tokens.",
     "namePlaceholder": "z. B. Statusskript",
     "permissions": "Berechtigungen",
@@ -1417,7 +1396,6 @@
   },
   "runners": {
     "createToken": "Token erstellen",
-    "retry": "Erneut versuchen",
     "revoke": "Widerrufen",
     "repositories": "Repositories",
     "active": "Aktiv",
@@ -1438,7 +1416,6 @@
     "neverSeen": "Noch kein Kontakt",
     "createdAt": "Hinzugefügt {date}",
     "revokeDescription": "Runner „{name}“ widerrufen? Alle seine Tokens funktionieren dann nicht mehr und seine Repositories werden wieder frei.",
-    "loadError": "Runner konnten nicht geladen werden.",
     "createDescription": "Wähle einen Namen und die Repositories, auf die der Runner zugreifen darf."
   },
   "packageUpdates": {
@@ -1562,7 +1539,6 @@
       "AI_REPAIR": "KI-Reparatur",
       "MERGE": "Pull Request zusammenführen"
     },
-    "loadError": "Die Paket-Updates konnten nicht geladen werden.",
     "jobStatus": {
       "AVAILABLE": "Wartet",
       "LEASED": "Läuft",
@@ -1664,7 +1640,6 @@
     },
     "emptyFiltered": "Keine Einträge passen zu diesen Filtern.",
     "clearFilters": "Filter zurücksetzen",
-    "retry": "Erneut versuchen",
     "loadMore": "Mehr laden",
     "select": "{title} auswählen",
     "selected": "{count} ausgewählt",
@@ -1725,7 +1700,6 @@
       "changedDescription": "Deine Entscheidung wurde nicht gespeichert. Prüfe den aktuellen Inhalt und entscheide erneut.",
       "history": "Verlauf",
       "openInInbox": "In der Inbox öffnen",
-      "loadError": "Der Eintrag konnte nicht geladen werden.",
       "mergeNote": "Deine Freigabe gilt nur für diese Version. Der Runner führt den Pull Request zusammen, sobald alle Prüfungen bestanden sind.",
       "mergeFailed": "Der Pull Request wurde nicht zusammengeführt",
       "failed": "Der letzte Schritt ist fehlgeschlagen",
@@ -1745,7 +1719,6 @@
     },
     "undo": "Rückgängig",
     "undoError": "Das lässt sich nicht mehr rückgängig machen.",
-    "loadError": "Die Einträge konnten nicht geladen werden.",
     "blockers": {
       "DRAFT": "Der Pull Request ist ein Entwurf. Markiere ihn zuerst beim Anbieter als bereit.",
       "NO_CHECKS": "Für diesen Commit sind noch keine Prüfungen bekannt. Nur Pull Requests mit bestandenen Prüfungen werden zusammengeführt.",
@@ -1777,7 +1750,6 @@
     "title": "Prompts für Agenten",
     "globalDescription": "Diese Texte gelten für neue Aufgaben in allen Repositories ohne eigenen Prompt.",
     "repositoryDescription": "Ein geänderter Text gilt nur für neue Aufgaben in diesem Repository.",
-    "loadError": "Die Prompts konnten nicht geladen werden.",
     "kind": "Aufgabe",
     "kinds": {
       "PLAN": "Plan erstellen",
@@ -1803,5 +1775,24 @@
     "reset": "Zurücksetzen",
     "resetTitle": "Geänderten Text entfernen?",
     "resetDescription": "Danach gilt wieder der übernommene Text."
+  },
+  "pageErrors": {
+    "title": "Konnte nicht geladen werden: {parts}",
+    "retry": "Erneut versuchen",
+    "unavailable": "Nicht verfügbar",
+    "parts": {
+      "filterOptions": "Filteroptionen",
+      "repositoryFilter": "Repository-Filter",
+      "summary": "Zusammenfassung",
+      "webhooks": "Webhook-Status",
+      "channelOptions": "Empfänger und Repositories",
+      "entry": "Ausgewählter Eintrag"
+    }
+  },
+  "databaseUpdate": {
+    "title": "Datenbank-Update fehlt",
+    "description": "Repovio kann keine Daten laden, bis die Datenbank aktualisiert ist. Bitte wende dich an einen Administrator.",
+    "administratorDescription": "Repovio wurde aktualisiert, die Datenbank aber nicht. Daten können erst geladen werden, wenn das ausstehende Update angewendet ist.",
+    "retry": "Erneut prüfen"
   }
 }

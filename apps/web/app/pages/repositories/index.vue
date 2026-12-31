@@ -36,22 +36,13 @@
       </UButton>
     </template>
 
-    <template v-if="tableError" #before-table>
-      <UAlert
-        class="m-4"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('repositories.loadError')"
-      />
-    </template>
     <UTable
       sticky
       v-model:column-pinning="columnPinning"
       class="min-h-0 flex-1"
       :columns="columns"
       :data="items"
-      :empty="$t('repositories.empty')"
+      :empty="$t(tableError ? 'pageErrors.unavailable' : 'repositories.empty')"
       :loading="loading"
       :ui="{
         th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20',
@@ -181,6 +172,7 @@ import { useTableRowNavigation } from '~/composables/app/table-row-navigation';
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useTable } from '~/composables/api/table';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import { useAuthStore } from '~/store/auth';
@@ -342,6 +334,18 @@ async function toggle(repository: Repository): Promise<void> {
   );
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('repositories.title'),
+    retry: repositoryTable.refresh,
+  },
+  {
+    failed: webhookConfigurationsError,
+    label: /** Names the part. */ () => t('pageErrors.parts.webhooks'),
+    retry: loadWebhookConfigurations,
+  },
+]);
 onMounted(
   /** Initializes component subscriptions and data after mounting. */ () =>
     void Promise.all([repositoryTable.initialize(), loadWebhookConfigurations()]),

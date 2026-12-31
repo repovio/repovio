@@ -28,15 +28,6 @@
         :description="$t('awaitingApproval.providerApprovalDescription')"
         :title="$t('awaitingApproval.providerApprovalTitle')"
       />
-
-      <UAlert
-        v-if="loadError"
-        class="m-4"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('awaitingApproval.loadError')"
-      />
     </template>
     <UTable
       sticky
@@ -44,7 +35,7 @@
       data-awaiting-approval-table
       :columns="columns"
       :data="visibleRuns"
-      :empty="$t('awaitingApproval.empty')"
+      :empty="$t(loadError ? 'pageErrors.unavailable' : 'awaitingApproval.empty')"
       :loading="loading"
       :ui="{
         th: 'first:pl-6 whitespace-nowrap bg-neutral-100 dark:bg-neutral-950/20',
@@ -124,6 +115,7 @@ import { computed, onMounted, onScopeDispose, ref, watch } from 'vue';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import type { DashboardWorkflowRun } from '~/types/api/resources';
 
@@ -216,5 +208,8 @@ async function loadRuns(): Promise<void> {
   }
 }
 
+usePageErrors([
+  { failed: loadError, label: /** Names the part. */ () => t('awaitingApproval.title'), retry: loadRuns },
+]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void loadRuns());
 </script>

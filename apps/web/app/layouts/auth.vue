@@ -2,6 +2,10 @@
   <div class="flex min-h-screen flex-1 flex-col items-center justify-center gap-4 bg-default p-4">
     <LayoutBrandLogo to="/auth/signin" large class="mt-auto text-2xl" />
 
+    <div class="w-full max-w-md empty:hidden">
+      <LayoutDatabaseUpdateBanner />
+    </div>
+
     <UPageCard class="w-full max-w-md">
       <slot />
     </UPageCard>

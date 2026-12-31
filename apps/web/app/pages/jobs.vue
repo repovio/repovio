@@ -48,9 +48,6 @@
         </UCard>
       </div>
     </template>
-    <template v-if="loadError" #before-table>
-      <UAlert color="error" icon="i-lucide-circle-alert" variant="subtle" :title="$t('jobs.loadError')" />
-    </template>
     <template #table-actions>
       <CommonTableSearch v-model="search" />
     </template>
@@ -59,7 +56,7 @@
       class="min-h-0 flex-1"
       :columns="columns"
       :data="jobs"
-      :empty="$t('jobs.empty')"
+      :empty="$t(loadError ? 'pageErrors.unavailable' : 'jobs.empty')"
       :loading="loading"
       :ui="{ th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20', td: 'first:pl-8' }"
     >
@@ -173,6 +170,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 import { useModuleApi } from '~/composables/api/module-api';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import { useAuthStore } from '~/store/auth';
@@ -336,6 +334,13 @@ watch(
   [page, itemsPerPage, queryText, loadingMode],
   /** Synchronizes jobs when the observed state changes. */ () => void load(true),
 );
+usePageErrors([
+  {
+    failed: loadError,
+    label: /** Names the part. */ () => t('jobs.title'),
+    retry: /** Loads the jobs with visible progress. */ () => load(true),
+  },
+]);
 onMounted(
   /** Initializes component subscriptions and data after mounting. */ () => {
     void load(true);

@@ -39,7 +39,6 @@
         :loading="detailsLoading || (loading && items.length === 0)"
         :outdated="outdated"
         @decide="decide"
-        @retry="loadDetails"
       />
     </div>
   </LayoutPage>
@@ -51,6 +50,7 @@ import { useMediaQuery } from '@vueuse/core';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 import { useInbox } from '~/composables/app/inbox';
 import { useInboxDetails } from '~/composables/app/inbox-details';
+import { usePageErrors } from '~/composables/app/page-errors';
 
 // The shared key keeps the list and its position while the selected item changes.
 definePageMeta({ fullWidth: true, key: 'inbox' });
@@ -83,6 +83,10 @@ let listPosition = 0;
 
 // The displayed content changes only on request, because a decision applies to what the user has read.
 const { loading: refreshLoading, refresh: refreshList } = useAutoRefresh(refresh, loading);
+usePageErrors([
+  { failed: loadError, label: /** Names the part. */ () => t('inbox.title'), retry: refresh },
+  { failed: detailsError, label: /** Names the part. */ () => t('pageErrors.parts.entry'), retry: loadDetails },
+]);
 useHead({ title: computed(/** Derives the current value. */ () => item.value?.title ?? t('inbox.title')) });
 
 /** Load the list again. After a decision, open the next entry on wide screens and the list on narrow ones. */

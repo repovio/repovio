@@ -59,7 +59,7 @@
       </ul>
     </div>
     <p v-else class="py-16 text-center text-sm text-muted">
-      {{ $t('dashboard.noStatusData') }}
+      {{ $t(failed ? 'pageErrors.unavailable' : 'dashboard.noStatusData') }}
     </p>
   </UCard>
 </template>
@@ -69,6 +69,8 @@ import { defineProps } from 'vue';
 import type { DashboardSummary } from '~/types/api/resources';
 
 const props = defineProps<{
+  /** Whether the data could not be loaded. */
+  failed: boolean;
   loading: boolean;
   summary: DashboardSummary | null;
 }>();

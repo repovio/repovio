@@ -32,14 +32,14 @@
     "signOut": "Keluar",
     "username": "Nama pengguna",
     "usernamePlaceholder": "Masukkan nama pengguna Anda",
-    "validationError": "Masukkan nama pengguna dan kata sandi Anda untuk melanjutkan."
+    "validationError": "Masukkan nama pengguna dan kata sandi Anda untuk melanjutkan.",
+    "signInUnavailable": "Saat ini tidak dapat masuk. Coba lagi sebentar lagi."
   },
   "awaitingApproval": {
     "approveInProvider": "Setujui di penyedia",
     "count": "{count} alur kerja menunggu persetujuan",
     "description": "Tinjau alur kerja yang memerlukan persetujuan manual sebelum dapat dilanjutkan.",
     "empty": "Tidak ada alur kerja yang sedang menunggu persetujuan.",
-    "loadError": "Alur kerja yang menunggu persetujuan tidak dapat dimuat.",
     "openReview": "Buka permintaan tarik",
     "providerApprovalDescription": "Repovio menjaga koneksi penyedia tetap hanya baca. Gunakan tindakan di penyedia untuk menyetujui alur kerja, atau buka permintaan tariknya untuk melihat konteks lebih lanjut.",
     "providerApprovalTitle": "Persetujuan tetap dilakukan di penyedia",
@@ -89,8 +89,6 @@
     "last7Days": "7 hari terakhir",
     "last90Days": "90 hari terakhir",
     "latestRuns": "Eksekusi terbaru",
-    "loadError": "Data dasbor tidak dapat dimuat. Coba lagi sebentar.",
-    "loadErrorTitle": "Sebagian data dasbor tidak tersedia",
     "medianDuration": "Median durasi",
     "needsAttention": "Perlu perhatian",
     "needsAttentionDescription": "Alur kerja yang eksekusi terakhirnya yang telah selesai mengalami kegagalan.",
@@ -100,7 +98,6 @@
     "noStatusData": "Tidak ada eksekusi yang selesai untuk distribusi status.",
     "noTrendData": "Tidak ada eksekusi yang selesai dalam periode ini.",
     "openProvider": "Buka di penyedia",
-    "partialLoadError": "Bagian yang tersedia tetap ditampilkan. Segarkan untuk mencoba memuat ulang data yang belum tersedia.",
     "period": "Periode dasbor",
     "refresh": "Segarkan",
     "repositoryHealth": "Kesehatan repositori",
@@ -161,7 +158,6 @@
     "description": "Deskripsi",
     "empty": "Tidak ada item kerja yang cocok.",
     "labels": "Label",
-    "loadError": "Item kerja tidak dapat dimuat.",
     "milestone": "Tonggak",
     "noDescription": "Tidak ada deskripsi.",
     "openProvider": "Buka di penyedia",
@@ -209,7 +205,6 @@
       "rateLimit": "Batas laju penyedia tercapai. Sinkronisasi akan dilanjutkan secara otomatis.",
       "unknown": "Sinkronisasi repositori gagal."
     },
-    "loadError": "Pekerjaan sinkronisasi repositori tidak dapat dimuat.",
     "phases": {
       "FETCHING_WORKFLOWS": "Mengambil alur kerja",
       "LOADING_REPOSITORY": "Memuat metadata repositori",
@@ -321,7 +316,6 @@
     "namePlaceholder": "Contoh: VS Code di laptop",
     "neverExpires": "Tidak pernah kedaluwarsa",
     "neverUsed": "Belum pernah digunakan",
-    "retry": "Coba lagi",
     "revoke": "Cabut",
     "revokeConfirm": "Cabut token MCP ‘{name}’? Tindakan ini tidak dapat dibatalkan.",
     "secretDescription": "Salin token ini sekarang. Token tidak akan ditampilkan lagi.",
@@ -337,7 +331,6 @@
   "needsAttention": {
     "description": "Telusuri konteks alur kerja yang memerlukan tindakan dan eksekusi terakhirnya yang telah selesai mengalami kegagalan. Perubahan yang ditutup dan berhasil digabungkan dihapus dari daftar secara otomatis.",
     "empty": "Tidak ada alur kerja yang memerlukan perhatian saat ini.",
-    "loadError": "Eksekusi alur kerja yang memerlukan perhatian tidak dapat dimuat.",
     "title": "Perlu perhatian"
   },
   "settings": {
@@ -383,7 +376,6 @@
     "generalDescription": "Pengaturan ini berlaku untuk semua pengguna dan repositori yang tidak memiliki pengaturan khusus.",
     "issueRetention": "Retensi isu yang ditutup",
     "issueRetentionHelp": "Isu yang ditutup dihapus setelah jumlah hari ini, kecuali repositori memiliki periode retensi sendiri.",
-    "loadError": "Pengaturan global tidak dapat dimuat.",
     "lastName": "Nama belakang",
     "oidcManagedDescription": "Nama, nama pengguna, peran, dan kata sandi Anda dikelola oleh penyedia identitas. Foto profil lokal Anda tetap dapat diedit.",
     "oidcManagedTitle": "Identitas dikelola melalui masuk tunggal",
@@ -410,7 +402,6 @@
       "httpWarning": "HTTP dapat membocorkan kode otorisasi, kredensial, dan klaim. Gunakan hanya dalam jaringan laboratorium yang terisolasi.",
       "issuer": "URL penerbit",
       "issuerHelp": "Nilai harus sama persis dengan penerbit dalam dokumen penemuan.",
-      "loadError": "Pengaturan OIDC tidak dapat dimuat.",
       "managerGroups": "Grup pengelola, satu per baris",
       "observedGroups": "Grup yang teramati saat berhasil masuk",
       "providerName": "Nama tampilan penyedia",
@@ -441,7 +432,6 @@
     "pullRequestRetentionHelp": "Permintaan tarik yang ditutup atau digabungkan dihapus setelah jumlah hari ini, kecuali repositori memiliki periode retensi sendiri.",
     "retention": "Retensi eksekusi alur kerja",
     "retentionHelp": "Eksekusi alur kerja yang selesai dihapus setelah jumlah hari ini, kecuali repositori memiliki periode retensi sendiri.",
-    "retry": "Coba lagi",
     "save": "Simpan pengaturan",
     "saveError": "Pengaturan global tidak dapat disimpan.",
     "saved": "Pengaturan global disimpan.",
@@ -507,7 +497,6 @@
     "empty": "Belum ada akun penyedia yang dikonfigurasi.",
     "enabled": "Diaktifkan",
     "enable": "Aktifkan",
-    "loadError": "Akun penyedia tidak dapat dimuat.",
     "filterPlaceholder": "Filter akun penyedia",
     "name": "Nama",
     "namePlaceholder": "Contoh: GitHub Produksi",
@@ -700,7 +689,6 @@
     "delete": "Hapus",
     "description": "Administrasi pengguna sistem.",
     "empty": "Belum ada pengguna sistem yang dikonfigurasi.",
-    "loadError": "Pengguna sistem tidak dapat dimuat.",
     "title": "Pengguna"
   },
   "workflowStatus": {
@@ -732,9 +720,7 @@
       "provider": "Penyedia",
       "repository": "Repositori"
     },
-    "loadError": "Eksekusi alur kerja tidak dapat dimuat.",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "Opsi filter repositori tidak dapat dimuat.",
     "search": "Cari eksekusi alur kerja",
     "searchPlaceholder": "Cari alur kerja atau repositori",
     "title": "Eksekusi alur kerja",
@@ -1050,7 +1036,6 @@
     "empty": "Tidak ada repositori yang dilacak.",
     "enabled": "Diaktifkan",
     "enable": "Aktifkan",
-    "loadError": "Repositori tidak dapat dimuat.",
     "neverSynced": "Belum pernah",
     "next": "Berikutnya",
     "noAvailableRepositories": "Tidak ada repositori dari penyedia ini yang dapat ditambahkan.",
@@ -1087,7 +1072,6 @@
         "GITLAB": "Buat webhook untuk proyek ini dengan peristiwa Pipeline dan tempel token penandatangannya persis di bawah ini."
       },
       "lastDelivery": "Pengiriman terakhir yang diterima",
-      "loadError": "Konfigurasi webhook tidak dapat dimuat.",
       "neverDelivered": "Belum pernah",
       "notConfigured": "Belum dikonfigurasi",
       "providerSetup": "Penyiapan penyedia",
@@ -1119,7 +1103,6 @@
       "workflowRuns": "Eksekusi alur kerja"
     },
     "activityEmpty": "Tidak ditemukan {resource} untuk repositori ini.",
-    "activityLoadError": "{resource} tidak dapat dimuat.",
     "settings": "Pengaturan repositori",
     "syncStatus": {
       "activeJob": "Sinkronisasi aktif: {scopes}",
@@ -1154,7 +1137,6 @@
     "filterPlaceholder": "Contoh: build-*",
     "generalDescription": "Konfigurasikan retensi dan akses untuk repositori yang dilacak ini.",
     "issueRetention": "Retensi isu yang ditutup (hari)",
-    "loadError": "Pengaturan repositori tidak dapat dimuat.",
     "memberPlaceholder": "Pilih pengguna",
     "members": "Anggota",
     "membersDescription": "Berikan akses hanya baca atau pengelolaan repositori kepada pengguna.",
@@ -1229,7 +1211,6 @@
       "DEPENDENCY": "Peringatan dependensi",
       "SECRET": "Peringatan pemindaian rahasia"
     },
-    "loadError": "Peringatan keamanan tidak dapat dimuat.",
     "open": "Peringatan terbuka",
     "openSummary": "Peringatan keamanan terbuka",
     "search": "Cari peringatan",
@@ -1371,7 +1352,6 @@
     "name": "Nama token",
     "neverExpires": "Tidak pernah kedaluwarsa",
     "neverUsed": "Belum pernah digunakan",
-    "retry": "Coba lagi",
     "revoke": "Cabut",
     "secretDescription": "Salin token ini sekarang. Token tidak akan ditampilkan lagi.",
     "secretTitle": "Token dibuat",
@@ -1386,7 +1366,6 @@
     "createTitle": "Buat token API",
     "createDescription": "Pilih apa yang boleh dibaca token.",
     "createError": "Token tidak dapat dibuat. Periksa tanggal kedaluwarsa dan akses Anda ke repositori.",
-    "loadError": "Token API tidak dapat dimuat.",
     "empty": "Anda tidak memiliki token API.",
     "namePlaceholder": "mis. skrip status",
     "permissions": "Izin",
@@ -1417,7 +1396,6 @@
   },
   "runners": {
     "createToken": "Buat token",
-    "retry": "Coba lagi",
     "revoke": "Cabut",
     "repositories": "Repositori",
     "active": "Aktif",
@@ -1438,7 +1416,6 @@
     "neverSeen": "Belum ada kontak",
     "createdAt": "Ditambahkan {date}",
     "revokeDescription": "Cabut runner ‘{name}’? Semua tokennya berhenti berfungsi dan repositorinya tersedia kembali.",
-    "loadError": "Runner tidak dapat dimuat.",
     "createDescription": "Pilih nama dan repositori yang boleh diakses runner ini."
   },
   "packageUpdates": {
@@ -1562,7 +1539,6 @@
       "AI_REPAIR": "Perbaikan AI",
       "MERGE": "Gabungkan permintaan tarik"
     },
-    "loadError": "Pembaruan paket tidak dapat dimuat.",
     "jobStatus": {
       "AVAILABLE": "Menunggu",
       "LEASED": "Berjalan",
@@ -1664,7 +1640,6 @@
     },
     "emptyFiltered": "Tidak ada entri yang cocok dengan filter ini.",
     "clearFilters": "Hapus filter",
-    "retry": "Coba lagi",
     "loadMore": "Muat lainnya",
     "select": "Pilih {title}",
     "selected": "{count} dipilih",
@@ -1725,7 +1700,6 @@
       "changedDescription": "Keputusan Anda tidak disimpan. Periksa isi saat ini dan putuskan lagi.",
       "history": "Riwayat",
       "openInInbox": "Buka di kotak masuk",
-      "loadError": "Entri ini tidak dapat dimuat.",
       "mergeNote": "Persetujuan Anda hanya berlaku untuk versi ini. Runner menggabungkannya segera setelah semua pemeriksaan lulus.",
       "mergeFailed": "Permintaan tarik tidak digabungkan",
       "failed": "Langkah terakhir gagal",
@@ -1745,7 +1719,6 @@
     },
     "undo": "Urungkan",
     "undoError": "Ini tidak dapat diurungkan lagi.",
-    "loadError": "Entri tidak dapat dimuat.",
     "blockers": {
       "DRAFT": "Permintaan tarik ini masih draf. Tandai siap ditinjau di penyedia terlebih dahulu.",
       "NO_CHECKS": "Belum ada pemeriksaan yang diketahui untuk commit ini. Hanya permintaan tarik dengan pemeriksaan yang lulus yang digabungkan.",
@@ -1777,7 +1750,6 @@
     "title": "Prompt untuk agen",
     "globalDescription": "Teks ini berlaku untuk tugas baru di semua repositori tanpa prompt sendiri.",
     "repositoryDescription": "Teks yang diubah hanya berlaku untuk tugas baru di repositori ini.",
-    "loadError": "Prompt tidak dapat dimuat.",
     "kind": "Tugas",
     "kinds": {
       "PLAN": "Buat rencana",
@@ -1803,5 +1775,24 @@
     "reset": "Atur ulang",
     "resetTitle": "Hapus teks yang diubah?",
     "resetDescription": "Teks warisan akan berlaku lagi."
+  },
+  "pageErrors": {
+    "title": "Tidak dapat memuat: {parts}",
+    "retry": "Coba lagi",
+    "unavailable": "Tidak tersedia",
+    "parts": {
+      "filterOptions": "Opsi filter",
+      "repositoryFilter": "Filter repositori",
+      "summary": "Ringkasan",
+      "webhooks": "Status webhook",
+      "channelOptions": "Penerima dan repositori",
+      "entry": "Entri terpilih"
+    }
+  },
+  "databaseUpdate": {
+    "title": "Pembaruan basis data belum dilakukan",
+    "description": "Repovio tidak dapat memuat data sampai basis datanya diperbarui. Hubungi administrator.",
+    "administratorDescription": "Repovio telah diperbarui, tetapi basis datanya belum. Data tidak dapat dimuat sampai pembaruan yang tertunda diterapkan.",
+    "retry": "Periksa lagi"
   }
 }

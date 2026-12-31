@@ -172,7 +172,10 @@ for (const locale of ['en', 'de'] as const) {
     expect(footerBox.y + footerBox.height).toBeCloseTo(contentBox.y + contentBox.height, 0);
     expect(attempts).toBe(0);
     await page.locator('tbody [data-load-sentinel]').scrollIntoViewIfNeeded();
-    const retry = page.getByRole('button', { name: german ? 'Erneut versuchen' : 'Retry', exact: true });
+    const retry = page
+      .getByRole('main')
+      .getByRole('button', { name: german ? 'Erneut versuchen' : 'Retry', exact: true })
+      .last();
     await expect(retry).toBeInViewport();
     await retry.click();
     await expect(page.getByRole('link', { name: 'Fixture 25', exact: true })).toBeVisible();

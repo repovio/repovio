@@ -268,7 +268,7 @@ test('shows empty and request-error states', /** Verifies shows empty and reques
 
   failList = true;
   await page.getByRole('button', { name: 'Refresh', exact: true }).click();
-  await expect(page.getByText('Security alerts could not be loaded.')).toBeVisible();
+  await expect(page.getByText('Could not load: Alerts')).toBeVisible();
 });
 
 for (const [path, kind] of [

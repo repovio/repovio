@@ -16,13 +16,9 @@
       </div>
     </template>
 
-    <UAlert
-      v-if="loadError"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('settings.oidc.loadError')"
-    />
+    <p v-if="loadError" class="text-sm text-muted">
+      {{ $t('pageErrors.unavailable') }}
+    </p>
     <div v-else-if="loading" class="space-y-4">
       <USkeleton class="h-12 w-full" />
       <USkeleton class="h-24 w-full" />
@@ -200,6 +196,7 @@ import { computed, onMounted, reactive, ref, useTemplateRef } from 'vue';
 import { z } from 'zod';
 
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import type { OidcCheckResult, OidcConfig, UpdateOidcConfig } from '~/types/api/auth';
 
 const api = useRepovioApi();
@@ -396,5 +393,6 @@ async function copyCallback(): Promise<void> {
   toast.add({ color: 'success', title: t('settings.oidc.copied') });
 }
 
+usePageErrors([{ failed: loadError, label: /** Names the part. */ () => t('settings.oidc.title'), retry: load }]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void load());
 </script>

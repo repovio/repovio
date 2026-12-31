@@ -32,14 +32,14 @@
     "signOut": "Sign out",
     "username": "Username",
     "usernamePlaceholder": "Enter your username",
-    "validationError": "Enter your username and password to continue."
+    "validationError": "Enter your username and password to continue.",
+    "signInUnavailable": "Signing in is not possible at the moment. Try again shortly."
   },
   "awaitingApproval": {
     "approveInProvider": "Approve in provider",
     "count": "{count} workflows awaiting approval",
     "description": "Review workflows that require a manual approval before they can continue.",
     "empty": "No workflows are currently awaiting approval.",
-    "loadError": "Workflows awaiting approval could not be loaded.",
     "openReview": "Open pull request",
     "providerApprovalDescription": "Repovio keeps provider connections read-only. Use the provider action to approve the workflow, or open its pull request for more context.",
     "providerApprovalTitle": "Approval remains with the provider",
@@ -89,8 +89,6 @@
     "last7Days": "Last 7 days",
     "last90Days": "Last 90 days",
     "latestRuns": "Latest runs",
-    "loadError": "Dashboard data could not be loaded. Try again shortly.",
-    "loadErrorTitle": "Some dashboard data is unavailable",
     "medianDuration": "Median duration",
     "needsAttention": "Needs attention",
     "needsAttentionDescription": "Workflows whose latest completed run failed.",
@@ -100,7 +98,6 @@
     "noStatusData": "No completed runs are available for the status distribution.",
     "noTrendData": "No completed runs are available for this period.",
     "openProvider": "Open in provider",
-    "partialLoadError": "Available sections remain visible. Refresh to retry the missing data.",
     "period": "Dashboard period",
     "refresh": "Refresh",
     "repositoryHealth": "Repository health",
@@ -161,7 +158,6 @@
     "description": "Description",
     "empty": "No matching work items.",
     "labels": "Labels",
-    "loadError": "Work items could not be loaded.",
     "milestone": "Milestone",
     "noDescription": "No description was provided.",
     "openProvider": "Open in provider",
@@ -209,7 +205,6 @@
       "rateLimit": "The provider rate limit was reached. Synchronization will resume automatically.",
       "unknown": "Repository synchronization failed."
     },
-    "loadError": "Repository synchronization jobs could not be loaded.",
     "phases": {
       "FETCHING_WORKFLOWS": "Fetching workflows",
       "LOADING_REPOSITORY": "Loading repository metadata",
@@ -321,7 +316,6 @@
     "namePlaceholder": "e.g. VS Code on laptop",
     "neverExpires": "Never expires",
     "neverUsed": "Never used",
-    "retry": "Retry",
     "revoke": "Revoke",
     "revokeConfirm": "Revoke the MCP token ‘{name}’? This cannot be undone.",
     "secretDescription": "Copy this token now. It will not be shown again.",
@@ -337,7 +331,6 @@
   "needsAttention": {
     "description": "Browse actionable workflow contexts whose latest completed run failed. Closed and successfully merged changes are cleared automatically.",
     "empty": "No workflows currently need attention.",
-    "loadError": "Workflow runs that need attention could not be loaded.",
     "title": "Needs attention"
   },
   "settings": {
@@ -383,7 +376,6 @@
     "generalDescription": "These settings apply to every user and repository without an override.",
     "issueRetention": "Closed issue retention",
     "issueRetentionHelp": "Closed issues are deleted after this many days unless a repository has its own retention period.",
-    "loadError": "Global settings could not be loaded.",
     "lastName": "Last name",
     "oidcManagedDescription": "Your name, username, role, and password are managed by the identity provider. Your local profile picture remains editable.",
     "oidcManagedTitle": "Identity managed by single sign-on",
@@ -410,7 +402,6 @@
       "httpWarning": "HTTP can expose authorization codes, credentials, and claims. Use this only in an isolated lab network.",
       "issuer": "Issuer URL",
       "issuerHelp": "The value must exactly match the issuer in the discovery document.",
-      "loadError": "OIDC settings could not be loaded.",
       "managerGroups": "Manager groups, one per line",
       "observedGroups": "Groups observed during successful sign-ins",
       "providerName": "Provider display name",
@@ -441,7 +432,6 @@
     "pullRequestRetentionHelp": "Closed or merged pull requests are deleted after this many days unless a repository has its own retention period.",
     "retention": "Workflow run retention",
     "retentionHelp": "Completed workflow runs are deleted after this many days unless a repository has its own retention period.",
-    "retry": "Retry",
     "save": "Save settings",
     "saveError": "Global settings could not be saved.",
     "saved": "Global settings saved.",
@@ -507,7 +497,6 @@
     "empty": "No provider accounts are configured.",
     "enabled": "Enabled",
     "enable": "Enable",
-    "loadError": "Provider accounts could not be loaded.",
     "filterPlaceholder": "Filter provider accounts",
     "name": "Name",
     "namePlaceholder": "e.g. Production GitHub",
@@ -700,7 +689,6 @@
     "delete": "Delete",
     "description": "System user administration.",
     "empty": "No system users are configured.",
-    "loadError": "System users could not be loaded.",
     "title": "Users"
   },
   "workflowStatus": {
@@ -732,9 +720,7 @@
       "provider": "Provider",
       "repository": "Repository"
     },
-    "loadError": "Workflow runs could not be loaded.",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "Repository filter options could not be loaded.",
     "search": "Search workflow runs",
     "searchPlaceholder": "Search workflows or repositories",
     "title": "Workflow runs",
@@ -1050,7 +1036,6 @@
     "empty": "No repositories are tracked.",
     "enabled": "Enabled",
     "enable": "Enable",
-    "loadError": "Repositories could not be loaded.",
     "neverSynced": "Never",
     "next": "Next",
     "noAvailableRepositories": "No repositories from this provider are available to add.",
@@ -1087,7 +1072,6 @@
         "GITLAB": "Create a webhook for this project with Pipeline events and paste its exact signing token below."
       },
       "lastDelivery": "Last accepted delivery",
-      "loadError": "Webhook configuration could not be loaded.",
       "neverDelivered": "Never",
       "notConfigured": "Not configured",
       "providerSetup": "Provider setup",
@@ -1119,7 +1103,6 @@
       "workflowRuns": "Workflow runs"
     },
     "activityEmpty": "No {resource} found for this repository.",
-    "activityLoadError": "{resource} could not be loaded.",
     "settings": "Repository settings",
     "syncStatus": {
       "activeJob": "Active synchronization: {scopes}",
@@ -1154,7 +1137,6 @@
     "filterPlaceholder": "e.g. build-*",
     "generalDescription": "Configure retention and access for this tracked repository.",
     "issueRetention": "Closed issue retention (days)",
-    "loadError": "Repository settings could not be loaded.",
     "memberPlaceholder": "Select a user",
     "members": "Members",
     "membersDescription": "Grant users read-only or repository-management access.",
@@ -1229,7 +1211,6 @@
       "DEPENDENCY": "Dependency alerts",
       "SECRET": "Secret scanning alerts"
     },
-    "loadError": "Security alerts could not be loaded.",
     "open": "Open alerts",
     "openSummary": "Open security alerts",
     "search": "Search alerts",
@@ -1371,7 +1352,6 @@
     "name": "Token name",
     "neverExpires": "Never expires",
     "neverUsed": "Never used",
-    "retry": "Retry",
     "revoke": "Revoke",
     "secretDescription": "Copy this token now. It will not be shown again.",
     "secretTitle": "Token created",
@@ -1386,7 +1366,6 @@
     "createTitle": "Create API token",
     "createDescription": "Choose what the token may read.",
     "createError": "The token could not be created. Check the expiration date and your access to the repositories.",
-    "loadError": "API tokens could not be loaded.",
     "empty": "You have no API tokens.",
     "namePlaceholder": "e.g. status script",
     "permissions": "Permissions",
@@ -1417,7 +1396,6 @@
   },
   "runners": {
     "createToken": "Create token",
-    "retry": "Retry",
     "revoke": "Revoke",
     "repositories": "Repositories",
     "active": "Active",
@@ -1438,7 +1416,6 @@
     "neverSeen": "No contact yet",
     "createdAt": "Added {date}",
     "revokeDescription": "Revoke the runner ‘{name}’? All its tokens stop working and its repositories become available again.",
-    "loadError": "Runners could not be loaded.",
     "createDescription": "Choose a name and the repositories this runner may access."
   },
   "packageUpdates": {
@@ -1562,7 +1539,6 @@
       "AI_REPAIR": "AI repair",
       "MERGE": "Merge pull request"
     },
-    "loadError": "The package updates could not be loaded.",
     "jobStatus": {
       "AVAILABLE": "Waiting",
       "LEASED": "Running",
@@ -1664,7 +1640,6 @@
     },
     "emptyFiltered": "No entries match these filters.",
     "clearFilters": "Clear filters",
-    "retry": "Try again",
     "loadMore": "Load more",
     "select": "Select {title}",
     "selected": "{count} selected",
@@ -1725,7 +1700,6 @@
       "changedDescription": "Your decision was not saved. Check the current content and decide again.",
       "history": "History",
       "openInInbox": "Open in the inbox",
-      "loadError": "The entry could not be loaded.",
       "mergeNote": "Your approval applies to this version only. The runner merges it as soon as all checks have passed.",
       "mergeFailed": "The pull request was not merged",
       "failed": "The last step failed",
@@ -1745,7 +1719,6 @@
     },
     "undo": "Undo",
     "undoError": "This can no longer be undone.",
-    "loadError": "The entries could not be loaded.",
     "blockers": {
       "DRAFT": "The pull request is a draft. Mark it as ready for review at the provider first.",
       "NO_CHECKS": "No checks are known for this commit yet. Only pull requests with passed checks are merged.",
@@ -1777,7 +1750,6 @@
     "title": "Prompts for agents",
     "globalDescription": "These texts apply to new tasks in all repositories without their own prompt.",
     "repositoryDescription": "A changed text applies only to new tasks in this repository.",
-    "loadError": "The prompts could not be loaded.",
     "kind": "Task",
     "kinds": {
       "PLAN": "Create a plan",
@@ -1803,5 +1775,24 @@
     "reset": "Reset",
     "resetTitle": "Remove your changed text?",
     "resetDescription": "The inherited text applies again."
+  },
+  "pageErrors": {
+    "title": "Could not load: {parts}",
+    "retry": "Try again",
+    "unavailable": "Not available",
+    "parts": {
+      "filterOptions": "Filter options",
+      "repositoryFilter": "Repository filter",
+      "summary": "Summary",
+      "webhooks": "Webhook status",
+      "channelOptions": "Recipients and repositories",
+      "entry": "Selected entry"
+    }
+  },
+  "databaseUpdate": {
+    "title": "Database update missing",
+    "description": "Repovio cannot load data until its database is updated. Please contact an administrator.",
+    "administratorDescription": "Repovio was updated, but its database was not. Data cannot be loaded until the pending update is applied.",
+    "retry": "Check again"
   }
 }

@@ -12,13 +12,9 @@
     </template>
 
     <USkeleton v-if="loading" class="h-48 w-full" />
-    <UAlert
-      v-else-if="loadError || !configuration"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('repositories.webhook.loadError')"
-    />
+    <p v-else-if="!configuration" class="text-sm text-muted">
+      {{ $t('pageErrors.unavailable') }}
+    </p>
     <div v-else class="space-y-5">
       <UAlert
         v-if="!publicCallbackUrl"
@@ -208,7 +204,6 @@ import type { RepositoryWebhookConfiguration } from '~/types/api/resources';
 const { confirmDestructiveAction } = useDestructiveAction();
 const props = defineProps<{
   configuration?: RepositoryWebhookConfiguration;
-  loadError: boolean;
   loading: boolean;
   repositoryId: string;
 }>();

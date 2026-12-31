@@ -13,10 +13,9 @@
       </div>
     </template>
 
-    <div v-if="loadError" class="space-y-3">
-      <UAlert color="error" icon="i-lucide-circle-alert" variant="subtle" :title="$t('prompts.loadError')" />
-      <UButton color="neutral" variant="soft" :label="$t('inbox.retry')" :loading="loading" @click="load" />
-    </div>
+    <p v-if="loadError" class="text-sm text-muted">
+      {{ $t('pageErrors.unavailable') }}
+    </p>
     <div v-else-if="!template" aria-busy="true" class="space-y-4">
       <USkeleton class="h-14 w-full sm:max-w-xs" />
       <USkeleton class="h-72 w-full" />
@@ -110,6 +109,7 @@
 import axios from 'axios';
 
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDestructiveAction } from '~/composables/app/destructive-action';
 import { useDateTime } from '~/composables/use-date-time';
 import { useUnsavedChangesGuard } from '~/composables/use-unsaved-changes-guard';
@@ -263,5 +263,6 @@ watch(
     actionError.value = null;
   },
 );
+usePageErrors([{ failed: loadError, label: /** Names the part. */ () => t('prompts.title'), retry: load }]);
 onMounted(/** Starts the browser-side behavior. */ () => void load());
 </script>

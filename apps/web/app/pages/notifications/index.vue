@@ -48,22 +48,13 @@
       </UTooltip>
     </template>
 
-    <template v-if="tableError" #before-table>
-      <UAlert
-        class="m-4"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('notifications.loadError')"
-      />
-    </template>
     <UTable
       sticky
       v-model:column-pinning="columnPinning"
       class="min-h-0 flex-1"
       :columns="columns"
       :data="items"
-      :empty="$t('notifications.channels.empty')"
+      :empty="$t(tableError ? 'pageErrors.unavailable' : 'notifications.channels.empty')"
       :loading="loading"
       :ui="{
         th: 'first:pl-8 bg-neutral-100 data-[pinned=right]:bg-neutral-100 dark:bg-neutral-950/20 dark:data-[pinned=right]:bg-neutral-950',
@@ -196,6 +187,7 @@ import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useTable } from '~/composables/api/table';
 import { useBrowserPush } from '~/composables/app/browser-push';
 import { useNotificationError } from '~/composables/app/notification-error';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import { useAuthStore } from '~/store/auth';
@@ -216,6 +208,7 @@ const { formatNotificationError } = useNotificationError();
 const { isPending, run: runPendingAction } = usePendingActions();
 const dialogOpen = ref(false);
 const selectedChannel = ref<NotificationChannel | null>(null);
+const channelOptionsError = ref(false);
 const manageableRepositories = ref<Array<{ id: string; name: string; owner: string }>>([]);
 const columnDefinition = computed<ChannelColumn[]>(
   /** Derives column definition from the current reactive dependencies. */ () => [
@@ -385,6 +378,17 @@ async function testChannel(channel: NotificationChannel): Promise<void> {
   );
 }
 
+/** Load the repositories that system administrators can use in the rules of a channel. */
+async function loadChannelOptions(): Promise<void> {
+  if (auth.user?.role !== 'SYSTEM_ADMIN') return;
+  try {
+    manageableRepositories.value = (await api.notificationChannels.manageableRepositories()).data;
+    channelOptionsError.value = false;
+  } catch {
+    channelOptionsError.value = true;
+  }
+}
+
 watch(
   dialogOpen,
   /** Refresh readiness for each draft and invalidate results when its dialog closes. */ (shown) => {
@@ -393,19 +397,22 @@ watch(
   },
 );
 
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('notifications.title'),
+    retry: channelTable.refresh,
+  },
+  {
+    failed: channelOptionsError,
+    label: /** Names the part. */ () => t('pageErrors.parts.channelOptions'),
+    retry: loadChannelOptions,
+  },
+]);
 onMounted(
-  /** Initializes component subscriptions and data after mounting. */ async () => {
-    const requests: Promise<unknown>[] = [channelTable.initialize()];
-    if (auth.user?.role === 'SYSTEM_ADMIN') {
-      requests.push(
-        api.notificationChannels.manageableRepositories().then(
-          /** Stores the repositories available to notification-channel rules. */ ({ data }) => {
-            manageableRepositories.value = data;
-          },
-        ),
-      );
-    }
-    await Promise.all(requests);
+  /** Initializes component subscriptions and data after mounting. */ () => {
+    void channelTable.initialize();
+    void loadChannelOptions();
   },
 );
 </script>

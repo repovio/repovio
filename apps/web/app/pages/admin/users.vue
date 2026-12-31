@@ -34,16 +34,13 @@
       <UButton icon="i-lucide-plus" :label="$t('users.create')" @click="openAccount(null)" />
     </template>
 
-    <template v-if="tableError" #before-table>
-      <UAlert class="m-4" color="error" icon="i-lucide-circle-alert" variant="subtle" :title="$t('users.loadError')" />
-    </template>
     <UTable
       sticky
       v-model:column-pinning="columnPinning"
       class="min-h-0 flex-1"
       :columns="columns"
       :data="items"
-      :empty="$t('users.empty')"
+      :empty="$t(tableError ? 'pageErrors.unavailable' : 'users.empty')"
       :loading="loading"
       :ui="{
         th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20',
@@ -158,6 +155,7 @@ import { useDestructiveAction } from '~/composables/app/destructive-action';
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useTable } from '~/composables/api/table';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import { useAuthStore } from '~/store/auth';
@@ -289,5 +287,12 @@ async function remove(id: string): Promise<void> {
   );
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('users.title'),
+    retry: userTable.refresh,
+  },
+]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void userTable.initialize());
 </script>

@@ -156,7 +156,7 @@ test('loads the prompts again after an error', /** Covers the message and its re
     /** Fails once. */ (route) => (failures-- > 0 ? route.fulfill({ json: {}, status: 500 }) : route.fallback()),
   );
   await page.goto('/admin/settings/prompts');
-  await expect(page.getByText('The prompts could not be loaded.')).toBeVisible();
+  await expect(page.getByText('Could not load: Prompts for agents')).toBeVisible();
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('textbox', { name: 'Prompt' })).toHaveValue(prompts[0]!.body);
 });

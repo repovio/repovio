@@ -150,6 +150,8 @@ interface GitHubSecretScanningAlert {
 
 /** Limits the requests for long discussions, which stay readable at GitHub. */
 const maximumCommentPages = 3;
+/** Client errors that concern the whole account or are worth a retry, so they must fail the synchronization. */
+const accountOrRetryableClientErrors = [401, 408, 425];
 const dependabotWorkflowPath = 'dynamic/dependabot/dependabot-updates';
 
 /** GitHub Actions adapter that only reads repositories, runs, and webhook metadata. */
@@ -673,15 +675,31 @@ export class GitHubActionsAdapter implements ProviderAdapter {
     try {
       return { alerts: await read(), availability: 'AVAILABLE', kind, reason: null };
     } catch (error) {
-      if (error instanceof ProviderRequestError && !error.rateLimited && [403, 404].includes(error.status))
-        return {
-          alerts: [],
-          availability: 'UNAVAILABLE',
-          kind,
-          reason: 'Provider permissions, features, or licensing do not allow this alert type.',
-        };
-      throw error;
+      if (!(error instanceof ProviderRequestError) || !this.isPermanentRejection(error)) throw error;
+      return {
+        alerts: [],
+        availability: 'UNAVAILABLE',
+        kind,
+        reason: [403, 404].includes(error.status)
+          ? 'Provider permissions, features, or licensing do not allow this alert type.'
+          : 'The provider rejected the request for this alert type.',
+      };
     }
+  }
+
+  /**
+   * Decide whether a failed request stays rejected on a retry and only concerns the requested resource.
+   *
+   * @param error - Provider failure to classify.
+   * @returns Whether the failure is a permanent client error unrelated to credentials and rate limits.
+   */
+  private isPermanentRejection(error: ProviderRequestError): boolean {
+    return (
+      !error.rateLimited &&
+      error.status >= 400 &&
+      error.status < 500 &&
+      !accountOrRetryableClientErrors.includes(error.status)
+    );
   }
 
   /**

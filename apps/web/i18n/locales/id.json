@@ -458,7 +458,19 @@
     "usernameHelp": "Mengubah nama pengguna untuk masuk memerlukan kata sandi Anda saat ini.",
     "workflowRunRetention": "Retensi eksekusi alur kerja",
     "workflowRunRetentionHelp": "Eksekusi alur kerja yang selesai dihapus setelah jumlah hari ini, kecuali repositori memiliki periode retensi sendiri.",
-    "title": "Pengaturan"
+    "title": "Pengaturan",
+    "statusLabels": {
+      "title": "Label status",
+      "description": "Runner memasang label status saat ini di repositori dengan otomatisasi ini. Kosongkan nama agar tidak ada label yang dipasang. Runner hanya menerima nama dengan awalan yang dikonfigurasi, secara default repovio-.",
+      "none": "Tanpa label",
+      "problems": {
+        "comma": "Nama label tidak boleh berisi koma.",
+        "duplicate": "Status lain sudah menggunakan nama ini.",
+        "length": "Gunakan paling banyak 50 karakter."
+      },
+      "enable": "Tampilkan status sebagai label",
+      "repositoryDescription": "Berlaku untuk perubahan status mulai sekarang. Runner memerlukan token dengan izin untuk mengubah label."
+    }
   },
   "roles": {
     "MANAGER": "Pengelola repositori",
@@ -1552,5 +1564,98 @@
     "invalid": "Gunakan huruf, angka, titik, tanda hubung, dan garis bawah.",
     "save": "Simpan agen",
     "error": "Agen tidak dapat disimpan."
+  },
+  "inbox": {
+    "title": "Kotak masuk",
+    "kinds": {
+      "ISSUE": "Issue",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "Perlu keputusan",
+      "IN_PROGRESS": "Berlangsung",
+      "FINISHED": "Selesai"
+    },
+    "filters": {
+      "type": "Jenis",
+      "allTypes": "Semua jenis",
+      "allRepositories": "Semua repositori"
+    },
+    "states": {
+      "NEW": "Baru",
+      "APPROVED": "Disetujui",
+      "PLANNED": "Direncanakan",
+      "IN_PROGRESS": "Berlangsung",
+      "IN_REVIEW": "Dalam peninjauan",
+      "DONE": "Tuntas",
+      "REJECTED": "Ditolak",
+      "FAILED": "Gagal"
+    },
+    "packageUpdate": "Pembaruan paket",
+    "empty": {
+      "NEEDS_DECISION": "Tidak ada yang menunggu keputusan Anda.",
+      "IN_PROGRESS": "Tidak ada yang sedang berlangsung.",
+      "FINISHED": "Belum ada yang selesai."
+    },
+    "emptyFiltered": "Tidak ada entri yang cocok dengan filter ini.",
+    "clearFilters": "Hapus filter",
+    "retry": "Coba lagi",
+    "loadMore": "Muat lainnya",
+    "select": "Pilih {title}",
+    "selected": "{count} dipilih",
+    "clearSelection": "Hapus pilihan",
+    "actions": {
+      "REJECT": "Tolak",
+      "APPROVE": "Setujui",
+      "WITHDRAW": "Tarik persetujuan",
+      "RECONSIDER": "Pertimbangkan lagi"
+    },
+    "rejected": "Ditolak: {count}",
+    "rejectSkipped": "Tidak ditolak karena telah berubah: {count}",
+    "decisionError": "Keputusan tidak dapat disimpan.",
+    "decisions": {
+      "APPROVE": "Disetujui",
+      "REJECT": "Ditolak",
+      "WITHDRAW": "Persetujuan ditarik",
+      "RECONSIDER": "Dibuka lagi untuk diputuskan",
+      "APPROVE_PLAN": "Rencana disetujui",
+      "REQUEST_CHANGES": "Perubahan diminta",
+      "RETRY": "Dimulai lagi"
+    },
+    "reasons": {
+      "FOUND": "Ditemukan",
+      "CONTENT_CHANGED": "Persetujuan tidak berlaku lagi karena isinya berubah",
+      "ACCESS_LOST": "Persetujuan tidak berlaku lagi karena pengguna kehilangan akses",
+      "CLOSED": "Ditutup di penyedia",
+      "MERGED": "Digabungkan",
+      "REOPENED": "Dibuka lagi di penyedia"
+    },
+    "details": {
+      "select": "Pilih entri untuk membacanya.",
+      "by": "oleh {name}",
+      "deletedUser": "Pengguna terhapus",
+      "assignees": "Penerima tugas",
+      "changes": "Perubahan",
+      "branches": "{source} ke {target}",
+      "approveNote": "Persetujuan Anda hanya berlaku untuk versi ini. Persetujuan berakhir jika isinya berubah. Tanpa otomatisasi, tidak ada efek lain.",
+      "packageUpdate": "Pull request ini termasuk dalam pembaruan paket. Putuskan di sana.",
+      "openPackageUpdate": "Buka pembaruan paket",
+      "changedTitle": "Entri ini telah berubah",
+      "changedDescription": "Keputusan Anda tidak disimpan. Periksa isi saat ini dan putuskan lagi.",
+      "history": "Riwayat",
+      "openInInbox": "Buka di kotak masuk",
+      "loadError": "Entri ini tidak dapat dimuat."
+    },
+    "comments": {
+      "title": "Komentar",
+      "empty": "Belum ada komentar.",
+      "truncated": "Tidak semua komentar ditampilkan. Baca sisanya di penyedia.",
+      "UNSUPPORTED": "Komentar dari penyedia ini belum didukung. Baca di penyedia.",
+      "RATE_LIMITED": "Penyedia sedang membatasi permintaan. Coba lagi nanti.",
+      "UNAVAILABLE": "Komentar tidak dapat dimuat."
+    },
+    "undo": "Urungkan",
+    "undoError": "Ini tidak dapat diurungkan lagi.",
+    "loadError": "Entri tidak dapat dimuat."
   }
 }

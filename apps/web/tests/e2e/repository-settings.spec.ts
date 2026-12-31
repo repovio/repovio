@@ -184,13 +184,16 @@ test('saves the coding agent and turns on package updates', /** Exercise the set
     aiTimeLimitMinutes: 30,
     codingAgent: 'OPENCODE',
     codingProjectKey: null,
+    labelsEnabledAt: null as string | null,
     updatesEnabled: false,
   };
   await page.route(
     '**/api/v1/repositories/repository-1',
     /** Return the settings, and collect every change. */ (route) => {
       if (route.request().method() === 'PATCH') {
-        saves.push(route.request().postDataJSON());
+        const change = route.request().postDataJSON() as { labelsEnabled?: boolean };
+        saves.push(change);
+        if (change.labelsEnabled) repository.labelsEnabledAt = '2026-12-29T12:00:00.000Z';
         return route.fulfill({ json: repository });
       }
       return route.fulfill({ json: repository });
@@ -225,11 +228,16 @@ test('saves the coding agent and turns on package updates', /** Exercise the set
   await page.getByRole('spinbutton', { name: 'Time limit in minutes' }).fill('45');
   await page.getByRole('spinbutton', { name: 'Time limit in minutes' }).press('Tab');
   await page.getByRole('button', { name: 'Save AI settings' }).click();
+  const labels = page.getByRole('switch', { name: 'Show the status as a label' });
+  await expect(labels).not.toBeChecked();
+  await labels.click();
+  await expect(labels).toBeChecked();
   await expect
     .poll(/** Read the collected changes. */ () => saves)
     .toEqual([
       { codingAgent: 'OPENCODE', codingProjectKey: 'repovio' },
       { updatesEnabled: true },
       { aiTimeLimitMinutes: 45 },
+      { labelsEnabled: true },
     ]);
 });

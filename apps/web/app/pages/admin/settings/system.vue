@@ -143,6 +143,8 @@
           </p>
         </div>
 
+        <ModulesSettingsStatusLabelFields v-model="form.statusLabels" :disabled="saving" />
+
         <div class="flex justify-end border-t border-default pt-6">
           <UButton type="submit" :disabled="settingsStore.error" :label="$t('settings.save')" :loading="saving" />
         </div>
@@ -158,7 +160,12 @@ import { computed, onMounted, reactive, ref } from 'vue';
 
 import { useUnsavedChangesGuard } from '~/composables/use-unsaved-changes-guard';
 import { useSettingsStore } from '~/store/settings';
-import { applicationSettingsSchema, defaultDateTimeFormats, type ApplicationSettings } from '~/types/api/resources';
+import {
+  applicationSettingsSchema,
+  defaultDateTimeFormats,
+  type ApplicationSettings,
+  type UpdateApplicationSettings,
+} from '~/types/api/resources';
 import { formatDateTimeValue } from '~/utils/date-time';
 
 definePageMeta({ middleware: 'admin' });
@@ -166,7 +173,7 @@ definePageMeta({ middleware: 'admin' });
 const previewTimestamp = '2026-09-09T13:05:00.000Z';
 const { locale, t } = useI18n();
 const settingsStore = useSettingsStore();
-const form = reactive<ApplicationSettings>({ ...settingsStore.settings });
+const form = reactive<ApplicationSettings>(copySettings());
 const saveError = ref(false);
 const saved = ref(false);
 const saving = ref(false);
@@ -184,22 +191,27 @@ const dateTimePreview = computed(
     formatDateTimeValue(previewTimestamp, form.dateTimeFormat, locale.value, 'UTC'),
 );
 
+/** Copy the stored settings, so that the form never changes the label names in the store. */
+function copySettings(): ApplicationSettings {
+  return { ...settingsStore.settings, statusLabels: { ...settingsStore.settings.statusLabels } };
+}
+
 /** Load persisted settings and initialize the editable form snapshot. */
 async function loadSettings(): Promise<void> {
   await settingsStore.load(true);
   if (settingsStore.error) return;
-  Object.assign(form, settingsStore.settings);
+  Object.assign(form, copySettings());
   resetDirtyState();
 }
 
 /** Persist a validated full global-settings payload. */
-async function saveSettings(event: FormSubmitEvent<ApplicationSettings>): Promise<void> {
+async function saveSettings(event: FormSubmitEvent<UpdateApplicationSettings>): Promise<void> {
   saving.value = true;
   saveError.value = false;
   saved.value = false;
   try {
     await settingsStore.update(event.data);
-    Object.assign(form, settingsStore.settings);
+    Object.assign(form, copySettings());
     resetDirtyState();
     saved.value = true;
   } catch {

@@ -186,6 +186,7 @@ test('opens globally, restores focus, supports keyboard navigation, and opens re
   await expect(paletteSearch).toBeFocused();
   await expect(palette.getByRole('option', { name: 'Dashboard', exact: true })).toHaveAttribute('data-highlighted');
   await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
   await expect
     .poll(
       /** Evaluates `palette.locator('[data-highlighted]').allTextContents()` when expect.poll invokes this callback. */ () =>

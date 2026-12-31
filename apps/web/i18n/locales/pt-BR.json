@@ -458,7 +458,19 @@
     "usernameHelp": "Alterar o nome de usuário requer a senha atual.",
     "workflowRunRetention": "Retenção das execuções",
     "workflowRunRetentionHelp": "As execuções concluídas são excluídas após estes dias, salvo se o repositório tiver um período próprio.",
-    "title": "Configurações"
+    "title": "Configurações",
+    "statusLabels": {
+      "title": "Etiquetas de status",
+      "description": "Um runner define a etiqueta do status atual nos repositórios com esta automação. Deixe um nome vazio para não definir nenhuma etiqueta. O runner só aceita nomes com o prefixo configurado, repovio- por padrão.",
+      "none": "Sem etiqueta",
+      "problems": {
+        "comma": "O nome de uma etiqueta não pode conter vírgulas.",
+        "duplicate": "Outro status já usa este nome.",
+        "length": "Use no máximo 50 caracteres."
+      },
+      "enable": "Mostrar o status como etiqueta",
+      "repositoryDescription": "Vale para mudanças de status a partir de agora. O runner precisa de um token com permissão para alterar etiquetas."
+    }
   },
   "roles": {
     "MANAGER": "Gerente de repositórios",
@@ -1552,5 +1564,98 @@
     "invalid": "Use letras, números, pontos, hifens e sublinhados.",
     "save": "Salvar agente",
     "error": "Não foi possível salvar o agente."
+  },
+  "inbox": {
+    "title": "Caixa de entrada",
+    "kinds": {
+      "ISSUE": "Issue",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "Para decidir",
+      "IN_PROGRESS": "Em andamento",
+      "FINISHED": "Concluídos"
+    },
+    "filters": {
+      "type": "Tipo",
+      "allTypes": "Todos os tipos",
+      "allRepositories": "Todos os repositórios"
+    },
+    "states": {
+      "NEW": "Novo",
+      "APPROVED": "Aprovado",
+      "PLANNED": "Planejado",
+      "IN_PROGRESS": "Em andamento",
+      "IN_REVIEW": "Em revisão",
+      "DONE": "Concluído",
+      "REJECTED": "Rejeitado",
+      "FAILED": "Falhou"
+    },
+    "packageUpdate": "Atualização de pacotes",
+    "empty": {
+      "NEEDS_DECISION": "Nada aguarda sua decisão.",
+      "IN_PROGRESS": "Nada está em andamento.",
+      "FINISHED": "Ainda não há nada concluído."
+    },
+    "emptyFiltered": "Nenhuma entrada corresponde a estes filtros.",
+    "clearFilters": "Limpar filtros",
+    "retry": "Tentar novamente",
+    "loadMore": "Carregar mais",
+    "select": "Selecionar {title}",
+    "selected": "{count} selecionados",
+    "clearSelection": "Limpar seleção",
+    "actions": {
+      "REJECT": "Rejeitar",
+      "APPROVE": "Aprovar",
+      "WITHDRAW": "Retirar aprovação",
+      "RECONSIDER": "Reconsiderar"
+    },
+    "rejected": "Rejeitados: {count}",
+    "rejectSkipped": "Não rejeitados porque mudaram: {count}",
+    "decisionError": "Não foi possível salvar a decisão.",
+    "decisions": {
+      "APPROVE": "Aprovado",
+      "REJECT": "Rejeitado",
+      "WITHDRAW": "Aprovação retirada",
+      "RECONSIDER": "Reaberto para decisão",
+      "APPROVE_PLAN": "Plano aprovado",
+      "REQUEST_CHANGES": "Alterações solicitadas",
+      "RETRY": "Iniciado novamente"
+    },
+    "reasons": {
+      "FOUND": "Encontrado",
+      "CONTENT_CHANGED": "A aprovação expirou porque o conteúdo mudou",
+      "ACCESS_LOST": "A aprovação expirou porque o usuário perdeu o acesso",
+      "CLOSED": "Fechado no provedor",
+      "MERGED": "Mesclado",
+      "REOPENED": "Reaberto no provedor"
+    },
+    "details": {
+      "select": "Selecione uma entrada para lê-la.",
+      "by": "de {name}",
+      "deletedUser": "Usuário excluído",
+      "assignees": "Atribuído a",
+      "changes": "Alterações",
+      "branches": "{source} em {target}",
+      "approveNote": "Sua aprovação vale apenas para esta versão. Ela expira se o conteúdo mudar. Sem automação, não tem outro efeito.",
+      "packageUpdate": "Este pull request pertence a uma atualização de pacotes. Decida lá.",
+      "openPackageUpdate": "Abrir atualização de pacotes",
+      "changedTitle": "Esta entrada mudou",
+      "changedDescription": "Sua decisão não foi salva. Verifique o conteúdo atual e decida novamente.",
+      "history": "Histórico",
+      "openInInbox": "Abrir na caixa de entrada",
+      "loadError": "Não foi possível carregar a entrada."
+    },
+    "comments": {
+      "title": "Comentários",
+      "empty": "Ainda não há comentários.",
+      "truncated": "Nem todos os comentários são exibidos. Leia os demais no provedor.",
+      "UNSUPPORTED": "Os comentários deste provedor ainda não são compatíveis. Leia-os no provedor.",
+      "RATE_LIMITED": "O provedor está limitando as solicitações no momento. Tente mais tarde.",
+      "UNAVAILABLE": "Não foi possível carregar os comentários."
+    },
+    "undo": "Desfazer",
+    "undoError": "Não é mais possível desfazer.",
+    "loadError": "Não foi possível carregar as entradas."
   }
 }

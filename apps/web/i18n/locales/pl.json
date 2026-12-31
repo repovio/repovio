@@ -458,7 +458,19 @@
     "usernameHelp": "Zmiana nazwy logowania wymaga podania aktualnego hasła.",
     "workflowRunRetention": "Przechowywanie wykonań workflow",
     "workflowRunRetentionHelp": "Ukończone wykonania są usuwane po tej liczbie dni, chyba że repozytorium ma własny okres.",
-    "title": "Ustawienia"
+    "title": "Ustawienia",
+    "statusLabels": {
+      "title": "Etykiety statusu",
+      "description": "Runner ustawia etykietę bieżącego statusu w repozytoriach z tą automatyzacją. Pozostaw nazwę pustą, aby nie ustawiać etykiety. Runner akceptuje tylko nazwy z ustawionym prefiksem, domyślnie repovio-.",
+      "none": "Brak etykiety",
+      "problems": {
+        "comma": "Nazwa etykiety nie może zawierać przecinka.",
+        "duplicate": "Inny status używa już tej nazwy.",
+        "length": "Użyj maksymalnie 50 znaków."
+      },
+      "enable": "Pokazuj status jako etykietę",
+      "repositoryDescription": "Dotyczy zmian statusu od teraz. Runner potrzebuje tokenu z uprawnieniem do zmiany etykiet."
+    }
   },
   "roles": {
     "MANAGER": "Menedżer repozytoriów",
@@ -1552,5 +1564,98 @@
     "invalid": "Użyj liter, cyfr, kropek, łączników i podkreśleń.",
     "save": "Zapisz agenta",
     "error": "Nie udało się zapisać agenta."
+  },
+  "inbox": {
+    "title": "Skrzynka",
+    "kinds": {
+      "ISSUE": "Issue",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "Do decyzji",
+      "IN_PROGRESS": "W toku",
+      "FINISHED": "Zakończone"
+    },
+    "filters": {
+      "type": "Typ",
+      "allTypes": "Wszystkie typy",
+      "allRepositories": "Wszystkie repozytoria"
+    },
+    "states": {
+      "NEW": "Nowe",
+      "APPROVED": "Zatwierdzone",
+      "PLANNED": "Zaplanowane",
+      "IN_PROGRESS": "W toku",
+      "IN_REVIEW": "W recenzji",
+      "DONE": "Gotowe",
+      "REJECTED": "Odrzucone",
+      "FAILED": "Niepowodzenie"
+    },
+    "packageUpdate": "Aktualizacja pakietów",
+    "empty": {
+      "NEEDS_DECISION": "Nic nie czeka na Twoją decyzję.",
+      "IN_PROGRESS": "Nic nie jest w toku.",
+      "FINISHED": "Nic jeszcze nie zostało zakończone."
+    },
+    "emptyFiltered": "Żadne wpisy nie pasują do tych filtrów.",
+    "clearFilters": "Wyczyść filtry",
+    "retry": "Spróbuj ponownie",
+    "loadMore": "Wczytaj więcej",
+    "select": "Zaznacz {title}",
+    "selected": "Zaznaczono: {count}",
+    "clearSelection": "Wyczyść zaznaczenie",
+    "actions": {
+      "REJECT": "Odrzuć",
+      "APPROVE": "Zatwierdź",
+      "WITHDRAW": "Cofnij zatwierdzenie",
+      "RECONSIDER": "Rozpatrz ponownie"
+    },
+    "rejected": "Odrzucono: {count}",
+    "rejectSkipped": "Nie odrzucono z powodu zmian: {count}",
+    "decisionError": "Nie udało się zapisać decyzji.",
+    "decisions": {
+      "APPROVE": "Zatwierdzono",
+      "REJECT": "Odrzucono",
+      "WITHDRAW": "Cofnięto zatwierdzenie",
+      "RECONSIDER": "Przywrócono do decyzji",
+      "APPROVE_PLAN": "Zatwierdzono plan",
+      "REQUEST_CHANGES": "Poproszono o zmiany",
+      "RETRY": "Uruchomiono ponownie"
+    },
+    "reasons": {
+      "FOUND": "Znaleziono",
+      "CONTENT_CHANGED": "Zatwierdzenie wygasło, ponieważ treść się zmieniła",
+      "ACCESS_LOST": "Zatwierdzenie wygasło, ponieważ użytkownik stracił dostęp",
+      "CLOSED": "Zamknięto u dostawcy",
+      "MERGED": "Scalono",
+      "REOPENED": "Ponownie otwarto u dostawcy"
+    },
+    "details": {
+      "select": "Wybierz wpis, aby go przeczytać.",
+      "by": "autor: {name}",
+      "deletedUser": "Usunięty użytkownik",
+      "assignees": "Przypisano do",
+      "changes": "Zmiany",
+      "branches": "{source} do {target}",
+      "approveNote": "Twoje zatwierdzenie dotyczy tylko tej wersji. Wygasa, gdy treść się zmieni. Bez automatyzacji nie ma dalszych skutków.",
+      "packageUpdate": "Ten pull request należy do aktualizacji pakietów. Podejmij decyzję tam.",
+      "openPackageUpdate": "Otwórz aktualizację pakietów",
+      "changedTitle": "Ten wpis się zmienił",
+      "changedDescription": "Twoja decyzja nie została zapisana. Sprawdź bieżącą treść i zdecyduj ponownie.",
+      "history": "Historia",
+      "openInInbox": "Otwórz w skrzynce",
+      "loadError": "Nie udało się wczytać wpisu."
+    },
+    "comments": {
+      "title": "Komentarze",
+      "empty": "Nie ma jeszcze komentarzy.",
+      "truncated": "Nie wszystkie komentarze są widoczne. Pozostałe przeczytasz u dostawcy.",
+      "UNSUPPORTED": "Komentarze tego dostawcy nie są jeszcze obsługiwane. Przeczytaj je u dostawcy.",
+      "RATE_LIMITED": "Dostawca ogranicza teraz liczbę żądań. Spróbuj później.",
+      "UNAVAILABLE": "Nie udało się wczytać komentarzy."
+    },
+    "undo": "Cofnij",
+    "undoError": "Nie można już tego cofnąć.",
+    "loadError": "Nie udało się wczytać wpisów."
   }
 }

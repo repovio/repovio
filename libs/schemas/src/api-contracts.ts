@@ -107,3 +107,5 @@ export * from './api/github-app.js';
 export * from './api/organization-webhooks.js';
 
 export * from './api/user-groups.js';
+
+export * from './api/api-tokens.js';

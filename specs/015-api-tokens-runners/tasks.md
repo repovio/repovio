@@ -20,7 +20,7 @@ specification.
 
 ## Phase 2: Foundation
 
-- [ ] T002 Copy the predecessor's migrations `20261227110000_add_runners`, `20261229140000_add_api_tokens`, and
+- [x] T002 Copy the predecessor's migrations `20261227110000_add_runners`, `20261229140000_add_api_tokens`, and
       `20261229150000_make_runner_tokens_optional` byte for byte to `apps/api/prisma/migrations/`. Add `runner.prisma`,
       `runner-repository.prisma`, `api-token.prisma`, and `api-token-repository.prisma` in `apps/api/prisma/` with the
       relations in `user.prisma` and `repository.prisma`. Check: checksums equal the originals; Prisma reports no

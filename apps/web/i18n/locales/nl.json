@@ -1124,7 +1124,8 @@
     "navigation": "Repositorynavigatie",
     "general": "Algemeen",
     "webhook": "Webhook",
-    "settingsNavigation": "Onderdelen van repository-instellingen"
+    "settingsNavigation": "Onderdelen van repository-instellingen",
+    "automationTab": "Updates en automatisering"
   },
   "securityAlerts": {
     "code": "Codescans",
@@ -1362,5 +1363,194 @@
     "revokeDescription": "Runner ‘{name}’ intrekken? Al zijn tokens werken dan niet meer en zijn repositories komen weer beschikbaar.",
     "loadError": "Runners konden niet worden geladen.",
     "createDescription": "Kies een naam en de repositories waartoe deze runner toegang heeft."
+  },
+  "packageUpdates": {
+    "title": "Pakketupdates",
+    "search": "Pakketten zoeken",
+    "loadError": "De pakketupdates konden niet worden geladen.",
+    "summary": "Beschikbare updates",
+    "available": "Beschikbaar",
+    "major": "Major",
+    "security": "Beveiligingsupdates",
+    "securityOnly": "Alleen beveiligingsupdates",
+    "securityBadge": "Beveiliging",
+    "securityHint": "Deze update verhelpt een openstaande kwetsbaarheid.",
+    "repositories": "Gecontroleerde repositories",
+    "empty": "Geen overeenkomende pakketupdates.",
+    "noInventoryTitle": "Nog geen pakketgegevens",
+    "noInventoryDescription": "Er heeft nog geen runner pakketten voor je repositories gemeld.",
+    "outdatedTitle": "Verouderde gegevens",
+    "outdatedDescription": "De laatste controle is meer dan 48 uur oud: {repositories}.",
+    "clearRepository": "Alle repositories tonen",
+    "columns": {
+      "currentVersion": "Huidige versie",
+      "manager": "Pakketbeheerder",
+      "manifest": "Bestand",
+      "newVersion": "Nieuwe versie",
+      "package": "Pakket",
+      "repository": "Repository",
+      "found": "Gevonden",
+      "updateType": "Type"
+    },
+    "types": {
+      "MAJOR": "Major",
+      "MINOR": "Minor",
+      "PATCH": "Patch"
+    }
+  },
+  "updateRequests": {
+    "approve": "Goedkeuren",
+    "approveBundle": "Patch- en minor-updates goedkeuren",
+    "bundleTitle": "Patch- en minor-updates goedkeuren",
+    "bundleDescription": "Alle geselecteerde updates komen in één pull request. Die wordt samengevoegd zodra alle controles slagen.",
+    "planTitle": "Updates goedkeuren",
+    "planDescription": "De runner maakt één pull request per item. Die wordt samengevoegd zodra alle controles slagen.",
+    "planMajor": "Major-update: nadat de controles zijn geslaagd, bevestig je het samenvoegen nogmaals.",
+    "plannedPullRequests": "Geplande pull requests",
+    "planError": "Deze updates konden niet worden goedgekeurd. Misschien lopen ze al of zijn ze niet meer beschikbaar.",
+    "selection": "Selectie",
+    "selected": "{count} geselecteerd",
+    "clearSelection": "Selectie wissen",
+    "approveSelection": "Selectie goedkeuren",
+    "selectUpdate": "{package} {version} selecteren",
+    "selectShown": "Alle getoonde updates selecteren",
+    "approved": "Goedgekeurde updates: {count}",
+    "selectAll": "Alles selecteren",
+    "noBundle": "Er zijn geen patch- of minor-updates voor deze repository.",
+    "confirm": "{count} updates goedkeuren",
+    "approveError": "De update kon niet worden goedgekeurd. Misschien loopt die al of is die niet meer beschikbaar.",
+    "unavailableTitle": "Goedkeuren is niet overal mogelijk",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "Updates worden alleen ondersteund voor GitHub-repository's.",
+      "NOT_ENABLED": "Updates zijn niet ingeschakeld in de repository-instellingen.",
+      "NO_RUNNER": "Er is geen runner toegewezen.",
+      "NO_CHECKS": "Er is geen pull request met controles gevonden."
+    },
+    "listTitle": "Goedgekeurde updates",
+    "listDescription": "Voortgang en resultaten van de laatste goedkeuringen.",
+    "bundleName": "{count} pakketupdates",
+    "back": "Pakketupdates",
+    "state": "Status",
+    "states": {
+      "QUEUED": "Wacht op de runner",
+      "CHECKING": "Controles lopen",
+      "REPAIRING": "Reparatie loopt",
+      "NEEDS_HELP": "Hulp nodig",
+      "AI_REPAIRING": "AI-reparatie loopt",
+      "AWAITING_MERGE": "Wacht op bevestiging",
+      "MERGING": "Wordt samengevoegd",
+      "COMPLETED": "Voltooid",
+      "CANCELLED": "Geannuleerd"
+    },
+    "descriptions": {
+      "QUEUED": "De runner haalt de taak op bij het volgende contact.",
+      "CHECKING": "Repovio wacht tot alle controles van de huidige commit slagen.",
+      "REPAIRING": "Een controle is mislukt. De runner past een reparatieregel toe en de controles draaien opnieuw.",
+      "NEEDS_HELP": "De update kon niet automatisch worden voltooid. Herstel de pull request met een commit of annuleer de update.",
+      "AI_REPAIRING": "Een AI-poging werkt aan de pull request.",
+      "AWAITING_MERGE": "Alle controles zijn geslaagd. Bevestig het samenvoegen om de update te voltooien.",
+      "MERGING": "De runner voegt de pull request samen. Daarna wacht Repovio op de volgende synchronisatie.",
+      "COMPLETED": "De pull request is samengevoegd.",
+      "CANCELLED": "Er worden geen verdere stappen uitgevoerd."
+    },
+    "cancelReasons": {
+      "USER": "Geannuleerd door een gebruiker. Een bestaande pull request blijft open.",
+      "ACCESS_LOST": "De goedkeurende gebruiker beheert deze repository niet meer.",
+      "PULL_REQUEST_CLOSED": "De pull request is gesloten.",
+      "VERSION_MISMATCH": "De goedgekeurde versies komen niet meer overeen met de repository."
+    },
+    "runnerLastSeen": "Laatste contact van de runner: {date}",
+    "runnerNeverSeen": "De runner heeft nog geen contact gehad met Repovio.",
+    "pullRequest": "Pull request {number} openen",
+    "failedCheck": "Mislukte controle openen",
+    "confirmMerge": "Samenvoegen bevestigen",
+    "confirmMergeTitle": "Deze update samenvoegen?",
+    "confirmMergeDescription": "De runner voegt precies deze commit samen. Als de pull request verandert, wordt het je opnieuw gevraagd.",
+    "commit": "Commit",
+    "cancel": "Update annuleren",
+    "cancelConfirm": "Deze update annuleren? Een bestaande pull request blijft open.",
+    "close": "Sluiten",
+    "actionError": "De actie is mislukt. Misschien is de update intussen gewijzigd.",
+    "changes": "Wijzigingen",
+    "history": "Geschiedenis",
+    "decisions": {
+      "APPLY": "Goedgekeurd",
+      "MERGE": "Samenvoegen bevestigd",
+      "AI_REPAIR": "AI-reparatie goedgekeurd",
+      "CANCEL": "Geannuleerd"
+    },
+    "jobs": {
+      "APPLY": "Pull request maken",
+      "REPAIR": "Reparatie: {rule}",
+      "AI_REPAIR": "AI-reparatie",
+      "MERGE": "Pull request samenvoegen"
+    },
+    "loadError": "De pakketupdates konden niet worden geladen.",
+    "jobStatus": {
+      "AVAILABLE": "Wacht",
+      "LEASED": "Loopt",
+      "SUCCEEDED": "Klaar",
+      "NO_CHANGE": "Geen wijziging",
+      "FAILED": "Mislukt",
+      "CANCELLED": "Geannuleerd"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "De versies komen niet meer overeen.",
+      "HEAD_CHANGED": "De pull request is gewijzigd.",
+      "CHECKS_NOT_PASSED": "Vereiste controles zijn niet geslaagd.",
+      "RULE_FAILED": "De reparatie is mislukt.",
+      "TIME_LIMIT": "De tijdslimiet is bereikt.",
+      "NOT_ALLOWED": "De runner staat deze repository niet toe.",
+      "INTERNAL": "De runner meldde een interne fout."
+    },
+    "settingsTitle": "Pakketupdates",
+    "settingsDescription": "Beheerders van de repository mogen updates goedkeuren. Een aparte runner maakt de pull request, Repovio zelf leest alleen.",
+    "settingsLabel": "Updates voor deze repository toestaan",
+    "settingsError": "De instelling kon niet worden opgeslagen.",
+    "allowAiRepair": "AI-reparatie toestaan",
+    "aiRepairTitle": "Eén AI-reparatie toestaan?",
+    "aiRepairDescription": "Een programmeersessie krijgt de mislukte controles en de bestanden van deze commit en mag de pull request maximaal {minutes} minuten wijzigen. Er is maar één poging mogelijk. Daarna bevestig je het samenvoegen.",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "De AI-poging voor deze update is al gebruikt.",
+      "NO_PULL_REQUEST": "Een AI-reparatie heeft een pull request nodig.",
+      "NO_CODING_PROJECT": "AI-reparatie is niet beschikbaar, omdat er in de repository-instellingen geen programmeerproject is gekoppeld.",
+      "AGENT_NOT_SUPPORTED": "Een AI-reparatie is niet beschikbaar, omdat alleen OpenCode wordt ondersteund. De repository gebruikt een andere agent."
+    },
+    "aiSettingsTitle": "AI-reparatie",
+    "aiSettingsDescription": "Als de reparatieregels niet helpen, kan een beheerder één poging in het gekoppelde programmeerproject toestaan.",
+    "aiTimeLimit": "Tijdslimiet in minuten",
+    "saveSettings": "AI-instellingen opslaan"
+  },
+  "codingAgent": {
+    "title": "Coding-agent",
+    "description": "De runner gebruikt deze agent en dit project voor AI-reparaties en agenttaken.",
+    "agent": "Agent",
+    "agents": {
+      "CUSTOM": "Eigen script",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "OpenChamber-project",
+        "help": "De naam van het project in OpenChamber en in de runnerconfiguratie."
+      },
+      "CLAUDE": {
+        "label": "Claude Code-project",
+        "help": "De naam van de map waarin Claude Code draait, niet het pad."
+      },
+      "CODEX": {
+        "label": "Codex-project",
+        "help": "De naam van de map waarin Codex draait, niet het pad."
+      },
+      "CUSTOM": {
+        "label": "Projectreferentie",
+        "help": "Een naam die je eigen script op de runner accepteert."
+      }
+    },
+    "invalid": "Gebruik letters, cijfers, punten, koppeltekens en onderstrepingstekens.",
+    "save": "Agent opslaan",
+    "error": "De agent kon niet worden opgeslagen."
   }
 }

@@ -1124,7 +1124,8 @@
     "navigation": "Nawigacja repozytorium",
     "general": "Ogólne",
     "webhook": "Webhook",
-    "settingsNavigation": "Sekcje ustawień repozytorium"
+    "settingsNavigation": "Sekcje ustawień repozytorium",
+    "automationTab": "Aktualizacje i automatyzacja"
   },
   "securityAlerts": {
     "code": "Skanowanie kodu",
@@ -1362,5 +1363,194 @@
     "revokeDescription": "Unieważnić runner „{name}”? Wszystkie jego tokeny przestaną działać, a jego repozytoria znów będą dostępne.",
     "loadError": "Nie udało się wczytać runnerów.",
     "createDescription": "Wybierz nazwę i repozytoria, do których ten runner ma dostęp."
+  },
+  "packageUpdates": {
+    "title": "Aktualizacje pakietów",
+    "search": "Szukaj pakietów",
+    "loadError": "Nie udało się wczytać aktualizacji pakietów.",
+    "summary": "Dostępne aktualizacje",
+    "available": "Dostępne",
+    "major": "Główne",
+    "security": "Aktualizacje zabezpieczeń",
+    "securityOnly": "Tylko aktualizacje zabezpieczeń",
+    "securityBadge": "Zabezpieczenia",
+    "securityHint": "Ta aktualizacja usuwa otwartą lukę w zabezpieczeniach.",
+    "repositories": "Sprawdzone repozytoria",
+    "empty": "Brak pasujących aktualizacji pakietów.",
+    "noInventoryTitle": "Brak danych o pakietach",
+    "noInventoryDescription": "Żaden runner nie zgłosił jeszcze pakietów dla Twoich repozytoriów.",
+    "outdatedTitle": "Nieaktualne dane",
+    "outdatedDescription": "Ostatnie sprawdzenie odbyło się ponad 48 godzin temu: {repositories}.",
+    "clearRepository": "Pokaż wszystkie repozytoria",
+    "columns": {
+      "currentVersion": "Obecna wersja",
+      "manager": "Menedżer pakietów",
+      "manifest": "Plik",
+      "newVersion": "Nowa wersja",
+      "package": "Pakiet",
+      "repository": "Repozytorium",
+      "found": "Wykryto",
+      "updateType": "Typ"
+    },
+    "types": {
+      "MAJOR": "Główna",
+      "MINOR": "Mniejsza",
+      "PATCH": "Poprawka"
+    }
+  },
+  "updateRequests": {
+    "approve": "Zatwierdź",
+    "approveBundle": "Zatwierdź aktualizacje patch i minor",
+    "bundleTitle": "Zatwierdź aktualizacje patch i minor",
+    "bundleDescription": "Wszystkie wybrane aktualizacje trafią do jednego pull requesta. Zostanie on scalony, gdy wszystkie testy przejdą.",
+    "planTitle": "Zatwierdź aktualizacje",
+    "planDescription": "Runner tworzy jeden pull request na wpis. Zostanie on scalony, gdy wszystkie testy przejdą.",
+    "planMajor": "Aktualizacja major: po pomyślnych testach ponownie potwierdzisz scalenie.",
+    "plannedPullRequests": "Planowane pull requesty",
+    "planError": "Nie udało się zatwierdzić tych aktualizacji. Być może już trwają lub nie są już dostępne.",
+    "selection": "Wybór",
+    "selected": "Wybrane: {count}",
+    "clearSelection": "Wyczyść wybór",
+    "approveSelection": "Zatwierdź wybrane",
+    "selectUpdate": "Wybierz {package} {version}",
+    "selectShown": "Wybierz wszystkie widoczne aktualizacje",
+    "approved": "Zatwierdzone aktualizacje: {count}",
+    "selectAll": "Zaznacz wszystko",
+    "noBundle": "Brak aktualizacji patch lub minor dla tego repozytorium.",
+    "confirm": "Zatwierdź aktualizacje: {count}",
+    "approveError": "Nie udało się zatwierdzić aktualizacji. Być może już trwa lub nie jest już dostępna.",
+    "unavailableTitle": "Zatwierdzanie nie wszędzie jest dostępne",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "Aktualizacje są obsługiwane tylko w repozytoriach GitHub.",
+      "NOT_ENABLED": "Aktualizacje nie są włączone w ustawieniach repozytorium.",
+      "NO_RUNNER": "Nie przypisano runnera.",
+      "NO_CHECKS": "Nie znaleziono pull requesta z testami."
+    },
+    "listTitle": "Zatwierdzone aktualizacje",
+    "listDescription": "Postęp i wyniki ostatnich zatwierdzeń.",
+    "bundleName": "Aktualizacje pakietów: {count}",
+    "back": "Aktualizacje pakietów",
+    "state": "Status",
+    "states": {
+      "QUEUED": "Oczekuje na runnera",
+      "CHECKING": "Testy w toku",
+      "REPAIRING": "Naprawa w toku",
+      "NEEDS_HELP": "Wymaga pomocy",
+      "AI_REPAIRING": "Naprawa AI w toku",
+      "AWAITING_MERGE": "Oczekuje na potwierdzenie",
+      "MERGING": "Scalanie",
+      "COMPLETED": "Zakończona",
+      "CANCELLED": "Anulowana"
+    },
+    "descriptions": {
+      "QUEUED": "Runner pobierze zadanie przy następnym kontakcie.",
+      "CHECKING": "Repovio czeka, aż wszystkie testy bieżącego commita przejdą.",
+      "REPAIRING": "Test nie przeszedł. Runner stosuje regułę naprawczą, a testy uruchomią się ponownie.",
+      "NEEDS_HELP": "Aktualizacji nie udało się zakończyć automatycznie. Popraw pull request nowym commitem lub anuluj aktualizację.",
+      "AI_REPAIRING": "Próba AI pracuje nad pull requestem.",
+      "AWAITING_MERGE": "Wszystkie testy przeszły. Potwierdź scalenie, aby zakończyć aktualizację.",
+      "MERGING": "Runner scala pull request. Następnie Repovio czeka na kolejną synchronizację.",
+      "COMPLETED": "Pull request został scalony.",
+      "CANCELLED": "Żadne dalsze kroki nie zostaną wykonane."
+    },
+    "cancelReasons": {
+      "USER": "Anulowana przez użytkownika. Istniejący pull request pozostaje otwarty.",
+      "ACCESS_LOST": "Osoba zatwierdzająca nie zarządza już tym repozytorium.",
+      "PULL_REQUEST_CLOSED": "Pull request został zamknięty.",
+      "VERSION_MISMATCH": "Zatwierdzone wersje nie pasują już do repozytorium."
+    },
+    "runnerLastSeen": "Ostatni kontakt runnera: {date}",
+    "runnerNeverSeen": "Runner nie kontaktował się jeszcze z Repovio.",
+    "pullRequest": "Otwórz pull request {number}",
+    "failedCheck": "Otwórz nieudany test",
+    "confirmMerge": "Potwierdź scalenie",
+    "confirmMergeTitle": "Scalić tę aktualizację?",
+    "confirmMergeDescription": "Runner scali dokładnie ten commit. Jeśli pull request się zmieni, pojawi się ponowne pytanie.",
+    "commit": "Commit",
+    "cancel": "Anuluj aktualizację",
+    "cancelConfirm": "Anulować tę aktualizację? Istniejący pull request pozostaje otwarty.",
+    "close": "Zamknij",
+    "actionError": "Akcja nie powiodła się. Aktualizacja mogła się w międzyczasie zmienić.",
+    "changes": "Zmiany",
+    "history": "Historia",
+    "decisions": {
+      "APPLY": "Zatwierdzono",
+      "MERGE": "Potwierdzono scalenie",
+      "AI_REPAIR": "Zatwierdzono naprawę AI",
+      "CANCEL": "Anulowano"
+    },
+    "jobs": {
+      "APPLY": "Utworzenie pull requesta",
+      "REPAIR": "Naprawa: {rule}",
+      "AI_REPAIR": "Naprawa AI",
+      "MERGE": "Scalenie pull requesta"
+    },
+    "loadError": "Nie udało się wczytać aktualizacji pakietów.",
+    "jobStatus": {
+      "AVAILABLE": "Oczekuje",
+      "LEASED": "W toku",
+      "SUCCEEDED": "Gotowe",
+      "NO_CHANGE": "Bez zmian",
+      "FAILED": "Niepowodzenie",
+      "CANCELLED": "Anulowano"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "Wersje już się nie zgadzają.",
+      "HEAD_CHANGED": "Pull request się zmienił.",
+      "CHECKS_NOT_PASSED": "Wymagane testy nie przeszły.",
+      "RULE_FAILED": "Naprawa nie powiodła się.",
+      "TIME_LIMIT": "Osiągnięto limit czasu.",
+      "NOT_ALLOWED": "Runner nie zezwala na to repozytorium.",
+      "INTERNAL": "Runner zgłosił błąd wewnętrzny."
+    },
+    "settingsTitle": "Aktualizacje pakietów",
+    "settingsDescription": "Menedżerowie mogą zatwierdzać aktualizacje. Osobny runner tworzy pull request, a samo Repovio ma dostęp tylko do odczytu.",
+    "settingsLabel": "Zezwól na aktualizacje w tym repozytorium",
+    "settingsError": "Nie udało się zapisać ustawienia.",
+    "allowAiRepair": "Zezwól na naprawę przez AI",
+    "aiRepairTitle": "Zezwolić na jedną naprawę przez AI?",
+    "aiRepairDescription": "Sesja programistyczna otrzymuje nieudane kontrole i pliki tego commita i może zmieniać pull request przez maksymalnie {minutes} min. Możliwa jest tylko jedna próba. Następnie potwierdzasz scalenie.",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "Próba AI dla tej aktualizacji została już wykorzystana.",
+      "NO_PULL_REQUEST": "Naprawa przez AI wymaga pull requesta.",
+      "NO_CODING_PROJECT": "Naprawa przez AI jest niedostępna, ponieważ w ustawieniach repozytorium nie powiązano projektu programistycznego.",
+      "AGENT_NOT_SUPPORTED": "Naprawa AI jest niedostępna, ponieważ obsługuje tylko OpenCode. Repozytorium używa innego agenta."
+    },
+    "aiSettingsTitle": "Naprawa przez AI",
+    "aiSettingsDescription": "Jeśli reguły naprawy zawiodą, menedżer może zezwolić na jedną próbę w powiązanym projekcie programistycznym.",
+    "aiTimeLimit": "Limit czasu w minutach",
+    "saveSettings": "Zapisz ustawienia AI"
+  },
+  "codingAgent": {
+    "title": "Agent programujący",
+    "description": "Runner używa tego agenta i projektu do napraw AI i zadań agenta.",
+    "agent": "Agent",
+    "agents": {
+      "CUSTOM": "Własny skrypt",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "Projekt OpenChamber",
+        "help": "Nazwa projektu w OpenChamber i w konfiguracji runnera."
+      },
+      "CLAUDE": {
+        "label": "Projekt Claude Code",
+        "help": "Nazwa folderu, w którym działa Claude Code, a nie ścieżka."
+      },
+      "CODEX": {
+        "label": "Projekt Codex",
+        "help": "Nazwa folderu, w którym działa Codex, a nie ścieżka."
+      },
+      "CUSTOM": {
+        "label": "Odwołanie do projektu",
+        "help": "Nazwa akceptowana przez własny skrypt na runnerze."
+      }
+    },
+    "invalid": "Użyj liter, cyfr, kropek, łączników i podkreśleń.",
+    "save": "Zapisz agenta",
+    "error": "Nie udało się zapisać agenta."
   }
 }

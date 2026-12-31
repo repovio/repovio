@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { mockRepositoryApplication } from './fixtures/repository-detail';
+import { mockRepositoryApplication, testRepository } from './fixtures/repository-detail';
 
-const tabs = ['General', 'Webhook', 'Workflow filters', 'Members', 'Group access'];
-const values = ['general', 'webhook', 'workflow-filters', 'members', 'groups'];
+const tabs = ['General', 'Webhook', 'Workflow filters', 'Updates and automation', 'Members', 'Group access'];
+const values = ['general', 'webhook', 'workflow-filters', 'automation', 'members', 'groups'];
 
 /** Find only visible, current-visit Settings content. */
 function panel(page: import('@playwright/test').Page) {
@@ -15,7 +15,7 @@ test('Settings tabs restore history and load sections only once per visit', /** 
   const { requests } = await mockRepositoryApplication(page);
   await page.goto('/repositories/repository-1/settings');
   const navigation = page.getByRole('navigation', { name: 'Repository settings sections', exact: true });
-  await expect(navigation.getByRole('link')).toHaveCount(5);
+  await expect(navigation.getByRole('link')).toHaveCount(6);
   await expect(panel(page)).toHaveAttribute('data-settings-section', 'general');
   expect(
     requests.some(
@@ -172,4 +172,64 @@ test('synthetic webhook drafts remain memory-only for one Settings visit', /** R
     .click();
   await navigation.getByRole('link', { name: 'Webhook', exact: true }).click();
   await expect(secret).toHaveValue('');
+});
+
+test('saves the coding agent and turns on package updates', /** Exercise the settings that a runner reads. */ async ({
+  page,
+}) => {
+  await mockRepositoryApplication(page);
+  const saves: unknown[] = [];
+  const repository = {
+    ...testRepository(),
+    aiTimeLimitMinutes: 30,
+    codingAgent: 'OPENCODE',
+    codingProjectKey: null,
+    updatesEnabled: false,
+  };
+  await page.route(
+    '**/api/v1/repositories/repository-1',
+    /** Return the settings, and collect every change. */ (route) => {
+      if (route.request().method() === 'PATCH') {
+        saves.push(route.request().postDataJSON());
+        return route.fulfill({ json: repository });
+      }
+      return route.fulfill({ json: repository });
+    },
+  );
+  await page.route(
+    '**/api/v1/update-requests/repositories',
+    /** Report a repository without a runner. */ (route) =>
+      route.fulfill({
+        json: [
+          {
+            blocker: 'NO_RUNNER',
+            canManage: true,
+            repositoryId: 'repository-1',
+            repositoryName: 'repository-1',
+            repositoryOwner: 'team',
+            runnerLastSeenAt: null,
+          },
+        ],
+      }),
+  );
+  await page.goto('/repositories/repository-1/settings?tab=automation');
+  const project = page.getByRole('textbox', { name: 'OpenChamber project' });
+  await project.fill('../secret');
+  await expect(page.getByText('Use letters, digits, periods, hyphens, and underscores.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save agent' })).toBeDisabled();
+  await project.fill('repovio');
+  await page.getByRole('button', { name: 'Save agent' }).click();
+  await expect(page.getByRole('button', { name: 'Save agent' })).toBeDisabled();
+  await page.getByRole('switch', { name: 'Allow updates for this repository' }).click();
+  await expect(page.getByText('No runner is assigned.')).toBeVisible();
+  await page.getByRole('spinbutton', { name: 'Time limit in minutes' }).fill('45');
+  await page.getByRole('spinbutton', { name: 'Time limit in minutes' }).press('Tab');
+  await page.getByRole('button', { name: 'Save AI settings' }).click();
+  await expect
+    .poll(/** Read the collected changes. */ () => saves)
+    .toEqual([
+      { codingAgent: 'OPENCODE', codingProjectKey: 'repovio' },
+      { updatesEnabled: true },
+      { aiTimeLimitMinutes: 45 },
+    ]);
 });

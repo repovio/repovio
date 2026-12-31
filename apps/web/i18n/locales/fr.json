@@ -1124,7 +1124,8 @@
     "navigation": "Navigation du dépôt",
     "general": "Général",
     "webhook": "Webhook",
-    "settingsNavigation": "Sections des paramètres du dépôt"
+    "settingsNavigation": "Sections des paramètres du dépôt",
+    "automationTab": "Mises à jour et automatisation"
   },
   "securityAlerts": {
     "code": "Analyse de code",
@@ -1362,5 +1363,194 @@
     "revokeDescription": "Révoquer le runner « {name} » ? Tous ses jetons cessent de fonctionner et ses dépôts redeviennent disponibles.",
     "loadError": "Les runners n’ont pas pu être chargés.",
     "createDescription": "Choisissez un nom et les dépôts auxquels ce runner peut accéder."
+  },
+  "packageUpdates": {
+    "title": "Mises à jour de paquets",
+    "search": "Rechercher des paquets",
+    "loadError": "Impossible de charger les mises à jour de paquets.",
+    "summary": "Mises à jour disponibles",
+    "available": "Disponibles",
+    "major": "Majeures",
+    "security": "Mises à jour de sécurité",
+    "securityOnly": "Mises à jour de sécurité uniquement",
+    "securityBadge": "Sécurité",
+    "securityHint": "Cette mise à jour corrige une vulnérabilité ouverte.",
+    "repositories": "Dépôts vérifiés",
+    "empty": "Aucune mise à jour de paquet correspondante.",
+    "noInventoryTitle": "Pas encore de données de paquets",
+    "noInventoryDescription": "Aucun runner n'a signalé de paquets pour vos dépôts.",
+    "outdatedTitle": "Données obsolètes",
+    "outdatedDescription": "La dernière vérification date de plus de 48 heures : {repositories}.",
+    "clearRepository": "Afficher tous les dépôts",
+    "columns": {
+      "currentVersion": "Version actuelle",
+      "manager": "Gestionnaire de paquets",
+      "manifest": "Fichier",
+      "newVersion": "Nouvelle version",
+      "package": "Paquet",
+      "repository": "Dépôt",
+      "found": "Détecté",
+      "updateType": "Type"
+    },
+    "types": {
+      "MAJOR": "Majeure",
+      "MINOR": "Mineure",
+      "PATCH": "Correctif"
+    }
+  },
+  "updateRequests": {
+    "approve": "Approuver",
+    "approveBundle": "Approuver les mises à jour patch et minor",
+    "bundleTitle": "Approuver les mises à jour patch et minor",
+    "bundleDescription": "Toutes les mises à jour sélectionnées sont réunies dans une seule pull request. Elle est fusionnée lorsque toutes les vérifications réussissent.",
+    "planTitle": "Approuver les mises à jour",
+    "planDescription": "Le runner crée une pull request par entrée. Elle est fusionnée lorsque toutes les vérifications réussissent.",
+    "planMajor": "Mise à jour major : une fois les vérifications réussies, vous confirmez à nouveau la fusion.",
+    "plannedPullRequests": "Pull requests prévues",
+    "planError": "Ces mises à jour n’ont pas pu être approuvées. Elles sont peut-être déjà en cours ou ne sont plus disponibles.",
+    "selection": "Sélection",
+    "selected": "Sélectionnées : {count}",
+    "clearSelection": "Effacer la sélection",
+    "approveSelection": "Approuver la sélection",
+    "selectUpdate": "Sélectionner {package} {version}",
+    "selectShown": "Sélectionner toutes les mises à jour affichées",
+    "approved": "Mises à jour approuvées : {count}",
+    "selectAll": "Tout sélectionner",
+    "noBundle": "Aucune mise à jour patch ou minor n’est disponible pour ce dépôt.",
+    "confirm": "Approuver {count} mises à jour",
+    "approveError": "La mise à jour n’a pas pu être approuvée. Elle est peut-être déjà en cours ou n’est plus disponible.",
+    "unavailableTitle": "L’approbation n’est pas disponible partout",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "Les mises à jour sont prises en charge uniquement pour les dépôts GitHub.",
+      "NOT_ENABLED": "Les mises à jour ne sont pas activées dans les paramètres du dépôt.",
+      "NO_RUNNER": "Aucun runner n’est attribué.",
+      "NO_CHECKS": "Aucune pull request avec des vérifications n’a été trouvée."
+    },
+    "listTitle": "Mises à jour approuvées",
+    "listDescription": "Progression et résultats des dernières approbations.",
+    "bundleName": "{count} mises à jour de paquets",
+    "back": "Mises à jour de paquets",
+    "state": "État",
+    "states": {
+      "QUEUED": "En attente du runner",
+      "CHECKING": "Vérifications en cours",
+      "REPAIRING": "Réparation en cours",
+      "NEEDS_HELP": "Aide nécessaire",
+      "AI_REPAIRING": "Réparation par IA en cours",
+      "AWAITING_MERGE": "En attente de confirmation",
+      "MERGING": "Fusion en cours",
+      "COMPLETED": "Terminée",
+      "CANCELLED": "Annulée"
+    },
+    "descriptions": {
+      "QUEUED": "Le runner récupère la tâche lors de son prochain contact.",
+      "CHECKING": "Repovio attend que toutes les vérifications du commit actuel réussissent.",
+      "REPAIRING": "Une vérification a échoué. Le runner applique une règle de réparation, puis les vérifications sont relancées.",
+      "NEEDS_HELP": "La mise à jour n’a pas pu être terminée automatiquement. Corrigez la pull request avec un commit ou annulez la mise à jour.",
+      "AI_REPAIRING": "Une tentative par IA travaille sur la pull request.",
+      "AWAITING_MERGE": "Toutes les vérifications ont réussi. Confirmez la fusion pour terminer la mise à jour.",
+      "MERGING": "Le runner fusionne la pull request. Repovio attend ensuite la prochaine synchronisation.",
+      "COMPLETED": "La pull request a été fusionnée.",
+      "CANCELLED": "Aucune autre étape ne sera exécutée."
+    },
+    "cancelReasons": {
+      "USER": "Annulée par un utilisateur. Une pull request existante reste ouverte.",
+      "ACCESS_LOST": "L’utilisateur qui a approuvé ne gère plus ce dépôt.",
+      "PULL_REQUEST_CLOSED": "La pull request a été fermée.",
+      "VERSION_MISMATCH": "Les versions approuvées ne correspondent plus au dépôt."
+    },
+    "runnerLastSeen": "Dernier contact du runner : {date}",
+    "runnerNeverSeen": "Le runner n’a pas encore contacté Repovio.",
+    "pullRequest": "Ouvrir la pull request {number}",
+    "failedCheck": "Ouvrir la vérification échouée",
+    "confirmMerge": "Confirmer la fusion",
+    "confirmMergeTitle": "Fusionner cette mise à jour ?",
+    "confirmMergeDescription": "Le runner fusionne exactement ce commit. Si la pull request change, votre confirmation est redemandée.",
+    "commit": "Commit",
+    "cancel": "Annuler la mise à jour",
+    "cancelConfirm": "Annuler cette mise à jour ? Une pull request existante reste ouverte.",
+    "close": "Fermer",
+    "actionError": "L’action a échoué. La mise à jour a peut-être changé entre-temps.",
+    "changes": "Modifications",
+    "history": "Historique",
+    "decisions": {
+      "APPLY": "Approuvée",
+      "MERGE": "Fusion confirmée",
+      "AI_REPAIR": "Réparation par IA approuvée",
+      "CANCEL": "Annulée"
+    },
+    "jobs": {
+      "APPLY": "Créer la pull request",
+      "REPAIR": "Réparation : {rule}",
+      "AI_REPAIR": "Réparation par IA",
+      "MERGE": "Fusionner la pull request"
+    },
+    "loadError": "Impossible de charger les mises à jour de paquets.",
+    "jobStatus": {
+      "AVAILABLE": "En attente",
+      "LEASED": "En cours",
+      "SUCCEEDED": "Terminé",
+      "NO_CHANGE": "Aucun changement",
+      "FAILED": "Échec",
+      "CANCELLED": "Annulé"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "Les versions ne correspondent plus.",
+      "HEAD_CHANGED": "La pull request a changé.",
+      "CHECKS_NOT_PASSED": "Les vérifications requises n’ont pas réussi.",
+      "RULE_FAILED": "La réparation a échoué.",
+      "TIME_LIMIT": "La limite de temps a été atteinte.",
+      "NOT_ALLOWED": "Le runner n’autorise pas ce dépôt.",
+      "INTERNAL": "Le runner a signalé une erreur interne."
+    },
+    "settingsTitle": "Mises à jour de paquets",
+    "settingsDescription": "Les gestionnaires peuvent approuver des mises à jour. Un runner distinct crée la pull request ; Repovio reste en lecture seule.",
+    "settingsLabel": "Autoriser les mises à jour pour ce dépôt",
+    "settingsError": "Le paramètre n’a pas pu être enregistré.",
+    "allowAiRepair": "Autoriser la réparation par IA",
+    "aiRepairTitle": "Autoriser une réparation par IA ?",
+    "aiRepairDescription": "Une session de développement reçoit les vérifications échouées et les fichiers de ce commit et peut modifier la pull request pendant {minutes} minutes au maximum. Une seule tentative est possible. Vous confirmez ensuite la fusion.",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "La tentative par IA pour cette mise à jour a déjà été utilisée.",
+      "NO_PULL_REQUEST": "Une réparation par IA nécessite une pull request.",
+      "NO_CODING_PROJECT": "La réparation par IA n’est pas disponible, car aucun projet de développement n’est associé dans les paramètres du dépôt.",
+      "AGENT_NOT_SUPPORTED": "La réparation par IA n’est pas disponible, car elle ne prend en charge qu’OpenCode. Le dépôt utilise un autre agent."
+    },
+    "aiSettingsTitle": "Réparation par IA",
+    "aiSettingsDescription": "Si les règles de réparation échouent, un gestionnaire peut autoriser une tentative dans le projet de développement associé.",
+    "aiTimeLimit": "Limite de temps en minutes",
+    "saveSettings": "Enregistrer les paramètres d’IA"
+  },
+  "codingAgent": {
+    "title": "Agent de programmation",
+    "description": "Le runner utilise cet agent et ce projet pour les réparations par IA et les tâches d’agent.",
+    "agent": "Agent",
+    "agents": {
+      "CUSTOM": "Script personnalisé",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "Projet OpenChamber",
+        "help": "Le nom du projet dans OpenChamber et dans la configuration du runner."
+      },
+      "CLAUDE": {
+        "label": "Projet Claude Code",
+        "help": "Le nom du dossier dans lequel Claude Code s’exécute, pas son chemin."
+      },
+      "CODEX": {
+        "label": "Projet Codex",
+        "help": "Le nom du dossier dans lequel Codex s’exécute, pas son chemin."
+      },
+      "CUSTOM": {
+        "label": "Référence du projet",
+        "help": "Un nom accepté par ton propre script sur le runner."
+      }
+    },
+    "invalid": "Utilise des lettres, des chiffres, des points, des tirets et des tirets bas.",
+    "save": "Enregistrer l’agent",
+    "error": "L’agent n’a pas pu être enregistré."
   }
 }

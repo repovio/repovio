@@ -13,6 +13,7 @@
         close
         preserve-group-order
         :aria-label="t('commandPalette.title')"
+        :fuse="{ resultLimit: 50 }"
         :groups="groups"
         :loading="isSearching"
         :placeholder="t('commandPalette.searchPlaceholder')"

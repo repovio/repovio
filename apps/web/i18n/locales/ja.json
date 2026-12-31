@@ -1124,7 +1124,8 @@
     "navigation": "リポジトリナビゲーション",
     "general": "一般",
     "webhook": "Webhook",
-    "settingsNavigation": "リポジトリ設定のセクション"
+    "settingsNavigation": "リポジトリ設定のセクション",
+    "automationTab": "更新と自動化"
   },
   "securityAlerts": {
     "code": "コードスキャン",
@@ -1362,5 +1363,194 @@
     "revokeDescription": "ランナー「{name}」を失効させますか？すべてのトークンが使用できなくなり、リポジトリは再び割り当て可能になります。",
     "loadError": "ランナーを読み込めませんでした。",
     "createDescription": "名前と、このランナーがアクセスできるリポジトリを選択してください。"
+  },
+  "packageUpdates": {
+    "title": "パッケージの更新",
+    "search": "パッケージを検索",
+    "loadError": "パッケージの更新を読み込めませんでした。",
+    "summary": "利用可能な更新",
+    "available": "利用可能",
+    "major": "Major",
+    "security": "セキュリティ更新",
+    "securityOnly": "セキュリティ更新のみ",
+    "securityBadge": "セキュリティ",
+    "securityHint": "この更新は未解決の脆弱性を修正します。",
+    "repositories": "確認済みリポジトリ",
+    "empty": "一致するパッケージの更新はありません。",
+    "noInventoryTitle": "パッケージデータはまだありません",
+    "noInventoryDescription": "リポジトリのパッケージを報告したランナーはまだありません。",
+    "outdatedTitle": "データが古くなっています",
+    "outdatedDescription": "最後の確認から 48 時間以上経過しています: {repositories}。",
+    "clearRepository": "すべてのリポジトリを表示",
+    "columns": {
+      "currentVersion": "現在のバージョン",
+      "manager": "パッケージマネージャー",
+      "manifest": "ファイル",
+      "newVersion": "新しいバージョン",
+      "package": "パッケージ",
+      "repository": "リポジトリ",
+      "found": "検出日時",
+      "updateType": "種類"
+    },
+    "types": {
+      "MAJOR": "Major",
+      "MINOR": "Minor",
+      "PATCH": "Patch"
+    }
+  },
+  "updateRequests": {
+    "approve": "承認",
+    "approveBundle": "パッチとマイナーの更新を承認",
+    "bundleTitle": "パッチとマイナーの更新を承認",
+    "bundleDescription": "選択した更新はすべて 1 つのプルリクエストにまとめられます。すべてのチェックに合格するとマージされます。",
+    "planTitle": "更新を承認",
+    "planDescription": "ランナーは項目ごとに 1 つのプルリクエストを作成します。すべてのチェックに合格するとマージされます。",
+    "planMajor": "メジャー更新: チェックに合格した後、マージをもう一度確認します。",
+    "plannedPullRequests": "予定されているプルリクエスト",
+    "planError": "これらの更新を承認できませんでした。すでに処理中か、利用できなくなった可能性があります。",
+    "selection": "選択",
+    "selected": "{count} 件を選択中",
+    "clearSelection": "選択を解除",
+    "approveSelection": "選択した更新を承認",
+    "selectUpdate": "{package} {version} を選択",
+    "selectShown": "表示中の更新をすべて選択",
+    "approved": "承認した更新: {count}",
+    "selectAll": "すべて選択",
+    "noBundle": "このリポジトリにはパッチまたはマイナーの更新がありません。",
+    "confirm": "{count} 件の更新を承認",
+    "approveError": "更新を承認できませんでした。すでに処理中か、利用できなくなった可能性があります。",
+    "unavailableTitle": "一部のリポジトリでは承認できません",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "更新は GitHub のリポジトリでのみサポートされています。",
+      "NOT_ENABLED": "リポジトリの設定で更新が有効になっていません。",
+      "NO_RUNNER": "ランナーが割り当てられていません。",
+      "NO_CHECKS": "チェックのあるプルリクエストが見つかりませんでした。"
+    },
+    "listTitle": "承認済みの更新",
+    "listDescription": "最近の承認の進行状況と結果。",
+    "bundleName": "{count} 件のパッケージ更新",
+    "back": "パッケージの更新",
+    "state": "ステータス",
+    "states": {
+      "QUEUED": "ランナーを待機中",
+      "CHECKING": "チェック実行中",
+      "REPAIRING": "修復中",
+      "NEEDS_HELP": "対応が必要",
+      "AI_REPAIRING": "AI 修復を実行中",
+      "AWAITING_MERGE": "確認待ち",
+      "MERGING": "マージ中",
+      "COMPLETED": "完了",
+      "CANCELLED": "キャンセル済み"
+    },
+    "descriptions": {
+      "QUEUED": "ランナーが次回の接続時にタスクを取得します。",
+      "CHECKING": "Repovio は現在のコミットのすべてのチェックが合格するまで待ちます。",
+      "REPAIRING": "チェックが失敗しました。ランナーが修復ルールを適用し、チェックが再実行されます。",
+      "NEEDS_HELP": "更新を自動で完了できませんでした。プルリクエストを修正してコミットをプッシュするか、更新をキャンセルしてください。",
+      "AI_REPAIRING": "AI がプルリクエストを処理しています。",
+      "AWAITING_MERGE": "すべてのチェックに合格しました。マージを確認してこの更新を完了してください。",
+      "MERGING": "ランナーがプルリクエストをマージします。その後 Repovio は次の同期を待ちます。",
+      "COMPLETED": "プルリクエストはマージされました。",
+      "CANCELLED": "これ以上の処理は行われません。"
+    },
+    "cancelReasons": {
+      "USER": "ユーザーがキャンセルしました。既存のプルリクエストは開いたままです。",
+      "ACCESS_LOST": "承認したユーザーはこのリポジトリを管理しなくなりました。",
+      "PULL_REQUEST_CLOSED": "プルリクエストは閉じられました。",
+      "VERSION_MISMATCH": "承認したバージョンがリポジトリと一致しなくなりました。"
+    },
+    "runnerLastSeen": "ランナーの最終接続: {date}",
+    "runnerNeverSeen": "ランナーはまだ Repovio に接続していません。",
+    "pullRequest": "プルリクエスト {number} を開く",
+    "failedCheck": "失敗したチェックを開く",
+    "confirmMerge": "マージを確認",
+    "confirmMergeTitle": "この更新をマージしますか？",
+    "confirmMergeDescription": "ランナーはこのコミットだけをマージします。プルリクエストが変更された場合は、もう一度確認します。",
+    "commit": "コミット",
+    "cancel": "更新をキャンセル",
+    "cancelConfirm": "この更新をキャンセルしますか？ 既存のプルリクエストは開いたままです。",
+    "close": "閉じる",
+    "actionError": "操作に失敗しました。その間に更新が変わった可能性があります。",
+    "changes": "変更内容",
+    "history": "履歴",
+    "decisions": {
+      "APPLY": "承認済み",
+      "MERGE": "マージを確認済み",
+      "AI_REPAIR": "AI 修復を承認済み",
+      "CANCEL": "キャンセル済み"
+    },
+    "jobs": {
+      "APPLY": "プルリクエストを作成",
+      "REPAIR": "修復: {rule}",
+      "AI_REPAIR": "AI 修復",
+      "MERGE": "プルリクエストをマージ"
+    },
+    "loadError": "パッケージの更新を読み込めませんでした。",
+    "jobStatus": {
+      "AVAILABLE": "待機中",
+      "LEASED": "実行中",
+      "SUCCEEDED": "完了",
+      "NO_CHANGE": "変更なし",
+      "FAILED": "失敗",
+      "CANCELLED": "キャンセル済み"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "バージョンが一致しなくなりました。",
+      "HEAD_CHANGED": "プルリクエストが変更されました。",
+      "CHECKS_NOT_PASSED": "必須のチェックに合格していません。",
+      "RULE_FAILED": "修復に失敗しました。",
+      "TIME_LIMIT": "制限時間に達しました。",
+      "NOT_ALLOWED": "ランナーはこのリポジトリを許可していません。",
+      "INTERNAL": "ランナーが内部エラーを報告しました。"
+    },
+    "settingsTitle": "パッケージの更新",
+    "settingsDescription": "リポジトリ管理者は更新を承認できます。プルリクエストは別のランナーが作成し、Repovio 自体は読み取り専用のままです。",
+    "settingsLabel": "このリポジトリの更新を許可",
+    "settingsError": "設定を保存できませんでした。",
+    "allowAiRepair": "AI 修復を許可",
+    "aiRepairTitle": "AI 修復を 1 回許可しますか？",
+    "aiRepairDescription": "コーディングセッションは失敗したチェックとこのコミットのファイルを受け取り、最大 {minutes} 分間プルリクエストを変更できます。試行は 1 回だけです。その後、マージを確認します。",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "この更新の AI 試行はすでに使用されました。",
+      "NO_PULL_REQUEST": "AI 修復にはプルリクエストが必要です。",
+      "NO_CODING_PROJECT": "リポジトリの設定にコーディングプロジェクトが関連付けられていないため、AI 修復は利用できません。",
+      "AGENT_NOT_SUPPORTED": "AI 修復は OpenCode のみをサポートするため利用できません。このリポジトリは別のエージェントを使用しています。"
+    },
+    "aiSettingsTitle": "AI 修復",
+    "aiSettingsDescription": "修復ルールで解決しない場合、リポジトリ管理者は関連付けられたコーディングプロジェクトでの試行を 1 回許可できます。",
+    "aiTimeLimit": "制限時間（分）",
+    "saveSettings": "AI 設定を保存"
+  },
+  "codingAgent": {
+    "title": "コーディングエージェント",
+    "description": "ランナーは AI 修復とエージェントのタスクにこのエージェントとプロジェクトを使用します。",
+    "agent": "エージェント",
+    "agents": {
+      "CUSTOM": "カスタムスクリプト",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "OpenChamber プロジェクト",
+        "help": "OpenChamber とランナーの設定にあるプロジェクトの名前。"
+      },
+      "CLAUDE": {
+        "label": "Claude Code プロジェクト",
+        "help": "Claude Code を実行するフォルダーの名前。パスではありません。"
+      },
+      "CODEX": {
+        "label": "Codex プロジェクト",
+        "help": "Codex を実行するフォルダーの名前。パスではありません。"
+      },
+      "CUSTOM": {
+        "label": "プロジェクトの参照",
+        "help": "ランナー上の独自スクリプトが受け付ける名前。"
+      }
+    },
+    "invalid": "英数字、ピリオド、ハイフン、アンダースコアを使用してください。",
+    "save": "エージェントを保存",
+    "error": "エージェントを保存できませんでした。"
   }
 }

@@ -1,6 +1,6 @@
 <template>
   <UModal
-    :title="$t('destructiveAction.title')"
+    :title="title ?? $t('destructiveAction.title')"
     :description="description ?? $t('destructiveAction.description', { target })"
     :dismissible="!pending"
     :close="!pending"
@@ -12,10 +12,10 @@
     <template #footer>
       <div class="flex w-full justify-end gap-2">
         <UButton autofocus color="neutral" variant="outline" :disabled="pending" @click="cancel">
-          {{ $t('destructiveAction.cancel') }}
+          {{ cancelLabel ?? $t('destructiveAction.cancel') }}
         </UButton>
         <UButton color="error" :loading="pending" :disabled="pending" @click="execute">
-          {{ $t('destructiveAction.confirm') }}
+          {{ confirmLabel ?? $t('destructiveAction.confirm') }}
         </UButton>
       </div>
     </template>
@@ -26,8 +26,11 @@
 const props = defineProps<{
   target: string;
   action: () => Promise<unknown>;
+  cancelLabel?: string;
+  confirmLabel?: string;
   description?: string;
   errorMessage?: (error: unknown) => string;
+  title?: string;
 }>();
 const { t } = useI18n();
 const emit = defineEmits<{ close: [result: boolean] }>();

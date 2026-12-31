@@ -173,3 +173,7 @@ export type UpdateRepositoryStatus = z.infer<typeof ApiUpdateRepositoryStatusSch
 export type UpdateRequest = z.infer<typeof ApiUpdateRequestSchema>;
 /** Update request with its complete history. */
 export type UpdateRequestDetail = z.infer<typeof ApiUpdateRequestDetailSchema>;
+/** One approved version change. */
+export type UpdateRequestItem = UpdateRequest['items'][number];
+/** One runner job of an approved update. */
+export type UpdateJob = UpdateRequestDetail['jobs'][number];

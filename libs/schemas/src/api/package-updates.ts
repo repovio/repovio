@@ -97,3 +97,5 @@ export type PackageUpdateOverview = z.infer<typeof ApiPackageUpdateOverviewSchem
 export type PackageUpdateType = (typeof packageUpdateTypes)[number];
 /** State of an approved update. */
 export type UpdateRequestState = (typeof updateRequestStates)[number];
+/** State of the package data of one repository. */
+export type PackageInventoryStatus = PackageUpdateOverview['inventories'][number];

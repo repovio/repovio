@@ -7,6 +7,7 @@ import { useTable, type UseTableOptions, withRepositoryScope } from './table';
 
 const dimensions = {
   issues: ['Issue', 'state'],
+  'package-updates': ['PackageUpdate', 'updateType'],
   'pull-requests': ['PullRequest', 'state'],
   'security-alerts': ['SecurityAlert', 'severity'],
   'workflow-runs': ['WorkflowRun', 'status'],
@@ -69,7 +70,14 @@ export function useMonitoringTable<E extends keyof typeof dimensions & Endpoint>
       if (version !== generation) return;
       groups.value = tableGroups[model].result.parse(response.data).map(
         /** Normalize the resource-specific enum key for presentation. */ (row) => ({
-          value: 'state' in row ? row.state : 'status' in row ? row.status : row.severity,
+          value:
+            'state' in row
+              ? row.state
+              : 'status' in row
+                ? row.status
+                : 'updateType' in row
+                  ? row.updateType
+                  : row.severity,
           count: row._count._all,
         }),
       );

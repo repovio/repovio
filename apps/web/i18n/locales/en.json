@@ -1124,7 +1124,8 @@
     "navigation": "Repository navigation",
     "general": "General",
     "webhook": "Webhook",
-    "settingsNavigation": "Repository settings sections"
+    "settingsNavigation": "Repository settings sections",
+    "automationTab": "Updates and automation"
   },
   "securityAlerts": {
     "code": "Code scanning",
@@ -1362,5 +1363,194 @@
     "revokeDescription": "Revoke the runner ‘{name}’? All its tokens stop working and its repositories become available again.",
     "loadError": "Runners could not be loaded.",
     "createDescription": "Choose a name and the repositories this runner may access."
+  },
+  "packageUpdates": {
+    "title": "Package updates",
+    "search": "Search packages",
+    "loadError": "The package updates could not be loaded.",
+    "summary": "Available updates",
+    "available": "Available",
+    "major": "Major",
+    "security": "Security updates",
+    "securityOnly": "Security updates only",
+    "securityBadge": "Security",
+    "securityHint": "This update fixes an open vulnerability.",
+    "repositories": "Repositories checked",
+    "empty": "No package updates match.",
+    "noInventoryTitle": "No package data yet",
+    "noInventoryDescription": "A runner has not reported packages for any of your repositories.",
+    "outdatedTitle": "Outdated data",
+    "outdatedDescription": "The last check is more than 48 hours old: {repositories}.",
+    "clearRepository": "Show all repositories",
+    "columns": {
+      "currentVersion": "Current version",
+      "manager": "Package manager",
+      "manifest": "File",
+      "newVersion": "New version",
+      "package": "Package",
+      "repository": "Repository",
+      "found": "Found",
+      "updateType": "Type"
+    },
+    "types": {
+      "MAJOR": "Major",
+      "MINOR": "Minor",
+      "PATCH": "Patch"
+    }
+  },
+  "updateRequests": {
+    "approve": "Approve",
+    "approveBundle": "Approve patch and minor updates",
+    "bundleTitle": "Approve patch and minor updates",
+    "bundleDescription": "All selected updates go into one pull request. It is merged when all checks pass.",
+    "planTitle": "Approve updates",
+    "planDescription": "The runner creates one pull request per entry. It is merged when all checks pass.",
+    "planMajor": "Major update: after the checks pass, you confirm the merge again.",
+    "plannedPullRequests": "Planned pull requests",
+    "planError": "These updates could not be approved. They may already be in progress or no longer be available.",
+    "selection": "Selection",
+    "selected": "{count} selected",
+    "clearSelection": "Clear selection",
+    "approveSelection": "Approve selection",
+    "selectUpdate": "Select {package} {version}",
+    "selectShown": "Select all shown updates",
+    "approved": "Approved updates: {count}",
+    "selectAll": "Select all",
+    "noBundle": "No patch or minor updates are available for this repository.",
+    "confirm": "Approve {count} updates",
+    "approveError": "The update could not be approved. It may already be in progress or no longer be available.",
+    "unavailableTitle": "Approval is not available everywhere",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "Updates are supported only for GitHub repositories.",
+      "NOT_ENABLED": "Updates are not turned on in the repository settings.",
+      "NO_RUNNER": "No runner is assigned.",
+      "NO_CHECKS": "No pull request with checks was found."
+    },
+    "listTitle": "Approved updates",
+    "listDescription": "Progress and results of the latest approvals.",
+    "bundleName": "{count} package updates",
+    "back": "Package updates",
+    "state": "Status",
+    "states": {
+      "QUEUED": "Waiting for the runner",
+      "CHECKING": "Checks running",
+      "REPAIRING": "Repairing",
+      "NEEDS_HELP": "Needs help",
+      "AI_REPAIRING": "AI repair running",
+      "AWAITING_MERGE": "Waiting for confirmation",
+      "MERGING": "Merging",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Canceled"
+    },
+    "descriptions": {
+      "QUEUED": "The runner fetches the task on its next contact.",
+      "CHECKING": "Repovio waits until all checks of the current commit pass.",
+      "REPAIRING": "A check failed. The runner applies a repair rule and the checks run again.",
+      "NEEDS_HELP": "The update could not be finished automatically. Fix the pull request and push a commit, or cancel the update.",
+      "AI_REPAIRING": "An AI attempt works on the pull request.",
+      "AWAITING_MERGE": "All checks passed. Confirm the merge to finish this update.",
+      "MERGING": "The runner merges the pull request. Repovio then waits for the next synchronization.",
+      "COMPLETED": "The pull request was merged.",
+      "CANCELLED": "No further steps will run."
+    },
+    "cancelReasons": {
+      "USER": "Canceled by a user. An existing pull request stays open.",
+      "ACCESS_LOST": "The approving user no longer manages this repository.",
+      "PULL_REQUEST_CLOSED": "The pull request was closed.",
+      "VERSION_MISMATCH": "The approved versions no longer match the repository."
+    },
+    "runnerLastSeen": "Last runner contact: {date}",
+    "runnerNeverSeen": "The runner has not contacted Repovio yet.",
+    "pullRequest": "Open pull request {number}",
+    "failedCheck": "Open failed check",
+    "confirmMerge": "Confirm merge",
+    "confirmMergeTitle": "Merge this update?",
+    "confirmMergeDescription": "The runner merges exactly this commit. If the pull request changes, you are asked again.",
+    "commit": "Commit",
+    "cancel": "Cancel update",
+    "cancelConfirm": "Cancel this update? An existing pull request stays open.",
+    "close": "Close",
+    "actionError": "The action failed. The update may have changed in the meantime.",
+    "changes": "Changes",
+    "history": "History",
+    "decisions": {
+      "APPLY": "Approved",
+      "MERGE": "Merge confirmed",
+      "AI_REPAIR": "AI repair approved",
+      "CANCEL": "Canceled"
+    },
+    "jobs": {
+      "APPLY": "Create pull request",
+      "REPAIR": "Repair: {rule}",
+      "AI_REPAIR": "AI repair",
+      "MERGE": "Merge pull request"
+    },
+    "loadError": "The package updates could not be loaded.",
+    "jobStatus": {
+      "AVAILABLE": "Waiting",
+      "LEASED": "Running",
+      "SUCCEEDED": "Done",
+      "NO_CHANGE": "No change",
+      "FAILED": "Failed",
+      "CANCELLED": "Canceled"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "The versions no longer match.",
+      "HEAD_CHANGED": "The pull request changed.",
+      "CHECKS_NOT_PASSED": "Required checks have not passed.",
+      "RULE_FAILED": "The repair failed.",
+      "TIME_LIMIT": "The time limit was reached.",
+      "NOT_ALLOWED": "The runner does not allow this repository.",
+      "INTERNAL": "The runner reported an internal error."
+    },
+    "settingsTitle": "Package updates",
+    "settingsDescription": "Managers may approve updates. A separate runner creates the pull request, and Repovio itself stays read-only.",
+    "settingsLabel": "Allow updates for this repository",
+    "settingsError": "The setting could not be saved.",
+    "allowAiRepair": "Allow AI repair",
+    "aiRepairTitle": "Allow one AI repair?",
+    "aiRepairDescription": "A coding session gets the failed checks and the files of this commit and may change the pull request for up to {minutes} minutes. Only one attempt is possible. You confirm the merge afterward.",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "The AI attempt for this update was already used.",
+      "NO_PULL_REQUEST": "An AI repair needs a pull request.",
+      "NO_CODING_PROJECT": "An AI repair is not available, because no coding project is linked in the repository settings.",
+      "AGENT_NOT_SUPPORTED": "An AI repair is not available, because it supports only OpenCode. The repository uses another agent."
+    },
+    "aiSettingsTitle": "AI repair",
+    "aiSettingsDescription": "If the repair rules fail, a manager can allow one attempt in the linked coding project.",
+    "aiTimeLimit": "Time limit in minutes",
+    "saveSettings": "Save AI settings"
+  },
+  "codingAgent": {
+    "title": "Coding agent",
+    "description": "The runner uses this agent and project for AI repairs and agent tasks.",
+    "agent": "Agent",
+    "agents": {
+      "CUSTOM": "Custom script",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "OpenChamber project",
+        "help": "The name of the project in OpenChamber and in the runner configuration."
+      },
+      "CLAUDE": {
+        "label": "Claude Code project",
+        "help": "The name of the folder in which Claude Code runs, not its path."
+      },
+      "CODEX": {
+        "label": "Codex project",
+        "help": "The name of the folder in which Codex runs, not its path."
+      },
+      "CUSTOM": {
+        "label": "Project reference",
+        "help": "A name that your own script on the runner accepts."
+      }
+    },
+    "invalid": "Use letters, digits, periods, hyphens, and underscores.",
+    "save": "Save agent",
+    "error": "The agent could not be saved."
   }
 }

@@ -1799,11 +1799,44 @@
     "title": "缺少数据库更新",
     "description": "在数据库更新之前，Repovio 无法加载数据。请联系管理员。",
     "administratorDescription": "Repovio 已更新，但其数据库尚未更新。应用待处理的更新之前无法加载数据。",
-    "retry": "重新检查"
+    "retry": "重新检查",
+    "documentation": "如何解决"
   },
   "tableGroups": {
     "none": "无值",
     "yes": "是",
     "no": "否"
+  },
+  "docs": {
+    "open": "打开文档：{area}（新标签页）",
+    "areas": {
+      "aiRepair": "AI 修复",
+      "apiTokens": "API 令牌",
+      "automation": "自动化",
+      "avatar": "头像",
+      "browserPush": "浏览器通知",
+      "codingAgent": "编码代理",
+      "githubApp": "GitHub App",
+      "guides": "帮助和指南",
+      "mcpAdministration": "MCP 管理",
+      "mcpTokens": "MCP 访问",
+      "members": "仓库成员",
+      "notificationChannels": "通知渠道",
+      "packageUpdates": "软件包更新",
+      "password": "密码",
+      "profile": "个人资料",
+      "prompts": "提示词",
+      "providerAccounts": "提供商账户",
+      "providerOauth": "提供商 OAuth",
+      "repository": "仓库设置",
+      "runners": "运行器",
+      "singleSignOn": "单点登录",
+      "statusLabels": "状态标签",
+      "systemSettings": "系统设置",
+      "userGroups": "用户组",
+      "users": "用户和角色",
+      "webhook": "Webhook",
+      "workflowFilters": "工作流筛选器"
+    }
   }
 }

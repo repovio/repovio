@@ -9,6 +9,7 @@
     :title="$t('notifications.title')"
   >
     <template #table-actions>
+      <CommonDocsLink area="notificationChannels" />
       <CommonTableSearch v-model="search" />
       <CommonTableGrouping :groups="groups" />
       <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>

@@ -10,7 +10,10 @@
             {{ $t('apiTokens.description') }}
           </p>
         </div>
-        <UButton class="shrink-0" icon="i-lucide-plus" :label="$t('apiTokens.create')" @click="dialogOpen = true" />
+        <div class="flex shrink-0 items-center gap-2">
+          <CommonDocsLink area="apiTokens" />
+          <UButton class="shrink-0" icon="i-lucide-plus" :label="$t('apiTokens.create')" @click="dialogOpen = true" />
+        </div>
       </div>
     </template>
 

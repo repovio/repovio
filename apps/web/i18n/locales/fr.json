@@ -1799,11 +1799,44 @@
     "title": "Mise à jour de la base de données manquante",
     "description": "Repovio ne peut pas charger de données tant que sa base de données n’est pas à jour. Veuillez contacter un administrateur.",
     "administratorDescription": "Repovio a été mis à jour, mais pas sa base de données. Les données ne peuvent pas être chargées tant que la mise à jour en attente n’est pas appliquée.",
-    "retry": "Vérifier à nouveau"
+    "retry": "Vérifier à nouveau",
+    "documentation": "Comment résoudre le problème"
   },
   "tableGroups": {
     "none": "Aucune valeur",
     "yes": "Oui",
     "no": "Non"
+  },
+  "docs": {
+    "open": "Ouvrir la documentation : {area} (nouvel onglet)",
+    "areas": {
+      "aiRepair": "réparation par IA",
+      "apiTokens": "jetons d’API",
+      "automation": "automatisation",
+      "avatar": "avatar",
+      "browserPush": "notifications du navigateur",
+      "codingAgent": "l’agent de programmation",
+      "githubApp": "la GitHub App",
+      "guides": "l’aide et les guides",
+      "mcpAdministration": "administration MCP",
+      "mcpTokens": "accès MCP",
+      "members": "membres du dépôt",
+      "notificationChannels": "canaux de notification",
+      "packageUpdates": "mises à jour de paquets",
+      "password": "mot de passe",
+      "profile": "profil",
+      "prompts": "prompts",
+      "providerAccounts": "comptes fournisseurs",
+      "providerOauth": "OAuth du fournisseur",
+      "repository": "paramètres du dépôt",
+      "runners": "runners",
+      "singleSignOn": "authentification unique",
+      "statusLabels": "étiquettes de statut",
+      "systemSettings": "paramètres système",
+      "userGroups": "groupes d’utilisateurs",
+      "users": "utilisateurs et rôles",
+      "webhook": "webhook",
+      "workflowFilters": "filtres de flux"
+    }
   }
 }

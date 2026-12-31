@@ -1799,11 +1799,44 @@
     "title": "Brak aktualizacji bazy danych",
     "description": "Repovio nie może wczytać danych, dopóki baza danych nie zostanie zaktualizowana. Skontaktuj się z administratorem.",
     "administratorDescription": "Repovio zostało zaktualizowane, ale jego baza danych nie. Danych nie można wczytać, dopóki oczekująca aktualizacja nie zostanie zastosowana.",
-    "retry": "Sprawdź ponownie"
+    "retry": "Sprawdź ponownie",
+    "documentation": "Jak to naprawić"
   },
   "tableGroups": {
     "none": "Brak wartości",
     "yes": "Tak",
     "no": "Nie"
+  },
+  "docs": {
+    "open": "Otwórz dokumentację: {area} (nowa karta)",
+    "areas": {
+      "aiRepair": "naprawa przez AI",
+      "apiTokens": "tokeny API",
+      "automation": "automatyzacja",
+      "avatar": "awatar",
+      "browserPush": "powiadomienia przeglądarki",
+      "codingAgent": "agent programujący",
+      "githubApp": "GitHub App",
+      "guides": "pomoc i przewodniki",
+      "mcpAdministration": "administracja MCP",
+      "mcpTokens": "dostęp MCP",
+      "members": "członkowie repozytorium",
+      "notificationChannels": "kanały powiadomień",
+      "packageUpdates": "aktualizacje pakietów",
+      "password": "hasło",
+      "profile": "profil",
+      "prompts": "prompty",
+      "providerAccounts": "konta dostawców",
+      "providerOauth": "OAuth dostawcy",
+      "repository": "ustawienia repozytorium",
+      "runners": "runnery",
+      "singleSignOn": "logowanie jednokrotne",
+      "statusLabels": "etykiety statusu",
+      "systemSettings": "ustawienia systemu",
+      "userGroups": "grupy użytkowników",
+      "users": "użytkownicy i role",
+      "webhook": "webhook",
+      "workflowFilters": "filtry workflow"
+    }
   }
 }

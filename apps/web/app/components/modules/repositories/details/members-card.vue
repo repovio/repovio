@@ -1,13 +1,16 @@
 <template>
   <UCard class="min-w-0" :ui="{ body: 'space-y-5' }">
     <template #header>
-      <div>
-        <h2 class="font-semibold">
-          {{ $t('repositoryDetails.members') }}
-        </h2>
-        <p class="text-sm text-muted">
-          {{ $t('repositoryDetails.membersDescription') }}
-        </p>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">
+            {{ $t('repositoryDetails.members') }}
+          </h2>
+          <p class="text-sm text-muted">
+            {{ $t('repositoryDetails.membersDescription') }}
+          </p>
+        </div>
+        <CommonDocsLink area="members" />
       </div>
     </template>
 

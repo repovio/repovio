@@ -10,7 +10,10 @@
             {{ $t('mcp.description') }}
           </p>
         </div>
-        <UButton icon="i-lucide-plus" :label="$t('mcp.create')" @click="createDialogOpen = true" />
+        <div class="flex shrink-0 items-center gap-2">
+          <CommonDocsLink area="mcpTokens" />
+          <UButton icon="i-lucide-plus" :label="$t('mcp.create')" @click="createDialogOpen = true" />
+        </div>
       </div>
     </template>
 

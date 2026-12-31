@@ -1799,11 +1799,44 @@
     "title": "Datenbank-Update fehlt",
     "description": "Repovio kann keine Daten laden, bis die Datenbank aktualisiert ist. Bitte wende dich an einen Administrator.",
     "administratorDescription": "Repovio wurde aktualisiert, die Datenbank aber nicht. Daten können erst geladen werden, wenn das ausstehende Update angewendet ist.",
-    "retry": "Erneut prüfen"
+    "retry": "Erneut prüfen",
+    "documentation": "So behebst du das"
   },
   "tableGroups": {
     "none": "Kein Wert",
     "yes": "Ja",
     "no": "Nein"
+  },
+  "docs": {
+    "open": "Dokumentation zu „{area}“ öffnen (neuer Tab)",
+    "areas": {
+      "aiRepair": "KI-Reparatur",
+      "apiTokens": "API-Tokens",
+      "automation": "Automatisierung",
+      "avatar": "Avatar",
+      "browserPush": "Browser-Benachrichtigungen",
+      "codingAgent": "Coding-Agent",
+      "githubApp": "GitHub App",
+      "guides": "Hilfe und Guides",
+      "mcpAdministration": "MCP-Verwaltung",
+      "mcpTokens": "MCP-Zugriff",
+      "members": "Repository-Mitglieder",
+      "notificationChannels": "Benachrichtigungskanäle",
+      "packageUpdates": "Paket-Updates",
+      "password": "Passwort",
+      "profile": "Profil",
+      "prompts": "Prompts",
+      "providerAccounts": "Anbieter-Konten",
+      "providerOauth": "Anbieter-OAuth",
+      "repository": "Repository-Einstellungen",
+      "runners": "Runner",
+      "singleSignOn": "Single Sign-on",
+      "statusLabels": "Status-Labels",
+      "systemSettings": "Systemeinstellungen",
+      "userGroups": "Benutzergruppen",
+      "users": "Benutzer und Rollen",
+      "webhook": "Webhook",
+      "workflowFilters": "Workflow-Filter"
+    }
   }
 }

@@ -1,6 +1,7 @@
 import type { CommandPaletteItem } from '#ui/types';
 import { computed, nextTick } from 'vue';
 
+import { useBranding } from '~/composables/app/branding';
 import { useLocales } from '~/composables/app/locales';
 import { addDialogName } from '~/composables/app/query-dialog';
 import { useShortcuts } from '~/composables/app/shortcuts';
@@ -46,6 +47,7 @@ export interface CommandDialogs {
 export function useCommandActions(dialogs: CommandDialogs) {
   const { t } = useI18n();
   const auth = useAuthStore();
+  const branding = useBranding();
   const { close } = useCommandPalette();
   const { open: shortcutsOpen } = useShortcuts();
   const { availableLocales, handleSelectLocale, isChangingLocale, locale } = useLocales();
@@ -127,6 +129,19 @@ export function useCommandActions(dialogs: CommandDialogs) {
         label: t('commandPalette.changeLanguage'),
         placeholder: t('commandPalette.changeLanguage'),
       },
+      ...(branding.value.brandDocsUrl
+        ? [
+            {
+              icon: 'i-tabler-book-2',
+              id: 'action:documentation',
+              label: t('sidebar.docs'),
+              onSelect: closeBefore(
+                /** Opens the documentation in a new tab. */ () =>
+                  navigateTo(branding.value.brandDocsUrl, { external: true, open: { target: '_blank' } }),
+              ),
+            },
+          ]
+        : []),
       {
         icon: 'i-tabler-keyboard',
         id: 'action:shortcuts',

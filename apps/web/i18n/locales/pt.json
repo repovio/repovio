@@ -1799,11 +1799,44 @@
     "title": "Atualização da base de dados em falta",
     "description": "O Repovio não consegue carregar dados até a sua base de dados ser atualizada. Contacte um administrador.",
     "administratorDescription": "O Repovio foi atualizado, mas a sua base de dados não. Os dados só podem ser carregados depois de aplicada a atualização pendente.",
-    "retry": "Verificar novamente"
+    "retry": "Verificar novamente",
+    "documentation": "Como resolver"
   },
   "tableGroups": {
     "none": "Sem valor",
     "yes": "Sim",
     "no": "Não"
+  },
+  "docs": {
+    "open": "Abrir a documentação: {area} (novo separador)",
+    "areas": {
+      "aiRepair": "reparo com IA",
+      "apiTokens": "tokens de API",
+      "automation": "automatização",
+      "avatar": "avatar",
+      "browserPush": "notificações do navegador",
+      "codingAgent": "o agente de programação",
+      "githubApp": "a GitHub App",
+      "guides": "ajuda e guias",
+      "mcpAdministration": "administração de MCP",
+      "mcpTokens": "acesso MCP",
+      "members": "membros do repositório",
+      "notificationChannels": "canais de notificação",
+      "packageUpdates": "atualizações de pacotes",
+      "password": "palavra-passe",
+      "profile": "perfil",
+      "prompts": "prompts",
+      "providerAccounts": "contas de fornecedores",
+      "providerOauth": "OAuth do fornecedor",
+      "repository": "definições do repositório",
+      "runners": "runners",
+      "singleSignOn": "início de sessão único",
+      "statusLabels": "etiquetas de estado",
+      "systemSettings": "definições do sistema",
+      "userGroups": "grupos de utilizadores",
+      "users": "utilizadores e funções",
+      "webhook": "webhook",
+      "workflowFilters": "filtros de workflow"
+    }
   }
 }

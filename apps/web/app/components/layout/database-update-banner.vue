@@ -18,6 +18,17 @@
         :loading="checking"
         @click="check"
       />
+      <UButton
+        v-if="isAdmin && documentation"
+        color="neutral"
+        icon="i-lucide-external-link"
+        rel="noopener"
+        size="xs"
+        target="_blank"
+        variant="soft"
+        :label="t('databaseUpdate.documentation')"
+        :to="documentation"
+      />
     </template>
   </UAlert>
 </template>
@@ -26,11 +37,18 @@
 import { useIntervalFn } from '@vueuse/core';
 
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { useBranding } from '~/composables/app/branding';
 import { isDatabaseOutdated, setDatabaseOutdated } from '~/composables/app/database-schema';
 import { useAuthStore } from '~/store/auth';
+import { docsUrl } from '~/util/docs-links';
 
 const recheckIntervalMs = 15_000;
-const { t } = useI18n();
+const { locale, t } = useI18n();
+const branding = useBranding();
+const documentation = computed(
+  /** Finds the section in the language of the user. */ () =>
+    docsUrl('databaseUpdate', branding.value.brandDocsUrl, locale.value),
+);
 const api = useRepovioApi();
 const auth = useAuthStore();
 const checking = ref(false);

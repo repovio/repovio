@@ -1,12 +1,17 @@
 <template>
   <UCard class="min-w-0" :ui="{ body: 'space-y-5' }">
     <template #header>
-      <h2 class="font-semibold">
-        {{ $t('userGroups.repositoryTitle') }}
-      </h2>
-      <p class="text-sm text-muted">
-        {{ $t('userGroups.repositoryDescription') }}
-      </p>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">
+            {{ $t('userGroups.repositoryTitle') }}
+          </h2>
+          <p class="text-sm text-muted">
+            {{ $t('userGroups.repositoryDescription') }}
+          </p>
+        </div>
+        <CommonDocsLink area="userGroups" />
+      </div>
     </template>
     <UAlert v-if="error" color="error" :title="$t('userGroups.saveError')" />
     <div

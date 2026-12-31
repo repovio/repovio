@@ -10,7 +10,10 @@
             {{ $t('runners.description') }}
           </p>
         </div>
-        <UButton class="shrink-0" icon="i-lucide-plus" :label="$t('runners.create')" @click="openDialog()" />
+        <div class="flex shrink-0 items-center gap-2">
+          <CommonDocsLink area="runners" />
+          <UButton class="shrink-0" icon="i-lucide-plus" :label="$t('runners.create')" @click="openDialog()" />
+        </div>
       </div>
     </template>
 

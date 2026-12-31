@@ -10,6 +10,7 @@
             {{ $t(repositoryId ? 'prompts.repositoryDescription' : 'prompts.globalDescription') }}
           </p>
         </div>
+        <CommonDocsLink area="prompts" />
       </div>
     </template>
 

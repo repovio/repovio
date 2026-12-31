@@ -3,13 +3,16 @@
     <legend class="sr-only">
       {{ $t('settings.statusLabels.title') }}
     </legend>
-    <div>
-      <h3 class="font-medium">
-        {{ $t('settings.statusLabels.title') }}
-      </h3>
-      <p class="text-sm text-muted">
-        {{ $t('settings.statusLabels.description') }}
-      </p>
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h3 class="font-medium">
+          {{ $t('settings.statusLabels.title') }}
+        </h3>
+        <p class="text-sm text-muted">
+          {{ $t('settings.statusLabels.description') }}
+        </p>
+      </div>
+      <CommonDocsLink area="statusLabels" />
     </div>
     <div class="grid gap-4 sm:grid-cols-2">
       <UFormField

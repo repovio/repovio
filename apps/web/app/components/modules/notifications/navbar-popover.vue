@@ -86,9 +86,12 @@
             </p>
           </li>
         </ul>
-        <p class="text-xs text-muted">
-          {{ $t('notifications.navbar.acceptanceHint') }}
-        </p>
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs text-muted">
+            {{ $t('notifications.navbar.acceptanceHint') }}
+          </p>
+          <CommonDocsLink area="browserPush" native-title />
+        </div>
       </section>
     </template>
   </UPopover>

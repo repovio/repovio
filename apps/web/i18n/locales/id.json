@@ -1799,11 +1799,44 @@
     "title": "Pembaruan basis data belum dilakukan",
     "description": "Repovio tidak dapat memuat data sampai basis datanya diperbarui. Hubungi administrator.",
     "administratorDescription": "Repovio telah diperbarui, tetapi basis datanya belum. Data tidak dapat dimuat sampai pembaruan yang tertunda diterapkan.",
-    "retry": "Periksa lagi"
+    "retry": "Periksa lagi",
+    "documentation": "Cara memperbaikinya"
   },
   "tableGroups": {
     "none": "Tanpa nilai",
     "yes": "Ya",
     "no": "Tidak"
+  },
+  "docs": {
+    "open": "Buka dokumentasi: {area} (tab baru)",
+    "areas": {
+      "aiRepair": "perbaikan AI",
+      "apiTokens": "token API",
+      "automation": "otomatisasi",
+      "avatar": "avatar",
+      "browserPush": "notifikasi peramban",
+      "codingAgent": "agen pemrograman",
+      "githubApp": "GitHub App",
+      "guides": "bantuan dan panduan",
+      "mcpAdministration": "administrasi MCP",
+      "mcpTokens": "akses MCP",
+      "members": "anggota repositori",
+      "notificationChannels": "kanal notifikasi",
+      "packageUpdates": "pembaruan paket",
+      "password": "kata sandi",
+      "profile": "profil",
+      "prompts": "prompt",
+      "providerAccounts": "akun penyedia",
+      "providerOauth": "OAuth penyedia",
+      "repository": "pengaturan repositori",
+      "runners": "runner",
+      "singleSignOn": "single sign-on",
+      "statusLabels": "label status",
+      "systemSettings": "pengaturan sistem",
+      "userGroups": "grup pengguna",
+      "users": "pengguna dan peran",
+      "webhook": "webhook",
+      "workflowFilters": "filter alur kerja"
+    }
   }
 }

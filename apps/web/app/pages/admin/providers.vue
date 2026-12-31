@@ -9,6 +9,7 @@
     :title="$t('providers.title')"
   >
     <template #table-actions>
+      <CommonDocsLink area="providerAccounts" />
       <CommonTableSearch v-model="search" />
       <CommonTableGrouping :groups="groups" />
       <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>

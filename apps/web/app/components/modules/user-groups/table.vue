@@ -8,6 +8,7 @@
     :title="$t('userGroups.title')"
   >
     <template #actions>
+      <CommonDocsLink area="userGroups" />
       <CommonTableSearch
         v-model="search"
         :label="$t('querrykit.table.search.placeholder')"

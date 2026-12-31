@@ -1799,11 +1799,44 @@
     "title": "Aggiornamento del database mancante",
     "description": "Repovio non può caricare dati finché il database non viene aggiornato. Contatta un amministratore.",
     "administratorDescription": "Repovio è stato aggiornato, ma il suo database no. I dati non possono essere caricati finché l’aggiornamento in sospeso non viene applicato.",
-    "retry": "Controlla di nuovo"
+    "retry": "Controlla di nuovo",
+    "documentation": "Come risolvere"
   },
   "tableGroups": {
     "none": "Nessun valore",
     "yes": "Sì",
     "no": "No"
+  },
+  "docs": {
+    "open": "Apri la documentazione: {area} (nuova scheda)",
+    "areas": {
+      "aiRepair": "riparazione con IA",
+      "apiTokens": "token API",
+      "automation": "automazione",
+      "avatar": "avatar",
+      "browserPush": "notifiche del browser",
+      "codingAgent": "l’agente di programmazione",
+      "githubApp": "la GitHub App",
+      "guides": "aiuto e guide",
+      "mcpAdministration": "amministrazione MCP",
+      "mcpTokens": "accesso MCP",
+      "members": "membri del repository",
+      "notificationChannels": "canali di notifica",
+      "packageUpdates": "aggiornamenti dei pacchetti",
+      "password": "password",
+      "profile": "profilo",
+      "prompts": "prompt",
+      "providerAccounts": "account dei provider",
+      "providerOauth": "OAuth del provider",
+      "repository": "impostazioni del repository",
+      "runners": "runner",
+      "singleSignOn": "single sign-on",
+      "statusLabels": "etichette di stato",
+      "systemSettings": "impostazioni di sistema",
+      "userGroups": "gruppi di utenti",
+      "users": "utenti e ruoli",
+      "webhook": "webhook",
+      "workflowFilters": "filtri workflow"
+    }
   }
 }

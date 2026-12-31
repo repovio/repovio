@@ -1799,11 +1799,44 @@
     "title": "Database-update ontbreekt",
     "description": "Repovio kan geen gegevens laden totdat de database is bijgewerkt. Neem contact op met een beheerder.",
     "administratorDescription": "Repovio is bijgewerkt, maar de database niet. Gegevens kunnen pas worden geladen als de openstaande update is toegepast.",
-    "retry": "Opnieuw controleren"
+    "retry": "Opnieuw controleren",
+    "documentation": "Zo los je dit op"
   },
   "tableGroups": {
     "none": "Geen waarde",
     "yes": "Ja",
     "no": "Nee"
+  },
+  "docs": {
+    "open": "Documentatie over {area} openen (nieuw tabblad)",
+    "areas": {
+      "aiRepair": "AI-reparatie",
+      "apiTokens": "API-tokens",
+      "automation": "automatisering",
+      "avatar": "avatar",
+      "browserPush": "browsermeldingen",
+      "codingAgent": "de coding-agent",
+      "githubApp": "de GitHub App",
+      "guides": "hulp en rondleidingen",
+      "mcpAdministration": "MCP-beheer",
+      "mcpTokens": "MCP-toegang",
+      "members": "repositoryleden",
+      "notificationChannels": "meldingskanalen",
+      "packageUpdates": "pakketupdates",
+      "password": "wachtwoord",
+      "profile": "profiel",
+      "prompts": "prompts",
+      "providerAccounts": "provideraccounts",
+      "providerOauth": "provider-OAuth",
+      "repository": "repository-instellingen",
+      "runners": "runners",
+      "singleSignOn": "single sign-on",
+      "statusLabels": "statuslabels",
+      "systemSettings": "systeeminstellingen",
+      "userGroups": "gebruikersgroepen",
+      "users": "gebruikers en rollen",
+      "webhook": "webhook",
+      "workflowFilters": "workflowfilters"
+    }
   }
 }

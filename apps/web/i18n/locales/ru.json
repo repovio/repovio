@@ -1799,11 +1799,44 @@
     "title": "Не выполнено обновление базы данных",
     "description": "Repovio не может загружать данные, пока база данных не обновлена. Обратитесь к администратору.",
     "administratorDescription": "Repovio обновлён, но его база данных — нет. Данные нельзя загрузить, пока не применено ожидающее обновление.",
-    "retry": "Проверить снова"
+    "retry": "Проверить снова",
+    "documentation": "Как исправить"
   },
   "tableGroups": {
     "none": "Нет значения",
     "yes": "Да",
     "no": "Нет"
+  },
+  "docs": {
+    "open": "Открыть документацию: {area} (новая вкладка)",
+    "areas": {
+      "aiRepair": "исправление с помощью ИИ",
+      "apiTokens": "токены API",
+      "automation": "автоматизация",
+      "avatar": "аватар",
+      "browserPush": "уведомления браузера",
+      "codingAgent": "агент-программист",
+      "githubApp": "GitHub App",
+      "guides": "справка и руководства",
+      "mcpAdministration": "администрирование MCP",
+      "mcpTokens": "доступ MCP",
+      "members": "участники репозитория",
+      "notificationChannels": "каналы уведомлений",
+      "packageUpdates": "обновления пакетов",
+      "password": "пароль",
+      "profile": "профиль",
+      "prompts": "промпты",
+      "providerAccounts": "учётные записи провайдеров",
+      "providerOauth": "OAuth провайдера",
+      "repository": "настройки репозитория",
+      "runners": "раннеры",
+      "singleSignOn": "единый вход",
+      "statusLabels": "метки статуса",
+      "systemSettings": "системные настройки",
+      "userGroups": "группы пользователей",
+      "users": "пользователи и роли",
+      "webhook": "вебхук",
+      "workflowFilters": "фильтры рабочих процессов"
+    }
   }
 }

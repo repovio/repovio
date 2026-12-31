@@ -9,6 +9,7 @@
     :title="$t('users.title')"
   >
     <template #table-actions>
+      <CommonDocsLink area="users" />
       <CommonTableSearch v-model="search" />
       <CommonTableGrouping :groups="groups" />
       <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>

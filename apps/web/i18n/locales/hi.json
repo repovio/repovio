@@ -1799,11 +1799,44 @@
     "title": "डेटाबेस अपडेट बाकी है",
     "description": "डेटाबेस अपडेट होने तक Repovio डेटा लोड नहीं कर सकता। कृपया किसी व्यवस्थापक से संपर्क करें।",
     "administratorDescription": "Repovio अपडेट हो गया, लेकिन उसका डेटाबेस नहीं। लंबित अपडेट लागू होने तक डेटा लोड नहीं हो सकता।",
-    "retry": "फिर से जाँचें"
+    "retry": "फिर से जाँचें",
+    "documentation": "इसे कैसे ठीक करें"
   },
   "tableGroups": {
     "none": "कोई मान नहीं",
     "yes": "हाँ",
     "no": "नहीं"
+  },
+  "docs": {
+    "open": "दस्तावेज़ खोलें: {area} (नया टैब)",
+    "areas": {
+      "aiRepair": "AI मरम्मत",
+      "apiTokens": "API टोकन",
+      "automation": "ऑटोमेशन",
+      "avatar": "अवतार",
+      "browserPush": "ब्राउज़र सूचनाएँ",
+      "codingAgent": "कोडिंग एजेंट",
+      "githubApp": "GitHub App",
+      "guides": "सहायता और गाइड",
+      "mcpAdministration": "MCP प्रशासन",
+      "mcpTokens": "MCP एक्सेस",
+      "members": "रिपॉजिटरी सदस्य",
+      "notificationChannels": "सूचना चैनल",
+      "packageUpdates": "पैकेज अपडेट",
+      "password": "पासवर्ड",
+      "profile": "प्रोफ़ाइल",
+      "prompts": "प्रॉम्प्ट",
+      "providerAccounts": "प्रदाता खाते",
+      "providerOauth": "प्रदाता OAuth",
+      "repository": "रिपॉजिटरी सेटिंग्स",
+      "runners": "रनर",
+      "singleSignOn": "सिंगल साइन-ऑन",
+      "statusLabels": "स्थिति लेबल",
+      "systemSettings": "सिस्टम सेटिंग्स",
+      "userGroups": "उपयोगकर्ता समूह",
+      "users": "उपयोगकर्ता और भूमिकाएँ",
+      "webhook": "वेबहुक",
+      "workflowFilters": "वर्कफ़्लो फ़िल्टर"
+    }
   }
 }

@@ -1,13 +1,16 @@
 <template>
   <UCard :ui="{ body: 'space-y-5' }">
     <template #header>
-      <div>
-        <h2 class="font-semibold">
-          {{ $t('repositories.webhook.title') }}
-        </h2>
-        <p class="text-sm text-muted">
-          {{ $t('repositories.webhook.description') }}
-        </p>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">
+            {{ $t('repositories.webhook.title') }}
+          </h2>
+          <p class="text-sm text-muted">
+            {{ $t('repositories.webhook.description') }}
+          </p>
+        </div>
+        <CommonDocsLink area="webhook" />
       </div>
     </template>
 

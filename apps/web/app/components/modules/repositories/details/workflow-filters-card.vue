@@ -1,13 +1,16 @@
 <template>
   <UCard class="min-w-0" :ui="{ body: 'space-y-5' }">
     <template #header>
-      <div>
-        <h2 class="font-semibold">
-          {{ $t('repositoryDetails.workflowFilters') }}
-        </h2>
-        <p class="text-sm text-muted">
-          {{ $t('repositoryDetails.workflowFiltersDescription') }}
-        </p>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">
+            {{ $t('repositoryDetails.workflowFilters') }}
+          </h2>
+          <p class="text-sm text-muted">
+            {{ $t('repositoryDetails.workflowFiltersDescription') }}
+          </p>
+        </div>
+        <CommonDocsLink area="workflowFilters" />
       </div>
     </template>
 

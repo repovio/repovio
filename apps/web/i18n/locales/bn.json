@@ -1799,11 +1799,44 @@
     "title": "ডেটাবেস আপডেট বাকি আছে",
     "description": "ডেটাবেস আপডেট না হওয়া পর্যন্ত Repovio ডেটা লোড করতে পারে না। অনুগ্রহ করে একজন প্রশাসকের সঙ্গে যোগাযোগ করুন।",
     "administratorDescription": "Repovio আপডেট হয়েছে, কিন্তু এর ডেটাবেস হয়নি। অপেক্ষমাণ আপডেট প্রয়োগ না হওয়া পর্যন্ত ডেটা লোড করা যাবে না।",
-    "retry": "আবার যাচাই করুন"
+    "retry": "আবার যাচাই করুন",
+    "documentation": "কীভাবে ঠিক করবেন"
   },
   "tableGroups": {
     "none": "কোনো মান নেই",
     "yes": "হ্যাঁ",
     "no": "না"
+  },
+  "docs": {
+    "open": "নথি খুলুন: {area} (নতুন ট্যাব)",
+    "areas": {
+      "aiRepair": "AI মেরামত",
+      "apiTokens": "API টোকেন",
+      "automation": "অটোমেশন",
+      "avatar": "অবতার",
+      "browserPush": "ব্রাউজার বিজ্ঞপ্তি",
+      "codingAgent": "কোডিং এজেন্ট",
+      "githubApp": "GitHub App",
+      "guides": "সহায়তা ও গাইড",
+      "mcpAdministration": "MCP প্রশাসন",
+      "mcpTokens": "MCP অ্যাক্সেস",
+      "members": "রিপোজিটরির সদস্য",
+      "notificationChannels": "বিজ্ঞপ্তি চ্যানেল",
+      "packageUpdates": "প্যাকেজ আপডেট",
+      "password": "পাসওয়ার্ড",
+      "profile": "প্রোফাইল",
+      "prompts": "প্রম্পট",
+      "providerAccounts": "প্রদানকারী অ্যাকাউন্ট",
+      "providerOauth": "প্রদানকারী OAuth",
+      "repository": "রিপোজিটরি সেটিংস",
+      "runners": "রানার",
+      "singleSignOn": "সিঙ্গেল সাইন-অন",
+      "statusLabels": "স্ট্যাটাস লেবেল",
+      "systemSettings": "সিস্টেম সেটিংস",
+      "userGroups": "ব্যবহারকারী গোষ্ঠী",
+      "users": "ব্যবহারকারী ও ভূমিকা",
+      "webhook": "ওয়েবহুক",
+      "workflowFilters": "ওয়ার্কফ্লো ফিল্টার"
+    }
   }
 }

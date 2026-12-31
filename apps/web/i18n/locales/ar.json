@@ -1799,11 +1799,44 @@
     "title": "تحديث قاعدة البيانات مفقود",
     "description": "لا يمكن لـ Repovio تحميل البيانات حتى تُحدَّث قاعدة بياناته. يُرجى التواصل مع مسؤول.",
     "administratorDescription": "تم تحديث Repovio، لكن قاعدة بياناته لم تُحدَّث. لا يمكن تحميل البيانات حتى يُطبَّق التحديث المعلّق.",
-    "retry": "التحقق مجددًا"
+    "retry": "التحقق مجددًا",
+    "documentation": "كيفية الحل"
   },
   "tableGroups": {
     "none": "بلا قيمة",
     "yes": "نعم",
     "no": "لا"
+  },
+  "docs": {
+    "open": "فتح التوثيق: {area} (علامة تبويب جديدة)",
+    "areas": {
+      "aiRepair": "الإصلاح بالذكاء الاصطناعي",
+      "apiTokens": "رموز API",
+      "automation": "الأتمتة",
+      "avatar": "الصورة الرمزية",
+      "browserPush": "إشعارات المتصفح",
+      "codingAgent": "وكيل البرمجة",
+      "githubApp": "GitHub App",
+      "guides": "المساعدة والأدلة",
+      "mcpAdministration": "إدارة MCP",
+      "mcpTokens": "وصول MCP",
+      "members": "أعضاء المستودع",
+      "notificationChannels": "قنوات الإشعارات",
+      "packageUpdates": "تحديثات الحزم",
+      "password": "كلمة المرور",
+      "profile": "الملف الشخصي",
+      "prompts": "الموجّهات",
+      "providerAccounts": "حسابات المزوّدين",
+      "providerOauth": "OAuth للمزوّد",
+      "repository": "إعدادات المستودع",
+      "runners": "المشغّلات",
+      "singleSignOn": "تسجيل الدخول الموحد",
+      "statusLabels": "تسميات الحالة",
+      "systemSettings": "إعدادات النظام",
+      "userGroups": "مجموعات المستخدمين",
+      "users": "المستخدمون والأدوار",
+      "webhook": "خطاف الويب",
+      "workflowFilters": "عوامل تصفية سير العمل"
+    }
   }
 }

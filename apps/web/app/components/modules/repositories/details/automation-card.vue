@@ -10,6 +10,7 @@
             {{ $t('repositoryDetails.automation.description') }}
           </p>
         </div>
+        <CommonDocsLink area="automation" />
       </div>
     </template>
     <UAlert

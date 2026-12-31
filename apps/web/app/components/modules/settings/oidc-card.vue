@@ -10,9 +10,12 @@
             {{ $t('settings.oidc.description') }}
           </p>
         </div>
-        <UBadge variant="subtle" :color="config?.enabled ? 'success' : 'neutral'">
-          {{ config?.enabled ? $t('settings.oidc.enabled') : $t('settings.oidc.disabled') }}
-        </UBadge>
+        <div class="flex shrink-0 items-center gap-2">
+          <CommonDocsLink area="singleSignOn" />
+          <UBadge variant="subtle" :color="config?.enabled ? 'success' : 'neutral'">
+            {{ config?.enabled ? $t('settings.oidc.enabled') : $t('settings.oidc.disabled') }}
+          </UBadge>
+        </div>
       </div>
     </template>
 

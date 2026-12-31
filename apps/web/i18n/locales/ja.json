@@ -1799,11 +1799,44 @@
     "title": "データベースの更新が未適用です",
     "description": "データベースが更新されるまで、Repovio はデータを読み込めません。管理者に連絡してください。",
     "administratorDescription": "Repovio は更新されましたが、データベースは更新されていません。保留中の更新が適用されるまでデータを読み込めません。",
-    "retry": "再確認"
+    "retry": "再確認",
+    "documentation": "解決方法"
   },
   "tableGroups": {
     "none": "値なし",
     "yes": "はい",
     "no": "いいえ"
+  },
+  "docs": {
+    "open": "「{area}」のドキュメントを開く（新しいタブ）",
+    "areas": {
+      "aiRepair": "AI による修復",
+      "apiTokens": "API トークン",
+      "automation": "自動化",
+      "avatar": "アバター",
+      "browserPush": "ブラウザー通知",
+      "codingAgent": "コーディングエージェント",
+      "githubApp": "GitHub App",
+      "guides": "ヘルプとガイド",
+      "mcpAdministration": "MCP の管理",
+      "mcpTokens": "MCP アクセス",
+      "members": "リポジトリのメンバー",
+      "notificationChannels": "通知チャネル",
+      "packageUpdates": "パッケージの更新",
+      "password": "パスワード",
+      "profile": "プロフィール",
+      "prompts": "プロンプト",
+      "providerAccounts": "プロバイダーアカウント",
+      "providerOauth": "プロバイダーの OAuth",
+      "repository": "リポジトリの設定",
+      "runners": "ランナー",
+      "singleSignOn": "シングルサインオン",
+      "statusLabels": "ステータスラベル",
+      "systemSettings": "システム設定",
+      "userGroups": "ユーザーグループ",
+      "users": "ユーザーとロール",
+      "webhook": "Webhook",
+      "workflowFilters": "ワークフローフィルター"
+    }
   }
 }

@@ -1799,11 +1799,44 @@
     "title": "ڈیٹا بیس کی اپ ڈیٹ غائب ہے",
     "description": "جب تک ڈیٹا بیس اپ ڈیٹ نہیں ہوتا، Repovio ڈیٹا لوڈ نہیں کر سکتا۔ براہ کرم کسی منتظم سے رابطہ کریں۔",
     "administratorDescription": "Repovio اپ ڈیٹ ہو گیا، لیکن اس کا ڈیٹا بیس نہیں۔ زیرِ التوا اپ ڈیٹ لاگو ہونے تک ڈیٹا لوڈ نہیں ہو سکتا۔",
-    "retry": "دوبارہ جانچیں"
+    "retry": "دوبارہ جانچیں",
+    "documentation": "اسے کیسے ٹھیک کریں"
   },
   "tableGroups": {
     "none": "کوئی قدر نہیں",
     "yes": "ہاں",
     "no": "نہیں"
+  },
+  "docs": {
+    "open": "دستاویزات کھولیں: {area} (نیا ٹیب)",
+    "areas": {
+      "aiRepair": "AI سے مرمت",
+      "apiTokens": "API ٹوکنز",
+      "automation": "آٹومیشن",
+      "avatar": "اوتار",
+      "browserPush": "براؤزر کی اطلاعات",
+      "codingAgent": "کوڈنگ ایجنٹ",
+      "githubApp": "GitHub App",
+      "guides": "مدد اور گائیڈز",
+      "mcpAdministration": "MCP کا انتظام",
+      "mcpTokens": "MCP رسائی",
+      "members": "ریپوزٹری کے اراکین",
+      "notificationChannels": "اطلاعات کے چینلز",
+      "packageUpdates": "پیکیج اپ ڈیٹس",
+      "password": "پاس ورڈ",
+      "profile": "پروفائل",
+      "prompts": "پرامپٹس",
+      "providerAccounts": "فراہم کنندہ اکاؤنٹس",
+      "providerOauth": "فراہم کنندہ OAuth",
+      "repository": "ریپوزٹری کی ترتیبات",
+      "runners": "رنرز",
+      "singleSignOn": "سنگل سائن آن",
+      "statusLabels": "اسٹیٹس لیبلز",
+      "systemSettings": "سسٹم کی ترتیبات",
+      "userGroups": "صارف گروپس",
+      "users": "صارفین اور کردار",
+      "webhook": "ویب ہک",
+      "workflowFilters": "ورک فلو فلٹرز"
+    }
   }
 }

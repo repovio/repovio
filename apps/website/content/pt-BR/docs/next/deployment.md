@@ -127,6 +127,34 @@ docker compose logs migrate
 
 ### Etapa 4: verifique o endpoint de integridade e o painel servido por proxy antes de considerar a atualização concluída.
 
+<a id="database-update-missing"></a>
+
+## Atualização do banco de dados ausente
+
+Após uma atualização, o Repovio compara as migrações da imagem da API com o banco de dados. Se alguma faltar ou tiver falhado, todas as páginas mostram **Atualização do banco de dados ausente** e não carregam dados. A API responde com o status 503 e o código `DATABASE_SCHEMA_OUTDATED`, e as tarefas em segundo plano são pausadas. Os webhooks dos provedores também recebem esse status, então você pode reenviá-los pelo provedor.
+
+1. Verifique o estado. `"schema":"outdated"` confirma o problema:
+
+   ```bash
+   curl http://127.0.0.1:3001/api/health
+   ```
+
+2. Leia a saída do serviço `migrate`. O log da API lista as migrações ausentes:
+
+   ```bash
+   docker compose logs migrate
+   docker compose logs api
+   ```
+
+3. Crie um [backup do banco de dados](#database-backup) e aplique as migrações pendentes:
+
+   ```bash
+   docker compose pull migrate
+   docker compose run --rm migrate
+   ```
+
+O Repovio verifica o banco de dados novamente em até 15 segundos e continua sem reiniciar. As páginas abertas são recarregadas sozinhas.
+
 <a id="database-backup"></a>
 
 ## Backup de banco de dados

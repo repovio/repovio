@@ -1799,11 +1799,44 @@
     "title": "Database update missing",
     "description": "Repovio cannot load data until its database is updated. Please contact an administrator.",
     "administratorDescription": "Repovio was updated, but its database was not. Data cannot be loaded until the pending update is applied.",
-    "retry": "Check again"
+    "retry": "Check again",
+    "documentation": "How to fix this"
   },
   "tableGroups": {
     "none": "No value",
     "yes": "Yes",
     "no": "No"
+  },
+  "docs": {
+    "open": "Open documentation for {area} (new tab)",
+    "areas": {
+      "aiRepair": "AI repair",
+      "apiTokens": "API tokens",
+      "automation": "automation",
+      "avatar": "avatar",
+      "browserPush": "browser notifications",
+      "codingAgent": "the coding agent",
+      "githubApp": "the GitHub App",
+      "guides": "help and guides",
+      "mcpAdministration": "MCP administration",
+      "mcpTokens": "MCP access",
+      "members": "repository members",
+      "notificationChannels": "notification channels",
+      "packageUpdates": "package updates",
+      "password": "password",
+      "profile": "profile",
+      "prompts": "prompts",
+      "providerAccounts": "provider accounts",
+      "providerOauth": "provider OAuth",
+      "repository": "repository settings",
+      "runners": "runners",
+      "singleSignOn": "single sign-on",
+      "statusLabels": "status labels",
+      "systemSettings": "system settings",
+      "userGroups": "user groups",
+      "users": "users and roles",
+      "webhook": "webhook",
+      "workflowFilters": "workflow filters"
+    }
   }
 }

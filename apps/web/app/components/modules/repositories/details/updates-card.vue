@@ -10,6 +10,7 @@
             {{ $t('updateRequests.settingsDescription') }}
           </p>
         </div>
+        <CommonDocsLink area="packageUpdates" />
       </div>
     </template>
     <UAlert

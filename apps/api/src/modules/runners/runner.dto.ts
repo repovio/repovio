@@ -1,4 +1,9 @@
-import { ApiCreateRunnerSchema, ApiRunnerSchema, ApiUpdateRunnerSchema } from '@repovio/schemas';
+import {
+  ApiCreateRunnerSchema,
+  ApiRunnerRepositorySchema,
+  ApiRunnerSchema,
+  ApiUpdateRunnerSchema,
+} from '@repovio/schemas';
 
 import type { Prisma } from '../../generated/prisma/client.js';
 import { createZodDto } from '../../util/schema-dto.js';
@@ -22,6 +27,9 @@ export class CreateRunnerDto extends createZodDto(ApiCreateRunnerSchema) {}
 
 /** Validated changes to a runner. */
 export class UpdateRunnerDto extends createZodDto(ApiUpdateRunnerSchema) {}
+
+/** Repository that a runner may work on. */
+export class RunnerRepositoryDto extends createZodDto(ApiRunnerRepositorySchema) {}
 
 /** Runner with its assigned repositories. */
 export class RunnerDto extends createZodDto(ApiRunnerSchema) {

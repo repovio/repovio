@@ -66,7 +66,7 @@ specification.
 
 **Independent test**: Register a runner, list its repositories with its token, then revoke it.
 
-- [ ] T008 [US2] Add contracts in `libs/schemas/src/api/runners.ts`, the CASL subject `Runner`, and administration in
+- [x] T008 [US2] Add contracts in `libs/schemas/src/api/runners.ts`, the CASL subject `Runner`, and administration in
       `apps/api/src/modules/runners/` with Bruno requests in `apps/api/bruno/runners/`. Permit tokens with runner
       permissions only for an active runner and a system administrator. A repository belongs to at most one runner, also
       with parallel changes. Check: integration tests for roles, conflicts, replaced assignments, revocation with its

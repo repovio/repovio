@@ -2,7 +2,14 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
-import { type CreateRunnerDto, RunnerDto, runnerSelect, type UpdateRunnerDto } from './runner.dto.js';
+import { type RunnerAccess, whereRunnerRepository } from './runner-access.js';
+import {
+  type CreateRunnerDto,
+  RunnerDto,
+  type RunnerRepositoryDto,
+  runnerSelect,
+  type UpdateRunnerDto,
+} from './runner.dto.js';
 
 /** Registers external runners and assigns their repositories. */
 @Injectable()
@@ -109,6 +116,41 @@ export class RunnersService {
       this.prisma.apiToken.updateMany({ data: { revokedAt }, where: { revokedAt: null, runnerId: id } }),
       this.prisma.runnerRepository.deleteMany({ where: { runnerId: id } }),
     ]);
+  }
+
+  /**
+   * Store when an active runner connected last.
+   *
+   * @param id - Local identifier of the runner.
+   * @returns A promise that resolves when the contact is stored.
+   */
+  async recordContact(id: string): Promise<void> {
+    await this.prisma.runner.updateMany({ data: { lastSeenAt: new Date() }, where: { id, revokedAt: null } });
+  }
+
+  /**
+   * List the repositories that a runner may work on with its token.
+   *
+   * @param runner - Authenticated runner.
+   * @returns Identities of enabled repositories without credentials.
+   */
+  async listRepositories(runner: RunnerAccess): Promise<RunnerRepositoryDto[]> {
+    const repositories = await this.prisma.repository.findMany({
+      orderBy: [{ owner: 'asc' }, { name: 'asc' }, { id: 'asc' }],
+      select: {
+        id: true,
+        name: true,
+        owner: true,
+        providerAccount: { select: { baseUrl: true, providerType: true } },
+      },
+      where: whereRunnerRepository(runner),
+    });
+    return repositories.map(
+      /** Joins the repository with its provider. */ ({ providerAccount, ...repository }) => ({
+        ...repository,
+        ...providerAccount,
+      }),
+    );
   }
 
   /**

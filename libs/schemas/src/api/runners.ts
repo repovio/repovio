@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { providerTypes } from '../contracts.js';
+
 const nameSchema = z.string().trim().min(1).max(100);
 const repositoryIdsSchema = z
   .array(z.uuid())
@@ -24,6 +26,15 @@ export const ApiRunnerSchema = z.strictObject({
   lastSeenAt: timestampSchema.nullable(),
   revokedAt: timestampSchema.nullable(),
   repositories: z.array(z.strictObject({ id: z.uuid(), name: z.string(), owner: z.string() })),
+});
+
+/** Repository that a runner may work on. The runner needs its own credentials for the provider. */
+export const ApiRunnerRepositorySchema = z.strictObject({
+  id: z.uuid(),
+  providerType: z.enum(providerTypes),
+  baseUrl: z.string().nullable(),
+  owner: z.string(),
+  name: z.string(),
 });
 
 /** Validated input for a new runner. */

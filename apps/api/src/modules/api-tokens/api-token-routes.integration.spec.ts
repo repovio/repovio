@@ -5,10 +5,6 @@ import { AuthService } from '../auth/auth.service.js';
 import { ApiFixture } from './api-token.fixture.js';
 import { ApiTokenService } from './api-token.service.js';
 
-const readPermissions = apiTokenPermissions.filter(
-  /** Excludes permissions that need a runner. */ (permission) => !isRunnerPermission(permission),
-);
-
 /** Every route that accepts API tokens, with the permissions of which one is sufficient. */
 const openRoutes: Record<string, readonly ApiTokenPermission[]> = {
   'GET /issues': ['work-items:read'],
@@ -21,6 +17,7 @@ const openRoutes: Record<string, readonly ApiTokenPermission[]> = {
   'GET /pull-requests/summary': ['work-items:read'],
   'GET /repositories': ['repositories:read'],
   'GET /repositories/:id': ['repositories:read'],
+  'GET /runner/repositories': ['runner:packages', 'runner:labels', 'runner:merge', 'runner:agent'],
   'GET /security-alerts': ['security-alerts:read'],
   'GET /security-alerts/:id': ['security-alerts:read'],
   'GET /security-alerts/filter-options': ['security-alerts:read'],
@@ -62,19 +59,23 @@ describe('routes for API tokens', /** Shares one application with isolated recor
   );
   afterAll(/** Closes the application. */ async () => fixture.stop());
 
-  /** Create a token of the administrator. */
+  /** Create a token of the administrator, for a new runner if a permission needs one. */
   async function issue(permissions: ApiTokenPermission[], repositoryIds: string[] = []): Promise<string> {
+    const runner = permissions.some(isRunnerPermission)
+      ? await fixture.db.runner.create({ data: { name: 'Test' } })
+      : null;
     const created = await fixture.app.get(ApiTokenService).create(admin, {
       allRepositories: repositoryIds.length === 0,
       name: 'Test',
       permissions,
       repositoryIds,
+      runnerId: runner?.id,
     });
     return created.token;
   }
 
   it('opens only the declared routes for a token with every permission of an administrator', /** Calls every registered route. */ async () => {
-    const token = await issue([...readPermissions]);
+    const token = await issue([...apiTokenPermissions]);
     expect(fixture.routes.length).toBeGreaterThan(80);
     expect(fixture.routes).toEqual(expect.arrayContaining([...publicRoutes, ...Object.keys(openRoutes)]));
 
@@ -89,7 +90,7 @@ describe('routes for API tokens', /** Shares one application with isolated recor
 
   it('answers each open route only with its permission', /** Verifies 200 or 404 with and 403 without the permission. */ async () => {
     for (const [route, permissions] of Object.entries(openRoutes)) {
-      const others = readPermissions.filter(
+      const others = apiTokenPermissions.filter(
         /** Keeps permissions of other routes. */ (permission) => !permissions.includes(permission),
       );
       expect([route, (await fixture.call(route, await issue(others))).statusCode]).toEqual([route, 403]);

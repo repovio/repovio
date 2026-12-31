@@ -11,4 +11,4 @@ Each task contains its code, tests, and documentation, passes its checks, and is
       tests pass; screenshots are reviewed on desktop and mobile.
 - [x] T004 Add the handbook page in 13 languages and update the page for runners. Check:
       documentation checks pass.
-- [ ] T005 Run feature-wide checks and a walkthrough with a real API, then add the changesets.
+- [x] T005 Run feature-wide checks and a walkthrough with a real API, then add the changesets.

@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "ईमेल",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "चैनल जोड़ें",
@@ -791,7 +792,9 @@
       "target": "लक्ष्य",
       "type": "प्रकार",
       "updatedAt": "अपडेट किया गया",
-      "workflow": "वर्कफ़्लो"
+      "workflow": "वर्कफ़्लो",
+      "deliveryMode": "डिलीवरी",
+      "digest": "सारांश"
     },
     "deliveryKinds": {
       "EVENT": "इवेंट",
@@ -828,7 +831,15 @@
       "username": "उपयोगकर्ता नाम",
       "webhookUrl": "वेबहुक URL",
       "workflowPattern": "वर्कफ़्लो पैटर्न",
-      "workflowPatterns": "वर्कफ़्लो पैटर्न"
+      "workflowPatterns": "वर्कफ़्लो पैटर्न",
+      "botToken": "बॉट टोकन",
+      "botTokenHelp": "टोकन पाने के लिए Telegram में {'@'}BotFather से एक बॉट बनाएँ।",
+      "chatId": "चैट आईडी",
+      "chatIdHelp": "बॉट के साथ चैट की संख्यात्मक आईडी या किसी सार्वजनिक चैनल का {'@'}नाम।",
+      "deliveryMode": "डिलीवरी",
+      "deliveryModeHelp": "सारांश हर पूरे घंटे पर या रोज़ सर्वर समय के अनुसार सुबह 8:00 बजे भेजे जाते हैं।",
+      "urgentSeverity": "इस गंभीरता से तुरंत भेजें",
+      "urgentSeverityHelp": "इस गंभीरता या उससे अधिक के सुरक्षा अलर्ट सारांश की प्रतीक्षा नहीं करते। बिना गंभीरता वाले उजागर सीक्रेट उच्च माने जाते हैं।"
     },
     "events": {
       "CODE_ALERT_OPENED": "कोड स्कैनिंग अलर्ट खुला",
@@ -846,7 +857,12 @@
       "SECRET_ALERT_RESOLVED": "सीक्रेट स्कैनिंग अलर्ट हल हुआ",
       "WORKFLOW_RUN_FAILED": "वर्कफ़्लो विफल रहा",
       "WORKFLOW_RUN_RECOVERED": "विफलता के बाद वर्कफ़्लो सफल हुआ",
-      "WORKFLOW_RUN_SUCCEEDED": "वर्कफ़्लो सफल रहा"
+      "WORKFLOW_RUN_SUCCEEDED": "वर्कफ़्लो सफल रहा",
+      "PACKAGE_UPDATE_AVAILABLE": "पैकेज का नया संस्करण उपलब्ध",
+      "UPDATE_ACTION_REQUIRED": "अपडेट को आपके निर्णय की ज़रूरत है",
+      "UPDATE_COMPLETED": "अपडेट पूरा हुआ",
+      "WORK_ITEM_ACTION_REQUIRED": "इश्यू या पुल अनुरोध को आपके निर्णय की ज़रूरत है",
+      "WORK_ITEM_STATUS_CHANGED": "इश्यू या पुल अनुरोध की स्थिति अपने आप बदली"
     },
     "historyView": {
       "attemptNumber": "प्रयास {count}",
@@ -959,6 +975,43 @@
       "checking": "ब्राउज़र पुश की उपलब्धता जाँची जा रही है…",
       "unconfigured": "इस प्रकार को चुनने से पहले सर्वर पर Web Push (VAPID) कॉन्फ़िगर करें।",
       "failed": "ब्राउज़र पुश की उपलब्धता जाँची नहीं जा सकी।"
+    },
+    "deliveryErrors": {
+      "channelDisabled": "चैनल बंद है। पहले इसे चालू करें।",
+      "credentialsRejected": "सेवा ने क्रेडेंशियल अस्वीकार कर दिए। टोकन या पासवर्ड जाँचें।",
+      "invalidConfiguration": "चैनल का गंतव्य अमान्य है। इसका कॉन्फ़िगरेशन बदलें।",
+      "notAllowed": "सेवा इस संदेश की अनुमति नहीं देती। टोकन या बॉट की अनुमतियाँ जाँचें।",
+      "rateLimited": "सेवा को बहुत अधिक संदेश मिले। बाद में फिर से कोशिश करें।",
+      "recipientNotFound": "सेवा को प्राप्तकर्ता नहीं मिला। चैट आईडी, विषय या पता जाँचें।",
+      "rejected": "सेवा ने संदेश अस्वीकार कर दिया।",
+      "serviceError": "सेवा ने आंतरिक त्रुटि बताई। बाद में फिर से कोशिश करें।",
+      "timeout": "सेवा ने समय पर जवाब नहीं दिया।",
+      "unknown": "डिलीवरी अज्ञात कारण से विफल हुई।",
+      "unreachable": "सेवा तक पहुँचा नहीं जा सकता। पता और नेटवर्क कनेक्शन जाँचें।",
+      "noDevices": "इस प्राप्तकर्ता के लिए कोई ब्राउज़र पंजीकृत नहीं है। पहले किसी डिवाइस पर ब्राउज़र सूचनाएँ चालू करें।",
+      "pushFailed": "पुश सेवा ने संदेश स्वीकार नहीं किया। बाद में फिर से कोशिश करें।",
+      "pushNotConfigured": "सर्वर पर ब्राउज़र सूचनाएँ सेट अप नहीं हैं।",
+      "subscriptionExpired": "इस ब्राउज़र का पंजीकरण समाप्त हो गया है। उस पर ब्राउज़र सूचनाएँ फिर से चालू करें।"
+    },
+    "deliveryModes": {
+      "DAILY": "दैनिक सारांश",
+      "HOURLY": "हर घंटे का सारांश",
+      "IMMEDIATE": "तुरंत"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "अति गंभीर",
+      "HIGH": "उच्च या उससे अधिक",
+      "MEDIUM": "मध्यम या उससे अधिक",
+      "LOW": "कम या उससे अधिक",
+      "NONE": "कभी नहीं"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "वर्कफ़्लो रन",
+      "PULL_REQUESTS": "पुल अनुरोध",
+      "ISSUES": "इश्यू",
+      "SECURITY_ALERTS": "सुरक्षा अलर्ट",
+      "PACKAGE_UPDATES": "पैकेज अपडेट",
+      "INBOX": "इनबॉक्स"
     }
   },
   "notificationDeliveryStatus": {

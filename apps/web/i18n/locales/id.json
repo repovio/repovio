@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "Email",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "Tambahkan kanal",
@@ -791,7 +792,9 @@
       "target": "Tujuan",
       "type": "Jenis",
       "updatedAt": "Diperbarui",
-      "workflow": "Alur kerja"
+      "workflow": "Alur kerja",
+      "deliveryMode": "Pengiriman",
+      "digest": "Ringkasan"
     },
     "deliveryKinds": {
       "EVENT": "Peristiwa",
@@ -828,7 +831,15 @@
       "username": "Nama pengguna",
       "webhookUrl": "URL webhook",
       "workflowPattern": "Pola alur kerja",
-      "workflowPatterns": "Pola alur kerja"
+      "workflowPatterns": "Pola alur kerja",
+      "botToken": "Token bot",
+      "botTokenHelp": "Buat bot dengan {'@'}BotFather di Telegram untuk mendapatkan token.",
+      "chatId": "ID obrolan",
+      "chatIdHelp": "ID numerik obrolan dengan bot, atau {'@'}nama kanal publik.",
+      "deliveryMode": "Pengiriman",
+      "deliveryModeHelp": "Ringkasan dikirim tepat setiap jam atau setiap hari pukul 08.00 waktu server.",
+      "urgentSeverity": "Kirim segera mulai tingkat keparahan",
+      "urgentSeverityHelp": "Peringatan keamanan dengan tingkat keparahan ini atau lebih tidak menunggu ringkasan. Rahasia terekspos tanpa tingkat keparahan dianggap tinggi."
     },
     "events": {
       "CODE_ALERT_OPENED": "Peringatan pemindaian kode dibuka",
@@ -846,7 +857,12 @@
       "SECRET_ALERT_RESOLVED": "Peringatan pemindaian rahasia diselesaikan",
       "WORKFLOW_RUN_FAILED": "Alur kerja gagal",
       "WORKFLOW_RUN_RECOVERED": "Alur kerja pulih setelah gagal",
-      "WORKFLOW_RUN_SUCCEEDED": "Alur kerja berhasil"
+      "WORKFLOW_RUN_SUCCEEDED": "Alur kerja berhasil",
+      "PACKAGE_UPDATE_AVAILABLE": "Versi paket baru tersedia",
+      "UPDATE_ACTION_REQUIRED": "Pembaruan memerlukan keputusan Anda",
+      "UPDATE_COMPLETED": "Pembaruan selesai",
+      "WORK_ITEM_ACTION_REQUIRED": "Isu atau permintaan tarik memerlukan keputusan Anda",
+      "WORK_ITEM_STATUS_CHANGED": "Status isu atau permintaan tarik berubah secara otomatis"
     },
     "historyView": {
       "attemptNumber": "Percobaan {count}",
@@ -959,6 +975,43 @@
       "checking": "Memeriksa ketersediaan push browser…",
       "unconfigured": "Konfigurasikan Web Push (VAPID) di server sebelum memilih jenis ini.",
       "failed": "Tidak dapat memeriksa ketersediaan push browser."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "Kanal dinonaktifkan. Aktifkan terlebih dahulu.",
+      "credentialsRejected": "Layanan menolak kredensial. Periksa token atau kata sandi.",
+      "invalidConfiguration": "Tujuan kanal tidak valid. Ganti konfigurasinya.",
+      "notAllowed": "Layanan tidak mengizinkan pesan ini. Periksa izin token atau bot.",
+      "rateLimited": "Layanan menerima terlalu banyak pesan. Coba lagi nanti.",
+      "recipientNotFound": "Layanan tidak menemukan penerima. Periksa ID obrolan, topik, atau alamat.",
+      "rejected": "Layanan menolak pesan.",
+      "serviceError": "Layanan melaporkan kesalahan internal. Coba lagi nanti.",
+      "timeout": "Layanan tidak merespons tepat waktu.",
+      "unknown": "Pengiriman gagal karena alasan yang tidak diketahui.",
+      "unreachable": "Layanan tidak dapat dijangkau. Periksa alamat dan koneksi jaringan.",
+      "noDevices": "Tidak ada peramban yang terdaftar untuk penerima ini. Aktifkan dahulu notifikasi peramban di sebuah perangkat.",
+      "pushFailed": "Layanan push tidak menerima pesan. Coba lagi nanti.",
+      "pushNotConfigured": "Notifikasi peramban belum disiapkan di server.",
+      "subscriptionExpired": "Pendaftaran peramban ini telah kedaluwarsa. Aktifkan kembali notifikasi peramban di sana."
+    },
+    "deliveryModes": {
+      "DAILY": "Ringkasan harian",
+      "HOURLY": "Ringkasan per jam",
+      "IMMEDIATE": "Segera"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "Kritis",
+      "HIGH": "Tinggi atau lebih",
+      "MEDIUM": "Sedang atau lebih",
+      "LOW": "Rendah atau lebih",
+      "NONE": "Tidak pernah"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "Eksekusi alur kerja",
+      "PULL_REQUESTS": "Permintaan tarik",
+      "ISSUES": "Isu",
+      "SECURITY_ALERTS": "Peringatan keamanan",
+      "PACKAGE_UPDATES": "Pembaruan paket",
+      "INBOX": "Kotak masuk"
     }
   },
   "notificationDeliveryStatus": {

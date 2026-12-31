@@ -84,6 +84,11 @@
           }}
         </span>
       </template>
+      <template #deliveryMode-cell="{ row }">
+        <span class="whitespace-nowrap text-sm">
+          {{ $t(`notifications.deliveryModes.${row.original.deliveryMode}`) }}
+        </span>
+      </template>
       <template #eventSubscriptions-cell="{ row }">
         <div class="flex max-w-96 flex-wrap gap-1">
           <UBadge
@@ -186,9 +191,11 @@ import { useDestructiveAction } from '~/composables/app/destructive-action';
 import { getUserIdentityLabel } from '~/utils/user-identity';
 
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
+import { notificationChannelTypes, notificationDeliveryModes, urgentSeverities } from '@repovio/schemas';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useTable } from '~/composables/api/table';
 import { useBrowserPush } from '~/composables/app/browser-push';
+import { useNotificationError } from '~/composables/app/notification-error';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import { useAuthStore } from '~/store/auth';
@@ -205,23 +212,17 @@ const api = useRepovioApi();
 const auth = useAuthStore();
 const push = useBrowserPush();
 const { formatDateTime } = useDateTime();
+const { formatNotificationError } = useNotificationError();
 const { isPending, run: runPendingAction } = usePendingActions();
 const dialogOpen = ref(false);
 const selectedChannel = ref<NotificationChannel | null>(null);
 const manageableRepositories = ref<Array<{ id: string; name: string; owner: string }>>([]);
-const channelTypes: NotificationChannelType[] = [
-  'EMAIL',
-  'GOTIFY',
-  'NTFY',
-  'DISCORD',
-  'CUSTOM_APPRISE',
-  'BROWSER_PUSH',
-];
 const columnDefinition = computed<ChannelColumn[]>(
   /** Derives column definition from the current reactive dependencies. */ () => [
     { accessorKey: 'name', header: t('notifications.columns.name'), id: 'name' },
     { accessorKey: 'type', header: t('notifications.columns.type'), id: 'type' },
     { header: t('notifications.columns.target'), id: 'urlScheme' },
+    { accessorKey: 'deliveryMode', header: t('notifications.columns.deliveryMode'), id: 'deliveryMode' },
     { header: t('notifications.columns.events'), id: 'eventSubscriptions' },
     { accessorKey: 'enabled', header: t('notifications.columns.status'), id: 'enabled' },
     { accessorKey: 'updatedAt', header: t('notifications.columns.updatedAt'), id: 'updatedAt' },
@@ -242,7 +243,7 @@ const filterFields = computed<FilterField[]>(
       label: t('notifications.columns.type'),
       type: FilterFieldType.Enum,
       value: 'type',
-      values: channelTypes.map(
+      values: notificationChannelTypes.map(
         /** Projects each entry using `({ label: typeLabel(value), value })`. */ (value) => ({
           label: typeLabel(value),
           value,
@@ -250,6 +251,22 @@ const filterFields = computed<FilterField[]>(
       ),
     },
     { label: t('notifications.columns.status'), type: FilterFieldType.Boolean, value: 'enabled' },
+    {
+      label: t('notifications.columns.deliveryMode'),
+      type: FilterFieldType.Enum,
+      value: 'deliveryMode',
+      values: notificationDeliveryModes.map(
+        /** Labels a delivery mode. */ (value) => ({ label: t(`notifications.deliveryModes.${value}`), value }),
+      ),
+    },
+    {
+      label: t('notifications.fields.urgentSeverity'),
+      type: FilterFieldType.Enum,
+      value: 'urgentSeverity',
+      values: urgentSeverities.map(
+        /** Labels a severity. */ (value) => ({ label: t(`notifications.urgentSeverities.${value}`), value }),
+      ),
+    },
   ],
 );
 const channelTable = useTable({
@@ -258,7 +275,17 @@ const channelTable = useTable({
   defaultItemsPerPage: 10,
   endpoint: 'notification-channels/query',
   name: 'notification-channels',
-  staticFields: ['id', 'type', 'urlScheme', 'browserRecipients', 'eventSubscriptions', 'enabled', 'canManage'],
+  staticFields: [
+    'id',
+    'type',
+    'urlScheme',
+    'browserRecipients',
+    'deliveryMode',
+    'urgentSeverity',
+    'eventSubscriptions',
+    'enabled',
+    'canManage',
+  ],
 });
 const {
   columnOrder,
@@ -349,6 +376,7 @@ async function testChannel(channel: NotificationChannel): Promise<void> {
       const { data } = await api.notificationChannels.test(channel.id);
       toast.add({
         color: data.status === 'DELIVERED' ? 'success' : 'error',
+        description: data.finalError ? formatNotificationError(data.finalError) : undefined,
         title: t(
           data.status === 'DELIVERED' ? 'notifications.channels.testSuccess' : 'notifications.channels.testFailure',
         ),

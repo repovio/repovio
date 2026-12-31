@@ -11,13 +11,18 @@ import {
   NotificationChannelType,
   NotificationDeliveryKind,
   NotificationEventType,
+  type PackageUpdate,
   type Prisma,
+  type SecurityAlertSeverity,
+  type UpdateRequest,
+  type WorkItem,
   type WorkflowRunStatus,
 } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CredentialEncryptionService } from '../../security/credential-encryption.service.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { WorkflowFilterService } from '../repositories/workflow-filter.service.js';
+import { decisionStates } from '../work-item-workflow/work-item-view.js';
 import { BrowserPushService } from './browser-push.service.js';
 import type {
   CreateNotificationChannelDto,
@@ -27,6 +32,7 @@ import type {
 } from './dto/notification-channel.dto.js';
 import { NotificationChannelUrlService } from './notification-channel-url.service.js';
 import { NotificationDeliveryService } from './notification-delivery.service.js';
+import { scheduleNotification, type NotificationScheduleChannel } from './notification-schedule.js';
 
 export const notificationChannelInclude = {
   eventSubscriptions: {
@@ -46,9 +52,15 @@ export const notificationDeliveryHistoryInclude = {
   },
   issue: { select: { id: true, number: true, title: true, url: true } },
   notificationChannel: { select: { id: true, name: true, type: true } },
+  packageUpdate: {
+    select: { currentVersion: true, id: true, newVersion: true, packageName: true, repositoryId: true },
+  },
   pullRequest: { select: { id: true, number: true, title: true, url: true } },
   repository: { select: { id: true, name: true, owner: true } },
   securityAlert: { select: { id: true, kind: true, providerUrl: true, title: true } },
+  updateRequest: {
+    select: { id: true, items: { select: { fromVersion: true, packageName: true, toVersion: true } } },
+  },
   requestedBy: { select: { id: true, username: true, firstName: true, lastName: true } },
   workflowRun: { select: { id: true, url: true, workflowName: true } },
 } satisfies Prisma.NotificationDeliveryInclude;
@@ -64,9 +76,13 @@ interface EventSource {
   eventType: NotificationEventType;
   issueId?: string;
   matchingEventTypes?: NotificationEventType[];
+  packageUpdateId?: string;
   pullRequestId?: string;
   repositoryId: string;
   securityAlertId?: string;
+  severity?: SecurityAlertSeverity;
+  updateRequestId?: string;
+  workItemId?: string;
   workflowName?: string;
   workflowRunId?: string;
 }
@@ -310,6 +326,8 @@ export class NotificationsService {
         name: input.name.trim(),
         type,
         enabled: input.enabled ?? true,
+        deliveryMode: input.deliveryMode,
+        urgentSeverity: input.urgentSeverity,
         encryptedUrl: url ? this.credentials.encrypt(url.value) : null,
         urlScheme: url?.scheme ?? 'browser-push',
         requiresReconfiguration: false,
@@ -365,6 +383,8 @@ export class NotificationsService {
               urlScheme: url.scheme,
             }),
         ...(input.enabled === undefined ? {} : { enabled: input.enabled }),
+        deliveryMode: input.deliveryMode,
+        urgentSeverity: input.urgentSeverity,
         ...(subscriptions === undefined ? {} : { eventSubscriptions: { create: subscriptions, deleteMany: {} } }),
         ...(recipientIds === undefined
           ? {}
@@ -546,18 +566,77 @@ export class NotificationsService {
    * Enqueue an opened or resolved security-alert event from normalized, secret-free fields.
    *
    * @param eventType - Security-alert lifecycle event to deliver.
-   * @param alert - Safe persisted alert identity and update timestamp.
+   * @param alert - Safe persisted alert identity, severity, and update timestamp.
    * @returns A promise that resolves after matching deliveries are queued.
    */
   async emitSecurityAlertEvent(
     eventType: NotificationEventType,
-    alert: { id: string; providerUpdatedAt: Date; repositoryId: string },
+    alert: { id: string; providerUpdatedAt: Date; repositoryId: string; severity: SecurityAlertSeverity },
   ): Promise<void> {
     await this.emitEvent({
       deduplicationKey: `security-alert:${alert.id}:${eventType}:${alert.providerUpdatedAt.toISOString()}`,
       eventType,
       repositoryId: alert.repositoryId,
       securityAlertId: alert.id,
+      severity: alert.severity,
+    });
+  }
+
+  /**
+   * Enqueue the announcement of one new package version.
+   *
+   * @param update - Persisted update that represents the version in its repository.
+   * @returns A promise that resolves after matching deliveries are queued.
+   */
+  async emitPackageUpdateEvent(
+    update: Pick<PackageUpdate, 'id' | 'manager' | 'newVersion' | 'packageName' | 'repositoryId'>,
+  ): Promise<void> {
+    await this.emitEvent({
+      deduplicationKey: `package-update:${update.repositoryId}:${update.manager}:${update.packageName}:${update.newVersion}`,
+      eventType: NotificationEventType.PACKAGE_UPDATE_AVAILABLE,
+      packageUpdateId: update.id,
+      repositoryId: update.repositoryId,
+    });
+  }
+
+  /**
+   * Enqueue a message about an update that needs a decision or is completed.
+   *
+   * @param request - Persisted request whose current state is announced.
+   * @returns A promise that resolves after matching deliveries are queued.
+   */
+  async emitUpdateRequestEvent(
+    request: Pick<UpdateRequest, 'id' | 'repositoryId' | 'state' | 'stateChangedAt'>,
+  ): Promise<void> {
+    await this.emitEvent({
+      deduplicationKey: `update-request:${request.id}:${request.stateChangedAt.toISOString()}`,
+      eventType:
+        request.state === 'COMPLETED'
+          ? NotificationEventType.UPDATE_COMPLETED
+          : NotificationEventType.UPDATE_ACTION_REQUIRED,
+      repositoryId: request.repositoryId,
+      updateRequestId: request.id,
+    });
+  }
+
+  /**
+   * Enqueue a message about an automatic status change of an issue or pull request in the inbox.
+   *
+   * @param item - Persisted item whose current status is announced.
+   * @returns A promise that resolves after matching deliveries are queued.
+   */
+  async emitWorkItemEvent(
+    item: Pick<WorkItem, 'id' | 'issueId' | 'pullRequestId' | 'repositoryId' | 'state' | 'stateChangedAt'>,
+  ): Promise<void> {
+    await this.emitEvent({
+      deduplicationKey: `work-item:${item.id}:${item.stateChangedAt.toISOString()}`,
+      eventType: decisionStates.includes(item.state)
+        ? NotificationEventType.WORK_ITEM_ACTION_REQUIRED
+        : NotificationEventType.WORK_ITEM_STATUS_CHANGED,
+      issueId: item.issueId ?? undefined,
+      pullRequestId: item.pullRequestId ?? undefined,
+      repositoryId: item.repositoryId,
+      workItemId: item.id,
     });
   }
 
@@ -571,19 +650,16 @@ export class NotificationsService {
   private async emitEvent(source: EventSource): Promise<void> {
     const channels = await this.findMatchingChannels(source);
     if (channels.length === 0) return;
-    await this.createEventDeliveries(
-      source,
-      channels.map(/** Projects each entry using `id`. */ ({ id }) => id),
-    );
+    await this.createEventDeliveries(source, channels);
   }
 
   /**
    * Select enabled channels whose event, repository, and workflow filters match the source.
    *
    * @param source - Normalized domain event, repository scope, and idempotent delivery key.
-   * @returns Matching channel records with at least their local identifiers.
+   * @returns Matching channel records with their identifiers and delivery settings.
    */
-  private async findMatchingChannels(source: EventSource): Promise<{ id: string }[]> {
+  private async findMatchingChannels(source: EventSource): Promise<NotificationScheduleChannel[]> {
     const matchingEventTypes = source.matchingEventTypes ?? [source.eventType];
     const channels = await this.prisma.notificationChannel.findMany({
       include: {
@@ -624,25 +700,30 @@ export class NotificationsService {
   }
 
   /**
-   * Create missing event deliveries and execute pending deliveries for the selected channels.
+   * Create missing event deliveries and execute those that do not wait for a digest.
    *
    * @param source - Normalized domain event, repository scope, and idempotent delivery key.
-   * @param channelIds - Matching notification channels that should receive the event.
+   * @param channels - Matching notification channels that should receive the event.
    * @returns A promise that resolves when the operation completes.
    * @throws Error - When an event delivery lacks its repository, event type, or source work item.
    */
-  private async createEventDeliveries(source: EventSource, channelIds: string[]): Promise<void> {
+  private async createEventDeliveries(source: EventSource, channels: NotificationScheduleChannel[]): Promise<void> {
+    const now = new Date();
     await this.prisma.notificationDelivery.createMany({
-      data: channelIds.map(
-        /** Projects each entry using the data mapping. */ (channelId) => ({
+      data: channels.map(
+        /** Projects each entry. */ (channel) => ({
+          ...scheduleNotification(channel, source.eventType, source.severity, now),
           deduplicationKey: source.deduplicationKey,
           eventType: source.eventType,
           issueId: source.issueId,
           kind: NotificationDeliveryKind.EVENT,
-          notificationChannelId: channelId,
+          notificationChannelId: channel.id,
+          packageUpdateId: source.packageUpdateId,
           pullRequestId: source.pullRequestId,
           repositoryId: source.repositoryId,
           securityAlertId: source.securityAlertId,
+          updateRequestId: source.updateRequestId,
+          workItemId: source.workItemId,
           workflowRunId: source.workflowRunId,
         }),
       ),
@@ -652,7 +733,8 @@ export class NotificationsService {
       select: { id: true },
       where: {
         deduplicationKey: source.deduplicationKey,
-        notificationChannelId: { in: channelIds },
+        digestId: null,
+        notificationChannelId: { in: channels.map(/** Projects each entry. */ ({ id }) => id) },
         status: 'PENDING',
       },
     });

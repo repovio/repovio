@@ -17,6 +17,14 @@ Abhängigkeits-, Code- oder Secret-Alert-Ereignisse. Wählen Sie für jedes Erei
 leere Repository-Auswahl bedeutet alle anwendbaren Repositorys, nicht keine. Workflow-Namensmuster gelten nur für
 Workflow-Ereignisse. Speichern Sie den Kanal, um seine Abonnements beizubehalten.
 
+Zur Auswahl stehen auch neue Paketversionen, [Paket-Updates](/docs/next/package-updates), die eine Entscheidung brauchen
+oder abgeschlossen sind, sowie Einträge der [Inbox](/docs/next/inbox), die eine Entscheidung brauchen oder deren Status
+sich automatisch geändert hat. Eigene Entscheidungen und die erste Paketliste eines Repositories lösen nichts aus. Viele
+Versionen können gleichzeitig erscheinen, verwenden Sie dafür eine Sammelmeldung.
+
+Der Dialog ordnet die Ereignisse nach Bereich. Das Kontrollkästchen eines Bereichs schaltet alle seine Ereignisse ein
+oder aus; ihre Filter bleiben erhalten.
+
 <a id="preview-matches"></a>
 
 ## Vorschau der Übereinstimmungen

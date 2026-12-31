@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "E-mail",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "Ajouter un canal",
@@ -791,7 +792,9 @@
       "target": "Cible",
       "type": "Type",
       "updatedAt": "Mis à jour",
-      "workflow": "Workflow"
+      "workflow": "Workflow",
+      "deliveryMode": "Envoi",
+      "digest": "Résumé"
     },
     "deliveryKinds": {
       "EVENT": "Événement",
@@ -825,7 +828,15 @@
       "username": "Nom d’utilisateur",
       "webhookUrl": "URL du webhook",
       "workflowPattern": "Motif de workflow",
-      "workflowPatterns": "Motifs de workflow"
+      "workflowPatterns": "Motifs de workflow",
+      "botToken": "Jeton du bot",
+      "botTokenHelp": "Créez un bot avec {'@'}BotFather dans Telegram pour obtenir un jeton.",
+      "chatId": "ID du chat",
+      "chatIdHelp": "ID numérique d’un chat avec le bot ou {'@'}nom d’un canal public.",
+      "deliveryMode": "Envoi",
+      "deliveryModeHelp": "Les résumés sont envoyés à l’heure pile ou chaque jour à 8 h 00, heure du serveur.",
+      "urgentSeverity": "Envoyer immédiatement à partir de la gravité",
+      "urgentSeverityHelp": "Les alertes de sécurité de cette gravité ou plus n’attendent pas le résumé. Les secrets exposés sans gravité comptent comme élevés."
     },
     "events": {
       "CODE_ALERT_OPENED": "Alerte d’analyse de code ouverte",
@@ -843,7 +854,12 @@
       "SECRET_ALERT_RESOLVED": "Alerte d’analyse de secrets résolue",
       "WORKFLOW_RUN_FAILED": "Workflow en échec",
       "WORKFLOW_RUN_RECOVERED": "Workflow rétabli après un échec",
-      "WORKFLOW_RUN_SUCCEEDED": "Workflow réussi"
+      "WORKFLOW_RUN_SUCCEEDED": "Workflow réussi",
+      "PACKAGE_UPDATE_AVAILABLE": "Nouvelle version de paquet disponible",
+      "UPDATE_ACTION_REQUIRED": "La mise à jour attend votre décision",
+      "UPDATE_COMPLETED": "Mise à jour terminée",
+      "WORK_ITEM_ACTION_REQUIRED": "Un ticket ou une pull request attend votre décision",
+      "WORK_ITEM_STATUS_CHANGED": "Le statut d’un ticket ou d’une pull request a changé automatiquement"
     },
     "historyView": {
       "attemptNumber": "Tentative {count}",
@@ -959,6 +975,43 @@
       "checking": "Vérification de la disponibilité des notifications push…",
       "unconfigured": "Configurez Web Push (VAPID) sur le serveur avant de sélectionner ce type.",
       "failed": "Impossible de vérifier la disponibilité des notifications push."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "Le canal est désactivé. Activez-le d’abord.",
+      "credentialsRejected": "Le service a refusé les identifiants. Vérifiez le jeton ou le mot de passe.",
+      "invalidConfiguration": "La destination du canal n’est pas valide. Remplacez sa configuration.",
+      "notAllowed": "Le service n’autorise pas ce message. Vérifiez les autorisations du jeton ou du bot.",
+      "rateLimited": "Le service a reçu trop de messages. Réessayez plus tard.",
+      "recipientNotFound": "Le service n’a pas trouvé le destinataire. Vérifiez l’ID de chat, le sujet ou l’adresse.",
+      "rejected": "Le service a refusé le message.",
+      "serviceError": "Le service a signalé une erreur interne. Réessayez plus tard.",
+      "timeout": "Le service n’a pas répondu à temps.",
+      "unknown": "L’envoi a échoué pour une raison inconnue.",
+      "unreachable": "Le service est injoignable. Vérifiez l’adresse et la connexion réseau.",
+      "noDevices": "Aucun navigateur n’est enregistré pour ce destinataire. Activez d’abord les notifications du navigateur sur un appareil.",
+      "pushFailed": "Le service push n’a pas accepté le message. Réessayez plus tard.",
+      "pushNotConfigured": "Les notifications du navigateur ne sont pas configurées sur le serveur.",
+      "subscriptionExpired": "L’enregistrement de ce navigateur a expiré. Réactivez-y les notifications du navigateur."
+    },
+    "deliveryModes": {
+      "DAILY": "Résumé quotidien",
+      "HOURLY": "Résumé horaire",
+      "IMMEDIATE": "Immédiat"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "Critique",
+      "HIGH": "Élevée ou plus",
+      "MEDIUM": "Moyenne ou plus",
+      "LOW": "Faible ou plus",
+      "NONE": "Jamais"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "Exécutions de flux",
+      "PULL_REQUESTS": "Pull requests",
+      "ISSUES": "Tickets",
+      "SECURITY_ALERTS": "Alertes de sécurité",
+      "PACKAGE_UPDATES": "Mises à jour de paquets",
+      "INBOX": "Boîte de réception"
     }
   },
   "notificationDeliveryStatus": {

@@ -40,6 +40,8 @@
             v-model:form="form"
             :channel="channel"
             :type-options="typeOptions"
+            :delivery-mode-options="deliveryModeOptions"
+            :urgent-severity-options="urgentSeverityOptions"
             :push-availability="browserPushAvailability"
             :push-refreshing="browserPushRefreshing"
             @retry="props.onRefreshBrowserPush?.()"
@@ -57,7 +59,6 @@
           <ModulesNotificationsChannelEventsStep
             v-else-if="step === 2"
             v-model:form="form"
-            :event-types="eventTypes"
             :repository-options="repositoryOptions"
           />
           <ModulesNotificationsChannelReviewStep
@@ -113,7 +114,6 @@ const open = defineModel<boolean>('open', { required: true });
 const { t } = useI18n();
 const {
   form,
-  eventTypes,
   channelForm,
   channelFormSchema,
   step,
@@ -134,6 +134,8 @@ const {
   repositoryOptions,
   userOptions,
   securityOptions,
+  deliveryModeOptions,
+  urgentSeverityOptions,
   gotifyPriorityOptions,
   ntfyPriorityOptions,
   showConfiguration,

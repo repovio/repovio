@@ -14,7 +14,7 @@ describe('AppriseNotificationAdapter', /** Groups scenarios for AppriseNotificat
         subject: 'CI',
         subjectUrl: 'https://example.test/run/1',
       }),
-    ).rejects.toThrow('Apprise notification delivery failed.');
+    ).rejects.toThrow('The destination of the notification channel is invalid.');
     expect(credentials.decrypt).not.toHaveBeenCalled();
   });
 });

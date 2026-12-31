@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "E-mail",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "Kanaal toevoegen",
@@ -791,7 +792,9 @@
       "target": "Bestemming",
       "type": "Type",
       "updatedAt": "Bijgewerkt",
-      "workflow": "Workflow"
+      "workflow": "Workflow",
+      "deliveryMode": "Bezorging",
+      "digest": "Samenvatting"
     },
     "deliveryKinds": {
       "EVENT": "Gebeurtenis",
@@ -825,7 +828,15 @@
       "username": "Gebruikersnaam",
       "webhookUrl": "Webhook-URL",
       "workflowPattern": "Workflowpatroon",
-      "workflowPatterns": "Workflowpatronen"
+      "workflowPatterns": "Workflowpatronen",
+      "botToken": "Bottoken",
+      "botTokenHelp": "Maak in Telegram een bot met {'@'}BotFather om een token te krijgen.",
+      "chatId": "Chat-ID",
+      "chatIdHelp": "Numerieke ID van een chat met de bot of de {'@'}naam van een openbaar kanaal.",
+      "deliveryMode": "Bezorging",
+      "deliveryModeHelp": "Samenvattingen worden op het hele uur of dagelijks om 8:00 uur servertijd verzonden.",
+      "urgentSeverity": "Direct verzenden vanaf ernst",
+      "urgentSeverityHelp": "Beveiligingsmeldingen vanaf deze ernst wachten niet op de samenvatting. Gelekte geheimen zonder ernst tellen als hoog."
     },
     "events": {
       "CODE_ALERT_OPENED": "Codescanmelding geopend",
@@ -843,7 +854,12 @@
       "SECRET_ALERT_RESOLVED": "Geheimenscanmelding opgelost",
       "WORKFLOW_RUN_FAILED": "Workflow mislukt",
       "WORKFLOW_RUN_RECOVERED": "Workflow hersteld na mislukking",
-      "WORKFLOW_RUN_SUCCEEDED": "Workflow geslaagd"
+      "WORKFLOW_RUN_SUCCEEDED": "Workflow geslaagd",
+      "PACKAGE_UPDATE_AVAILABLE": "Nieuwe pakketversie beschikbaar",
+      "UPDATE_ACTION_REQUIRED": "Update vraagt om je beslissing",
+      "UPDATE_COMPLETED": "Update voltooid",
+      "WORK_ITEM_ACTION_REQUIRED": "Issue of pull request heeft je beslissing nodig",
+      "WORK_ITEM_STATUS_CHANGED": "Status van een issue of pull request automatisch gewijzigd"
     },
     "historyView": {
       "attemptNumber": "Poging {count}",
@@ -959,6 +975,43 @@
       "checking": "Beschikbaarheid van browserpush controleren…",
       "unconfigured": "Configureer Web Push (VAPID) op de server voordat je dit type selecteert.",
       "failed": "De beschikbaarheid van browserpush kon niet worden gecontroleerd."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "Het kanaal is uitgeschakeld. Schakel het eerst in.",
+      "credentialsRejected": "De service heeft de inloggegevens geweigerd. Controleer het token of wachtwoord.",
+      "invalidConfiguration": "De bestemming van het kanaal is ongeldig. Vervang de configuratie.",
+      "notAllowed": "De service staat dit bericht niet toe. Controleer de rechten van het token of de bot.",
+      "rateLimited": "De service heeft te veel berichten ontvangen. Probeer het later opnieuw.",
+      "recipientNotFound": "De service heeft de ontvanger niet gevonden. Controleer de chat-ID, het topic of het adres.",
+      "rejected": "De service heeft het bericht geweigerd.",
+      "serviceError": "De service heeft een interne fout gemeld. Probeer het later opnieuw.",
+      "timeout": "De service heeft niet op tijd gereageerd.",
+      "unknown": "De bezorging is om een onbekende reden mislukt.",
+      "unreachable": "De service is niet bereikbaar. Controleer het adres en de netwerkverbinding.",
+      "noDevices": "Voor deze ontvanger is geen browser geregistreerd. Schakel eerst browsermeldingen in op een apparaat.",
+      "pushFailed": "De pushservice heeft het bericht niet geaccepteerd. Probeer het later opnieuw.",
+      "pushNotConfigured": "Browsermeldingen zijn niet ingesteld op de server.",
+      "subscriptionExpired": "De registratie van deze browser is verlopen. Schakel de browsermeldingen daar opnieuw in."
+    },
+    "deliveryModes": {
+      "DAILY": "Dagelijkse samenvatting",
+      "HOURLY": "Samenvatting per uur",
+      "IMMEDIATE": "Direct"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "Kritiek",
+      "HIGH": "Hoog of hoger",
+      "MEDIUM": "Gemiddeld of hoger",
+      "LOW": "Laag of hoger",
+      "NONE": "Nooit"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "Workflowuitvoeringen",
+      "PULL_REQUESTS": "Pull requests",
+      "ISSUES": "Issues",
+      "SECURITY_ALERTS": "Beveiligingsmeldingen",
+      "PACKAGE_UPDATES": "Pakketupdates",
+      "INBOX": "Inbox"
     }
   },
   "notificationDeliveryStatus": {

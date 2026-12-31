@@ -89,6 +89,25 @@
         <UInput v-model="form.webhookUrl" autocomplete="off" class="w-full" type="url" />
       </UFormField>
 
+      <div v-else-if="form.type === 'TELEGRAM'" class="grid gap-4 sm:grid-cols-2">
+        <UFormField
+          name="token"
+          :help="$t('notifications.fields.botTokenHelp')"
+          :label="$t('notifications.fields.botToken')"
+          required
+        >
+          <UInput v-model="form.token" autocomplete="off" class="w-full" type="password" />
+        </UFormField>
+        <UFormField
+          name="chatId"
+          :help="$t('notifications.fields.chatIdHelp')"
+          :label="$t('notifications.fields.chatId')"
+          required
+        >
+          <UInput v-model="form.chatId" autocomplete="off" class="w-full" placeholder="-1001234567890" />
+        </UFormField>
+      </div>
+
       <UFormField
         v-else-if="form.type === 'CUSTOM_APPRISE'"
         name="appriseUrl"

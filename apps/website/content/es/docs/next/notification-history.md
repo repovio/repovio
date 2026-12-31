@@ -16,6 +16,9 @@ Abra una entrega por su asunto, solicitante cuando esté presente, canal, estado
 de dispositivo y error. Los secretos, los destinos de transporte sin procesar y las credenciales de proveedores nunca se
 devuelven. Las entregas push del navegador pueden contener intentos para dispositivos suscritos por separado.
 
+Si un evento pertenece a un [resumen](/docs/next/notifications#choose-immediate-messages-or-digests), **Resumen**
+muestra cuándo se enviará.
+
 <a id="interpret-outcomes"></a>
 
 ## Interpretar los resultados

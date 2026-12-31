@@ -752,7 +752,8 @@
       "DISCORD": "Discord",
       "EMAIL": "ای میل",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "چینل شامل کریں",
@@ -791,7 +792,9 @@
       "target": "ہدف",
       "type": "قسم",
       "updatedAt": "تازہ کاری کا وقت",
-      "workflow": "ورک فلو"
+      "workflow": "ورک فلو",
+      "deliveryMode": "ترسیل",
+      "digest": "خلاصہ"
     },
     "deliveryKinds": {
       "EVENT": "واقعہ",
@@ -828,7 +831,15 @@
       "username": "صارف نام",
       "webhookUrl": "ویب ہک URL",
       "workflowPattern": "ورک فلو کا نمونہ",
-      "workflowPatterns": "ورک فلو کے نمونے"
+      "workflowPatterns": "ورک فلو کے نمونے",
+      "botToken": "بوٹ ٹوکن",
+      "botTokenHelp": "ٹوکن حاصل کرنے کے لیے Telegram میں {'@'}BotFather سے بوٹ بنائیں۔",
+      "chatId": "چیٹ آئی ڈی",
+      "chatIdHelp": "بوٹ کے ساتھ چیٹ کی عددی آئی ڈی، یا کسی عوامی چینل کا {'@'}نام۔",
+      "deliveryMode": "ترسیل",
+      "deliveryModeHelp": "خلاصے ہر پورے گھنٹے پر یا روزانہ سرور کے وقت کے مطابق صبح 8:00 بجے بھیجے جاتے ہیں۔",
+      "urgentSeverity": "اس شدت سے فوراً بھیجیں",
+      "urgentSeverityHelp": "اس شدت یا اس سے اوپر کے سیکیورٹی الرٹس خلاصے کا انتظار نہیں کرتے۔ بغیر شدت کے افشا شدہ راز زیادہ شمار ہوتے ہیں۔"
     },
     "events": {
       "CODE_ALERT_OPENED": "کوڈ اسکیننگ الرٹ کھولا گیا",
@@ -846,7 +857,12 @@
       "SECRET_ALERT_RESOLVED": "راز اسکیننگ الرٹ حل ہو گیا",
       "WORKFLOW_RUN_FAILED": "ورک فلو ناکام ہو گیا",
       "WORKFLOW_RUN_RECOVERED": "ناکامی کے بعد ورک فلو بحال ہو گیا",
-      "WORKFLOW_RUN_SUCCEEDED": "ورک فلو کامیاب ہو گیا"
+      "WORKFLOW_RUN_SUCCEEDED": "ورک فلو کامیاب ہو گیا",
+      "PACKAGE_UPDATE_AVAILABLE": "پیکیج کا نیا ورژن دستیاب ہے",
+      "UPDATE_ACTION_REQUIRED": "اپ ڈیٹ کو آپ کے فیصلے کی ضرورت ہے",
+      "UPDATE_COMPLETED": "اپ ڈیٹ مکمل ہو گئی",
+      "WORK_ITEM_ACTION_REQUIRED": "ایشو یا پل ریکویسٹ کو آپ کے فیصلے کی ضرورت ہے",
+      "WORK_ITEM_STATUS_CHANGED": "ایشو یا پل ریکویسٹ کی حالت خودکار طور پر بدل گئی"
     },
     "historyView": {
       "attemptNumber": "کوشش {count}",
@@ -959,6 +975,43 @@
       "checking": "براؤزر پش کی دستیابی جانچی جا رہی ہے…",
       "unconfigured": "اس قسم کو منتخب کرنے سے پہلے سرور پر Web Push (VAPID) ترتیب دیں۔",
       "failed": "براؤزر پش کی دستیابی نہیں جانچی جا سکی۔"
+    },
+    "deliveryErrors": {
+      "channelDisabled": "چینل غیر فعال ہے۔ پہلے اسے فعال کریں۔",
+      "credentialsRejected": "سروس نے اسناد مسترد کر دیں۔ ٹوکن یا پاس ورڈ چیک کریں۔",
+      "invalidConfiguration": "چینل کی منزل درست نہیں۔ اس کی ترتیب بدلیں۔",
+      "notAllowed": "سروس اس پیغام کی اجازت نہیں دیتی۔ ٹوکن یا بوٹ کی اجازتیں چیک کریں۔",
+      "rateLimited": "سروس کو بہت زیادہ پیغامات ملے۔ بعد میں دوبارہ کوشش کریں۔",
+      "recipientNotFound": "سروس کو وصول کنندہ نہیں ملا۔ چیٹ آئی ڈی، موضوع یا پتہ چیک کریں۔",
+      "rejected": "سروس نے پیغام مسترد کر دیا۔",
+      "serviceError": "سروس نے اندرونی خرابی بتائی۔ بعد میں دوبارہ کوشش کریں۔",
+      "timeout": "سروس نے بروقت جواب نہیں دیا۔",
+      "unknown": "ترسیل نامعلوم وجہ سے ناکام ہوئی۔",
+      "unreachable": "سروس تک رسائی ممکن نہیں۔ پتہ اور نیٹ ورک کنکشن چیک کریں۔",
+      "noDevices": "اس وصول کنندہ کے لیے کوئی براؤزر رجسٹرڈ نہیں۔ پہلے کسی ڈیوائس پر براؤزر اطلاعات فعال کریں۔",
+      "pushFailed": "پش سروس نے پیغام قبول نہیں کیا۔ بعد میں دوبارہ کوشش کریں۔",
+      "pushNotConfigured": "سرور پر براؤزر اطلاعات ترتیب نہیں دی گئیں۔",
+      "subscriptionExpired": "اس براؤزر کی رجسٹریشن ختم ہو چکی ہے۔ اس پر براؤزر اطلاعات دوبارہ فعال کریں۔"
+    },
+    "deliveryModes": {
+      "DAILY": "روزانہ خلاصہ",
+      "HOURLY": "ہر گھنٹے کا خلاصہ",
+      "IMMEDIATE": "فوراً"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "انتہائی سنگین",
+      "HIGH": "زیادہ یا اس سے اوپر",
+      "MEDIUM": "درمیانی یا اس سے اوپر",
+      "LOW": "کم یا اس سے اوپر",
+      "NONE": "کبھی نہیں"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "ورک فلو رنز",
+      "PULL_REQUESTS": "پل ریکویسٹس",
+      "ISSUES": "ایشوز",
+      "SECURITY_ALERTS": "سیکیورٹی الرٹس",
+      "PACKAGE_UPDATES": "پیکیج اپ ڈیٹس",
+      "INBOX": "ان باکس"
     }
   },
   "notificationDeliveryStatus": {

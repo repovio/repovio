@@ -42,6 +42,12 @@ import { NotificationEventType, type NotificationChannel } from '../../../genera
   webhookUrl: string;
 }
 
+/** Bot and chat that receive the messages of a Telegram channel. */
+export interface TelegramNotificationConfigurationInput {
+  botToken: string;
+  chatId: string;
+}
+
 /** Defines the custom apprise notification configuration input contract shared by its consumers. */ export interface CustomAppriseNotificationConfigurationInput {
   url: string;
 }
@@ -51,6 +57,7 @@ import { NotificationEventType, type NotificationChannel } from '../../../genera
   | GotifyNotificationConfigurationInput
   | NtfyNotificationConfigurationInput
   | DiscordNotificationConfigurationInput
+  | TelegramNotificationConfigurationInput
   | CustomAppriseNotificationConfigurationInput;
 
 /** One global event subscription with optional repository and workflow filters. */
@@ -83,7 +90,7 @@ export class NotificationChannelDto extends createZodDto(ApiNotificationChannelS
    * @param canManage - Whether administrative channel details may be exposed.
    * @returns The explicit public DTO projected from the supplied record.
    */
-  static fromModel(model: NotificationChannelWithRelations, canManage = false): NotificationChannelDto {
+  static fromModel(model: NotificationChannelWithRelations, canManage: boolean): NotificationChannelDto {
     return NotificationChannelDto.schema.parse(
       toWire({
         id: model.id,
@@ -112,6 +119,8 @@ export class NotificationChannelDto extends createZodDto(ApiNotificationChannelS
         ),
         canManage,
         requiresReconfiguration: model.requiresReconfiguration,
+        deliveryMode: model.deliveryMode,
+        urgentSeverity: model.urgentSeverity,
         createdAt: model.createdAt,
         updatedAt: model.updatedAt,
       }),

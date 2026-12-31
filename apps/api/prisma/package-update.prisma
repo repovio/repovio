@@ -28,8 +28,9 @@ model PackageUpdate {
   repositoryId String     @db.Uuid
   repository   Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
 
-  requestItems      UpdateRequestItem[] @relation("PackageUpdateRequests")
-  activeRequestItem UpdateRequestItem?  @relation("ActivePackageUpdateRequest")
+  notificationDeliveries NotificationDelivery[]
+  requestItems           UpdateRequestItem[]    @relation("PackageUpdateRequests")
+  activeRequestItem      UpdateRequestItem?     @relation("ActivePackageUpdateRequest")
 
   @@unique([repositoryId, manager, manifest, packageName, currentVersion, newVersion])
   @@index([repositoryId, state, fixesSecurityAlert])

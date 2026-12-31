@@ -86,6 +86,11 @@
           {{ $t(`notificationDeliveryStatus.${row.original.status}`) }}
         </UBadge>
       </template>
+      <template #dueAt-cell="{ row }">
+        <span class="whitespace-nowrap text-sm text-muted">
+          {{ row.original.dueAt ? formatDateTime(row.original.dueAt) : '—' }}
+        </span>
+      </template>
       <template #attempts-cell="{ row }">
         <span class="tabular-nums">{{ row.original.attempts.length }}</span>
       </template>
@@ -95,7 +100,9 @@
         </span>
       </template>
       <template #finalError-cell="{ row }">
-        <span class="line-clamp-2 max-w-72 text-sm text-error">{{ row.original.finalError ?? '—' }}</span>
+        <span class="line-clamp-2 max-w-72 text-sm text-error">
+          {{ row.original.finalError ? formatNotificationError(row.original.finalError) : '—' }}
+        </span>
       </template>
       <template #actions-header="{ column }">
         <span class="flex justify-end">{{ column.columnDef.header }}</span>
@@ -139,6 +146,7 @@
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { computed, onMounted, ref } from 'vue';
 import { useTable } from '~/composables/api/table';
+import { useNotificationError } from '~/composables/app/notification-error';
 import { useDateTime } from '~/composables/use-date-time';
 import type { NotificationDelivery, NotificationDeliveryStatus } from '~/types/api/resources';
 import type { ColumnDefinition } from '~/types/table';
@@ -149,6 +157,7 @@ type DeliveryRow = NotificationDelivery & Record<string, unknown>;
 type DeliveryColumn = ColumnDefinition<DeliveryRow> & { header: string; id: string };
 const { t } = useI18n();
 const { formatDateTime } = useDateTime();
+const { formatNotificationError } = useNotificationError();
 const detailsOpen = ref(false);
 const selectedDelivery = ref<NotificationDelivery | null>(null);
 const columnDefinition = computed<DeliveryColumn[]>(
@@ -164,6 +173,7 @@ const columnDefinition = computed<DeliveryColumn[]>(
       id: 'notificationChannelName',
     },
     { accessorKey: 'status', header: t('notifications.columns.status'), id: 'status' },
+    { accessorKey: 'dueAt', header: t('notifications.columns.digest'), id: 'dueAt' },
     { header: t('notifications.columns.attempts'), id: 'attempts' },
     { accessorKey: 'nextAttemptAt', header: t('notifications.columns.nextAttempt'), id: 'nextAttemptAt' },
     { accessorKey: 'finalError', header: t('notifications.columns.error'), id: 'finalError' },
@@ -175,6 +185,7 @@ const sortableFields = computed<SortingField[]>(
     { label: t('notifications.columns.createdAt'), value: 'createdAt' },
     { label: t('notifications.columns.kind'), value: 'kind' },
     { label: t('notifications.columns.status'), value: 'status' },
+    { label: t('notifications.columns.digest'), value: 'dueAt' },
     { label: t('notifications.columns.nextAttempt'), value: 'nextAttemptAt' },
   ],
 );
@@ -226,6 +237,7 @@ const deliveryTable = useTable({
     'attempts',
     'status',
     'finalError',
+    'dueAt',
   ],
 });
 const {

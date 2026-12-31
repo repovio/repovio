@@ -32,6 +32,40 @@ describe('NotificationChannelUrlService', /** Groups scenarios for NotificationC
     expect(prepared?.value).toContain('to=on-call%40example.com');
   });
 
+  it.each([
+    ['-1001234567890', '-1001234567890'],
+    [' @repovio_updates ', '%40repovio_updates'],
+  ])(
+    'builds a Telegram URL for chat %s',
+    /** Verifies that it builds a Telegram URL for chat %s. */ (chatId, target) => {
+      const botToken = `123456789:${'a'.repeat(35)}`;
+      expect(service.prepare(NotificationChannelType.TELEGRAM, { botToken, chatId })).toEqual({
+        scheme: 'tgram',
+        value: `tgram://${botToken}/${target}`,
+      });
+    },
+  );
+
+  it.each([
+    ['not-a-token', '42'],
+    [`123456789:${'a'.repeat(35)}`, 'my chat'],
+    [`123456789:${'a'.repeat(35)}`, '42/43'],
+    [`123456789:${'a'.repeat(35)}`, ''],
+  ])(
+    'rejects the Telegram configuration %s and %s without repeating it',
+    /** Verifies that it rejects the Telegram configuration %s and %s without repeating it. */ (botToken, chatId) => {
+      let message = '';
+      try {
+        service.prepare(NotificationChannelType.TELEGRAM, { botToken, chatId });
+      } catch (error) {
+        expect(error).toBeInstanceOf(BadRequestException);
+        message = (error as BadRequestException).message;
+      }
+      expect(message).not.toBe('');
+      expect(message).not.toContain(botToken);
+    },
+  );
+
   it('rejects local file destinations', /** Verifies rejects local file destinations. */ () => {
     expect(
       /** Evaluates `service.prepare(NotificationChannelType.CUSTOM_APPRISE, { url: 'file:///tmp/secret' })` when expect invokes this callback. */ () =>

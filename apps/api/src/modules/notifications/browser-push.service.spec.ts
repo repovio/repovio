@@ -75,6 +75,27 @@ describe('BrowserPushService', /** Groups scenarios for BrowserPushService. */ (
     expect(sendNotification).not.toHaveBeenCalled();
   });
 
+  it('names the number of events and up to five repositories of a digest', /** Verifies that it names the number of events and up to five repositories of a digest. */ async () => {
+    const { service, prisma } = createService();
+    prisma.browserPushSubscription.findMany.mockResolvedValue([device]);
+    const events = [1, 1, 2, 3, 4, 5, 6].map(
+      /** Creates an event of one repository. */ (number) => ({ ...payload, repository: `example/${number}` }),
+    );
+    const digest = {
+      events,
+      inboxUrl: 'https://example.com/inbox',
+      openDecisions: 0,
+      overviewUrl: 'https://example.com',
+    };
+    await service.sendToUser('user-a', digest, new Set());
+    const message = JSON.parse((sendNotification.mock.calls as unknown as string[][])[0]![1]!) as object;
+    expect(message).toEqual({
+      body: 'example/1\nexample/2\nexample/3\nexample/4\nexample/5',
+      title: 'Repovio digest: 7 events',
+      url: 'https://example.com',
+    });
+  });
+
   it.each([404, 410])(
     'records expired target %s as failed after safe retirement',
     /** Verifies expired subscriptions are neither successful nor referenced after removal. */ async (statusCode) => {

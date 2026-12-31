@@ -17,6 +17,14 @@ admitidos. Seleccione restricciones del repositorio para cada evento. Una selecc
 los repositorios aplicables, no ninguno. Los patrones de nombres de flujo de trabajo se aplican solo a eventos de flujo
 de trabajo. Guarde el canal para conservar sus suscripciones.
 
+También puede elegir nuevas versiones de paquetes, [actualizaciones de paquetes](/docs/next/package-updates) que
+necesitan una decisión o se han completado, y entradas de la [bandeja de entrada](/docs/next/inbox) que necesitan una
+decisión o cuyo estado cambió automáticamente. Sus propias decisiones y la primera lista de paquetes de un repositorio
+no envían nada. Pueden aparecer muchas versiones a la vez, así que use un resumen para ellas.
+
+El diálogo agrupa los eventos por área. La casilla de un área activa o desactiva todos sus eventos; sus filtros se
+conservan.
+
 <a id="preview-matches"></a>
 
 ## Vista previa de partidos

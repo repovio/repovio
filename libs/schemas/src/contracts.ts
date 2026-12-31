@@ -16,9 +16,13 @@ import {
   ApiIssueSchema,
   ApiIssueSummarySchema,
   ApiMcpAccessTokenSchema,
+  ApiNotificationChannelConfigurationSchema,
   ApiNotificationChannelSchema,
+  ApiNotificationChannelTypeSchema,
   ApiNotificationDeliveryAttemptSchema,
+  ApiNotificationDeliveryModeSchema,
   ApiNotificationDeliverySchema,
+  ApiNotificationEventTypeSchema,
   ApiNotificationRulePreviewSchema,
   ApiOidcConfigSchema,
   ApiOidcStatusSchema,
@@ -48,6 +52,7 @@ import {
   ApiUpdatePasswordSchema,
   ApiUpdateProfileSchema,
   ApiUpdateProviderAccountSchema,
+  ApiUrgentSeveritySchema,
   ApiUserSchema,
   ApiWorkflowFilterSchema,
   ApiWorkflowRunSchema,
@@ -603,72 +608,17 @@ export const SecurityAlertFilterOptionsSchema = ApiSecurityAlertFilterOptionsSch
   z.output<typeof SecurityAlertFilterOptionsSchema>;
 
 /** Shared NotificationChannelType transport contract. */
-export const NotificationChannelTypeSchema = z.union([
-  z.literal('EMAIL'),
-  z.literal('GOTIFY'),
-  z.literal('NTFY'),
-  z.literal('DISCORD'),
-  z.literal('CUSTOM_APPRISE'),
-  z.literal('BROWSER_PUSH'),
-]);
+export const NotificationChannelTypeSchema = ApiNotificationChannelTypeSchema;
 /** Defines the notification channel type contract shared by its consumers. */ export type NotificationChannelType =
   z.output<typeof NotificationChannelTypeSchema>;
 
 /** Shared NotificationChannelConfiguration transport contract. */
-export const NotificationChannelConfigurationSchema = z.union([
-  z.strictObject({
-    from: z.string(),
-    password: z.string().optional(),
-    port: z.number().optional(),
-    recipients: z.array(z.string()),
-    security: z.union([z.literal('NONE'), z.literal('STARTTLS'), z.literal('TLS')]),
-    smtpHost: z.string(),
-    username: z.string().optional(),
-  }),
-  z.strictObject({
-    priority: z.union([z.literal('low'), z.literal('moderate'), z.literal('normal'), z.literal('high')]).optional(),
-    serverUrl: z.string(),
-    token: z.string(),
-  }),
-  z.strictObject({
-    password: z.string().optional(),
-    priority: z
-      .union([z.literal('min'), z.literal('low'), z.literal('default'), z.literal('high'), z.literal('max')])
-      .optional(),
-    serverUrl: z.string().optional(),
-    token: z.string().optional(),
-    topic: z.string(),
-    username: z.string().optional(),
-  }),
-  z.strictObject({
-    webhookUrl: z.string(),
-  }),
-  z.strictObject({
-    url: z.string(),
-  }),
-]);
+export const NotificationChannelConfigurationSchema = ApiNotificationChannelConfigurationSchema;
 /** Defines the notification channel configuration contract shared by its consumers. */ export type NotificationChannelConfiguration =
   z.output<typeof NotificationChannelConfigurationSchema>;
 
 /** Shared NotificationEventType transport contract. */
-export const NotificationEventTypeSchema = z.union([
-  z.literal('WORKFLOW_RUN_SUCCEEDED'),
-  z.literal('WORKFLOW_RUN_FAILED'),
-  z.literal('WORKFLOW_RUN_RECOVERED'),
-  z.literal('PULL_REQUEST_OPENED'),
-  z.literal('PULL_REQUEST_CLOSED'),
-  z.literal('PULL_REQUEST_REOPENED'),
-  z.literal('PULL_REQUEST_MERGED'),
-  z.literal('ISSUE_OPENED'),
-  z.literal('ISSUE_CLOSED'),
-  z.literal('ISSUE_REOPENED'),
-  z.literal('DEPENDENCY_ALERT_OPENED'),
-  z.literal('DEPENDENCY_ALERT_RESOLVED'),
-  z.literal('CODE_ALERT_OPENED'),
-  z.literal('CODE_ALERT_RESOLVED'),
-  z.literal('SECRET_ALERT_OPENED'),
-  z.literal('SECRET_ALERT_RESOLVED'),
-]);
+export const NotificationEventTypeSchema = ApiNotificationEventTypeSchema;
 /** Defines the notification event type contract shared by its consumers. */ export type NotificationEventType =
   z.output<typeof NotificationEventTypeSchema>;
 
@@ -696,6 +646,13 @@ export const NotificationRulePreviewStatusSchema = z.union([
 export const NotificationRulePreviewSchema = ApiNotificationRulePreviewSchema;
 /** Defines the notification rule preview contract shared by its consumers. */ export type NotificationRulePreview =
   z.output<typeof NotificationRulePreviewSchema>;
+
+/** Shared NotificationDeliveryMode transport contract. */
+export const NotificationDeliveryModeSchema = ApiNotificationDeliveryModeSchema;
+/** Time at which a channel sends its events. */
+export type NotificationDeliveryMode = z.output<typeof NotificationDeliveryModeSchema>;
+/** Lowest severity that bypasses a digest, or null. */
+export type UrgentSeverity = z.output<typeof ApiUrgentSeveritySchema>;
 
 /** Shared NotificationChannel transport contract. */
 export const NotificationChannelSchema = ApiNotificationChannelSchema;

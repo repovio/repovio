@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable } from '@nestjs/common';
 import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
 import { QueryService, type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
@@ -144,12 +144,16 @@ export class NotificationDeliveriesQueryService extends QueryService<
   }
 
   /**
-   * Resolve the resource read ability for the authenticated user.
+   * Resolve the delivery read ability for a system administrator.
+   *
+   * Other roles have no delivery rule. Prisma ignores the resulting empty restriction, so they must be refused here.
    *
    * @param user - Authenticated user whose identity and permissions apply to the operation.
    * @returns The CASL ability used for resource queries and DTO projection.
+   * @throws ForbiddenException - System administrator access is required.
    */
-  getReadAbility(user: AuthenticatedUser): Promise<AppAbility> {
+  async getReadAbility(user: AuthenticatedUser): Promise<AppAbility> {
+    if (user.role !== 'SYSTEM_ADMIN') throw new ForbiddenException('System administrator access is required.');
     return buildAbility(this.prisma, this.abilityFactory, user);
   }
 

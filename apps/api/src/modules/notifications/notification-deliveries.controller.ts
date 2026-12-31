@@ -37,6 +37,7 @@ export class NotificationDeliveriesController {
    * @param request - Incoming request with the authentication or webhook context required by this endpoint.
    * @param query - Validated filters, sorting, pagination, or time-range options.
    * @returns The visible resource page and its query metadata.
+   * @throws ForbiddenException - System administrator access is required.
    */
   @Get('query')
   @ApiResourceQuery()

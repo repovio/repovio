@@ -1,12 +1,13 @@
 import { accessibleBy } from '@casl/prisma';
 import { Injectable } from '@nestjs/common';
 import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
-import { QueryService, type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
+import { type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
 import { CaslAction } from '../../casl/casl-action.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
+import { ReadableCursorQueryService } from '../../casl/readable-cursor-query.service.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -32,12 +33,9 @@ export interface RepositoryTypeMap extends BaseDelegateTypeMap {
 
 /** Query Kit service that always combines repository filters with CASL access. */
 @Injectable()
-export class RepositoriesQueryService extends QueryService<
+export class RepositoriesQueryService extends ReadableCursorQueryService<
   typeof PrismaService.prototype.repository,
   RepositoryTypeMap,
-  typeof PrismaService.prototype.repository,
-  QueryOptionsMap<RepositoryTypeMap>,
-  AppAbility,
   CaslSubject.Repository
 > {
   /**

@@ -1,5 +1,6 @@
-import { BadRequestException, type INestApplication, VERSION_NEUTRAL, VersioningType } from '@nestjs/common';
+import { BadRequestException, VERSION_NEUTRAL, VersioningType } from '@nestjs/common';
 import { VERSION_METADATA } from '@nestjs/common/constants.js';
+import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
 
 import { GitHubAppWebhookService } from './github-app-webhook.service.js';
@@ -78,7 +79,7 @@ describe('WebhookController', /** Groups scenarios for WebhookController. */ () 
         { provide: WebhookService, useValue: service },
       ],
     }).compile();
-    const app: INestApplication = moduleRef.createNestApplication({ rawBody: true });
+    const app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter(), { rawBody: true });
     app.enableVersioning({ defaultVersion: '1', type: VersioningType.URI });
     app.setGlobalPrefix('api');
 

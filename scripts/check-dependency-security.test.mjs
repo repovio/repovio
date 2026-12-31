@@ -33,13 +33,13 @@ test('the lockfile excludes the three vulnerable dependency ranges', /** Verifie
   const lockfile = await readFile(resolve(root, 'pnpm-lock.yaml'), 'utf8');
   assert.doesNotMatch(lockfile, /^ {2}deepmerge@/m);
   for (const [, major] of lockfile.matchAll(/^ {2}glob@(\d+)\./gm)) {
-    assert.ok(Number(major) < 9 || Number(major) >= 14);
+    assert.ok(Number(major) < 9 || Number(major) >= 15);
   }
-  assert.doesNotMatch(lockfile, /^ {2}glob@14\.0\.[01]:/m);
+  assert.doesNotMatch(lockfile, /^ {2}glob@15\.0\.(?:\d|1[0-3]):/m);
   for (const [, major] of lockfile.matchAll(/^ {2}minimatch@(\d+)\./gm)) {
     assert.ok(Number(major) < 7 || Number(major) >= 11);
   }
-  assert.doesNotMatch(lockfile, /^ {2}minimatch@11\.0\.0:/m);
+  assert.doesNotMatch(lockfile, /^ {2}minimatch@11\.0\.(?:\d|1\d|2[0-4]):/m);
 });
 
 test('the Nuxt lockfile entries exclude the affected 4.6 releases', /** Guards against stale vulnerable transitive Nuxt entries after an upgrade. */ async () => {
@@ -47,9 +47,10 @@ test('the Nuxt lockfile entries exclude the affected 4.6 releases', /** Guards a
   assert.doesNotMatch(lockfile, /^ {2}(?:nuxt|'@nuxt\/(?:schema|nitro-server|vite-server))@4\.6\.[0-3]'?:/m);
 });
 
-test('the lockfile excludes the vulnerable node-forge patch releases', /** Guards the node-forge security resolution used by Nuxt. */ async () => {
+test('the lockfile excludes the vulnerable node-forge and tar releases', /** Guards the node-forge and tar security resolutions used by Nuxt. */ async () => {
   const lockfile = await readFile(resolve(root, 'pnpm-lock.yaml'), 'utf8');
-  assert.doesNotMatch(lockfile, /^ {2}node-forge@1\.4\.[0-2]:/m);
+  assert.doesNotMatch(lockfile, /^ {2}node-forge@1\.[0-4]\./m);
+  assert.doesNotMatch(lockfile, /^ {2}tar@(?:[0-7]\.|8\.[01]\.|8\.2\.0:)/m);
 });
 
 test('Jest merging clones arrays and nested objects without inheriting poisoned keys', /** Verifies Jest merging clones arrays and nested objects without inheriting poisoned keys. */ () => {

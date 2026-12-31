@@ -138,6 +138,22 @@ One step of an Update Request that a Runner performs: apply, repair, AI repair, 
 **Repair Rule**:
 A fixed, named procedure that the Runner may use when a check of an Update Request fails. Repovio only knows its name.
 
+**Inbox Entry**:
+One Issue or Pull Request with its Repovio status, decisions, and history.
+Its status is independent of the state at the Provider, and starts new again when approved content changes.
+
+**Coding Agent**:
+A program that works on the code of a Repository with a language model, on the host of a Runner.
+Repovio knows only its kind and the name of a project, never a path or a command.
+
+**Agent Plan**:
+One revision of the plan that a Coding Agent wrote for an approved Issue. A Manager approves it or requests changes, which
+continue the same chat and result in a new revision.
+
+**Agent Prompt**:
+The text from which Repovio creates a task for a Coding Agent. The text of a Repository takes precedence over the global
+one, and the global one over the built-in one.
+
 ## Notifications
 
 **Notification Channel**:

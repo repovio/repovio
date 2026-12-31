@@ -25,7 +25,8 @@ setujui. Jenis tugas lain akan tersedia pada versi berikutnya.
 Token runner menawarkan izin **Melaporkan paket dan menerapkan pembaruan yang disetujui**, **Mengatur label status**,
 **Menggabungkan permintaan tarik yang disetujui**, dan **Mengerjakan isu yang disetujui dengan agen**. Izin pertama juga
 mencakup data paket dan tugas pembaruan. Izin kedua mencakup tugas label untuk [kotak masuk](/docs/next/inbox). Dua izin
-terakhir saat ini hanya membuka daftar repositori. Token hanya mencakup repositori yang ditetapkan untuk runner.
+terakhir mencakup penggabungan dan [rencana agen](/docs/next/agent-plans). Token hanya mencakup repositori yang
+ditetapkan untuk runner.
 
 Token bergantung pada akun yang membuatnya. Token berhenti berfungsi jika akun itu dihapus atau kehilangan peran
 administrator.

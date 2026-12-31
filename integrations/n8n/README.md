@@ -1,7 +1,8 @@
-# n8n workflows for package updates and labels
+# n8n workflows for updates, labels, merges, and agents
 
 These files run on your own infrastructure. They look for newer package versions, report them to Repovio, and apply the
-updates that you approve there. They can also show the status of issues and pull requests as labels. Users find the
+updates that you approve there. They can also show the status of issues and pull requests as labels,
+merge approved pull requests, and let an agent plan approved issues. Users find the
 description of the approvals in the handbook under [Package updates](https://repovio.de/docs/next/package-updates) and
 [Inbox](https://repovio.de/docs/next/inbox).
 
@@ -237,6 +238,149 @@ adapt the prefixes. Without this setting, only `repovio-` is allowed.
 Existing entries receive a label with their next status change. If GitHub is not available, Repovio offers the task again
 after ten minutes. A task that the runner refuses is not repeated; the next status change creates a new one.
 
+## Merge approved pull requests
+
+Use the same host as for the labels. The workflow has its own tokens and its own switch.
+
+1. Create a token for Repovio under **Settings** > **API tokens** with the permission **Merge approved pull requests**.
+2. Give the token in `/opt/repovio-runner/work-item-token` read and write access to **Contents** and **Pull requests**, and
+   read access to **Issues**, **Actions**, and **Commit statuses**. If the host also sets labels, **Issues** needs write
+   access. **Contents** lets the token change code, so allow only the repositories that need it.
+3. In `/opt/repovio-runner/work-items.json`, add `MERGE` to the `kinds` of the repository. Set `mergeMethod` to `merge`,
+   `rebase`, or `squash` if you do not want the default `squash`:
+
+   ```json
+   {
+     "owner/repository": {
+       "kinds": ["LABEL", "MERGE"],
+       "mergeMethod": "squash"
+     }
+   }
+   ```
+
+4. Import `merge.json` into n8n, and set it up like [the label workflow](#import-the-label-workflow) with the new token.
+5. In Repovio, open the tab **Updates and automation** of the repository and turn on **Merge approved pull requests**.
+
+Only approvals from now on lead to a merge. Pull requests that you approved earlier stay open. To merge one of them,
+withdraw its approval and approve it again.
+
+## Let an agent plan approved issues
+
+The agent can run commands, and it reads texts that other people wrote. It therefore runs in its own container without any
+access to GitHub, Repovio, or your network. Only the runner outside of this container has the token for GitHub.
+
+You need the host of the [label workflow](#show-the-status-as-labels) with Docker 28 or later, Docker Compose, and an API
+key for the model of your agent.
+
+### Check the repository
+
+> **Warning:** The runner pushes files that an agent wrote to a branch. Workflows that start with every push then run code
+> of the agent, such as a changed `package.json` or test, and **can use the secrets of the repository**.
+
+Before you turn on agent tasks, limit what a push to a branch `repovio/issue-…` can do:
+
+- Limit `on: push` to your main branches, for example with `branches: [main]`.
+- Keep secrets in [environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+  that allow only protected branches.
+- Protect the main branch, so that the token of the runner cannot push to it.
+
+### Start the container of the agent
+
+1. Copy the directory `agent` to `/opt/repovio-runner/agent`.
+2. Copy `agent.env.example` to `agent.env`. Enter a random `OPENCODE_PASSWORD` and the key of the model provider. Use a
+   separate key with a spending limit, because the agent can read it.
+3. Check `allowlist.txt`. The agent reaches only these hosts. Remove the providers and registries that you do not need.
+4. Start the container:
+
+   ```bash
+   cd /opt/repovio-runner/agent && docker compose up --build --detach
+   ```
+
+5. Pass the addresses of Repovio, n8n, and other services of your network to the check. Continue only if all rules hold:
+
+   ```bash
+   ./check.sh repovio.example.com:443 n8n.example.com:443
+   ```
+
+The built-in prompts use the skills of [Spec Kit](https://github.com/github/spec-kit) in your
+repository, so you do not have to install skills in the container. Without Spec Kit, the agent writes the specification,
+the plan, and the tasks itself.
+
+### Prepare the host for agents
+
+1. Copy `agent.sh`, `agent.mjs`, and `changes.mjs` to `/opt/repovio-runner` and make `agent.sh` executable.
+2. Create a separate fine-grained personal access token for the allowed repositories. It needs read and write access to
+   **Contents** and **Issues**. Do not add **Workflows**, so that GitHub also refuses changed workflows.
+3. Save the token as `/opt/repovio-runner/agent-token`, readable only for the runner's user.
+4. Create `/opt/repovio-runner/agents.json`. The runner refuses every other repository, agent, and project:
+
+   ```json
+   {
+     "owner/repository": {
+       "kinds": ["PLAN"],
+       "timeLimitMinutes": 120,
+       "projects": [
+         {
+           "agent": "OPENCODE",
+           "key": "repository",
+           "directory": "repository",
+           "model": { "providerID": "anthropic", "id": "model" }
+         }
+       ]
+     }
+   }
+   ```
+
+| Setting            | Meaning                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------- |
+| `kinds`            | Tasks that the runner may perform in this repository. Required.                                          |
+| `timeLimitMinutes` | Highest time limit on this host. The lower value of this setting and the one in Repovio applies.         |
+| `allowedPaths`     | Protected files that the agent may still change, such as `.claude/skills/`. Default: none.               |
+| `agent`, `key`     | Agent and name of the project, as in Repovio. The agent is `OPENCODE`, `CLAUDE`, `CODEX`, or `CUSTOM`.   |
+| `directory`        | Name of a folder in the volume of the agent. The runner creates it.                                      |
+| `model`            | Model of the agent. For OpenCode, enter the provider and the ID, and for Claude Code and Codex the name. |
+| `command`          | Program and arguments of your own script. Only for `CUSTOM`.                                             |
+
+Your own script runs in the container of the agent, in the copy of the repository. It reads the prompt from its input and
+prints the ID of the chat as its first line. To continue a chat, it gets the ID in `REPOVIO_SESSION_ID`. Exit code 44 means
+that this chat does not exist anymore. The runner then starts the script again without it. Every other exit code except 0 is
+a failure.
+
+### Import the agent workflow
+
+1. Create a token for Repovio under **Settings** > **API tokens** with the permission for agent tasks only.
+2. Import `agent.json` into n8n. In **Settings**, enter the URL of Repovio, the allowed repositories, and the path of
+   `agent.sh`.
+3. In **List assigned repositories**, **Claim task**, **Extend lease**, and **Report result**, select a **Bearer Auth**
+   credential with this token.
+4. In **Send task**, **Start task**, **Get status**, and **Cancel task**, select an **SSH Private Key** credential for the
+   runner's user.
+5. Activate the workflow.
+
+### Create the first plan
+
+1. In Repovio, open the tab **Updates and automation** of the repository. Under **Coding agent**, select the agent and enter
+   the `key` of the project.
+2. Under **Automation**, turn on **Let an agent plan approved issues**.
+3. Approve a small issue in the inbox. The plan appears there when the agent is finished.
+
+Tasks run one after the other. A task waits while another one is running.
+
+### Show the chats in OpenChamber
+
+An OpenChamber that already runs is connected to another OpenCode server and does not show these chats. Start a second one
+in the isolated network: copy `openchamber.env.example` to `openchamber.env`, enter both passwords, and run
+`docker compose --profile openchamber up --detach`. Only the host can open it, at `http://127.0.0.1:3000`. To open it from
+other computers in your network, set `OPENCHAMBER_LISTEN` in the file `.env`, or use your reverse proxy. Do not publish it
+on the internet, because it offers a terminal.
+
+OpenChamber lists the chats of the agent under **In work**, not under their project. To see them in both places, open
+**Customize sections** in the sidebar and turn on **Also in projects** for **In work**. To move a single chat back to its
+project, select **Mark done** in its menu. This deletes nothing.
+
+OpenChamber shows only chats of OpenCode. To continue a chat of Claude Code or Codex, open a shell in the container, change
+to `/projects/<directory>.repovio/<folder of the issue>`, and run `claude --resume <ID>` or `codex resume <ID>`.
+
 ## Problems
 
 - **No package data yet**: No runner has reported packages for your repositories. Check that the workflow in n8n is active
@@ -246,6 +390,25 @@ after ten minutes. A task that the runner refuses is not repeated; the next stat
   starts with an allowed prefix. An empty name in **Settings** turns off the label of a status.
 - **Approval is not available everywhere**: The message names the reason, such as a missing runner, missing checks, or a
   provider other than GitHub. See [Prepare the repository](#prepare-the-repository).
+
+### A plan failed
+
+The entry shows the reason in the inbox. **Start again** creates a new task that continues the same chat.
+
+- **The runner does not allow this step**: An allowlist does not contain the repository or the project, or the agent changed
+  a protected file.
+- **The branch has a new commit**: Somebody pushed to the branch of the agent. Reject the entry, select **Reconsider**, and
+  approve it again, so that the agent starts on a new branch.
+- **The chat with the agent failed** or **The agent delivered no result**: Read the chat. The key or the model may be wrong,
+  or the agent did not write a summary.
+
+`/home/<user>/.local/state/repovio-runner/agent/tasks/<ID>/log` on the host contains the messages of the runner for a week.
+
+### A merge failed
+
+The entry shows the reason in the inbox. **The runner does not allow this step** means that an allowlist does not contain
+the repository or `MERGE`. **The runner reported an error** usually means that the token for GitHub lacks a permission. The
+output of **Perform task** in n8n contains the details.
 
 ## Keep the runner secure
 
@@ -274,3 +437,14 @@ If you allow AI repairs, also consider the following:
 - The workflows of the repository run the changed code before you review it, like for every pull request. Do not give
   workflows for pull requests access to secrets that they do not need.
 - Review the changes in the pull request before you confirm the merge.
+
+If you allow merges or agent tasks, also consider the following:
+
+- A user who can start `work-item.sh` with SSH can perform the allowed tasks in all repositories in `work-items.json`.
+  This includes merges if `MERGE` is allowed. Protect the SSH key in n8n.
+- The agent can read the key of its model provider and everything in its container, also the copies of other repositories
+  and issues. It can send data to the hosts in `allowlist.txt`. Use a key with a spending limit, and use a separate
+  container for repositories that must not see each other.
+- The runner removes neither mistakes nor bad intentions from a plan. Read the changed files before you use the branch.
+- A user who can start `agent.sh` with SSH can publish branches and comments in all repositories in `agents.json`.
+- Run `check.sh` again after every change of the container, the network, or Docker.

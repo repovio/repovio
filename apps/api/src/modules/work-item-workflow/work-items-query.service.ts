@@ -10,10 +10,11 @@ import { CaslAction } from '../../casl/casl-action.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 import type { AppAbility } from '../../casl/types.js';
-import type { Prisma } from '../../generated/prisma/client.js';
+import type { Prisma, WorkItemTransition } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import { nextWorkItemState } from './work-item-state.js';
+import { findApprovalBlocker, startsWork } from './work-item-approval.js';
+import { nextWorkItemState, toDecisionEvent } from './work-item-state.js';
 import { whereWorkItemView } from './work-item-view.js';
 import {
   WorkItemDetailDto,
@@ -137,7 +138,11 @@ export class WorkItemsQueryService extends QueryService<
       where: { AND: [{ id }, this.visibleWhere(ability)] },
     });
     if (!item) throw new NotFoundException('Work item not found.');
-    return WorkItemDetailDto.fromModel(item, this.findAvailableDecisions(item, ability));
+    const blocker = item.updateRequestId ? null : await findApprovalBlocker(this.prisma, item);
+    const decisions = this.findAvailableDecisions(item, ability).filter(
+      /** Keeps matching entries. */ (kind) => !blocker || !startsWork(kind),
+    );
+    return WorkItemDetailDto.fromModel(item, decisions, blocker);
   }
 
   /**
@@ -148,18 +153,26 @@ export class WorkItemsQueryService extends QueryService<
    * @returns Permitted decisions, empty without management access and for package updates.
    */
   findAvailableDecisions(
-    item: Pick<WorkItemListModel, 'kind' | 'repository' | 'repositoryId' | 'state' | 'updateRequestId'>,
+    item: Pick<WorkItemListModel, 'kind' | 'repository' | 'repositoryId' | 'state' | 'updateRequestId'> & {
+      transitions: Pick<WorkItemTransition, 'fromState' | 'toState'>[];
+    },
     ability: AppAbility,
   ): AvailableWorkItemDecision[] {
     const canDecide =
       item.repository.enabled &&
       !item.updateRequestId &&
       ability.can(CaslAction.Update, subject(CaslSubject.WorkItem, { repositoryId: item.repositoryId }));
-    return canDecide
-      ? availableWorkItemDecisions.filter(
-          /** Keeps matching entries. */ (type) => nextWorkItemState(item.kind, item.state, { type }),
-        )
-      : [];
+    if (!canDecide) return [];
+    const failedState =
+      item.transitions.findLast(/** Provides the callback of findLast. */ ({ toState }) => toState === 'FAILED')
+        ?.fromState ?? null;
+    return availableWorkItemDecisions.filter(
+      /** Keeps matching entries. */ (kind) => {
+        if (kind === 'REQUEST_CHANGES' && !item.repository.agentTasksEnabledAt) return false;
+        const event = toDecisionEvent(kind, failedState);
+        return event && nextWorkItemState(item.kind, item.state, event);
+      },
+    );
   }
 
   /**

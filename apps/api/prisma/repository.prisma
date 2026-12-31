@@ -11,6 +11,11 @@ model Repository {
   updatesEnabled           Boolean     @default(false)
   /// Null while status labels are disabled.
   labelsEnabledAt          DateTime?
+  /// Null while merges are disabled. Only later approvals start a merge.
+  mergesEnabledAt          DateTime?
+  /// Null while agent tasks are disabled. Only later decisions start an agent.
+  agentTasksEnabledAt      DateTime?
+  agentTimeLimitMinutes    Int         @default(120)
   codingAgent              CodingAgent @default(OPENCODE)
   codingProjectKey         String?
   aiTimeLimitMinutes       Int         @default(30)
@@ -37,6 +42,7 @@ model Repository {
   syncRequest              RepositorySyncRequest?
   workItemSyncCursors      WorkItemSyncCursor[]
   workItemLabels           WorkItemLabel[]
+  promptTemplates          PromptTemplate[]
   issues                   Issue[]
   pullRequests             PullRequest[]
   workflowFilters          WorkflowFilter[]

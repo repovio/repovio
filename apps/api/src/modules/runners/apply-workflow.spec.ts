@@ -114,3 +114,79 @@ describe('n8n update workflow', /** Groups scenarios for n8n update workflow. */
     expect(repair.nodes.filter(/** Keeps matching entries. */ (node) => node.credentials)).toEqual([]);
   });
 });
+
+describe('n8n agent workflow', /** Groups scenarios for n8n agent workflow. */ () => {
+  const { nodes } = readWorkflow('agent.json');
+  const repositories = [{ id: 'repository-id', name: 'repository', owner: 'owner', providerType: 'GITHUB' }];
+  const outputs = {
+    'List assigned repositories': repositories,
+    'Prepare task': [{ leaseId: job.leaseId }],
+    Settings: [{ repositories: ['owner/repository'] }],
+  };
+
+  it('sends a long task in parts that fit into one command', /** Verifies that it sends a long task in parts that fit into one command. */ () => {
+    const task = { ...job, prompt: 'ä'.repeat(150_000) };
+
+    const items = runCode('Prepare task', { body: task, statusCode: 200 }, outputs, nodes).map(
+      /** Projects each entry. */ ({ json }) => json,
+    );
+
+    expect(items.length).toBeGreaterThan(1);
+    expect(
+      items.every(
+        /** Checks one entry. */ ({ part, parts }) => (part as string).length <= 100_000 && parts === items.length,
+      ),
+    ).toBe(true);
+    const encoded = items.map(/** Projects each entry. */ ({ part }) => part).join('');
+    expect(JSON.parse(Buffer.from(encoded, 'base64').toString())).toEqual(task);
+  });
+
+  it('refuses a task of a repository outside the allowlist', /** Verifies that it refuses a task of a repository outside the allowlist. */ () => {
+    const response = { body: { ...job, repositoryId: 'other' }, statusCode: 200 };
+
+    expect(runCode('Prepare task', response, outputs, nodes)).toEqual([
+      {
+        json: expect.objectContaining({
+          allowed: false,
+          result: expect.objectContaining({ errorCode: 'NOT_ALLOWED' }),
+        }),
+      },
+    ]);
+  });
+
+  it('reports only the known fields of a finished task', /** Verifies that it reports only the known fields of a finished task. */ () => {
+    const stdout = JSON.stringify({ log: 'secret', outcome: 'SUCCEEDED', plan: { body: 'Plan' } });
+
+    const [finished] = runCode('Read status', { code: 0, stdout }, outputs, nodes);
+
+    expect(JSON.parse(JSON.stringify(finished!.json))).toEqual({
+      result: { leaseId: job.leaseId, outcome: 'SUCCEEDED', plan: { body: 'Plan' } },
+      running: false,
+    });
+  });
+
+  it('cancels a refused task and tries again while Repovio is not available', /** Verifies that it cancels a refused task and tries again while Repovio is not available. */ () => {
+    /** Read the cancellation that a node derives from a status code. */
+    const read = (name: string, statusCode: number) =>
+      runCode(name, { statusCode }, outputs, nodes).map(/** Projects each entry. */ ({ json }) => json.cancelled);
+
+    expect([204, 409, 503].map(/** Projects each entry. */ (status) => read('Read lease', status))).toEqual([
+      [false],
+      [true],
+      [false],
+    ]);
+    expect([204, 409, 400, 503].map(/** Projects each entry. */ (status) => read('Read answer', status))).toEqual([
+      [],
+      [true],
+      [true],
+      [false],
+    ]);
+  });
+
+  it('claims only plans and contains no credentials', /** Verifies that it claims only plans and contains no credentials. */ () => {
+    const claim = nodes.find(/** Finds the matching entry. */ ({ name }) => name === 'Claim task')!;
+
+    expect(JSON.parse(claim.parameters.jsonBody!)).toEqual({ kinds: ['PLAN'] });
+    expect(nodes.filter(/** Keeps matching entries. */ (node) => node.credentials)).toEqual([]);
+  });
+});

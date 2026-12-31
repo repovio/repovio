@@ -60,6 +60,11 @@ const navigation = computed<NavigationMenuItem[][]>(
               to: '/admin/settings/runners',
             },
             {
+              icon: 'i-lucide-message-square-code',
+              label: t('settings.tabs.prompts'),
+              to: '/admin/settings/prompts',
+            },
+            {
               icon: 'i-lucide-shield-check',
               label: t('settings.tabs.authentication'),
               to: '/admin/settings/authentication',

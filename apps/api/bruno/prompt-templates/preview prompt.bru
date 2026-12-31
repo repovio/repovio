@@ -1,0 +1,22 @@
+meta {
+  name: preview prompt
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/api/v1/prompt-templates/preview
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "kind": "PLAN",
+    "body": "Plan this issue: {{issue.body}}"
+  }
+}

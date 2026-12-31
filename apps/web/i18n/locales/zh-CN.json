@@ -451,7 +451,8 @@
       "mcp": "MCP 访问",
       "system": "系统",
       "apiTokens": "API 令牌",
-      "runners": "运行器"
+      "runners": "运行器",
+      "prompts": "提示词"
     },
     "username": "用户名",
     "usernameConflict": "此用户名已被使用。",
@@ -467,9 +468,7 @@
         "comma": "标签名称不能包含逗号。",
         "duplicate": "另一个状态已使用此名称。",
         "length": "最多使用 50 个字符。"
-      },
-      "enable": "将状态显示为标签",
-      "repositoryDescription": "适用于从现在起的状态更改。运行器 需要具有更改标签权限的令牌。"
+      }
     }
   },
   "roles": {
@@ -1137,7 +1136,20 @@
     "general": "常规",
     "webhook": "Webhook",
     "settingsNavigation": "仓库设置分区",
-    "automationTab": "更新与自动化"
+    "automationTab": "更新与自动化",
+    "automation": {
+      "title": "自动化",
+      "description": "您网络中的运行器执行这些步骤。Repovio 本身保持只读。",
+      "merges": "合并已批准的拉取请求",
+      "mergesDescription": "适用于从现在起的批准。所有检查通过后，运行器只合并已批准的提交。",
+      "agent": "让代理为已批准的议题制定计划",
+      "agentDescription": "适用于从现在起的批准。代理在隔离环境中运行，运行器将计划发布到单独的分支，并作为评论发布到议题。",
+      "agentProject": "请先在“编码代理”下输入项目。在此之前无法批准议题。",
+      "agentTimeLimit": "每个任务的时间限制（分钟）",
+      "agentSave": "保存时间限制",
+      "labels": "将状态显示为标签",
+      "labelsDescription": "适用于从现在起的状态更改。运行器需要具有更改标签权限的令牌。"
+    }
   },
   "securityAlerts": {
     "code": "代码扫描",
@@ -1608,7 +1620,12 @@
       "REJECT": "拒绝",
       "APPROVE": "批准",
       "WITHDRAW": "撤回批准",
-      "RECONSIDER": "重新考虑"
+      "RECONSIDER": "重新考虑",
+      "APPROVE_AND_MERGE": "批准并合并",
+      "APPROVE_AND_PLAN": "批准并创建计划",
+      "APPROVE_PLAN": "批准计划",
+      "REQUEST_CHANGES": "请求更改",
+      "RETRY": "重新开始"
     },
     "rejected": "已拒绝：{count}",
     "rejectSkipped": "因内容已更改而未拒绝：{count}",
@@ -1628,7 +1645,18 @@
       "ACCESS_LOST": "用户失去访问权限，批准失效",
       "CLOSED": "已在提供商处关闭",
       "MERGED": "已合并",
-      "REOPENED": "已在提供商处重新打开"
+      "REOPENED": "已在提供商处重新打开",
+      "CHECKS_FAILED": "有一项检查失败",
+      "CHECKS_MISSING": "一小时内没有出现检查",
+      "HEAD_CHANGED": "分支有新的提交",
+      "TARGET_CHANGED": "目标分支已更改",
+      "CONFLICT": "拉取请求与目标分支存在冲突",
+      "CHECKS_NOT_PASSED": "并非所有检查都已通过，或缺少必需的审查",
+      "NO_CHANGE": "代理没有提供结果",
+      "NOT_ALLOWED": "运行器不允许此步骤",
+      "SESSION_FAILED": "与代理的聊天失败",
+      "TIME_LIMIT": "已达到时间限制",
+      "INTERNAL": "运行器报告了错误"
     },
     "details": {
       "select": "选择一个条目以阅读。",
@@ -1644,7 +1672,15 @@
       "changedDescription": "您的决定未保存。请查看当前内容并重新决定。",
       "history": "历史记录",
       "openInInbox": "在收件箱中打开",
-      "loadError": "无法加载该条目。"
+      "loadError": "无法加载该条目。",
+      "mergeNote": "您的批准仅适用于此版本。所有检查通过后，运行器会立即合并。",
+      "mergeFailed": "拉取请求未合并",
+      "failed": "最后一步失败",
+      "approvalUnavailable": "暂时无法批准",
+      "planNote": "您的批准仅适用于此版本。代理会创建计划，之后由您决定。目前不会实施任何内容。",
+      "approvePlanNote": "您的批准仅适用于此计划。代理目前不会自动实施。",
+      "agentWaiting": "计划正在等待运行器。",
+      "agentWorking": "代理正在制定计划。如果您撤回批准，它会停止。"
     },
     "comments": {
       "title": "评论",
@@ -1656,6 +1692,63 @@
     },
     "undo": "撤消",
     "undoError": "此操作已无法撤消。",
-    "loadError": "无法加载条目。"
+    "loadError": "无法加载条目。",
+    "blockers": {
+      "DRAFT": "该拉取请求是草稿。请先在提供商处将其标记为可供审查。",
+      "NO_CHECKS": "尚无此提交的检查。只有检查通过的拉取请求才会合并。",
+      "NO_PROJECT": "此仓库未设置编码代理的项目。系统管理员可以在仓库设置中添加。"
+    },
+    "changeRequest": {
+      "description": "代理会在同一聊天中修改计划。",
+      "label": "需要更改什么？",
+      "submit": "发送给代理"
+    },
+    "plan": {
+      "title": "计划",
+      "revision": "修订版 {revision}",
+      "select": "选择修订版",
+      "comment": "议题上的评论",
+      "outdated": "这是较旧的修订版。您的决定适用于最新修订版。",
+      "earlier": "此计划属于之前的批准。"
+    },
+    "session": {
+      "title": "与代理的聊天",
+      "description": "您只能在本地网络中通过代理的程序打开聊天。",
+      "chat": "聊天 ID",
+      "copy": "复制聊天 ID",
+      "lastUsed": "上次使用",
+      "branch": "分支"
+    }
+  },
+  "prompts": {
+    "title": "代理的提示词",
+    "globalDescription": "这些文本适用于所有没有自己提示词的仓库中的新任务。",
+    "repositoryDescription": "更改后的文本仅适用于此仓库中的新任务。",
+    "loadError": "无法加载提示词。",
+    "kind": "任务",
+    "kinds": {
+      "PLAN": "创建计划",
+      "IMPLEMENT": "实施计划",
+      "REQUEST_CHANGES": "请求更改"
+    },
+    "body": "提示词",
+    "sources": {
+      "BUILT_IN": "Repovio 的默认文本",
+      "GLOBAL": "适用于所有仓库的文本",
+      "REPOSITORY": "此仓库自己的文本"
+    },
+    "updated": "由 {user} 于 {date} 更改",
+    "insert": "插入占位符",
+    "unknown": "未知占位符：{names}",
+    "missing": "文本必须包含 {names}。",
+    "preview": "预览",
+    "previewTitle": "使用示例议题预览",
+    "previewError": "无法创建预览。",
+    "save": "保存提示词",
+    "saved": "提示词已保存。",
+    "saveError": "无法保存提示词。",
+    "reset": "重置",
+    "resetTitle": "要移除更改后的文本吗？",
+    "resetDescription": "继承的文本将再次生效。"
   }
 }

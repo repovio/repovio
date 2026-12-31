@@ -451,7 +451,8 @@
       "mcp": "Acesso MCP",
       "system": "Sistema",
       "apiTokens": "Tokens de API",
-      "runners": "Runners"
+      "runners": "Runners",
+      "prompts": "Prompts"
     },
     "username": "Nome de usuário",
     "usernameConflict": "Este nome de usuário já está em uso.",
@@ -467,9 +468,7 @@
         "comma": "O nome de uma etiqueta não pode conter vírgulas.",
         "duplicate": "Outro status já usa este nome.",
         "length": "Use no máximo 50 caracteres."
-      },
-      "enable": "Mostrar o status como etiqueta",
-      "repositoryDescription": "Vale para mudanças de status a partir de agora. O runner precisa de um token com permissão para alterar etiquetas."
+      }
     }
   },
   "roles": {
@@ -1137,7 +1136,20 @@
     "general": "Geral",
     "webhook": "Webhook",
     "settingsNavigation": "Seções das configurações do repositório",
-    "automationTab": "Atualizações e automação"
+    "automationTab": "Atualizações e automação",
+    "automation": {
+      "title": "Automação",
+      "description": "Um runner na sua rede executa estas etapas. O próprio Repovio continua somente leitura.",
+      "merges": "Integrar solicitações de pull aprovadas",
+      "mergesDescription": "Vale para aprovações a partir de agora. O runner integra apenas o commit aprovado depois que todas as verificações passarem.",
+      "agent": "Deixar um agente planejar as issues aprovadas",
+      "agentDescription": "Vale para aprovações a partir de agora. O agente roda em um ambiente isolado, e o runner publica o plano em um branch próprio e como comentário na issue.",
+      "agentProject": "Informe primeiro o projeto em “Agente de programação”. Até lá, as issues não podem ser aprovadas.",
+      "agentTimeLimit": "Limite de tempo por tarefa em minutos",
+      "agentSave": "Salvar limite de tempo",
+      "labels": "Mostrar o status como etiqueta",
+      "labelsDescription": "Vale para mudanças de status a partir de agora. O runner precisa de um token com permissão para alterar etiquetas."
+    }
   },
   "securityAlerts": {
     "code": "Análise de código",
@@ -1608,7 +1620,12 @@
       "REJECT": "Rejeitar",
       "APPROVE": "Aprovar",
       "WITHDRAW": "Retirar aprovação",
-      "RECONSIDER": "Reconsiderar"
+      "RECONSIDER": "Reconsiderar",
+      "APPROVE_AND_MERGE": "Aprovar e integrar",
+      "APPROVE_AND_PLAN": "Aprovar e criar plano",
+      "APPROVE_PLAN": "Aprovar plano",
+      "REQUEST_CHANGES": "Solicitar alterações",
+      "RETRY": "Iniciar novamente"
     },
     "rejected": "Rejeitados: {count}",
     "rejectSkipped": "Não rejeitados porque mudaram: {count}",
@@ -1628,7 +1645,18 @@
       "ACCESS_LOST": "A aprovação expirou porque o usuário perdeu o acesso",
       "CLOSED": "Fechado no provedor",
       "MERGED": "Integrado",
-      "REOPENED": "Reaberto no provedor"
+      "REOPENED": "Reaberto no provedor",
+      "CHECKS_FAILED": "Uma verificação falhou",
+      "CHECKS_MISSING": "Nenhuma verificação apareceu em uma hora",
+      "HEAD_CHANGED": "O branch tem um novo commit",
+      "TARGET_CHANGED": "O branch de destino mudou",
+      "CONFLICT": "A solicitação de pull tem conflitos com o branch de destino",
+      "CHECKS_NOT_PASSED": "Nem todas as verificações passaram, ou falta uma revisão obrigatória",
+      "NO_CHANGE": "O agente não entregou nenhum resultado",
+      "NOT_ALLOWED": "O runner não permite esta etapa",
+      "SESSION_FAILED": "O chat com o agente falhou",
+      "TIME_LIMIT": "O limite de tempo foi atingido",
+      "INTERNAL": "O runner informou um erro"
     },
     "details": {
       "select": "Selecione uma entrada para lê-la.",
@@ -1644,7 +1672,15 @@
       "changedDescription": "Sua decisão não foi salva. Verifique o conteúdo atual e decida novamente.",
       "history": "Histórico",
       "openInInbox": "Abrir na caixa de entrada",
-      "loadError": "Não foi possível carregar a entrada."
+      "loadError": "Não foi possível carregar a entrada.",
+      "mergeNote": "Sua aprovação vale apenas para esta versão. O runner a integra assim que todas as verificações passarem.",
+      "mergeFailed": "A solicitação de pull não foi integrada",
+      "failed": "A última etapa falhou",
+      "approvalUnavailable": "Ainda não é possível aprovar",
+      "planNote": "Sua aprovação vale apenas para esta versão. Um agente cria um plano, e depois você decide sobre ele. Nada é implementado ainda.",
+      "approvePlanNote": "Sua aprovação vale apenas para este plano. O agente ainda não o implementa automaticamente.",
+      "agentWaiting": "O plano está aguardando o runner.",
+      "agentWorking": "O agente está trabalhando no plano. Se você retirar a aprovação, ele para."
     },
     "comments": {
       "title": "Comentários",
@@ -1656,6 +1692,63 @@
     },
     "undo": "Desfazer",
     "undoError": "Não é mais possível desfazer.",
-    "loadError": "Não foi possível carregar as entradas."
+    "loadError": "Não foi possível carregar as entradas.",
+    "blockers": {
+      "DRAFT": "A solicitação de pull é um rascunho. Marque-a primeiro como pronta para revisão no provedor.",
+      "NO_CHECKS": "Ainda não há verificações conhecidas para este commit. Só são integradas solicitações de pull com verificações aprovadas.",
+      "NO_PROJECT": "Nenhum projeto de um agente de programação está definido para este repositório. Um administrador do sistema pode adicioná-lo nas configurações do repositório."
+    },
+    "changeRequest": {
+      "description": "O agente revisa o plano no mesmo chat.",
+      "label": "O que deve mudar?",
+      "submit": "Enviar ao agente"
+    },
+    "plan": {
+      "title": "Plano",
+      "revision": "Revisão {revision}",
+      "select": "Escolher uma revisão",
+      "comment": "Comentário na issue",
+      "outdated": "Esta é uma revisão anterior. Sua decisão vale para a mais recente.",
+      "earlier": "Este plano pertence a uma aprovação anterior."
+    },
+    "session": {
+      "title": "Chat com o agente",
+      "description": "Você só pode abrir o chat na sua rede local, no programa do agente.",
+      "chat": "ID do chat",
+      "copy": "Copiar ID do chat",
+      "lastUsed": "Último uso",
+      "branch": "Branch"
+    }
+  },
+  "prompts": {
+    "title": "Prompts para agentes",
+    "globalDescription": "Estes textos valem para novas tarefas em todos os repositórios sem prompt próprio.",
+    "repositoryDescription": "Um texto alterado vale apenas para novas tarefas neste repositório.",
+    "loadError": "Não foi possível carregar os prompts.",
+    "kind": "Tarefa",
+    "kinds": {
+      "PLAN": "Criar um plano",
+      "IMPLEMENT": "Implementar o plano",
+      "REQUEST_CHANGES": "Solicitar alterações"
+    },
+    "body": "Prompt",
+    "sources": {
+      "BUILT_IN": "Texto padrão do Repovio",
+      "GLOBAL": "Texto para todos os repositórios",
+      "REPOSITORY": "Texto próprio deste repositório"
+    },
+    "updated": "Alterado por {user} em {date}",
+    "insert": "Inserir um marcador",
+    "unknown": "Marcadores desconhecidos: {names}",
+    "missing": "O texto deve conter {names}.",
+    "preview": "Visualizar",
+    "previewTitle": "Visualização com uma issue de exemplo",
+    "previewError": "Não foi possível criar a visualização.",
+    "save": "Salvar prompt",
+    "saved": "O prompt foi salvo.",
+    "saveError": "Não foi possível salvar o prompt.",
+    "reset": "Redefinir",
+    "resetTitle": "Remover o texto alterado?",
+    "resetDescription": "O texto herdado volta a valer."
   }
 }

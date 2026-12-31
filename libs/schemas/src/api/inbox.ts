@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
+import { codingAgents } from './repositories.js';
 import { workItemStates } from './work-item-states.js';
+import { workItemTaskErrorCodes } from './work-item-tasks.js';
 import { ApiIssueSchema, ApiPullRequestSchema, ApiWorkItemActorSchema } from './work-items.js';
 
 const paginationSchema = z.strictObject({
@@ -21,6 +23,9 @@ export const workItemStateReasons = [
   'CLOSED',
   'MERGED',
   'REOPENED',
+  'CHECKS_FAILED',
+  'CHECKS_MISSING',
+  ...workItemTaskErrorCodes,
 ] as const;
 
 /** Decisions that the history can contain. */
@@ -34,14 +39,31 @@ export const workItemDecisionKinds = [
   'RECONSIDER',
 ] as const;
 
-/** Decisions that a user can make without automation. */
-export const availableWorkItemDecisions = ['APPROVE', 'REJECT', 'WITHDRAW', 'RECONSIDER'] as const;
+/** Decisions that a user can make in the inbox. */
+export const availableWorkItemDecisions = [
+  'APPROVE',
+  'APPROVE_PLAN',
+  'REQUEST_CHANGES',
+  'REJECT',
+  'WITHDRAW',
+  'RECONSIDER',
+  'RETRY',
+] as const;
+
+/** Reasons why an entry cannot be approved while its approval would start an automation. */
+export const workItemApprovalBlockers = ['DRAFT', 'NO_CHECKS', 'NO_PROJECT'] as const;
+
+/** States of a task for a runner. */
+export const workItemTaskStatuses = ['AVAILABLE', 'LEASED', 'SUCCEEDED', 'FAILED', 'CANCELLED'] as const;
 
 /** Views of the inbox. Every entry belongs to exactly one. */
 export const workItemViews = ['NEEDS_DECISION', 'IN_PROGRESS', 'FINISHED'] as const;
 
 /** Largest number of entries that can be rejected together. */
 export const maximumRejectedWorkItems = 100;
+
+/** Longest comment of a change request. */
+export const maximumChangeRequestLength = 10_000;
 
 /** Paginated query for the inbox. It accepts no custom conditions, because the order and the views are fixed. */
 export const ApiWorkItemQuerySchema = paginationSchema.extend({
@@ -75,6 +97,36 @@ export const ApiWorkItemDetailSchema = ApiWorkItemSchema.extend({
   fingerprint: z.string().meta({ description: 'Fingerprint of the displayed content, required for decisions.' }),
   issue: ApiIssueSchema.nullable(),
   pullRequest: ApiPullRequestSchema.nullable(),
+  mergesAfterApproval: z
+    .boolean()
+    .meta({ description: 'Whether the runner merges the pull request after an approval and passed checks.' }),
+  plansAfterApproval: z.boolean().meta({ description: 'Whether an approval of the issue asks an agent for a plan.' }),
+  plans: z
+    .array(
+      z.strictObject({
+        id: z.uuid(),
+        createdAt: timestampSchema,
+        revision: z.number().int(),
+        body: z.string().meta({ description: 'Untrusted Markdown from the agent.' }),
+        commitSha: z.string(),
+        commentUrl: z.string().meta({ description: 'Comment on the issue with the same plan.' }),
+      }),
+    )
+    .meta({ description: 'Plans with the newest revision first.' }),
+  session: z
+    .strictObject({
+      agent: z.enum(codingAgents),
+      id: z.string().meta({ description: 'Identifier of the chat in the program of the agent.' }),
+      lastUsedAt: timestampSchema,
+    })
+    .nullable()
+    .meta({ description: 'Chat of the agent about the issue.' }),
+  branchName: z.string().nullable().meta({ description: 'Branch of the agent for the approved issue.' }),
+  agentTaskStatus: z.enum(workItemTaskStatuses).nullable().meta({ description: 'State of the latest agent task.' }),
+  approvalBlocker: z
+    .enum(workItemApprovalBlockers)
+    .nullable()
+    .meta({ description: 'Reason why the entry cannot be approved at the moment.' }),
   history: z.array(
     z.strictObject({
       id: z.uuid(),
@@ -83,6 +135,7 @@ export const ApiWorkItemDetailSchema = ApiWorkItemSchema.extend({
       toState: z.enum(workItemStates),
       reason: z.enum(workItemStateReasons).nullable(),
       decision: z.enum(workItemDecisionKinds).nullable(),
+      comment: z.string().nullable().meta({ description: 'Comment of a change request.' }),
       username: z.string().nullable(),
     }),
   ),
@@ -114,6 +167,13 @@ export const ApiWorkItemCommentsSchema = z.strictObject({
 export const ApiDecideWorkItemSchema = z.strictObject({
   kind: z.enum(availableWorkItemDecisions),
   fingerprint: z.string().regex(/^[0-9a-f]{64}$/),
+  comment: z
+    .string()
+    .trim()
+    .min(1)
+    .max(maximumChangeRequestLength)
+    .optional()
+    .meta({ description: 'Required exactly for REQUEST_CHANGES.' }),
 });
 
 /** Entries that are rejected together. */
@@ -137,12 +197,18 @@ export type WorkItemState = (typeof workItemStates)[number];
 export type WorkItemKind = (typeof workItemKinds)[number];
 /** View of the inbox. */
 export type WorkItemView = (typeof workItemViews)[number];
-/** Decision that a user can make without automation. */
+/** Decision that a user can make in the inbox. */
 export type AvailableWorkItemDecision = (typeof availableWorkItemDecisions)[number];
 /** Entry of the inbox. */
 export type WorkItem = z.infer<typeof ApiWorkItemSchema>;
 /** Entry with its content and history. */
 export type WorkItemDetail = z.infer<typeof ApiWorkItemDetailSchema>;
+/** Reason why an entry cannot be approved. */
+export type WorkItemApprovalBlocker = (typeof workItemApprovalBlockers)[number];
+/** Plan of an agent. */
+export type WorkItemPlan = WorkItemDetail['plans'][number];
+/** Chat of an agent about an issue. */
+export type AgentSession = NonNullable<WorkItemDetail['session']>;
 /** State change of an entry. */
 export type WorkItemTransition = WorkItemDetail['history'][number];
 /** Number of entries per view. */

@@ -1,5 +1,5 @@
 <template>
-  <div class="shrink-0 border-b border-default">
+  <div class="shrink-0 border-b border-default" data-inbox-filters>
     <UTabs
       class="px-3 pt-3"
       variant="pill"

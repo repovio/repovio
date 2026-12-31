@@ -61,6 +61,8 @@ class SetRepositoryWebhookSecretDto extends createZodDto(ApiSetRepositoryWebhook
 
 const repositoryFieldSchema = {
   aiTimeLimitMinutes: true,
+  agentTasksEnabledAt: true,
+  agentTimeLimitMinutes: true,
   codingAgent: true,
   codingProjectKey: true,
   enabled: true,
@@ -75,10 +77,23 @@ const repositoryFieldSchema = {
   pullRequestRetentionDays: true,
   updatesEnabled: true,
   labelsEnabledAt: true,
+  mergesEnabledAt: true,
   url: true,
   workflowRunCount: true,
   workflowRunRetentionDays: true,
 } as const;
+
+/**
+ * Decide how a switch changes the activation time of an automation.
+ *
+ * @param enabledAt - Current start of the automation, or null while it is disabled.
+ * @param enabled - Requested state, if the request contains one.
+ * @returns The new value, or undefined when the automation already has the requested state.
+ */
+function resolveActivation(enabledAt: Date | null, enabled?: boolean): Date | null | undefined {
+  if (enabled === undefined || enabled === Boolean(enabledAt)) return undefined;
+  return enabled ? new Date() : null;
+}
 
 /** Members of a repository, which only sessions may read. */
 const memberInclude = {
@@ -397,14 +412,19 @@ export class RepositoriesController {
     @Body() body: UpdateRepositoryDto,
   ): Promise<RepositoryDto> {
     this.assertAdmin(request.user);
-    const { labelsEnabled, ...settings } = body;
+    const { agentTasksEnabled, labelsEnabled, mergesEnabled, ...settings } = body;
     const repository = await this.prisma.repository.update({ where: { id }, data: settings });
-    // Repeating the current choice keeps the time since which labels are mirrored.
-    if (labelsEnabled === undefined || labelsEnabled === Boolean(repository.labelsEnabledAt))
+    // Repeating the current choice keeps the time since which an automation is active.
+    const activation = {
+      agentTasksEnabledAt: resolveActivation(repository.agentTasksEnabledAt, agentTasksEnabled),
+      labelsEnabledAt: resolveActivation(repository.labelsEnabledAt, labelsEnabled),
+      mergesEnabledAt: resolveActivation(repository.mergesEnabledAt, mergesEnabled),
+    };
+    if (Object.values(activation).every(/** Checks one automation. */ (value) => value === undefined))
       return RepositoryDto.fromModel(repository);
     return RepositoryDto.fromModel(
       await this.prisma.repository.update({
-        data: { labelsEnabledAt: labelsEnabled ? new Date() : null },
+        data: activation,
         where: { id },
       }),
     );

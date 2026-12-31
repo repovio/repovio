@@ -1,6 +1,7 @@
 {
   "owner/repository": {
-    "kinds": ["LABEL"],
-    "labelPrefixes": ["repovio-"]
+    "kinds": ["LABEL", "MERGE"],
+    "labelPrefixes": ["repovio-"],
+    "mergeMethod": "squash"
   }
 }

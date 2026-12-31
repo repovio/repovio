@@ -93,6 +93,9 @@ describe('RepositoriesController', /** Groups scenarios for RepositoriesControll
       url: 'https://github.com/repovio/repovio',
       updatesEnabled: false,
       labelsEnabledAt: null,
+      agentTasksEnabledAt: null,
+      agentTimeLimitMinutes: 120,
+      mergesEnabledAt: null,
       codingAgent: 'OPENCODE',
       codingProjectKey: null,
       aiTimeLimitMinutes: 30,
@@ -155,6 +158,9 @@ describe('RepositoriesController', /** Groups scenarios for RepositoriesControll
     const ability = undefined;
     const repository = {
       aiTimeLimitMinutes: 30,
+      agentTasksEnabledAt: null,
+      agentTimeLimitMinutes: 120,
+      mergesEnabledAt: null,
       codingAgent: 'OPENCODE',
       codingProjectKey: null,
       enabled: true,

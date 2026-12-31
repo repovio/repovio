@@ -18,7 +18,8 @@ lugar de formularios de perfil/contraseña local, pero aún pueden editar su ava
 tokens de acceso personales de solo lectura.
 
 Todos los usuarios también pueden gestionar [Tokens de API](/docs/next/api-tokens). Los administradores del sistema ven
-además [Runners](/docs/next/runners).
+además [Runners](/docs/next/runners). En **Prompts** cambian los textos de los [planes de
+agentes](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 

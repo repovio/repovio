@@ -66,18 +66,24 @@ describe('status label settings', /** Shares one application with isolated recor
     },
   );
 
-  it('lets only administrators turn the labels of a repository on', /** Verifies the opt-in and its start time. */ async () => {
-    const options = { id: repositoryId, payload: { labelsEnabled: true } };
-    expect((await api.call('PATCH /repositories/:id', manager, options)).statusCode).toBe(403);
-    const { labelsEnabledAt } = (await api.call('PATCH /repositories/:id', admin, options)).json<{
-      labelsEnabledAt: string;
-    }>();
-    expect(labelsEnabledAt).toEqual(expect.any(String));
-    // Repeating the choice keeps the start time.
-    expect((await api.call('PATCH /repositories/:id', admin, options)).json()).toMatchObject({ labelsEnabledAt });
-    const disabled = { id: repositoryId, payload: { labelsEnabled: false } };
-    expect((await api.call('PATCH /repositories/:id', admin, disabled)).json()).toMatchObject({
-      labelsEnabledAt: null,
-    });
-  });
+  it.each([
+    ['labels', 'labelsEnabled', 'labelsEnabledAt'],
+    ['merges', 'mergesEnabled', 'mergesEnabledAt'],
+    ['agent tasks', 'agentTasksEnabled', 'agentTasksEnabledAt'],
+  ])(
+    'lets only administrators turn the %s of a repository on',
+    /** Verifies the opt-in, its start time, and that other automations stay off. */ async (_, field, startField) => {
+      const options = { id: repositoryId, payload: { [field]: true } };
+      expect((await api.call('PATCH /repositories/:id', manager, options)).statusCode).toBe(403);
+      const enabled = (await api.call('PATCH /repositories/:id', admin, options)).json<Record<string, string | null>>();
+      const off = { agentTasksEnabledAt: null, labelsEnabledAt: null, mergesEnabledAt: null };
+      expect(enabled).toMatchObject({ ...off, [startField]: expect.any(String) });
+      // Repeating the choice keeps the start time.
+      expect((await api.call('PATCH /repositories/:id', admin, options)).json()).toMatchObject({
+        [startField]: enabled[startField],
+      });
+      const disabled = { id: repositoryId, payload: { [field]: false } };
+      expect((await api.call('PATCH /repositories/:id', admin, disabled)).json()).toMatchObject(off);
+    },
+  );
 });

@@ -1,0 +1,36 @@
+{
+  "owner/repository": {
+    "kinds": ["PLAN"],
+    "timeLimitMinutes": 120,
+    "allowedPaths": [],
+    "projects": [
+      {
+        "agent": "OPENCODE",
+        "key": "repository",
+        "directory": "repository",
+        "model": {
+          "providerID": "anthropic",
+          "id": "model"
+        }
+      },
+      {
+        "agent": "CLAUDE",
+        "key": "repository",
+        "directory": "repository",
+        "model": "model"
+      },
+      {
+        "agent": "CODEX",
+        "key": "repository",
+        "directory": "repository",
+        "model": "model"
+      },
+      {
+        "agent": "CUSTOM",
+        "key": "repository",
+        "directory": "repository",
+        "command": ["/home/node/agent.sh"]
+      }
+    ]
+  }
+}

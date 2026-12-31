@@ -222,7 +222,7 @@ describe('work items integration', /** Groups scenarios for work items integrati
 
   it('refuses decisions that need automation or do not fit the status', /** Verifies that it refuses decisions that need automation or do not fit the status. */ async () => {
     const id = await createIssue(first.id, '1');
-    expect((await decide('manager', id, 'APPROVE_PLAN')).status).toBe(400);
+    expect((await decide('manager', id, 'APPROVE_PLAN')).status).toBe(409);
     expect((await decide('manager', id, 'WITHDRAW')).status).toBe(409);
   });
 

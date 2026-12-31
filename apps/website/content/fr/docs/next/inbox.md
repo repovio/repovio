@@ -30,8 +30,9 @@ chaque entrée séparément. Sélectionnez **Annuler** pour revenir sur une déc
 l’état **Refusé** reste ouverte chez le fournisseur. **Terminé** signifie que le ticket a été fermé, ou que la pull
 request a été fusionnée ou fermée.
 
-Les autres états sont réservés à l’automatisation dans des versions ultérieures. Une entrée rouverte chez le fournisseur
-repasse à l’état **Nouveau**.
+**Planifié** signifie que le plan d’un agent attend votre décision, et **En cours** que vous avez approuvé le plan.
+**Échoué** indique la raison d’une étape échouée ; corrigez la cause, puis sélectionnez **Relancer**. Une entrée
+rouverte chez le fournisseur repasse à l’état **Nouveau**.
 
 <a id="when-an-approval-expires"></a>
 
@@ -49,11 +50,28 @@ Si le contenu change pendant votre lecture, Repovio refuse votre décision et af
 
 ## Effet d’une approbation
 
-Repovio lit seulement chez vos fournisseurs. Une approbation est enregistrée dans Repovio et ne fusionne, ne ferme et ne
-commente rien.
+Repovio lit seulement chez vos fournisseurs et enregistre l’approbation. Dans les dépôts GitHub, un
+[runner](/docs/next/runners) peut agir : il fusionne les pull requests approuvées ou laisse un [agent planifier les
+tickets approuvés](/docs/next/agent-plans). Les deux options sont désactivées par défaut.
 
 Pour les pull requests des [mises à jour de paquets](/docs/next/package-updates), décidez sur la page de la mise à jour.
 La boîte de réception y renvoie.
+
+<a id="merge-approved-pull-requests"></a>
+
+## Fusionner les pull requests approuvées
+
+Après votre approbation, le runner attend la réussite de toutes les vérifications du commit approuvé, puis fusionne la
+pull request. Il ne fusionne jamais un autre commit ou une autre branche cible et ne peut pas contourner la protection
+d’une branche.
+
+Vous ne pouvez pas approuver un brouillon ni une pull request sans vérification connue. Si une vérification échoue ou si
+aucune n’apparaît en une heure, l’entrée passe à **Échoué**. Corrigez la cause et sélectionnez **Relancer**.
+
+Créez pour le runner un jeton avec l’autorisation **Fusionner les pull requests approuvées** et suivez le [guide des
+workflows n8n, en anglais](https://github.com/repovio/repovio/tree/main/integrations/n8n). Activez ensuite **Fusionner
+les pull requests approuvées** sous **Paramètres du dépôt** > **Mises à jour et automatisation**. Seules les
+approbations ultérieures entraînent une fusion.
 
 <a id="show-the-status-as-labels"></a>
 

@@ -451,7 +451,8 @@
       "mcp": "MCP-Zugriff",
       "system": "System",
       "apiTokens": "API-Tokens",
-      "runners": "Runner"
+      "runners": "Runner",
+      "prompts": "Prompts"
     },
     "username": "Benutzername",
     "usernameConflict": "Dieser Benutzername wird bereits verwendet.",
@@ -467,9 +468,7 @@
         "comma": "Ein Label-Name darf kein Komma enthalten.",
         "duplicate": "Ein anderer Status verwendet diesen Namen bereits.",
         "length": "Verwende höchstens 50 Zeichen."
-      },
-      "enable": "Status als Label anzeigen",
-      "repositoryDescription": "Gilt für Statusänderungen ab jetzt. Der Runner braucht ein Token mit der Berechtigung, Labels zu ändern."
+      }
     }
   },
   "roles": {
@@ -1137,7 +1136,20 @@
     "general": "Allgemein",
     "webhook": "Webhook",
     "settingsNavigation": "Bereiche der Repository-Einstellungen",
-    "automationTab": "Updates und Automatisierung"
+    "automationTab": "Updates und Automatisierung",
+    "automation": {
+      "title": "Automatisierung",
+      "description": "Ein Runner in deinem Netzwerk führt diese Schritte aus. Repovio selbst liest nur.",
+      "merges": "Freigegebene Pull Requests mergen",
+      "mergesDescription": "Gilt für Freigaben ab jetzt. Der Runner führt nur den freigegebenen Commit zusammen, und erst wenn alle Prüfungen bestanden sind.",
+      "agent": "Freigegebene Issues von einem Agenten planen lassen",
+      "agentDescription": "Gilt für Freigaben ab jetzt. Der Agent läuft in einer isolierten Umgebung, und der Runner veröffentlicht den Plan auf einem eigenen Branch und als Kommentar am Issue.",
+      "agentProject": "Trage zuerst das Projekt unter „Coding-Agent“ ein. Bis dahin lassen sich Issues nicht freigeben.",
+      "agentTimeLimit": "Zeitlimit je Aufgabe in Minuten",
+      "agentSave": "Zeitlimit speichern",
+      "labels": "Status als Label anzeigen",
+      "labelsDescription": "Gilt für Statusänderungen ab jetzt. Der Runner braucht ein Token mit der Berechtigung, Labels zu ändern."
+    }
   },
   "securityAlerts": {
     "code": "Code-Scanning",
@@ -1608,7 +1620,12 @@
       "REJECT": "Ablehnen",
       "APPROVE": "Freigeben",
       "WITHDRAW": "Freigabe zurücknehmen",
-      "RECONSIDER": "Erneut prüfen"
+      "RECONSIDER": "Erneut prüfen",
+      "APPROVE_AND_MERGE": "Freigeben und mergen",
+      "APPROVE_AND_PLAN": "Freigeben und Plan erstellen",
+      "APPROVE_PLAN": "Plan freigeben",
+      "REQUEST_CHANGES": "Änderungen anfordern",
+      "RETRY": "Neu starten"
     },
     "rejected": "Abgelehnt: {count}",
     "rejectSkipped": "Nicht abgelehnt, weil sie sich geändert haben: {count}",
@@ -1628,7 +1645,18 @@
       "ACCESS_LOST": "Freigabe erloschen, weil der Benutzer keinen Zugriff mehr hat",
       "CLOSED": "Beim Anbieter geschlossen",
       "MERGED": "Zusammengeführt",
-      "REOPENED": "Beim Anbieter wieder geöffnet"
+      "REOPENED": "Beim Anbieter wieder geöffnet",
+      "CHECKS_FAILED": "Eine Prüfung ist fehlgeschlagen",
+      "CHECKS_MISSING": "Innerhalb einer Stunde ist keine Prüfung gestartet",
+      "HEAD_CHANGED": "Der Branch hat einen neuen Commit",
+      "TARGET_CHANGED": "Der Ziel-Branch hat sich geändert",
+      "CONFLICT": "Der Pull Request hat Konflikte mit dem Ziel-Branch",
+      "CHECKS_NOT_PASSED": "Nicht alle Prüfungen sind bestanden, oder ein nötiges Review fehlt",
+      "NO_CHANGE": "Der Agent hat kein Ergebnis geliefert",
+      "NOT_ALLOWED": "Der Runner erlaubt diesen Schritt nicht",
+      "SESSION_FAILED": "Der Chat mit dem Agenten ist fehlgeschlagen",
+      "TIME_LIMIT": "Das Zeitlimit wurde erreicht",
+      "INTERNAL": "Der Runner hat einen Fehler gemeldet"
     },
     "details": {
       "select": "Wähle einen Eintrag aus, um ihn zu lesen.",
@@ -1644,7 +1672,15 @@
       "changedDescription": "Deine Entscheidung wurde nicht gespeichert. Prüfe den aktuellen Inhalt und entscheide erneut.",
       "history": "Verlauf",
       "openInInbox": "In der Inbox öffnen",
-      "loadError": "Der Eintrag konnte nicht geladen werden."
+      "loadError": "Der Eintrag konnte nicht geladen werden.",
+      "mergeNote": "Deine Freigabe gilt nur für diese Version. Der Runner führt den Pull Request zusammen, sobald alle Prüfungen bestanden sind.",
+      "mergeFailed": "Der Pull Request wurde nicht zusammengeführt",
+      "failed": "Der letzte Schritt ist fehlgeschlagen",
+      "approvalUnavailable": "Freigabe noch nicht möglich",
+      "planNote": "Deine Freigabe gilt nur für diesen Stand. Ein Agent erstellt einen Plan, über den du danach entscheidest. Umgesetzt wird noch nichts.",
+      "approvePlanNote": "Deine Freigabe gilt nur für diesen Plan. Der Agent setzt ihn noch nicht automatisch um.",
+      "agentWaiting": "Der Plan wartet auf den Runner.",
+      "agentWorking": "Der Agent arbeitet am Plan. Wenn du die Freigabe zurücknimmst, hört er auf."
     },
     "comments": {
       "title": "Kommentare",
@@ -1656,6 +1692,63 @@
     },
     "undo": "Rückgängig",
     "undoError": "Das lässt sich nicht mehr rückgängig machen.",
-    "loadError": "Die Einträge konnten nicht geladen werden."
+    "loadError": "Die Einträge konnten nicht geladen werden.",
+    "blockers": {
+      "DRAFT": "Der Pull Request ist ein Entwurf. Markiere ihn zuerst beim Anbieter als bereit.",
+      "NO_CHECKS": "Für diesen Commit sind noch keine Prüfungen bekannt. Nur Pull Requests mit bestandenen Prüfungen werden zusammengeführt.",
+      "NO_PROJECT": "Für dieses Repository ist kein Projekt eines Coding-Agenten hinterlegt. Ein Systemadministrator kann es in den Repository-Einstellungen eintragen."
+    },
+    "changeRequest": {
+      "description": "Der Agent überarbeitet den Plan im selben Chat.",
+      "label": "Was soll sich ändern?",
+      "submit": "An Agenten senden"
+    },
+    "plan": {
+      "title": "Plan",
+      "revision": "Fassung {revision}",
+      "select": "Fassung wählen",
+      "comment": "Kommentar am Issue",
+      "outdated": "Das ist eine ältere Fassung. Deine Entscheidung gilt für die neueste.",
+      "earlier": "Dieser Plan gehört zu einer früheren Freigabe."
+    },
+    "session": {
+      "title": "Chat mit dem Agenten",
+      "description": "Du kannst den Chat nur in deinem lokalen Netzwerk öffnen, im Programm des Agenten.",
+      "chat": "Chat-ID",
+      "copy": "Chat-ID kopieren",
+      "lastUsed": "Zuletzt verwendet",
+      "branch": "Branch"
+    }
+  },
+  "prompts": {
+    "title": "Prompts für Agenten",
+    "globalDescription": "Diese Texte gelten für neue Aufgaben in allen Repositories ohne eigenen Prompt.",
+    "repositoryDescription": "Ein geänderter Text gilt nur für neue Aufgaben in diesem Repository.",
+    "loadError": "Die Prompts konnten nicht geladen werden.",
+    "kind": "Aufgabe",
+    "kinds": {
+      "PLAN": "Plan erstellen",
+      "IMPLEMENT": "Plan umsetzen",
+      "REQUEST_CHANGES": "Änderungen anfordern"
+    },
+    "body": "Prompt",
+    "sources": {
+      "BUILT_IN": "Standardtext von Repovio",
+      "GLOBAL": "Text für alle Repositories",
+      "REPOSITORY": "Eigener Text dieses Repositories"
+    },
+    "updated": "Geändert von {user} am {date}",
+    "insert": "Platzhalter einfügen",
+    "unknown": "Unbekannte Platzhalter: {names}",
+    "missing": "Der Text muss {names} enthalten.",
+    "preview": "Vorschau",
+    "previewTitle": "Vorschau mit einem Beispiel-Issue",
+    "previewError": "Die Vorschau konnte nicht erstellt werden.",
+    "save": "Prompt speichern",
+    "saved": "Der Prompt wurde gespeichert.",
+    "saveError": "Der Prompt konnte nicht gespeichert werden.",
+    "reset": "Zurücksetzen",
+    "resetTitle": "Geänderten Text entfernen?",
+    "resetDescription": "Danach gilt wieder der übernommene Text."
   }
 }

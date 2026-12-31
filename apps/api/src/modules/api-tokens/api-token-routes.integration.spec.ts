@@ -35,9 +35,9 @@ const openRoutes: Record<string, readonly ApiTokenPermission[]> = {
   'POST /runner/jobs/:id/heartbeat': ['runner:packages'],
   'POST /runner/jobs/:id/result': ['runner:packages'],
   'POST /runner/jobs/claim': ['runner:packages'],
-  'POST /runner/work-item-tasks/:id/heartbeat': ['runner:labels'],
-  'POST /runner/work-item-tasks/:id/result': ['runner:labels'],
-  'POST /runner/work-item-tasks/claim': ['runner:labels'],
+  'POST /runner/work-item-tasks/:id/heartbeat': ['runner:labels', 'runner:merge', 'runner:agent'],
+  'POST /runner/work-item-tasks/:id/result': ['runner:labels', 'runner:merge', 'runner:agent'],
+  'POST /runner/work-item-tasks/claim': ['runner:labels', 'runner:merge', 'runner:agent'],
   'PUT /runner/repositories/:id/inventory': ['runner:packages'],
 };
 

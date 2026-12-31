@@ -1,0 +1,553 @@
+{
+  "name": "Repovio agent tasks",
+  "nodes": [
+    {
+      "id": "ab7ddb60-b96d-51d0-be22-81615808b1e6",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0479c764-72bd-5bb0-b8d8-1348649a27c7",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "url",
+              "name": "RepovioUrl",
+              "type": "string",
+              "value": "https://repovio.example.com"
+            },
+            {
+              "id": "repositories",
+              "name": "repositories",
+              "type": "array",
+              "value": "[\"owner/repository\"]"
+            },
+            {
+              "id": "script",
+              "name": "agentScript",
+              "type": "string",
+              "value": "/opt/repovio-runner/agent.sh"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "cb009b69-469d-52fa-9fbf-eb18835135bd",
+      "name": "List assigned repositories",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0],
+      "parameters": {
+        "url": "={{ $json.RepovioUrl }}/api/v1/runner/repositories",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {}
+      },
+      "waitBetweenTries": 5000,
+      "retryOnFail": true
+    },
+    {
+      "id": "c2939433-72e4-52cc-946f-fc59dd563b1b",
+      "name": "Claim task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Settings').first().json.RepovioUrl }}/api/v1/runner/work-item-tasks/claim",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"kinds\":[\"PLAN\"]}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "waitBetweenTries": 5000,
+      "executeOnce": true
+    },
+    {
+      "id": "c2be8dbd-ff2e-5fdb-aa88-365aa1a3b499",
+      "name": "Prepare task",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [880, 0],
+      "parameters": {
+        "jsCode": "// Stop when there is no task. Refuse tasks of repositories that are not on the allowlist of this workflow.\n// A task with a long issue and plan does not fit into one command, so it is sent in parts.\nconst { body: task, statusCode } = $input.first().json;\nif (statusCode === 204 || !task?.id) return [];\nif (!/^[0-9a-f-]{36}$/.test(task.id)) throw new Error('The task ID is not valid.');\n\nconst found = $('List assigned repositories').all().find(({ json }) => json.id === task.repositoryId)?.json;\nconst repository = found?.providerType === 'GITHUB' ? `${found.owner}/${found.name}` : '';\nconst allowed =\n  $('Settings').first().json.repositories.includes(repository) && /^[\\w.-]+\\/[\\w.-]+$/.test(repository);\nconst common = { allowed, leaseId: task.leaseId, repository, taskId: task.id };\nif (!allowed)\n  return [{ json: { ...common, result: { errorCode: 'NOT_ALLOWED', leaseId: task.leaseId, outcome: 'FAILED' } } }];\nconst parts = Buffer.from(JSON.stringify(task)).toString('base64').match(/.{1,100000}/g);\nreturn parts.map((part, index) => ({ json: { ...common, index, part, parts: parts.length } }));\n"
+      }
+    },
+    {
+      "id": "ea6312ec-0e56-5a93-86be-8b0ee3719f03",
+      "name": "Allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1100, 0],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition",
+              "leftValue": "={{ $json.allowed }}",
+              "rightValue": "",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ab07c4c0-008a-5df5-affb-75b6a34a1520",
+      "name": "Send task",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [1320, -100],
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "={{ $('Settings').first().json.agentScript }} put '{{ $json.taskId }}' '{{ $json.index }}' '{{ $json.part }}'"
+      },
+      "retryOnFail": true
+    },
+    {
+      "id": "231bc5b9-aef5-5ab4-9732-1ac7b65fb527",
+      "name": "Start task",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [1540, -100],
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "={{ $('Settings').first().json.agentScript }} start '{{ $('Prepare task').first().json.taskId }}' '{{ $('Prepare task').first().json.repository }}' '{{ $('Prepare task').first().json.parts }}'"
+      },
+      "retryOnFail": true,
+      "executeOnce": true
+    },
+    {
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "id": "97220002-764d-592c-ac12-fea967cdfa06",
+      "name": "Wait",
+      "parameters": {
+        "amount": 30
+      },
+      "position": [1760, -100],
+      "webhookId": "ad575c30-539f-5aee-adc6-3eccac4649ce"
+    },
+    {
+      "id": "0b66decd-a133-52a5-a7ab-efc818fbe337",
+      "name": "Get status",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [1980, -100],
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "={{ $('Settings').first().json.agentScript }} status '{{ $('Prepare task').first().json.taskId }}'"
+      },
+      "retryOnFail": true
+    },
+    {
+      "id": "3a8e3de4-84dc-56a4-ac1e-508aa32de9e1",
+      "name": "Read status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2200, -100],
+      "parameters": {
+        "jsCode": "// A task without a readable result is not reported: its lease expires and Repovio shows the failure.\nconst { code, stderr, stdout } = $input.first().json;\nif (code !== 0) throw new Error(`The task has no result: ${stderr}`);\nconst { errorCode, headSha, outcome, plan, running, session } = JSON.parse(stdout);\nif (running) return [{ json: { running: true } }];\nconst { leaseId } = $('Prepare task').first().json;\nreturn [{ json: { result: { errorCode, headSha, leaseId, outcome, plan, session }, running: false } }];\n"
+      }
+    },
+    {
+      "id": "2737affd-df09-5769-8f16-39e8ce22f132",
+      "name": "Running?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [2420, -100],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition",
+              "leftValue": "={{ $json.running }}",
+              "rightValue": "",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4a9a0650-1a47-5b53-9113-eec4fe48ad83",
+      "name": "Extend lease",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2640, -220],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Settings').first().json.RepovioUrl }}/api/v1/runner/work-item-tasks/{{ $('Prepare task').first().json.taskId }}/heartbeat",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ leaseId: $('Prepare task').first().json.leaseId }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "waitBetweenTries": 5000,
+      "retryOnFail": true
+    },
+    {
+      "id": "01c594f2-663e-56af-a519-a9dbeacea443",
+      "name": "Report result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2640, 60],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Settings').first().json.RepovioUrl }}/api/v1/runner/work-item-tasks/{{ $('Prepare task').first().json.taskId }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.result) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "waitBetweenTries": 5000,
+      "retryOnFail": true
+    },
+    {
+      "id": "e60095d0-e9c7-5566-b8d5-4464c75d6c83",
+      "name": "Read lease",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2860, -220],
+      "parameters": {
+        "jsCode": "// 409 means that the user withdrew the approval or the lease expired. Other errors end, because the lease lasts longer.\nconst { statusCode } = $input.first().json;\nreturn [{ json: { cancelled: [404, 409].includes(statusCode) } }];\n"
+      }
+    },
+    {
+      "id": "caf9bc7e-40bc-57eb-83c6-9251776af1e9",
+      "name": "Read answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2860, 60],
+      "parameters": {
+        "jsCode": "// Repovio refuses the result of a cancelled task, so the published plan has to disappear again.\n// While Repovio is not available, the result is reported again later.\nconst { statusCode } = $input.first().json;\nif (statusCode < 300) return [];\nreturn [{ json: { cancelled: statusCode < 500 && statusCode !== 429 } }];\n"
+      }
+    },
+    {
+      "id": "106a99d2-6c3f-5cc3-a13b-f43ddceb5d95",
+      "name": "Cancelled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [3080, -100],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition",
+              "leftValue": "={{ $json.cancelled }}",
+              "rightValue": "",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "219f9c0e-378a-571b-999d-4abdcc93c603",
+      "name": "Cancel task",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [3300, 0],
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "={{ $('Settings').first().json.agentScript }} cancel '{{ $('Prepare task').first().json.taskId }}'"
+      },
+      "retryOnFail": true
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Settings",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "List assigned repositories",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "List assigned repositories": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Claim task",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Claim task": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare task",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare task": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Allowed?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Allowed?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send task",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Report result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send task": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Start task",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Start task": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Get status",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Get status": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read status",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read status": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Running?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Running?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Extend lease",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Report result",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Extend lease": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read lease",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read lease": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Cancelled?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Report result": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read answer",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read answer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Cancelled?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Cancelled?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Cancel task",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Wait",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

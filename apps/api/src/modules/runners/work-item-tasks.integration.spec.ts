@@ -8,9 +8,11 @@ import type { PrismaService } from '../../prisma/prisma.service.js';
 import { ApiFixture } from '../api-tokens/api-token.fixture.js';
 import { ApiTokenService } from '../api-tokens/api-token.service.js';
 import { UpdateRequestFixture } from '../update-requests/update-request.fixture.js';
+import { WorkItemProgressService } from '../work-item-workflow/work-item-progress.service.js';
+import { WorkItemTransitionService } from '../work-item-workflow/work-item-transition.service.js';
 import type { WorkItemTaskDto } from './work-item-task.dto.js';
 
-const allKinds = ['LABEL'];
+const allKinds = ['LABEL', 'MERGE', 'PLAN', 'IMPLEMENT'];
 
 describe('work item tasks integration', /** Groups scenarios for work item tasks integration. */ () => {
   let api: ApiFixture;
@@ -36,11 +38,18 @@ describe('work item tasks integration', /** Groups scenarios for work item tasks
   beforeEach(
     /** Prepares the state of one test. */ async () => {
       await api.reset();
-      repositoryId = (await fixture.createRepository('first', { labelsEnabledAt: new Date() })).id;
+      const enabledAt = new Date();
+      repositoryId = (
+        await fixture.createRepository('first', {
+          agentTasksEnabledAt: enabledAt,
+          labelsEnabledAt: enabledAt,
+          mergesEnabledAt: enabledAt,
+        })
+      ).id;
       admin = await fixture.createUser('admin', 'SYSTEM_ADMIN');
       await prisma.runnerRepository.deleteMany();
       runner = await prisma.runner.create({ data: { name: 'n8n', repositories: { create: { repositoryId } } } });
-      token = await issueToken(['runner:labels']);
+      token = await issueToken(['runner:labels', 'runner:merge', 'runner:agent']);
     },
   );
   afterAll(
@@ -97,6 +106,16 @@ describe('work item tasks integration', /** Groups scenarios for work item tasks
         },
       },
     });
+    if (kind !== 'LABEL') {
+      const { id } = await prisma.workItemDecision.findFirstOrThrow({ where: { workItemId: item.id } });
+      await prisma.workItemTask.updateMany({
+        data: {
+          decisionId: id,
+          payload: kind === 'MERGE' ? { expectedHeadSha: 'a'.repeat(40), expectedTargetBranch: 'main' } : {},
+        },
+        where: { workItemId: item.id },
+      });
+    }
     return item.id;
   }
 
@@ -162,32 +181,104 @@ describe('work item tasks integration', /** Groups scenarios for work item tasks
     expect(await prisma.workItemTask.count({ where: { attempt: 1, status: 'LEASED' } })).toBe(3);
   });
 
-  it('offers a task again after its lease expired', /** Verifies that it offers a task again after its lease expired. */ async () => {
-    await createTask('LABEL');
-    const first = await claim();
-    expect(await heartbeat(first)).toBe(204);
-    await prisma.workItemTask.updateMany({ data: { leaseExpiresAt: new Date(0) } });
+  it.each(['LABEL', 'MERGE'] as const)(
+    'offers a %s task again after its lease expired',
+    /** Verifies that it offers a %s task again after its lease expired. */ async (kind) => {
+      await createTask(kind);
+      const first = await claim();
+      expect(await heartbeat(first)).toBe(204);
+      await prisma.workItemTask.updateMany({ data: { leaseExpiresAt: new Date(0) } });
+      await app.get(WorkItemProgressService).failExpiredAgentTasks();
 
-    expect(await heartbeat(first)).toBe(409);
-    expect(await finish(first, { outcome: 'SUCCEEDED' })).toBe(409);
-    const second = await claim();
-    expect(second.id).toBe(first.id);
-    expect(second.leaseId).not.toBe(first.leaseId);
-    expect(await finish(first, { outcome: 'SUCCEEDED' })).toBe(409);
-    expect(await finish(second, { outcome: 'SUCCEEDED' })).toBe(204);
+      expect(await heartbeat(first)).toBe(409);
+      expect(await finish(first, { outcome: 'SUCCEEDED' })).toBe(409);
+      const second = await claim();
+      expect(second.id).toBe(first.id);
+      expect(second.leaseId).not.toBe(first.leaseId);
+      expect(await finish(first, { outcome: 'SUCCEEDED' })).toBe(409);
+      expect(await finish(second, { outcome: 'SUCCEEDED' })).toBe(204);
+    },
+  );
+
+  it.each([
+    ['PLAN', 'APPROVED'],
+    ['IMPLEMENT', 'IN_PROGRESS'],
+  ] as const)(
+    'fails an expired %s task instead of leasing it twice',
+    /** Verifies that it fails an expired %s task instead of leasing it twice. */ async (kind, state) => {
+      const id = await createTask(kind, state);
+      const task = await claim();
+      await prisma.workItemTask.updateMany({ data: { leaseExpiresAt: new Date(0) } });
+
+      expect((await send('/claim', { kinds: allKinds })).status).toBe(204);
+      await app.get(WorkItemProgressService).failExpiredAgentTasks();
+      expect(await prisma.workItemTask.findUnique({ where: { id: task.id } })).toMatchObject({
+        attempt: 1,
+        errorCode: 'TIME_LIMIT',
+        status: 'FAILED',
+      });
+      expect(await prisma.workItem.findUnique({ where: { id } })).toMatchObject({ announcedAt: null, state: 'FAILED' });
+      expect((await send('/claim', { kinds: ['PLAN', 'IMPLEMENT'] })).status).toBe(204);
+    },
+  );
+
+  it('cancels tasks except labels when the item leaves its status', /** Verifies that it cancels tasks except labels when the item leaves its status. */ async () => {
+    const id = await createTask('PLAN');
+    await prisma.workItem.update({ data: { appliedLabel: 'repovio-approved' }, where: { id } });
+    const task = await claim(['PLAN']);
+
+    const transitions = app.get(WorkItemTransitionService);
+    await prisma.$transaction(
+      /** Runs the changes in one transaction. */ async (transaction) => {
+        const item = await transitions.lock(transaction, id);
+        await transitions.apply(transaction, item!, { type: 'WITHDRAW' }, {});
+      },
+    );
+
+    expect(await heartbeat(task)).toBe(409);
+    expect(await finish(task, { outcome: 'SUCCEEDED' })).toBe(409);
+    expect(await prisma.workItem.findUnique({ where: { id } })).toMatchObject({ state: 'NEW' });
+    expect(await claim()).toMatchObject({ addLabel: null, kind: 'LABEL', removeLabel: 'repovio-approved' });
   });
 
   it('stores a repeated result once', /** Verifies that it stores a repeated result once. */ async () => {
-    await createTask('LABEL');
+    const id = await createTask('MERGE');
     const task = await claim();
-    const result = { errorCode: 'NOT_ALLOWED', outcome: 'FAILED' };
+    const result = { errorCode: 'CONFLICT', outcome: 'FAILED' };
 
     expect(await finish(task, result)).toBe(204);
     const stored = await prisma.workItemTask.findUniqueOrThrow({ where: { id: task.id } });
-    expect(stored).toMatchObject({ errorCode: 'NOT_ALLOWED', leaseExpiresAt: null, status: 'FAILED' });
+    expect(stored).toMatchObject({ errorCode: 'CONFLICT', leaseExpiresAt: null, status: 'FAILED' });
     expect(await finish(task, result)).toBe(204);
     expect(await prisma.workItemTask.findUniqueOrThrow({ where: { id: task.id } })).toEqual(stored);
+    expect(
+      await prisma.workItemTransition.count({ where: { reason: 'CONFLICT', toState: 'FAILED', workItemId: id } }),
+    ).toBe(1);
   });
+
+  it('describes a merge with the approved commit and target branch', /** Verifies that it describes a merge with the approved commit and target branch. */ async () => {
+    const id = await createTask('MERGE');
+    const task = await claim(['MERGE']);
+    expect(task).toMatchObject({ expectedHeadSha: 'a'.repeat(40), expectedTargetBranch: 'main', kind: 'MERGE' });
+    expect(await finish(task, { outcome: 'SUCCEEDED' })).toBe(204);
+    // Only the synchronization confirms the merge.
+    expect(await prisma.workItem.findUnique({ where: { id } })).toMatchObject({ state: 'APPROVED' });
+  });
+
+  it.each([
+    ['MERGE', 'mergesEnabledAt', null],
+    ['MERGE', 'mergesEnabledAt', 'later'],
+    ['PLAN', 'agentTasksEnabledAt', null],
+    ['PLAN', 'agentTasksEnabledAt', 'later'],
+  ] as const)(
+    'offers no %s after %s changed to %s',
+    /** Verifies that it offers no %s after %s changed to %s. */ async (kind, field, activation) => {
+      await createTask(kind);
+      const enabledAt = activation && new Date(Date.now() + 1_000);
+      await prisma.repository.update({ data: { [field]: enabledAt }, where: { id: repositoryId } });
+      expect((await send('/claim', { kinds: [kind] })).status).toBe(204);
+    },
+  );
 
   it('keeps the status of an item whose label could not be changed', /** Verifies that it keeps the status of an item whose label could not be changed. */ async () => {
     const id = await createTask('LABEL');
@@ -216,14 +307,15 @@ describe('work item tasks integration', /** Groups scenarios for work item tasks
     },
   );
 
-  it('requires the permission for labels', /** Verifies that it requires the permission for labels. */ async () => {
-    await createTask('LABEL');
+  it('limits a token to the kinds of its permissions', /** Verifies that it limits a token to the kinds of its permissions. */ async () => {
+    await createTask('PLAN');
     const task = await claim();
-    const packages = await issueToken(['runner:packages']);
+    const labels = await issueToken(['runner:labels']);
 
-    expect((await send('/claim', { kinds: ['LABEL'] }, packages)).status).toBe(403);
-    expect(await heartbeat(task, packages)).toBe(403);
-    expect(await finish(task, { outcome: 'SUCCEEDED' }, packages)).toBe(403);
+    expect((await send('/claim', { kinds: ['LABEL'] }, labels)).status).toBe(204);
+    expect((await send('/claim', { kinds: ['LABEL', 'MERGE'] }, labels)).status).toBe(403);
+    expect(await heartbeat(task, labels)).toBe(404);
+    expect(await finish(task, { outcome: 'SUCCEEDED' }, labels)).toBe(404);
   });
 
   it('hides tasks of other runners and of repositories outside the token', /** Verifies that it hides tasks of other runners and of repositories outside the token. */ async () => {
@@ -246,6 +338,15 @@ describe('work item tasks integration', /** Groups scenarios for work item tasks
       expect(await finish(task, { outcome: 'SUCCEEDED' }, foreign)).toBe(404);
     }
     expect(await finish(task, { outcome: 'SUCCEEDED' })).toBe(204);
+  });
+
+  it('withdraws approvals of users without access before it leases a merge', /** Verifies that it withdraws approvals of users without access before it leases a merge. */ async () => {
+    const id = await createTask('MERGE');
+    const manager = await fixture.createUser('manager', 'MANAGER');
+    await prisma.workItemDecision.updateMany({ data: { userId: manager.id } });
+
+    expect((await send('/claim', { kinds: ['MERGE'] })).status).toBe(204);
+    expect(await prisma.workItem.findUnique({ where: { id } })).toMatchObject({ state: 'NEW' });
   });
 
   it('offers no task of a disabled repository', /** Verifies that it offers no task of a disabled repository. */ async () => {

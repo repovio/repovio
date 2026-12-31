@@ -138,6 +138,8 @@ export class RunnersService {
     const repositories = await this.prisma.repository.findMany({
       orderBy: [{ owner: 'asc' }, { name: 'asc' }, { id: 'asc' }],
       select: {
+        codingAgent: true,
+        codingProjectKey: true,
         id: true,
         name: true,
         owner: true,

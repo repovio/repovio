@@ -18,6 +18,12 @@
           {{ ' ' }}
           <ModulesInboxRelativeTime :value="transition.createdAt" />
         </span>
+        <p
+          v-if="transition.comment"
+          class="basis-full border-l-2 border-default pl-3 whitespace-pre-wrap wrap-anywhere"
+        >
+          {{ transition.comment }}
+        </p>
       </li>
     </ol>
   </UCard>

@@ -66,6 +66,7 @@
         "awaiting-approval",
         "needs-attention",
         "inbox",
+        "agent-plans",
         "guide-issues",
         "guide-pull-requests",
         "alerts-dependencies",

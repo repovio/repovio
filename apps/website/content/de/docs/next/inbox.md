@@ -30,8 +30,9 @@ können nicht entscheiden. Sie können mehrere Einträge auf einmal ablehnen, ge
 Ein Eintrag mit dem Status **Abgelehnt** bleibt beim Anbieter offen. **Erledigt** bedeutet, dass das Issue geschlossen
 oder der Pull Request zusammengeführt oder geschlossen wurde.
 
-Die übrigen Status sind für die Automatisierung in späteren Versionen reserviert. Ein Eintrag, der beim Anbieter wieder
-geöffnet wird, erhält wieder den Status **Neu**.
+**Geplant** bedeutet, dass der Plan eines Agenten auf Ihre Entscheidung wartet, und **In Arbeit**, dass Sie den Plan
+freigegeben haben. **Fehlgeschlagen** zeigt den Grund eines fehlgeschlagenen Schritts. Beheben Sie die Ursache und
+wählen Sie **Neu starten**. Ein Eintrag, der beim Anbieter wieder geöffnet wird, erhält wieder den Status **Neu**.
 
 <a id="when-an-approval-expires"></a>
 
@@ -49,11 +50,29 @@ Eine Freigabe gilt nur für den Inhalt, den Sie gesehen haben. Der Eintrag erhä
 
 ## Was eine Freigabe bewirkt
 
-Repovio liest nur bei Ihren Anbietern. Eine Freigabe wird in Repovio gespeichert. Sie führt nichts zusammen, schließt
-nichts und kommentiert nichts.
+Repovio liest nur bei Ihren Anbietern und speichert die Freigabe. In GitHub-Repositories kann ein
+[Runner](/docs/next/runners) darauf reagieren: Er führt freigegebene Pull Requests zusammen oder lässt [freigegebene
+Issues von einem Agenten planen](/docs/next/agent-plans). Beides ist standardmäßig ausgeschaltet.
 
 Über Pull Requests von [Paket-Updates](/docs/next/package-updates) entscheiden Sie auf der Seite des Updates. Die Inbox
 verlinkt darauf.
+
+<a id="merge-approved-pull-requests"></a>
+
+## Freigegebene Pull Requests zusammenführen
+
+Nach Ihrer Freigabe wartet der Runner, bis alle Prüfungen des freigegebenen Commits bestanden sind, und führt den Pull
+Request dann zusammen. Er führt nie einen anderen Commit oder Ziel-Branch zusammen und kann den Schutz eines Branches
+nicht umgehen.
+
+Einen Entwurf oder einen Pull Request ohne bekannte Prüfung können Sie nicht freigeben. Schlägt eine Prüfung fehl oder
+erscheint innerhalb einer Stunde keine, erhält der Eintrag den Status **Fehlgeschlagen**. Beheben Sie die Ursache und
+wählen Sie **Neu starten**.
+
+Erstellen Sie für den Runner ein Token mit der Berechtigung **Genehmigte Pull Requests zusammenführen** und folgen Sie
+der englischen [Anleitung für die n8n-Workflows](https://github.com/repovio/repovio/tree/main/integrations/n8n).
+Schalten Sie dann unter **Repository-Einstellungen** > **Updates und Automatisierung** die Option **Freigegebene Pull
+Requests mergen** ein. Nur Freigaben ab diesem Zeitpunkt führen zu einem Merge.
 
 <a id="show-the-status-as-labels"></a>
 

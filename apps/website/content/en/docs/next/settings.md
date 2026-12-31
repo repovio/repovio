@@ -16,7 +16,7 @@ General contains [Profile](/docs/next/profile), [Avatar](/docs/next/avatar), and
 forms, but can still edit their avatar. [MCP](/docs/next/mcp) manages personal read-only access tokens.
 
 Every user can also manage [API tokens](/docs/next/api-tokens). System administrators additionally see
-[Runners](/docs/next/runners).
+[Runners](/docs/next/runners). Under **Prompts**, they change the texts for [agent plans](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 

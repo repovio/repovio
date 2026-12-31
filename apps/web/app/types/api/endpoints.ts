@@ -66,6 +66,7 @@ export const apiEndpoints = {
   pullRequests: 'pull-requests',
   securityAlerts: 'security-alerts',
   packageUpdates: '/package-updates',
+  promptTemplates: '/prompt-templates',
   updateRequests: '/update-requests',
   workItems: '/work-items',
 } as const;

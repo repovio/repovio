@@ -451,7 +451,8 @@
       "mcp": "Akses MCP",
       "system": "Sistem",
       "apiTokens": "Token API",
-      "runners": "Runner"
+      "runners": "Runner",
+      "prompts": "Prompt"
     },
     "username": "Nama pengguna",
     "usernameConflict": "Nama pengguna ini sudah digunakan.",
@@ -467,9 +468,7 @@
         "comma": "Nama label tidak boleh berisi koma.",
         "duplicate": "Status lain sudah menggunakan nama ini.",
         "length": "Gunakan paling banyak 50 karakter."
-      },
-      "enable": "Tampilkan status sebagai label",
-      "repositoryDescription": "Berlaku untuk perubahan status mulai sekarang. Runner memerlukan token dengan izin untuk mengubah label."
+      }
     }
   },
   "roles": {
@@ -1137,7 +1136,20 @@
     "general": "Umum",
     "webhook": "Webhook",
     "settingsNavigation": "Bagian pengaturan repositori",
-    "automationTab": "Pembaruan dan otomatisasi"
+    "automationTab": "Pembaruan dan otomatisasi",
+    "automation": {
+      "title": "Otomatisasi",
+      "description": "Runner di jaringan Anda menjalankan langkah-langkah ini. Repovio sendiri tetap hanya baca.",
+      "merges": "Gabungkan permintaan tarik yang disetujui",
+      "mergesDescription": "Berlaku untuk persetujuan mulai sekarang. Runner hanya menggabungkan commit yang disetujui setelah semua pemeriksaan lulus.",
+      "agent": "Biarkan agen merencanakan isu yang disetujui",
+      "agentDescription": "Berlaku untuk persetujuan mulai sekarang. Agen berjalan di lingkungan terisolasi, dan runner memublikasikan rencana di cabang tersendiri dan sebagai komentar pada isu.",
+      "agentProject": "Masukkan proyek di “Agen pengodean” terlebih dahulu. Sebelum itu, isu tidak dapat disetujui.",
+      "agentTimeLimit": "Batas waktu per tugas dalam menit",
+      "agentSave": "Simpan batas waktu",
+      "labels": "Tampilkan status sebagai label",
+      "labelsDescription": "Berlaku untuk perubahan status mulai sekarang. Runner memerlukan token dengan izin untuk mengubah label."
+    }
   },
   "securityAlerts": {
     "code": "Pemindaian kode",
@@ -1608,7 +1620,12 @@
       "REJECT": "Tolak",
       "APPROVE": "Setujui",
       "WITHDRAW": "Tarik persetujuan",
-      "RECONSIDER": "Pertimbangkan lagi"
+      "RECONSIDER": "Pertimbangkan lagi",
+      "APPROVE_AND_MERGE": "Setujui dan gabungkan",
+      "APPROVE_AND_PLAN": "Setujui dan buat rencana",
+      "APPROVE_PLAN": "Setujui rencana",
+      "REQUEST_CHANGES": "Minta perubahan",
+      "RETRY": "Mulai lagi"
     },
     "rejected": "Ditolak: {count}",
     "rejectSkipped": "Tidak ditolak karena telah berubah: {count}",
@@ -1628,7 +1645,18 @@
       "ACCESS_LOST": "Persetujuan tidak berlaku lagi karena pengguna kehilangan akses",
       "CLOSED": "Ditutup di penyedia",
       "MERGED": "Digabungkan",
-      "REOPENED": "Dibuka lagi di penyedia"
+      "REOPENED": "Dibuka lagi di penyedia",
+      "CHECKS_FAILED": "Sebuah pemeriksaan gagal",
+      "CHECKS_MISSING": "Tidak ada pemeriksaan yang muncul dalam satu jam",
+      "HEAD_CHANGED": "Cabang memiliki commit baru",
+      "TARGET_CHANGED": "Cabang target berubah",
+      "CONFLICT": "Permintaan tarik memiliki konflik dengan cabang target",
+      "CHECKS_NOT_PASSED": "Tidak semua pemeriksaan lulus, atau tinjauan wajib belum ada",
+      "NO_CHANGE": "Agen tidak memberikan hasil",
+      "NOT_ALLOWED": "Runner tidak mengizinkan langkah ini",
+      "SESSION_FAILED": "Obrolan dengan agen gagal",
+      "TIME_LIMIT": "Batas waktu tercapai",
+      "INTERNAL": "Runner melaporkan kesalahan"
     },
     "details": {
       "select": "Pilih entri untuk membacanya.",
@@ -1644,7 +1672,15 @@
       "changedDescription": "Keputusan Anda tidak disimpan. Periksa isi saat ini dan putuskan lagi.",
       "history": "Riwayat",
       "openInInbox": "Buka di kotak masuk",
-      "loadError": "Entri ini tidak dapat dimuat."
+      "loadError": "Entri ini tidak dapat dimuat.",
+      "mergeNote": "Persetujuan Anda hanya berlaku untuk versi ini. Runner menggabungkannya segera setelah semua pemeriksaan lulus.",
+      "mergeFailed": "Permintaan tarik tidak digabungkan",
+      "failed": "Langkah terakhir gagal",
+      "approvalUnavailable": "Persetujuan belum dapat dilakukan",
+      "planNote": "Persetujuan Anda hanya berlaku untuk versi ini. Agen membuat rencana, lalu Anda memutuskannya. Belum ada yang diterapkan.",
+      "approvePlanNote": "Persetujuan Anda hanya berlaku untuk rencana ini. Agen belum menerapkannya secara otomatis.",
+      "agentWaiting": "Rencana menunggu runner.",
+      "agentWorking": "Agen sedang mengerjakan rencana. Jika Anda mencabut persetujuan, agen berhenti."
     },
     "comments": {
       "title": "Komentar",
@@ -1656,6 +1692,63 @@
     },
     "undo": "Urungkan",
     "undoError": "Ini tidak dapat diurungkan lagi.",
-    "loadError": "Entri tidak dapat dimuat."
+    "loadError": "Entri tidak dapat dimuat.",
+    "blockers": {
+      "DRAFT": "Permintaan tarik ini masih draf. Tandai siap ditinjau di penyedia terlebih dahulu.",
+      "NO_CHECKS": "Belum ada pemeriksaan yang diketahui untuk commit ini. Hanya permintaan tarik dengan pemeriksaan yang lulus yang digabungkan.",
+      "NO_PROJECT": "Belum ada proyek agen pengodean untuk repositori ini. Administrator sistem dapat menambahkannya di pengaturan repositori."
+    },
+    "changeRequest": {
+      "description": "Agen merevisi rencana dalam obrolan yang sama.",
+      "label": "Apa yang perlu diubah?",
+      "submit": "Kirim ke agen"
+    },
+    "plan": {
+      "title": "Rencana",
+      "revision": "Revisi {revision}",
+      "select": "Pilih revisi",
+      "comment": "Komentar pada isu",
+      "outdated": "Ini revisi yang lebih lama. Keputusan Anda berlaku untuk yang terbaru.",
+      "earlier": "Rencana ini termasuk persetujuan sebelumnya."
+    },
+    "session": {
+      "title": "Obrolan dengan agen",
+      "description": "Anda hanya dapat membuka obrolan di jaringan lokal, dalam program agen.",
+      "chat": "ID obrolan",
+      "copy": "Salin ID obrolan",
+      "lastUsed": "Terakhir digunakan",
+      "branch": "Cabang"
+    }
+  },
+  "prompts": {
+    "title": "Prompt untuk agen",
+    "globalDescription": "Teks ini berlaku untuk tugas baru di semua repositori tanpa prompt sendiri.",
+    "repositoryDescription": "Teks yang diubah hanya berlaku untuk tugas baru di repositori ini.",
+    "loadError": "Prompt tidak dapat dimuat.",
+    "kind": "Tugas",
+    "kinds": {
+      "PLAN": "Buat rencana",
+      "IMPLEMENT": "Terapkan rencana",
+      "REQUEST_CHANGES": "Minta perubahan"
+    },
+    "body": "Prompt",
+    "sources": {
+      "BUILT_IN": "Teks bawaan Repovio",
+      "GLOBAL": "Teks untuk semua repositori",
+      "REPOSITORY": "Teks sendiri untuk repositori ini"
+    },
+    "updated": "Diubah oleh {user} pada {date}",
+    "insert": "Sisipkan placeholder",
+    "unknown": "Placeholder tidak dikenal: {names}",
+    "missing": "Teks harus memuat {names}.",
+    "preview": "Pratinjau",
+    "previewTitle": "Pratinjau dengan contoh isu",
+    "previewError": "Pratinjau tidak dapat dibuat.",
+    "save": "Simpan prompt",
+    "saved": "Prompt disimpan.",
+    "saveError": "Prompt tidak dapat disimpan.",
+    "reset": "Atur ulang",
+    "resetTitle": "Hapus teks yang diubah?",
+    "resetDescription": "Teks warisan akan berlaku lagi."
   }
 }

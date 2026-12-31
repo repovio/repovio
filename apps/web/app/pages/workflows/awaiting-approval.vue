@@ -23,6 +23,7 @@
       <UAlert
         color="warning"
         class="rounded-none ring-0 border-0 [box-shadow:none]"
+        data-guide="approval-notice"
         data-provider-approval-notice
         icon="i-lucide-info"
         variant="subtle"
@@ -34,6 +35,8 @@
       <UTable
         sticky
         class="min-h-0 flex-1 overflow-x-auto"
+        data-guide="table"
+        :aria-busy="loading"
         data-awaiting-approval-table
         :columns="columns"
         :data="items"

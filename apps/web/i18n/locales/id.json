@@ -68,7 +68,8 @@
     "addChannelDescription": "Kirim pesan melalui email, obrolan, atau peramban.",
     "changeTheme": "Ubah mode warna",
     "changeLanguage": "Ubah bahasa",
-    "showShortcuts": "Tampilkan pintasan keyboard"
+    "showShortcuts": "Tampilkan pintasan keyboard",
+    "showHelpDescription": "Lihat dan putar semua panduan."
   },
   "common": {
     "save": "Simpan"
@@ -1097,7 +1098,8 @@
       "showSecret": "Tampilkan rahasia",
       "status": "Status konfigurasi",
       "title": "Webhook repositori",
-      "unavailable": "Tidak tersedia"
+      "unavailable": "Tidak tersedia",
+      "openProvider": "Buka webhook di penyedia"
     }
   },
   "repositoryDetails": {
@@ -1837,6 +1839,448 @@
       "users": "pengguna dan peran",
       "webhook": "webhook",
       "workflowFilters": "filter alur kerja"
+    }
+  },
+  "guides": {
+    "steps": {
+      "dashboard": {
+        "navigation": {
+          "title": "Navigasi",
+          "description": "Semua area dapat dibuka dari sini. Angka menunjukkan tempat sesuatu menunggu Anda."
+        },
+        "search": {
+          "title": "Pencarian",
+          "description": "Temukan halaman, tindakan, repositori, issue, dan pull request di satu tempat. Ctrl+K membuka pencarian di mana saja."
+        },
+        "summary": {
+          "title": "Hal terpenting lebih dulu",
+          "description": "Kartu ini menampilkan keadaan alur kerja Anda saat ini. Banyak di antaranya membuka daftar yang sesuai."
+        },
+        "period": {
+          "title": "Periode",
+          "description": "Pilih periode untuk angka penting dan grafik."
+        },
+        "help": {
+          "title": "Bantuan dan pengaturan",
+          "description": "Menu pengguna berisi pengaturan Anda dan, di bawah “Bantuan”, semua panduan untuk diputar lagi."
+        }
+      },
+      "table": {
+        "tools": {
+          "title": "Menyesuaikan tabel",
+          "description": "Urutkan, saring, dan kelompokkan baris, lalu pilih kolomnya. Repovio mengingat pilihan Anda di peramban ini."
+        }
+      },
+      "repositories": {
+        "list": {
+          "title": "Repositori Anda",
+          "description": "Daftar ini memuat semua repositori yang dapat Anda akses, beserta status dan sinkronisasi terakhirnya."
+        },
+        "add": {
+          "title": "Menambahkan repositori",
+          "description": "Pilih akun penyedia dan repositori yang akan dipantau Repovio. Repovio tidak mengubah apa pun di penyedia."
+        },
+        "row": {
+          "title": "Membuka detail",
+          "description": "Pilih sebuah baris untuk membuka repositori beserta aktivitas dan pengaturannya."
+        }
+      },
+      "settings": {
+        "tabs": {
+          "title": "Area pengaturan",
+          "description": "Beralihlah antara profil, token akses, dan area lain yang tersedia untuk peran Anda."
+        },
+        "profile": {
+          "title": "Profil Anda",
+          "description": "Ubah nama yang dilihat orang lain di Repovio dan nama pengguna untuk masuk."
+        },
+        "password": {
+          "title": "Kata sandi",
+          "description": "Setelah Anda mengubah kata sandi, semua sesi lain berakhir."
+        }
+      },
+      "repositoryDetails": {
+        "sync": {
+          "title": "Kebaruan data",
+          "description": "Lihat kapan Repovio terakhir menyinkronkan data dan apakah sinkronisasi sedang berjalan."
+        },
+        "activity": {
+          "title": "Aktivitas terbaru",
+          "description": "Alur kerja, issue, dan pull request terbaru ditampilkan berdampingan. Tautan di atas setiap kartu membuka daftar yang sudah disaring."
+        },
+        "settings": {
+          "title": "Pengaturan repositori",
+          "description": "Di sini Anda mengatur webhook, pembaruan paket, otomatisasi, dan anggota repositori ini."
+        }
+      },
+      "setup": {
+        "welcome": {
+          "title": "Selamat datang di Repovio",
+          "description": "Siapkan repositori pertama Anda dalam beberapa langkah. Anda dapat melewatinya kapan saja dan melanjutkannya nanti dari bantuan."
+        },
+        "provider": {
+          "title": "Menambahkan akun penyedia",
+          "description": "Dengan akun ini, Repovio membaca repositori Anda di GitHub, GitLab, Forgejo, atau Gitea."
+        },
+        "providerDialog": {
+          "title": "Memasukkan akses",
+          "description": "Pilih penyedia, masukkan nama dan aksesnya, lalu simpan. Akses baca sudah cukup. Repovio menyimpan akses secara terenkripsi."
+        },
+        "repository": {
+          "title": "Menambahkan repositori",
+          "description": "Akun sudah terhubung. Sekarang pilih repositori yang akan dipantau Repovio."
+        },
+        "repositoryDialog": {
+          "title": "Memilih repositori",
+          "description": "Pilih akun penyedia dahulu, lalu setidaknya satu repositori, dan simpan."
+        },
+        "secret": {
+          "title": "Menyimpan rahasia webhook",
+          "description": "Buat rahasia dan simpan. Untuk GitLab, buat token di sana dan tempelkan di sini. Penyedia harus dapat menjangkau alamat publik Repovio."
+        },
+        "webhook": {
+          "title": "Membuat webhook di penyedia",
+          "description": "Buka webhook di penyedia pada tab baru. Salin alamat dan rahasia dari sini, lalu pilih peristiwa yang disebutkan."
+        },
+        "delivery": {
+          "title": "Pengiriman pertama",
+          "description": "Kirim pengiriman uji di penyedia atau jalankan alur kerja. Repovio mendeteksi pengiriman itu dengan sendirinya."
+        },
+        "finished": {
+          "title": "Semua siap",
+          "description": "Repovio kini memantau repositori Anda, dan halaman ini menampilkan keadaannya secara ringkas. Selanjutnya, beri akses kepada orang lain atau siapkan notifikasi."
+        }
+      },
+      "inbox": {
+        "views": {
+          "title": "Tiga tampilan",
+          "description": "Beralihlah antara item yang menunggu Anda dan item yang sudah diputuskan atau sedang dikerjakan."
+        },
+        "filters": {
+          "title": "Mempersempit daftar",
+          "description": "Tampilkan hanya issue atau pull request, atau hanya satu repositori."
+        },
+        "row": {
+          "title": "Membuka item",
+          "description": "Pilih sebuah item untuk melihat semua detailnya. Tombol panah berpindah di dalam daftar."
+        },
+        "details": {
+          "title": "Semua untuk keputusan",
+          "description": "Area ini menampilkan deskripsi, perubahan, dan komentar. Jika Anda dapat memutuskan, tombolnya juga ada di sini."
+        }
+      },
+      "workflowRuns": {
+        "list": {
+          "title": "Semua proses di satu tempat",
+          "description": "Daftar ini memuat proses alur kerja dari semua repositori yang dapat Anda akses."
+        },
+        "row": {
+          "title": "Detail sebuah proses",
+          "description": "Setiap baris menampilkan status, repositori, dan waktu. Akhir baris membuka proses di penyedia."
+        }
+      },
+      "awaitingApproval": {
+        "notice": {
+          "title": "Persetujuan di penyedia",
+          "description": "Repovio menunjukkan apa yang menunggu. Anda menyetujuinya di penyedia, karena Repovio tidak mengubah apa pun di sana."
+        },
+        "row": {
+          "title": "Meninjau dan menyetujui",
+          "description": "Tautan di akhir baris membuka halaman yang sesuai di penyedia pada tab baru."
+        }
+      },
+      "needsAttention": {
+        "list": {
+          "title": "Yang sedang gagal",
+          "description": "Daftar ini hanya memuat yang terakhir gagal. Begitu proses baru berhasil, entri hilang dengan sendirinya."
+        }
+      },
+      "workItems": {
+        "summary": {
+          "title": "Ringkasan issue",
+          "description": "Kartu ini menghitung issue yang terbuka, ditugaskan, dan lama tidak berubah."
+        },
+        "search": {
+          "title": "Menemukan dengan cepat",
+          "description": "Cari menurut judul atau nomor. Di sebelahnya, persempit daftar menurut label dan tanggal."
+        },
+        "row": {
+          "title": "Membuka detail",
+          "description": "Judul membuka detail di Repovio. Akhir baris menuju ke penyedia."
+        }
+      },
+      "pullRequests": {
+        "summary": {
+          "title": "Ringkasan pull request",
+          "description": "Kartu ini menunjukkan berapa pull request yang terbuka dan di mana sesuatu menunggu Anda."
+        }
+      },
+      "packageUpdates": {
+        "summary": {
+          "title": "Ringkasan pembaruan",
+          "description": "Kartu ini menunjukkan berapa pembaruan yang tersedia dan seberapa penting pembaruan itu."
+        },
+        "list": {
+          "title": "Versi yang tersedia",
+          "description": "Setiap baris membandingkan versi yang dipakai dengan versi baru. Pembaruan keamanan ada di atas."
+        },
+        "approve": {
+          "title": "Menyetujui beberapa pembaruan",
+          "description": "Setujui beberapa pembaruan dari satu repositori sekaligus. Runner di jaringan Anda menjalankannya."
+        },
+        "requests": {
+          "title": "Permintaan yang berjalan",
+          "description": "Ikuti pembaruan yang disetujui di sini. Pilih permintaan untuk melihat riwayatnya."
+        }
+      },
+      "updateRequest": {
+        "status": {
+          "title": "Status pembaruan",
+          "description": "Lihat apa yang sedang terjadi dan apakah seseorang perlu bertindak."
+        },
+        "items": {
+          "title": "Paket yang disertakan",
+          "description": "Pembaruan mengubah paket ini, masing-masing dengan versi lama dan barunya."
+        },
+        "history": {
+          "title": "Riwayat",
+          "description": "Riwayat mencatat siapa yang menyetujui pembaruan dan apa yang dilakukan runner."
+        }
+      },
+      "jobs": {
+        "summary": {
+          "title": "Status sinkronisasi",
+          "description": "Angka ini menunjukkan berapa repositori yang menunggu, sedang disinkronkan, atau bermasalah."
+        },
+        "start": {
+          "title": "Sinkronkan sekarang",
+          "description": "Repovio menyinkronkan data dengan sendirinya. Tombol ini memulai semua sinkronisasi sekaligus."
+        },
+        "list": {
+          "title": "Pekerjaan per repositori",
+          "description": "Setiap baris menampilkan kemajuan, proses berikutnya, dan kesalahan terakhir sebuah repositori."
+        }
+      },
+      "alerts": {
+        "summary": {
+          "title": "Peringatan terbuka",
+          "description": "Kartu ini menghitung peringatan terbuka menurut tingkat keparahannya."
+        },
+        "search": {
+          "title": "Mencari",
+          "description": "Cari sebuah istilah. Di sebelahnya, persempit daftar menurut tanggal perubahan terakhir."
+        },
+        "row": {
+          "title": "Melihat detail",
+          "description": "Judul membuka detail. Repovio tidak pernah menampilkan nilai rahasia."
+        }
+      },
+      "notifications": {
+        "push": {
+          "title": "Di perangkat ini",
+          "description": "Lonceng menampilkan notifikasi terbaru Anda. Di sana Anda juga mengaktifkan notifikasi untuk peramban ini, terpisah untuk setiap perangkat."
+        },
+        "add": {
+          "title": "Menyiapkan kanal",
+          "description": "Kanal menentukan ke mana Repovio melaporkan peristiwa tertentu, misalnya ke sebuah obrolan."
+        },
+        "list": {
+          "title": "Mengelola kanal",
+          "description": "Daftar ini menampilkan semua kanal dengan tujuan dan peristiwanya. Kanal yang Anda kelola dapat diuji atau diubah di akhir baris."
+        }
+      },
+      "notificationHistory": {
+        "list": {
+          "title": "Semua pengiriman",
+          "description": "Periksa di sini apakah sebuah notifikasi sampai, atau mengapa gagal."
+        },
+        "row": {
+          "title": "Melihat percobaan",
+          "description": "Ikon mata di akhir baris menampilkan setiap percobaan pengiriman."
+        }
+      },
+      "providers": {
+        "add": {
+          "title": "Menghubungkan akun",
+          "description": "Hubungkan GitHub, GitLab, Forgejo, atau Gitea. Setelah itu Anda dapat menambahkan repositori dari akun ini."
+        },
+        "list": {
+          "title": "Akun yang terhubung",
+          "description": "Melalui akun ini Repovio hanya membaca data dan tidak mengubah apa pun di penyedia."
+        },
+        "row": {
+          "title": "Menjeda atau menghapus",
+          "description": "Di akhir baris, jeda sinkronisasi sebuah akun atau hapus akun itu."
+        }
+      },
+      "users": {
+        "list": {
+          "title": "Siapa yang memiliki akses",
+          "description": "Lihat semua akun dengan peran dan cara masuknya. Akses ke repositori diberikan di pengaturan repositori itu."
+        },
+        "row": {
+          "title": "Mengelola akun",
+          "description": "Di akhir baris, kelola token sebuah akun atau hapus akun itu."
+        }
+      },
+      "userGroups": {
+        "create": {
+          "title": "Membuat grup",
+          "description": "Grup memberi beberapa orang akses yang sama ke repositori. Setelah dibuat, tambahkan anggotanya."
+        },
+        "list": {
+          "title": "Grup Anda",
+          "description": "Semua grup ada di sini. Anda menetapkan grup ke repositori di pengaturan repositori itu."
+        },
+        "row": {
+          "title": "Mengelola grup",
+          "description": "Di akhir baris, ubah anggota, ganti nama grup, atau hapus grup itu."
+        }
+      },
+      "apiTokens": {
+        "create": {
+          "title": "Membuat token",
+          "description": "Buat token tersendiri untuk setiap program. Token hanya ditampilkan sekali, jadi segera salin."
+        },
+        "list": {
+          "title": "Token Anda",
+          "description": "Kartu ini mencantumkan token Anda. Cabut token begitu Anda tidak lagi membutuhkannya."
+        }
+      },
+      "mcp": {
+        "create": {
+          "title": "Menghubungkan asisten AI",
+          "description": "Dengan token, asisten AI dapat membaca apa yang Anda lihat di Repovio. Asisten tidak dapat mengubah apa pun."
+        },
+        "list": {
+          "title": "Memeriksa akses",
+          "description": "Lihat kapan token terakhir dipakai dan cabut bila perlu."
+        }
+      },
+      "authentication": {
+        "enable": {
+          "title": "Masuk secara terpusat",
+          "description": "Aktifkan masuk melalui penyedia identitas Anda di sini. Akun lokal tetap berfungsi."
+        },
+        "callback": {
+          "title": "Mendaftarkan alamat",
+          "description": "Salin alamat ini dan daftarkan di penyedia identitas Anda."
+        },
+        "groups": {
+          "title": "Menetapkan peran",
+          "description": "Tentukan grup mana dari penyedia identitas Anda yang mendapat peran mana di Repovio."
+        }
+      },
+      "runners": {
+        "create": {
+          "title": "Menambahkan runner",
+          "description": "Runner menjalankan pembaruan yang disetujui di jaringan Anda. Pilih repositori yang menjadi tanggung jawabnya."
+        },
+        "list": {
+          "title": "Apakah runner aktif?",
+          "description": "Kontak terakhir menunjukkan apakah runner masih bekerja. Di sini Anda juga membuat token baru untuknya."
+        }
+      },
+      "system": {
+        "retention": {
+          "title": "Menyimpan data",
+          "description": "Tentukan berapa hari Repovio menyimpan proses alur kerja. Issue dan pull request ada di bawahnya."
+        },
+        "dateFormat": {
+          "title": "Tanggal dan waktu",
+          "description": "Pilih cara Repovio menampilkan tanggal dan waktu untuk semua orang."
+        },
+        "statusLabels": {
+          "title": "Label status",
+          "description": "Otomatisasi memasang nama ini sebagai label di penyedia agar statusnya juga terlihat di sana."
+        },
+        "setup": {
+          "title": "Melanjutkan penyiapan",
+          "description": "Lihat apa yang masih dibutuhkan repositori pertama dan mulai lagi panduan penyiapan."
+        }
+      },
+      "prompts": {
+        "kind": {
+          "title": "Memilih tugas",
+          "description": "Setiap jenis tugas memiliki prompt sendiri. Perubahan Anda berlaku untuk tugas baru di semua repositori tanpa prompt sendiri."
+        },
+        "placeholders": {
+          "title": "Menyisipkan placeholder",
+          "description": "Repovio menggantinya dengan data issue yang disetujui. Pratinjau menunjukkan hasilnya dengan sebuah contoh."
+        }
+      }
+    },
+    "back": "Kembali",
+    "next": "Lanjut",
+    "skip": "Lewati",
+    "finish": "Selesai",
+    "progress": "{current} dari {total}",
+    "selectTarget": "Pilih elemen yang disorot untuk melanjutkan.",
+    "turnOff": "Jangan tampilkan panduan secara otomatis",
+    "saveError": "Pengaturan tidak dapat disimpan.",
+    "waitsForCompletion": "Panduan berlanjut dengan sendirinya begitu Anda selesai.",
+    "help": {
+      "title": "Bantuan",
+      "description": "Pilih sebuah panduan. Repovio membuka halamannya dan menunjukkan fungsi terpentingnya.",
+      "list": "Panduan",
+      "status": {
+        "new": "Baru",
+        "finished": "Selesai",
+        "skipped": "Dilewati",
+        "updated": "Diperbarui"
+      },
+      "needsEntry": {
+        "repository-details": "Tersedia begitu Anda dapat mengakses sebuah repositori.",
+        "update-request": "Tersedia begitu ada permintaan pembaruan yang dapat Anda akses."
+      },
+      "entryError": "Halaman untuk panduan ini tidak ditemukan. Buka bantuan lagi.",
+      "autoStart": "Tampilkan panduan secara otomatis",
+      "autoStartDescription": "Panduan yang sesuai dimulai dengan sendirinya pada kunjungan pertama ke sebuah halaman.",
+      "reset": "Tampilkan semua panduan lagi",
+      "resetDone": "Semua panduan kembali menjadi baru."
+    },
+    "pages": {
+      "repositoryDetails": {
+        "title": "Detail repositori",
+        "description": "Aktivitas, sinkronisasi, dan pengaturan satu repositori."
+      },
+      "inbox": {
+        "description": "Issue dan pull request yang menunggu keputusan."
+      },
+      "packageUpdates": {
+        "description": "Versi baru paket di repositori Anda. Pembaruan keamanan ditampilkan lebih dulu."
+      },
+      "updateRequest": {
+        "title": "Permintaan pembaruan",
+        "description": "Status, perubahan, dan riwayat pembaruan yang disetujui."
+      },
+      "notificationHistory": {
+        "description": "Apa yang dikirim Repovio, kapan, dan apakah sampai."
+      }
+    },
+    "setup": {
+      "title": "Menyiapkan repositori pertama",
+      "description": "Hubungkan penyedia, tambahkan repositori, dan siapkan webhook-nya.",
+      "begin": "Mulai",
+      "start": "Mulai penyiapan",
+      "continue": "Lanjutkan penyiapan",
+      "progress": "{finished} dari {total} langkah selesai",
+      "steps": "Langkah penyiapan",
+      "done": "selesai",
+      "open": "belum",
+      "conditions": {
+        "providerAccount": "Akun penyedia terhubung",
+        "repository": "Repositori ditambahkan",
+        "webhookConfigured": "Rahasia webhook disimpan",
+        "webhookReceived": "Pengiriman pertama diterima"
+      },
+      "withoutWebhook": "Lanjut tanpa webhook",
+      "webhookCreated": "Webhook sudah dibuat",
+      "withoutWaiting": "Lanjut tanpa menunggu",
+      "waiting": "Menunggu pengiriman pertama…",
+      "problems": "Belum ada pengiriman? Periksa apakah penyedia dapat menjangkau alamat publik Anda, apakah rahasianya sama persis, dan apakah peristiwa yang tepat dipilih. Penyedia menampilkan respons untuk setiap pengiriman.",
+      "addMembers": "Kelola pengguna",
+      "addNotifications": "Siapkan notifikasi"
     }
   }
 }

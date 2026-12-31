@@ -42,7 +42,7 @@
       >
         <span class="hidden sm:inline">{{ $t('githubApp.title') }}</span>
       </UButton>
-      <UButton icon="i-lucide-plus" :aria-label="$t('providers.add')" @click="openAddDialog">
+      <UButton data-guide="provider-add" icon="i-lucide-plus" :aria-label="$t('providers.add')" @click="openAddDialog">
         <span class="hidden sm:inline">{{ $t('providers.add') }}</span>
       </UButton>
     </template>
@@ -76,6 +76,8 @@
         sticky
         v-model:column-pinning="columnPinning"
         class="min-h-0 flex-1"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="columns"
         :data="items"
         :empty="$t(tableError ? 'pageErrors.unavailable' : 'providers.empty')"

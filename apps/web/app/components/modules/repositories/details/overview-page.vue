@@ -1,10 +1,14 @@
 <template>
   <div v-if="repository" class="space-y-6 p-4 sm:p-6 lg:p-8">
     <ModulesRepositoriesDetailsGeneralCard :editable="false" :repository="repository" />
-    <ModulesRepositoriesDetailsSyncStatusCard :repository="repository" />
+    <ModulesRepositoriesDetailsSyncStatusCard data-guide="repository-sync" :repository="repository" />
 
     <div class="grid gap-6 xl:grid-cols-3">
-      <ModulesRepositoriesDetailsActivitySection kind="workflowRuns" :repository-id="repository.id" />
+      <ModulesRepositoriesDetailsActivitySection
+        data-guide="repository-activity"
+        kind="workflowRuns"
+        :repository-id="repository.id"
+      />
       <ModulesRepositoriesDetailsActivitySection kind="issues" :repository-id="repository.id" />
       <ModulesRepositoriesDetailsActivitySection kind="pullRequests" :repository-id="repository.id" />
       <ModulesRepositoriesDetailsActivitySection

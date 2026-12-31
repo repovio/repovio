@@ -44,6 +44,8 @@
     <LayoutCommandPalette />
     <CommonDialogsShortcuts />
     <LayoutChangelogDialog v-model:open="changelogOpen" />
+    <ModulesGuidesHelpDialog />
+    <ModulesGuidesPlayer />
   </UDashboardGroup>
 </template>
 

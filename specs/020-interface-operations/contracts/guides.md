@@ -26,6 +26,7 @@ decides who can use it. A step has:
 | `advance`       | `button` (default), `click` on the target, or `condition` for a step that only an action finishes    |
 | `completedBy`   | Part of the setup progress that finishes the step. Finished steps are left out                       |
 | `route`         | Page of a step in a workflow. The guide opens it                                                     |
+| `query`         | Query of the page in `route`, for example the tab of the repository settings                         |
 | `inDialog`      | The target is a dialog. If it closes without a result, the guide goes back to the step that opens it |
 | `fallback`      | `center` (default) or `skip` if the target is missing after 3 seconds                                |
 | `part`          | Optional part of a table: `header`, or `row` for the first entry                                     |

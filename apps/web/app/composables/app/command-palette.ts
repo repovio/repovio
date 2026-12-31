@@ -2,12 +2,15 @@ import type { CommandPaletteItem } from '#ui/types';
 import { computed, nextTick } from 'vue';
 
 import { useBranding } from '~/composables/app/branding';
+import { useGuideHelp } from '~/composables/app/guide-help';
+import { useSetupGuide } from '~/composables/app/guides';
 import { useLocales } from '~/composables/app/locales';
 import { addDialogName } from '~/composables/app/query-dialog';
 import { useShortcuts } from '~/composables/app/shortcuts';
 import { useSignOut } from '~/composables/app/sign-out';
 import { useThemes } from '~/composables/app/themes';
 import { useAuthStore } from '~/store/auth';
+import { waitForDialog } from '~/util/guide-targets';
 
 /** Share command-palette visibility between the global modal and navbar trigger. */
 export function useCommandPalette() {
@@ -49,6 +52,8 @@ export function useCommandActions(dialogs: CommandDialogs) {
   const auth = useAuthStore();
   const branding = useBranding();
   const { close } = useCommandPalette();
+  const { startSetup } = useSetupGuide();
+  const { show: showHelp } = useGuideHelp();
   const { open: shortcutsOpen } = useShortcuts();
   const { availableLocales, handleSelectLocale, isChangingLocale, locale } = useLocales();
   const { colorMode, setTheme, themes } = useThemes();
@@ -66,6 +71,18 @@ export function useCommandActions(dialogs: CommandDialogs) {
   function createAdministrativeActions(): CommandPaletteItem[] {
     if (auth.user?.role !== 'SYSTEM_ADMIN') return [];
     return [
+      {
+        description: t('guides.setup.description'),
+        icon: 'i-lucide-circle-play',
+        id: 'action:setup',
+        label: t('guides.setup.title'),
+        onSelect: closeBefore(
+          /** Plays the guide once the search has left the page. */ async () => {
+            await waitForDialog();
+            await startSetup();
+          },
+        ),
+      },
       {
         description: t('commandPalette.addProviderDescription'),
         icon: 'i-lucide-plug-zap',
@@ -128,6 +145,13 @@ export function useCommandActions(dialogs: CommandDialogs) {
         id: 'action:language',
         label: t('commandPalette.changeLanguage'),
         placeholder: t('commandPalette.changeLanguage'),
+      },
+      {
+        description: t('commandPalette.showHelpDescription'),
+        icon: 'i-tabler-help-circle',
+        id: 'action:help',
+        label: t('guides.help.title'),
+        onSelect: closeBefore(showHelp),
       },
       ...(branding.value.brandDocsUrl
         ? [

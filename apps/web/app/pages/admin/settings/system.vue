@@ -42,6 +42,7 @@
         />
 
         <UFormField
+          data-guide="system-retention"
           name="workflowRunRetentionDays"
           :help="$t('settings.workflowRunRetentionHelp')"
           :label="$t('settings.workflowRunRetention')"
@@ -105,6 +106,7 @@
         </UFormField>
 
         <UFormField
+          data-guide="system-date-format"
           name="dateTimeFormat"
           :help="$t('settings.dateTimeFormatHelp')"
           :label="$t('settings.dateTimeFormat')"
@@ -134,6 +136,7 @@
         </div>
       </UForm>
     </UCard>
+    <ModulesGuidesSetupCard data-guide="setup-card" />
   </div>
 </template>
 

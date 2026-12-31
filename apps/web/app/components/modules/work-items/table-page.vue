@@ -12,6 +12,7 @@
     <template #actions>
       <CommonTableSearch
         v-model="search"
+        data-guide="work-item-search"
         :label="$t('workItems.search')"
         :placeholder="$t('workItems.searchPlaceholder')"
       />
@@ -66,6 +67,7 @@
     <template v-if="!repositoryId" #summary>
       <div class="p-4 sm:p-6">
         <ModulesWorkItemsSummaryCards
+          data-guide="work-item-summary"
           :loading="summaryLoading"
           :metrics="summaryMetrics"
           :title="$t('workItems.summary')"
@@ -92,6 +94,8 @@
         sticky
         v-model:column-pinning="columnPinning"
         class="min-h-0 flex-1 overflow-x-auto"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="columns"
         :data="items"
         :empty="$t(tableError ? 'pageErrors.unavailable' : 'workItems.empty')"

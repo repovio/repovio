@@ -19,7 +19,12 @@
           <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
         </template>
       </QTableSorting>
-      <UButton icon="i-lucide-plus" :label="$t('userGroups.create')" @click="edit(null)" />
+      <UButton
+        data-guide="user-group-create"
+        icon="i-lucide-plus"
+        :label="$t('userGroups.create')"
+        @click="edit(null)"
+      />
     </template>
     <template v-if="actionError" #before-table>
       <div class="p-4 sm:px-6">
@@ -28,6 +33,8 @@
     </template>
     <UTable
       class="min-h-0 flex-1"
+      data-guide="table"
+      :aria-busy="loading"
       :columns="columns"
       :data="items"
       :loading="loading"

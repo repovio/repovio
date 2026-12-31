@@ -68,7 +68,8 @@
     "addChannelDescription": "メール、チャット、ブラウザーでメッセージを送信します。",
     "changeTheme": "カラーモードを変更",
     "changeLanguage": "言語を変更",
-    "showShortcuts": "キーボードショートカットを表示"
+    "showShortcuts": "キーボードショートカットを表示",
+    "showHelpDescription": "すべてのガイドを表示して再生します。"
   },
   "common": {
     "save": "保存"
@@ -1097,7 +1098,8 @@
       "showSecret": "シークレットを表示",
       "status": "設定状態",
       "title": "リポジトリの Webhook",
-      "unavailable": "利用不可"
+      "unavailable": "利用不可",
+      "openProvider": "プロバイダーの Webhook を開く"
     }
   },
   "repositoryDetails": {
@@ -1837,6 +1839,448 @@
       "users": "ユーザーとロール",
       "webhook": "Webhook",
       "workflowFilters": "ワークフローフィルター"
+    }
+  },
+  "guides": {
+    "steps": {
+      "dashboard": {
+        "navigation": {
+          "title": "ナビゲーション",
+          "description": "ここからすべての画面に移動できます。数字は、対応を待っているものがある場所を示します。"
+        },
+        "search": {
+          "title": "検索",
+          "description": "ページ、操作、リポジトリ、Issue、プルリクエストを 1 か所で探せます。Ctrl+K でどこからでも検索を開けます。"
+        },
+        "summary": {
+          "title": "まず要点から",
+          "description": "これらのカードはワークフローの現在の状態を示します。多くのカードから対応する一覧を開けます。"
+        },
+        "period": {
+          "title": "期間",
+          "description": "主要な数値とグラフの期間を選択します。"
+        },
+        "help": {
+          "title": "ヘルプと設定",
+          "description": "ユーザーメニューには設定があり、「ヘルプ」からすべてのガイドをもう一度再生できます。"
+        }
+      },
+      "table": {
+        "tools": {
+          "title": "表の調整",
+          "description": "行を並べ替え、絞り込み、グループ化し、列を選択します。Repovio はこのブラウザーで選択内容を記憶します。"
+        }
+      },
+      "repositories": {
+        "list": {
+          "title": "あなたのリポジトリ",
+          "description": "この一覧には、アクセスできるすべてのリポジトリとその状態、最後の同期が表示されます。"
+        },
+        "add": {
+          "title": "リポジトリの追加",
+          "description": "プロバイダーアカウントと、Repovio で追跡するリポジトリを選択します。Repovio はプロバイダー側を何も変更しません。"
+        },
+        "row": {
+          "title": "詳細を開く",
+          "description": "行を選択すると、そのリポジトリのアクティビティと設定が開きます。"
+        }
+      },
+      "settings": {
+        "tabs": {
+          "title": "設定の区分",
+          "description": "プロフィール、アクセストークン、ロールに応じて使えるその他の区分を切り替えます。"
+        },
+        "profile": {
+          "title": "あなたのプロフィール",
+          "description": "Repovio でほかの人に表示される名前と、サインインに使うユーザー名を変更します。"
+        },
+        "password": {
+          "title": "パスワード",
+          "description": "パスワードを変更すると、ほかのすべてのセッションが終了します。"
+        }
+      },
+      "repositoryDetails": {
+        "sync": {
+          "title": "データの新しさ",
+          "description": "Repovio が最後にデータを同期した時刻と、同期が実行中かどうかを確認できます。"
+        },
+        "activity": {
+          "title": "最近のアクティビティ",
+          "description": "最新のワークフロー、Issue、プルリクエストが並んで表示されます。各カードの上部のリンクから、絞り込まれた一覧を開けます。"
+        },
+        "settings": {
+          "title": "リポジトリの設定",
+          "description": "ここで、このリポジトリの Webhook、パッケージの更新、自動化、メンバーを設定します。"
+        }
+      },
+      "setup": {
+        "welcome": {
+          "title": "Repovio へようこそ",
+          "description": "数ステップで最初のリポジトリを設定できます。いつでもスキップして、あとでヘルプから続けられます。"
+        },
+        "provider": {
+          "title": "プロバイダーアカウントの追加",
+          "description": "Repovio はこのアカウントを使って、GitHub、GitLab、Forgejo、Gitea のリポジトリを読み取ります。"
+        },
+        "providerDialog": {
+          "title": "アクセス情報の入力",
+          "description": "プロバイダーを選び、名前とアクセス情報を入力して保存します。読み取りアクセスで十分です。Repovio はアクセス情報を暗号化して保存します。"
+        },
+        "repository": {
+          "title": "リポジトリの追加",
+          "description": "アカウントが接続されました。次に、Repovio で追跡するリポジトリを選択します。"
+        },
+        "repositoryDialog": {
+          "title": "リポジトリの選択",
+          "description": "まずプロバイダーアカウント、次に 1 つ以上のリポジトリを選択して保存します。"
+        },
+        "secret": {
+          "title": "Webhook シークレットの保存",
+          "description": "シークレットを生成して保存します。GitLab の場合は、GitLab でトークンを生成してここに貼り付けます。プロバイダーから Repovio の公開アドレスに接続できる必要があります。"
+        },
+        "webhook": {
+          "title": "プロバイダーでの Webhook の作成",
+          "description": "プロバイダーの Webhook ページを新しいタブで開きます。ここからアドレスとシークレットをコピーし、記載されているイベントを選択します。"
+        },
+        "delivery": {
+          "title": "最初の配信",
+          "description": "プロバイダーでテスト配信を送信するか、ワークフローを開始します。Repovio が配信を自動で検出します。"
+        },
+        "finished": {
+          "title": "準備完了",
+          "description": "Repovio がリポジトリを追跡するようになり、このページで状態をひと目で確認できます。次は、ほかの人にアクセスを付与するか、通知を設定しましょう。"
+        }
+      },
+      "inbox": {
+        "views": {
+          "title": "3 つの表示",
+          "description": "あなたの対応を待つ項目と、すでに決定済みまたは作業中の項目を切り替えます。"
+        },
+        "filters": {
+          "title": "一覧の絞り込み",
+          "description": "Issue だけ、プルリクエストだけ、または 1 つのリポジトリだけを表示します。"
+        },
+        "row": {
+          "title": "項目を開く",
+          "description": "項目を選択すると、すべての詳細が表示されます。矢印キーで一覧内を移動できます。"
+        },
+        "details": {
+          "title": "判断に必要なすべて",
+          "description": "ここには説明、変更内容、コメントが表示されます。判断する権限がある場合は、そのためのボタンもあります。"
+        }
+      },
+      "workflowRuns": {
+        "list": {
+          "title": "すべての実行を 1 か所に",
+          "description": "この一覧には、アクセスできるすべてのリポジトリのワークフロー実行が含まれます。"
+        },
+        "row": {
+          "title": "実行の詳細",
+          "description": "各行には状態、リポジトリ、時刻が表示されます。行の末尾からプロバイダーで実行を開けます。"
+        }
+      },
+      "awaitingApproval": {
+        "notice": {
+          "title": "プロバイダーでの承認",
+          "description": "Repovio は待機中のものを表示します。Repovio はプロバイダー側を何も変更しないため、承認はプロバイダーで行います。"
+        },
+        "row": {
+          "title": "確認と承認",
+          "description": "行の末尾のリンクから、プロバイダーの該当ページを新しいタブで開けます。"
+        }
+      },
+      "needsAttention": {
+        "list": {
+          "title": "現在失敗しているもの",
+          "description": "この一覧には、最後の実行が失敗したものだけが含まれます。新しい実行が成功すると、項目は自動で消えます。"
+        }
+      },
+      "workItems": {
+        "summary": {
+          "title": "Issue の概要",
+          "description": "これらのカードは、未完了、割り当て済み、長期間変更のない Issue を数えます。"
+        },
+        "search": {
+          "title": "すばやく探す",
+          "description": "タイトルまたは番号で検索します。その横で、ラベルと日付により一覧を絞り込めます。"
+        },
+        "row": {
+          "title": "詳細を開く",
+          "description": "タイトルから Repovio の詳細を開けます。行の末尾からはプロバイダーに移動します。"
+        }
+      },
+      "pullRequests": {
+        "summary": {
+          "title": "プルリクエストの概要",
+          "description": "これらのカードは、開いているプルリクエストの数と、対応を待っている場所を示します。"
+        }
+      },
+      "packageUpdates": {
+        "summary": {
+          "title": "更新の概要",
+          "description": "これらのカードは、利用できる更新の数とその重要度を示します。"
+        },
+        "list": {
+          "title": "利用できるバージョン",
+          "description": "各行で、使用中のバージョンと新しいバージョンを比較します。セキュリティ更新は一番上に表示されます。"
+        },
+        "approve": {
+          "title": "複数の更新の承認",
+          "description": "1 つのリポジトリの複数の更新を一度に承認します。ネットワーク内のランナーが実行します。"
+        },
+        "requests": {
+          "title": "進行中のリクエスト",
+          "description": "承認した更新をここで追跡します。リクエストを選択すると履歴が表示されます。"
+        }
+      },
+      "updateRequest": {
+        "status": {
+          "title": "更新の状態",
+          "description": "現在の状況と、誰かの対応が必要かどうかを確認できます。"
+        },
+        "items": {
+          "title": "含まれるパッケージ",
+          "description": "この更新で変更されるパッケージと、それぞれの旧バージョンと新バージョンです。"
+        },
+        "history": {
+          "title": "履歴",
+          "description": "誰が更新を承認し、ランナーが何を行ったかが記録されます。"
+        }
+      },
+      "jobs": {
+        "summary": {
+          "title": "同期の状態",
+          "description": "これらの数字は、待機中、同期中、問題のあるリポジトリの数を示します。"
+        },
+        "start": {
+          "title": "今すぐ同期",
+          "description": "Repovio はデータを自動で同期します。このボタンはすべての同期を一度に開始します。"
+        },
+        "list": {
+          "title": "リポジトリごとのジョブ",
+          "description": "各行には、リポジトリの進行状況、次の実行、最後のエラーが表示されます。"
+        }
+      },
+      "alerts": {
+        "summary": {
+          "title": "未対応のアラート",
+          "description": "これらのカードは、未対応のアラートを重大度別に数えます。"
+        },
+        "search": {
+          "title": "検索",
+          "description": "語句で検索します。その横で、最終変更日により一覧を絞り込めます。"
+        },
+        "row": {
+          "title": "詳細を見る",
+          "description": "タイトルから詳細を開けます。Repovio がシークレットの値を表示することはありません。"
+        }
+      },
+      "notifications": {
+        "push": {
+          "title": "このデバイスで",
+          "description": "ベルには最新の通知が表示されます。このブラウザーの通知もそこで有効にします。設定はデバイスごとです。"
+        },
+        "add": {
+          "title": "チャネルの設定",
+          "description": "チャネルは、Repovio がどのイベントをどこに知らせるかを定めます。たとえばチャットに送れます。"
+        },
+        "list": {
+          "title": "チャネルの管理",
+          "description": "この一覧には、すべてのチャネルと送信先、イベントが表示されます。管理しているチャネルは、行の末尾でテストまたは変更できます。"
+        }
+      },
+      "notificationHistory": {
+        "list": {
+          "title": "すべての配信",
+          "description": "通知が届いたか、または失敗した理由をここで確認できます。"
+        },
+        "row": {
+          "title": "試行を見る",
+          "description": "行の末尾の目のアイコンで、すべての配信試行を表示します。"
+        }
+      },
+      "providers": {
+        "add": {
+          "title": "アカウントの接続",
+          "description": "GitHub、GitLab、Forgejo、Gitea を接続します。その後、このアカウントのリポジトリを追加できます。"
+        },
+        "list": {
+          "title": "接続済みのアカウント",
+          "description": "Repovio はこれらのアカウントを通じてデータを読み取るだけで、プロバイダー側を何も変更しません。"
+        },
+        "row": {
+          "title": "一時停止または削除",
+          "description": "行の末尾で、アカウントの同期を一時停止するか、アカウントを削除します。"
+        }
+      },
+      "users": {
+        "list": {
+          "title": "アクセスできる人",
+          "description": "すべてのアカウントとそのロール、サインイン方法を確認できます。リポジトリへのアクセスは、そのリポジトリの設定で付与します。"
+        },
+        "row": {
+          "title": "アカウントの管理",
+          "description": "行の末尾で、アカウントのトークンを管理するか、アカウントを削除します。"
+        }
+      },
+      "userGroups": {
+        "create": {
+          "title": "グループの作成",
+          "description": "グループを使うと、複数の人に同じリポジトリへのアクセスを付与できます。作成後にメンバーを追加してください。"
+        },
+        "list": {
+          "title": "あなたのグループ",
+          "description": "すべてのグループがここに表示されます。リポジトリへの割り当ては、そのリポジトリの設定で行います。"
+        },
+        "row": {
+          "title": "グループの管理",
+          "description": "行の末尾で、メンバーの変更、グループ名の変更、グループの削除ができます。"
+        }
+      },
+      "apiTokens": {
+        "create": {
+          "title": "トークンの作成",
+          "description": "プログラムごとに別のトークンを作成します。表示されるのは一度だけなので、すぐにコピーしてください。"
+        },
+        "list": {
+          "title": "あなたのトークン",
+          "description": "このカードにはトークンの一覧が表示されます。不要になったトークンはすぐに取り消してください。"
+        }
+      },
+      "mcp": {
+        "create": {
+          "title": "AI アシスタントの接続",
+          "description": "トークンを使うと、AI アシスタントは Repovio であなたに見える内容を読み取れます。変更は一切できません。"
+        },
+        "list": {
+          "title": "アクセスの確認",
+          "description": "トークンが最後に使われた時刻を確認し、必要に応じて取り消します。"
+        }
+      },
+      "authentication": {
+        "enable": {
+          "title": "一元的なサインイン",
+          "description": "ID プロバイダーによるサインインをここで有効にします。ローカルアカウントも引き続き使えます。"
+        },
+        "callback": {
+          "title": "アドレスの登録",
+          "description": "このアドレスをコピーして、ID プロバイダーに登録します。"
+        },
+        "groups": {
+          "title": "ロールの割り当て",
+          "description": "ID プロバイダーのどのグループに、Repovio のどのロールを付与するかを定めます。"
+        }
+      },
+      "runners": {
+        "create": {
+          "title": "ランナーの追加",
+          "description": "ランナーは、承認された更新をネットワーク内で実行します。担当するリポジトリを選択します。"
+        },
+        "list": {
+          "title": "ランナーは動いていますか？",
+          "description": "最後の接続から、ランナーがまだ動作しているかがわかります。新しいトークンもここで作成します。"
+        }
+      },
+      "system": {
+        "retention": {
+          "title": "データの保持",
+          "description": "Repovio がワークフロー実行を保持する日数を定めます。Issue とプルリクエストの設定はその下にあります。"
+        },
+        "dateFormat": {
+          "title": "日付と時刻",
+          "description": "Repovio が全員に日付と時刻をどう表示するかを選択します。"
+        },
+        "statusLabels": {
+          "title": "ステータスラベル",
+          "description": "自動化がこれらの名前をプロバイダーのラベルとして設定するので、状態がプロバイダー側でも見えます。"
+        },
+        "setup": {
+          "title": "設定の続行",
+          "description": "最初のリポジトリに何が足りないかを確認し、設定ガイドをもう一度開始できます。"
+        }
+      },
+      "prompts": {
+        "kind": {
+          "title": "タスクの選択",
+          "description": "タスクの種類ごとに専用のプロンプトがあります。変更は、独自のプロンプトがないすべてのリポジトリの新しいタスクに適用されます。"
+        },
+        "placeholders": {
+          "title": "プレースホルダーの挿入",
+          "description": "Repovio はこれらを承認された Issue のデータに置き換えます。プレビューで例を使った結果を確認できます。"
+        }
+      }
+    },
+    "back": "戻る",
+    "next": "次へ",
+    "skip": "スキップ",
+    "finish": "完了",
+    "progress": "{current} / {total}",
+    "selectTarget": "続けるには、強調表示された要素を選択してください。",
+    "turnOff": "ガイドを自動で表示しない",
+    "saveError": "設定を保存できませんでした。",
+    "waitsForCompletion": "完了すると、ガイドは自動で次に進みます。",
+    "help": {
+      "title": "ヘルプ",
+      "description": "ガイドを選択してください。Repovio がそのページを開き、重要な機能を案内します。",
+      "list": "ガイド",
+      "status": {
+        "new": "新規",
+        "finished": "完了",
+        "skipped": "スキップ済み",
+        "updated": "更新あり"
+      },
+      "needsEntry": {
+        "repository-details": "リポジトリにアクセスできるようになると利用できます。",
+        "update-request": "アクセスできる更新リクエストがあると利用できます。"
+      },
+      "entryError": "このガイドのページが見つかりませんでした。ヘルプをもう一度開いてください。",
+      "autoStart": "ガイドを自動で表示",
+      "autoStartDescription": "ページを初めて開いたときに、対応するガイドが自動で始まります。",
+      "reset": "すべてのガイドを再表示",
+      "resetDone": "すべてのガイドが新規に戻りました。"
+    },
+    "pages": {
+      "repositoryDetails": {
+        "title": "リポジトリの詳細",
+        "description": "1 つのリポジトリのアクティビティ、同期、設定。"
+      },
+      "inbox": {
+        "description": "判断を待っている Issue とプルリクエスト。"
+      },
+      "packageUpdates": {
+        "description": "リポジトリ内のパッケージの新しいバージョン。セキュリティ更新が先に表示されます。"
+      },
+      "updateRequest": {
+        "title": "更新リクエスト",
+        "description": "承認された更新の状態、変更内容、履歴。"
+      },
+      "notificationHistory": {
+        "description": "Repovio が何をいつ送信し、届いたかどうか。"
+      }
+    },
+    "setup": {
+      "title": "最初のリポジトリの設定",
+      "description": "プロバイダーを接続し、リポジトリを追加して、Webhook を設定します。",
+      "begin": "開始",
+      "start": "設定を開始",
+      "continue": "設定を続ける",
+      "progress": "{total} ステップ中 {finished} ステップ完了",
+      "steps": "設定のステップ",
+      "done": "完了",
+      "open": "未完了",
+      "conditions": {
+        "providerAccount": "プロバイダーアカウントを接続済み",
+        "repository": "リポジトリを追加済み",
+        "webhookConfigured": "Webhook シークレットを保存済み",
+        "webhookReceived": "最初の配信を受信済み"
+      },
+      "withoutWebhook": "Webhook なしで続ける",
+      "webhookCreated": "Webhook を作成しました",
+      "withoutWaiting": "待たずに続ける",
+      "waiting": "最初の配信を待っています…",
+      "problems": "まだ配信がありませんか？プロバイダーから公開アドレスに接続できること、シークレットが完全に一致していること、正しいイベントが選択されていることを確認してください。プロバイダーでは各配信への応答を確認できます。",
+      "addMembers": "ユーザーを管理",
+      "addNotifications": "通知を設定"
     }
   }
 }

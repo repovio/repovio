@@ -5,6 +5,7 @@
     aria-keyshortcuts="/ Control+K Meta+K"
     class="min-w-0 w-44 max-w-full justify-start sm:w-72"
     color="neutral"
+    data-guide="search"
     icon="i-lucide-search"
     variant="outline"
     :aria-expanded="open"

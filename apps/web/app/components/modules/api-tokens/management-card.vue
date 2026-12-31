@@ -1,5 +1,5 @@
 <template>
-  <UCard :ui="{ body: 'space-y-4' }">
+  <UCard data-guide="api-tokens" :ui="{ body: 'space-y-4' }">
     <template #header>
       <div class="flex flex-col items-start justify-between gap-4 sm:flex-row">
         <div>
@@ -12,7 +12,13 @@
         </div>
         <div class="flex shrink-0 items-center gap-2">
           <CommonDocsLink area="apiTokens" />
-          <UButton class="shrink-0" icon="i-lucide-plus" :label="$t('apiTokens.create')" @click="dialogOpen = true" />
+          <UButton
+            class="shrink-0"
+            data-guide="api-token-create"
+            icon="i-lucide-plus"
+            :label="$t('apiTokens.create')"
+            @click="dialogOpen = true"
+          />
         </div>
       </div>
     </template>

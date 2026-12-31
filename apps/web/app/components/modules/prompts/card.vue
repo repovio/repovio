@@ -22,7 +22,7 @@
       <USkeleton class="h-72 w-full" />
     </div>
     <form v-else class="space-y-4" @submit.prevent="save">
-      <UFormField name="promptKind" :help="sourceText" :label="$t('prompts.kind')">
+      <UFormField data-guide="prompt-kind" name="promptKind" :help="sourceText" :label="$t('prompts.kind')">
         <USelect v-model="kind" class="w-full sm:max-w-xs" :disabled="busy !== null" :items="kindOptions" />
       </UFormField>
 
@@ -41,7 +41,7 @@
         />
       </UFormField>
 
-      <div class="space-y-2">
+      <div class="space-y-2" data-guide="prompt-placeholders">
         <p class="text-sm font-medium">
           {{ $t('prompts.insert') }}
         </p>

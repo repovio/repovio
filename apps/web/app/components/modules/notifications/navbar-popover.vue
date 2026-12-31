@@ -1,6 +1,7 @@
 <template>
   <UPopover v-model:open="open" :content="{ align: 'end' }">
     <UButton
+      data-guide="browser-push"
       data-navbar-notifications
       color="neutral"
       icon="i-lucide-bell"

@@ -1,7 +1,15 @@
-import { computed, onBeforeUnmount, onMounted, ref, toRaw, type UnwrapNestedRefs } from 'vue';
+import { computed, type ComputedRef, onBeforeUnmount, onMounted, ref, toRaw, type UnwrapNestedRefs } from 'vue';
 import { onBeforeRouteLeave } from 'vue-router';
 
 type FormState = Record<string, unknown>;
+
+/** Dirty states of all forms on the current page. */
+const forms = new Set<ComputedRef<boolean>>();
+
+/** Tell whether any form on the current page has unsaved changes. */
+export function hasUnsavedChanges(): boolean {
+  return [...forms].some(/** Reads the state of one form. */ (isDirty) => isDirty.value);
+}
 
 /**
  * Warns before abandoning a form whose state differs from its acknowledged snapshot.
@@ -35,12 +43,16 @@ export function useUnsavedChangesGuard<T extends FormState>(state: UnwrapNestedR
   }
 
   onMounted(
-    /** Initializes component subscriptions and data after mounting. */ () =>
-      window.addEventListener('beforeunload', handleBeforeUnload),
+    /** Initializes component subscriptions and data after mounting. */ () => {
+      forms.add(isDirty);
+      window.addEventListener('beforeunload', handleBeforeUnload);
+    },
   );
   onBeforeUnmount(
-    /** Releases component resources and subscriptions before disposal. */ () =>
-      window.removeEventListener('beforeunload', handleBeforeUnload),
+    /** Releases component resources and subscriptions before disposal. */ () => {
+      forms.delete(isDirty);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    },
   );
 
   return { isDirty, reset };

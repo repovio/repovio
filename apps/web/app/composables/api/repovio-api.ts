@@ -1,3 +1,4 @@
+import type { Guides, GuideState, SetupProgress } from '@repovio/schemas';
 import { maximumUpdateBundle } from '@repovio/schemas';
 import type { AxiosResponse } from 'axios';
 import { userSearchWhere } from '~/util/user-search';
@@ -197,6 +198,20 @@ export function useRepovioApi() {
       /** Retrieves trend. */
       getTrend: (query: WorkflowRunTrendQuery): Promise<AxiosResponse<WorkflowRunTrendBucket[]>> =>
         api.get(apiEndpoints.dashboard.trend, { params: query }),
+    },
+    guides: {
+      /** Reads the results and the automatic start of the current user. */
+      get: (): Promise<AxiosResponse<Guides>> => api.get(apiEndpoints.auth.guides),
+      /** Forgets the results of all guides. */
+      reset: (): Promise<AxiosResponse<void>> => api.delete(apiEndpoints.auth.guides),
+      /** Stores the result of a guide. */
+      save: (key: string, input: Omit<GuideState, 'key'>): Promise<AxiosResponse<GuideState>> =>
+        api.put(`${apiEndpoints.auth.guides}/${key}`, input),
+      /** Reads the finished steps of the first setup. */
+      setupProgress: (): Promise<AxiosResponse<SetupProgress>> => api.get(apiEndpoints.setupProgress),
+      /** Turns the automatic start on or off. */
+      update: (autoStart: boolean): Promise<AxiosResponse<Guides>> =>
+        api.patch(apiEndpoints.auth.guides, { autoStart }),
     },
     /** Fetches the API, database, and provider health snapshot. */
     health: (): Promise<AxiosResponse<HealthResponse>> =>

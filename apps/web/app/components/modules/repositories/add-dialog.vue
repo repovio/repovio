@@ -1,6 +1,7 @@
 <template>
   <UModal
     v-model:open="open"
+    :content="createDialogTarget('repository-dialog')"
     :description="$t('repositories.addDescription')"
     :dismissible="!addingRepository"
     :title="$t('repositories.addDialogTitle')"
@@ -128,6 +129,7 @@ import { defineEmits, defineModel } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useProviderType } from '~/composables/enums/provider-type';
 import type { ProviderAccount, ProviderRepository } from '~/types/api/resources';
+import { createDialogTarget } from '~/util/guide-targets';
 
 const open = defineModel<boolean>('open', { required: true });
 const emit = defineEmits<{

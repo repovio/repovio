@@ -14,6 +14,7 @@ export const docsLinks = {
   codingAgent: 'agent-plans#set-up-agent-plans',
   databaseUpdate: 'deployment#database-update-missing',
   githubApp: 'github-app#register-app',
+  guides: 'help#guides',
   mcpAdministration: 'mcp#token-administration',
   mcpTokens: 'mcp#create-an-access-token',
   members: 'repositories#retention-filters-and-memberships',

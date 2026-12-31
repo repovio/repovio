@@ -120,7 +120,14 @@ const navigation = computed(
           ]
         : []),
       ...(isAdmin.value
-        ? [{ label: t('repositoryDetails.settings'), icon: 'i-lucide-settings', to: `${path}/settings` }]
+        ? [
+            {
+              'data-guide': 'repository-settings',
+              label: t('repositoryDetails.settings'),
+              icon: 'i-lucide-settings',
+              to: `${path}/settings`,
+            },
+          ]
         : []),
     ];
   },

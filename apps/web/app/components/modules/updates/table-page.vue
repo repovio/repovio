@@ -17,6 +17,7 @@
       <div class="flex flex-wrap items-center justify-end gap-2">
         <UButton
           v-if="canApprove"
+          data-guide="update-approve"
           icon="i-lucide-list-checks"
           :label="$t('updateRequests.approveBundle')"
           @click="bundleOpen = true"
@@ -46,11 +47,12 @@
     <template #summary>
       <div class="space-y-4 p-4 sm:p-6">
         <ModulesWorkItemsSummaryCards
+          data-guide="update-summary"
           :loading="overviewLoading && !overview"
           :metrics="summaryMetrics"
           :title="$t('packageUpdates.summary')"
         />
-        <ModulesUpdatesRequestList :requests="requests" />
+        <ModulesUpdatesRequestList data-guide="update-requests" :requests="requests" />
       </div>
     </template>
 
@@ -76,6 +78,8 @@
         sticky
         v-model:column-pinning="columnPinning"
         class="min-h-0 flex-1 overflow-x-auto"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="tableColumns"
         :data="items"
         :empty="$t(tableError ? 'pageErrors.unavailable' : 'packageUpdates.empty')"

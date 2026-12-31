@@ -35,6 +35,7 @@
       </QTableOptions>
       <UButton
         v-if="auth.user?.role === 'SYSTEM_ADMIN'"
+        data-guide="channel-add"
         icon="i-lucide-plus"
         :label="$t('notifications.channels.add')"
         @click="openCreate"
@@ -55,6 +56,8 @@
         sticky
         v-model:column-pinning="columnPinning"
         class="min-h-0 flex-1"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="columns"
         :data="items"
         :empty="$t(tableError ? 'pageErrors.unavailable' : 'notifications.channels.empty')"

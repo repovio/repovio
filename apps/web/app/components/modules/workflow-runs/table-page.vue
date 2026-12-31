@@ -52,6 +52,8 @@
         sticky
         v-model:column-pinning="columnPinning"
         class="min-h-0 flex-1 overflow-x-auto"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="columns"
         :data="items"
         :empty="tableError ? $t('pageErrors.unavailable') : empty"

@@ -10,6 +10,7 @@
         <USelect
           v-model="range"
           class="w-40"
+          data-guide="dashboard-period"
           :disabled="isHistoricalLoading"
           :items="rangeOptions"
           :loading="isHistoricalLoading"
@@ -22,6 +23,7 @@
 
     <div class="space-y-6">
       <ModulesDashboardSummaryCards
+        data-guide="dashboard-summary"
         :failing-workflow-count="failures?.length ?? null"
         :loading="isLoading"
         :summary="summary"

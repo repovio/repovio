@@ -1,6 +1,6 @@
 <template>
   <slot v-if="!groups.grouped" />
-  <div v-else class="min-h-0 flex-1 overflow-auto p-4" :aria-busy="groups.loading">
+  <div v-else class="min-h-0 flex-1 overflow-auto p-4" data-guide="table" :aria-busy="groups.loading">
     <CommonTableGroupLevel :groups="groups" :level="0">
       <slot />
     </CommonTableGroupLevel>

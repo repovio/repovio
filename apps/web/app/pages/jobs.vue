@@ -9,6 +9,7 @@
   >
     <template v-if="isAdmin" #actions>
       <UButton
+        data-guide="jobs-start"
         icon="i-lucide-play"
         :disabled="!summary || summary.idle + summary.failed + summary.warning === 0"
         :label="$t('jobs.runAll')"
@@ -33,7 +34,11 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 overflow-hidden rounded-lg sm:grid-cols-5" :aria-label="$t('jobs.summary')">
+              <div
+                class="grid grid-cols-2 overflow-hidden rounded-lg sm:grid-cols-5"
+                data-guide="jobs-summary"
+                :aria-label="$t('jobs.summary')"
+              >
                 <div v-for="metric in summaryMetrics" :key="metric.key" class="bg-elevated px-4 py-3">
                   <p class="text-xs uppercase tracking-wide text-muted">
                     {{ metric.label }}
@@ -56,6 +61,8 @@
       <UTable
         sticky
         class="min-h-0 flex-1"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="columns"
         :data="jobs"
         :empty="$t(loadError ? 'pageErrors.unavailable' : 'jobs.empty')"

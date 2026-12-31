@@ -2,6 +2,7 @@ import type { NavigationMenuItem } from '#ui/types';
 import { computed, toValue, type MaybeRefOrGetter } from 'vue';
 
 import { useAuthStore } from '~/store/auth';
+import { canOpenPage, hasAccess } from '~/util/access';
 
 /** Optional attention counters displayed only by the sidebar. */
 export interface NavigationAttentionCounts {
@@ -130,7 +131,7 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
   );
   const alerts = computed<AppNavigationItem[]>(
     /** Derives alerts from the current reactive dependencies. */ () => {
-      if (!['MANAGER', 'SYSTEM_ADMIN'].includes(auth.user?.role ?? '')) return [];
+      if (!canOpenPage(auth.user?.role, '/alerts')) return [];
       return [
         {
           active: isActive('/alerts/dependencies'),
@@ -163,7 +164,8 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
   );
   const administration = computed<AppNavigationItem[]>(
     /** Derives administration from the current reactive dependencies. */ () => {
-      if (auth.user?.role !== 'SYSTEM_ADMIN') return [];
+      // Other users reach their own settings through the user menu.
+      if (!hasAccess(auth.user?.role, 'SYSTEM_ADMIN')) return [];
       return [
         {
           active: isActive('/admin/providers'),

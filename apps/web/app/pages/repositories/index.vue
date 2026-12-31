@@ -32,7 +32,13 @@
           <CommonTablePopoverTrigger kind="options" :open="open" :toggle="toggle" />
         </template>
       </QTableOptions>
-      <UButton v-if="isAdmin" icon="i-lucide-plus" :aria-label="$t('repositories.add')" @click="openAddDialog">
+      <UButton
+        v-if="isAdmin"
+        data-guide="repository-add"
+        icon="i-lucide-plus"
+        :aria-label="$t('repositories.add')"
+        @click="openAddDialog"
+      >
         <span class="hidden sm:inline">{{ $t('repositories.add') }}</span>
       </UButton>
     </template>
@@ -42,6 +48,8 @@
         sticky
         v-model:column-pinning="columnPinning"
         class="min-h-0 flex-1"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="columns"
         :data="items"
         :empty="$t(tableError ? 'pageErrors.unavailable' : 'repositories.empty')"

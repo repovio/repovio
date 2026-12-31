@@ -15,6 +15,9 @@ Open a delivery for its subject, requester when present, channel, status, and pe
 error. Secrets, raw transport destinations, and provider credentials are never returned. Browser-push deliveries can
 contain attempts for separate subscribed devices.
 
+For an event that belongs to a [digest](/docs/next/notifications#choose-immediate-messages-or-digests), **Digest** shows
+when the digest is due.
+
 <a id="interpret-outcomes"></a>
 
 ## Interpret outcomes

@@ -16,6 +16,9 @@ Buka pengiriman untuk subjeknya, pemohon saat ada, saluran, status, dan stempel 
 kesalahan. Rahasia, tujuan transportasi mentah, dan kredensial penyedia tidak pernah dikembalikan. Pengiriman melalui
 browser dapat berisi upaya untuk perangkat berlangganan yang terpisah.
 
+Jika suatu peristiwa termasuk dalam [ringkasan](/docs/next/notifications#choose-immediate-messages-or-digests),
+**Ringkasan** menunjukkan kapan ringkasan itu dikirim.
+
 <a id="interpret-outcomes"></a>
 
 ## Tafsirkan hasil

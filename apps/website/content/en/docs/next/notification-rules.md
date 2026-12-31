@@ -16,6 +16,13 @@ or reopened; and supported dependency, code, or secret-alert opened/resolved eve
 each event. An empty repository selection means all applicable repositories, not none. Workflow-name patterns apply only
 to workflow events. Save the channel to persist its subscriptions.
 
+You can also choose new package versions, [package updates](/docs/next/package-updates) that need a decision or are
+completed, and [inbox](/docs/next/inbox) entries that need a decision or whose status changed automatically. Your own
+decisions and the first list of packages of a repository send nothing. Many versions can appear at once, so use a digest
+for them.
+
+The dialog groups the events by area. The checkbox of an area turns all of its events on or off; their filters stay.
+
 <a id="preview-matches"></a>
 
 ## Preview matches

@@ -17,6 +17,14 @@ charge ouverts/résolus. Sélectionnez les restrictions du référentiel pour ch
 vide signifie tous les référentiels applicables, et non aucun. Les modèles de nom de workflow s'appliquent uniquement
 aux événements de workflow. Enregistrez la chaîne pour conserver ses abonnements.
 
+Vous pouvez aussi choisir les nouvelles versions de paquets, les [mises à jour de paquets](/docs/next/package-updates)
+qui attendent une décision ou sont terminées, et les entrées de la [boîte de réception](/docs/next/inbox) qui attendent
+une décision ou dont le statut a changé automatiquement. Vos propres décisions et la première liste de paquets d’un
+dépôt n’envoient rien. De nombreuses versions peuvent apparaître en même temps : utilisez un résumé pour elles.
+
+La boîte de dialogue regroupe les événements par domaine. La case d’un domaine active ou désactive tous ses événements ;
+leurs filtres sont conservés.
+
 <a id="preview-matches"></a>
 
 ## Aperçu des matchs

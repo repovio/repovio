@@ -17,6 +17,14 @@ Selecione restrições de repositório para cada evento. Uma seleção de reposi
 aplicáveis, e não nenhum. Os padrões de nome de fluxo de trabalho aplicam-se somente a eventos de fluxo de trabalho.
 Salve o canal para persistir suas inscrições.
 
+Você também pode escolher novas versões de pacotes, [atualizações de pacotes](/docs/next/package-updates) que precisam
+de uma decisão ou foram concluídas, e entradas da [caixa de entrada](/docs/next/inbox) que precisam de uma decisão ou
+cujo status mudou automaticamente. Suas próprias decisões e a primeira lista de pacotes de um repositório não enviam
+nada. Muitas versões podem aparecer ao mesmo tempo, então use um resumo para elas.
+
+O diálogo agrupa os eventos por área. A caixa de seleção de uma área ativa ou desativa todos os seus eventos; os filtros
+são mantidos.
+
 <a id="preview-matches"></a>
 
 ## Visualizar partidas

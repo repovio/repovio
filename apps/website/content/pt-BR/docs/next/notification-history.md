@@ -15,6 +15,9 @@ Abra um delivery para seu assunto, solicitante quando presente, canal, status e 
 rótulo do dispositivo e erro. Segredos, destinos de transporte brutos e credenciais de provedor nunca são retornados. As
 entregas push do navegador podem conter tentativas para dispositivos assinados separados.
 
+Se um evento pertence a um [resumo](/docs/next/notifications#choose-immediate-messages-or-digests), **Resumo** mostra
+quando ele será enviado.
+
 <a id="interpret-outcomes"></a>
 
 ## Interpretar resultados

@@ -92,7 +92,7 @@ export class WebhookController {
   @ApiParam({ name: 'repositoryId', format: 'uuid' })
   @ApiAcceptedResponse({ description: 'The delivery was accepted for asynchronous synchronization.' })
   github(
-    @Param('repositoryId') repositoryId: string,
+    @Param('repositoryId', ParseUUIDPipe) repositoryId: string,
     @Req() request: RawBodyRequest<FastifyRequest>,
   ): Promise<WebhookAcceptance> {
     return this.receive('GITHUB', repositoryId, request);
@@ -115,7 +115,7 @@ export class WebhookController {
   @ApiParam({ name: 'repositoryId', format: 'uuid' })
   @ApiAcceptedResponse({ description: 'The delivery was accepted for asynchronous synchronization.' })
   gitlab(
-    @Param('repositoryId') repositoryId: string,
+    @Param('repositoryId', ParseUUIDPipe) repositoryId: string,
     @Req() request: RawBodyRequest<FastifyRequest>,
   ): Promise<WebhookAcceptance> {
     return this.receive('GITLAB', repositoryId, request);
@@ -138,7 +138,7 @@ export class WebhookController {
   @ApiParam({ name: 'repositoryId', format: 'uuid' })
   @ApiAcceptedResponse({ description: 'The delivery was accepted for asynchronous synchronization.' })
   forgejo(
-    @Param('repositoryId') repositoryId: string,
+    @Param('repositoryId', ParseUUIDPipe) repositoryId: string,
     @Req() request: RawBodyRequest<FastifyRequest>,
   ): Promise<WebhookAcceptance> {
     return this.receive('FORGEJO', repositoryId, request);
@@ -161,7 +161,7 @@ export class WebhookController {
   @ApiParam({ name: 'repositoryId', format: 'uuid' })
   @ApiAcceptedResponse({ description: 'The delivery was accepted for asynchronous synchronization.' })
   gitea(
-    @Param('repositoryId') repositoryId: string,
+    @Param('repositoryId', ParseUUIDPipe) repositoryId: string,
     @Req() request: RawBodyRequest<FastifyRequest>,
   ): Promise<WebhookAcceptance> {
     return this.receive('GITEA', repositoryId, request);

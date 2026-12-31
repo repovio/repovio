@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { z } from 'zod';
 
+import * as contracts from './api-contracts.js';
 import {
   ApiIssueQuerySchema,
   ApiRepositoryQuerySchema,
@@ -56,5 +57,19 @@ test('form localization preserves parsed output and field error paths', /** Veri
   if (!invalid.success) {
     assert.deepEqual(invalid.error.issues[0]?.path, ['name']);
     assert.equal(invalid.error.issues[0]?.message, 'Gib einen gültigen Wert ein.');
+  }
+});
+
+test('every search accepts one text and rejects a repeated search', /** Verifies that no list passes a search of another type on to the database. */ () => {
+  const searches = Object.entries(contracts).filter(
+    /** Keeps the query contracts with a search. */ (entry): entry is [string, z.ZodObject] =>
+      /Query/.test(entry[0]) && entry[1] instanceof z.ZodObject && 'search' in entry[1].shape,
+  );
+  assert.ok(searches.length >= 8, `Found only ${searches.length} contracts with a search.`);
+  for (const [name, schema] of searches) {
+    const { search } = schema.shape;
+    assert.equal(z.safeParse(search!, 'login').success, true, name);
+    for (const value of [['login', 'token'], { contains: 'login' }])
+      assert.equal(z.safeParse(search!, value).success, false, name);
   }
 });

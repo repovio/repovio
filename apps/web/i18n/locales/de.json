@@ -460,7 +460,7 @@
     "workflowRunRetentionHelp": "Abgeschlossene Workflow-Ausführungen werden nach dieser Anzahl an Tagen gelöscht, sofern ein Repository keine eigene Aufbewahrungsdauer hat.",
     "title": "Einstellungen",
     "statusLabels": {
-      "title": "Status-Labels",
+      "title": "Statuslabels",
       "description": "Ein Runner setzt in Repositories mit dieser Automatisierung das Label des aktuellen Status. Lass einen Namen leer, um kein Label zu setzen. Der Runner akzeptiert nur Namen mit seinem eingestellten Präfix, standardmäßig repovio-.",
       "none": "Kein Label",
       "problems": {
@@ -1626,9 +1626,9 @@
       "FOUND": "Neu gefunden",
       "CONTENT_CHANGED": "Freigabe erloschen, weil sich der Inhalt geändert hat",
       "ACCESS_LOST": "Freigabe erloschen, weil der Benutzer keinen Zugriff mehr hat",
-      "CLOSED": "Beim Provider geschlossen",
+      "CLOSED": "Beim Anbieter geschlossen",
       "MERGED": "Zusammengeführt",
-      "REOPENED": "Beim Provider wieder geöffnet"
+      "REOPENED": "Beim Anbieter wieder geöffnet"
     },
     "details": {
       "select": "Wähle einen Eintrag aus, um ihn zu lesen.",
@@ -1649,9 +1649,9 @@
     "comments": {
       "title": "Kommentare",
       "empty": "Es gibt noch keine Kommentare.",
-      "truncated": "Es werden nicht alle Kommentare angezeigt. Die übrigen findest du beim Provider.",
-      "UNSUPPORTED": "Kommentare dieses Providers werden noch nicht unterstützt. Lies sie beim Provider.",
-      "RATE_LIMITED": "Der Provider begrenzt gerade die Anfragen. Versuche es später erneut.",
+      "truncated": "Es werden nicht alle Kommentare angezeigt. Die übrigen findest du beim Anbieter.",
+      "UNSUPPORTED": "Kommentare dieses Anbieters werden noch nicht unterstützt. Lies sie beim Anbieter.",
+      "RATE_LIMITED": "Der Anbieter begrenzt gerade die Anfragen. Versuche es später erneut.",
       "UNAVAILABLE": "Die Kommentare konnten nicht geladen werden."
     },
     "undo": "Rückgängig",

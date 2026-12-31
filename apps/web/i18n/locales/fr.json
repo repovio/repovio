@@ -460,16 +460,16 @@
     "workflowRunRetentionHelp": "Les exécutions terminées sont supprimées après ce nombre de jours, sauf durée propre au dépôt.",
     "title": "Paramètres",
     "statusLabels": {
-      "title": "Étiquettes de statut",
-      "description": "Un runner applique l’étiquette du statut actuel dans les dépôts avec cette automatisation. Laissez un nom vide pour n’appliquer aucune étiquette. Le runner accepte uniquement les noms avec son préfixe configuré, repovio- par défaut.",
+      "title": "Étiquettes d’état",
+      "description": "Un runner applique l’étiquette de l’état actuel dans les dépôts avec cette automatisation. Laissez un nom vide pour n’appliquer aucune étiquette. Le runner accepte uniquement les noms avec son préfixe configuré, repovio- par défaut.",
       "none": "Aucune étiquette",
       "problems": {
         "comma": "Le nom d’une étiquette ne peut pas contenir de virgule.",
-        "duplicate": "Un autre statut utilise déjà ce nom.",
+        "duplicate": "Un autre état utilise déjà ce nom.",
         "length": "Utilisez 50 caractères au maximum."
       },
-      "enable": "Afficher le statut comme étiquette",
-      "repositoryDescription": "S’applique aux changements de statut à partir de maintenant. Le runner a besoin d’un jeton autorisé à modifier les étiquettes."
+      "enable": "Afficher l’état comme étiquette",
+      "repositoryDescription": "S’applique aux changements d’état à partir de maintenant. Le runner a besoin d’un jeton autorisé à modifier les étiquettes."
     }
   },
   "roles": {
@@ -1568,7 +1568,7 @@
   "inbox": {
     "title": "Boîte de réception",
     "kinds": {
-      "ISSUE": "Issue",
+      "ISSUE": "Ticket",
       "PULL_REQUEST": "PR"
     },
     "views": {

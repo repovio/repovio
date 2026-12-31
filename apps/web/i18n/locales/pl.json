@@ -1568,7 +1568,7 @@
   "inbox": {
     "title": "Skrzynka",
     "kinds": {
-      "ISSUE": "Issue",
+      "ISSUE": "Zgłoszenie",
       "PULL_REQUEST": "PR"
     },
     "views": {

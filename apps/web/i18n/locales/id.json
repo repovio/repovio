@@ -1568,7 +1568,7 @@
   "inbox": {
     "title": "Kotak masuk",
     "kinds": {
-      "ISSUE": "Issue",
+      "ISSUE": "Isu",
       "PULL_REQUEST": "PR"
     },
     "views": {
@@ -1638,7 +1638,7 @@
       "changes": "Perubahan",
       "branches": "{source} ke {target}",
       "approveNote": "Persetujuan Anda hanya berlaku untuk versi ini. Persetujuan berakhir jika isinya berubah. Tanpa otomatisasi, tidak ada efek lain.",
-      "packageUpdate": "Pull request ini termasuk dalam pembaruan paket. Putuskan di sana.",
+      "packageUpdate": "Permintaan tarik ini termasuk dalam pembaruan paket. Putuskan di sana.",
       "openPackageUpdate": "Buka pembaruan paket",
       "changedTitle": "Entri ini telah berubah",
       "changedDescription": "Keputusan Anda tidak disimpan. Periksa isi saat ini dan putuskan lagi.",

@@ -1568,7 +1568,7 @@
   "inbox": {
     "title": "Bandeja de entrada",
     "kinds": {
-      "ISSUE": "Issue",
+      "ISSUE": "Incidencia",
       "PULL_REQUEST": "PR"
     },
     "views": {
@@ -1638,7 +1638,7 @@
       "changes": "Cambios",
       "branches": "{source} en {target}",
       "approveNote": "Tu aprobación solo vale para esta versión. Caduca si cambia el contenido. Sin automatización, no tiene más efecto.",
-      "packageUpdate": "Este pull request pertenece a una actualización de paquetes. Decide allí.",
+      "packageUpdate": "Esta pull request pertenece a una actualización de paquetes. Decide allí.",
       "openPackageUpdate": "Abrir actualización de paquetes",
       "changedTitle": "Esta entrada ha cambiado",
       "changedDescription": "Tu decisión no se guardó. Revisa el contenido actual y decide de nuevo.",

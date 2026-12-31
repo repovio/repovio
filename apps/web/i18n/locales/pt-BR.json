@@ -1568,7 +1568,7 @@
   "inbox": {
     "title": "Caixa de entrada",
     "kinds": {
-      "ISSUE": "Issue",
+      "ISSUE": "Problema",
       "PULL_REQUEST": "PR"
     },
     "views": {
@@ -1627,7 +1627,7 @@
       "CONTENT_CHANGED": "A aprovação expirou porque o conteúdo mudou",
       "ACCESS_LOST": "A aprovação expirou porque o usuário perdeu o acesso",
       "CLOSED": "Fechado no provedor",
-      "MERGED": "Mesclado",
+      "MERGED": "Integrado",
       "REOPENED": "Reaberto no provedor"
     },
     "details": {
@@ -1638,7 +1638,7 @@
       "changes": "Alterações",
       "branches": "{source} em {target}",
       "approveNote": "Sua aprovação vale apenas para esta versão. Ela expira se o conteúdo mudar. Sem automação, não tem outro efeito.",
-      "packageUpdate": "Este pull request pertence a uma atualização de pacotes. Decida lá.",
+      "packageUpdate": "Esta solicitação de pull pertence a uma atualização de pacotes. Decida lá.",
       "openPackageUpdate": "Abrir atualização de pacotes",
       "changedTitle": "Esta entrada mudou",
       "changedDescription": "Sua decisão não foi salva. Verifique o conteúdo atual e decida novamente.",

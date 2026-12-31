@@ -461,7 +461,7 @@
     "title": "设置",
     "statusLabels": {
       "title": "状态标签",
-      "description": "在启用此自动化的仓库中，runner 会设置当前状态的标签。将名称留空则不设置标签。runner 只接受带有其配置前缀的名称，默认为 repovio-。",
+      "description": "在启用此自动化的仓库中，运行器 会设置当前状态的标签。将名称留空则不设置标签。运行器 只接受带有其配置前缀的名称，默认为 repovio-。",
       "none": "无标签",
       "problems": {
         "comma": "标签名称不能包含逗号。",
@@ -469,7 +469,7 @@
         "length": "最多使用 50 个字符。"
       },
       "enable": "将状态显示为标签",
-      "repositoryDescription": "适用于从现在起的状态更改。runner 需要具有更改标签权限的令牌。"
+      "repositoryDescription": "适用于从现在起的状态更改。运行器 需要具有更改标签权限的令牌。"
     }
   },
   "roles": {
@@ -1568,7 +1568,7 @@
   "inbox": {
     "title": "收件箱",
     "kinds": {
-      "ISSUE": "Issue",
+      "ISSUE": "议题",
       "PULL_REQUEST": "PR"
     },
     "views": {

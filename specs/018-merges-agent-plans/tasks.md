@@ -10,4 +10,4 @@ Each task contains its code, tests, and documentation, passes its checks, and is
 - [x] T003 Add plans, change requests, prompts, and the repository settings in 17 languages. Check: web unit and browser
       tests pass; screenshots are reviewed on desktop and mobile.
 - [x] T004 Update the handbook in 13 languages. Check: documentation checks pass.
-- [ ] T005 Run feature-wide checks and a walkthrough with a real API, then add the changesets.
+- [x] T005 Run feature-wide checks and a walkthrough with a real API, then add the changesets.

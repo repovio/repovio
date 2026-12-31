@@ -62,7 +62,13 @@
     "open": "Buka pencarian",
     "search": "Cari perintah dan sumber daya",
     "searchPlaceholder": "Cari atau ketik perintah",
-    "title": "Cari"
+    "title": "Cari",
+    "groupFailed": "Tidak dapat memuat: {group}.",
+    "addChannel": "Tambah kanal notifikasi",
+    "addChannelDescription": "Kirim pesan melalui email, obrolan, atau peramban.",
+    "changeTheme": "Ubah mode warna",
+    "changeLanguage": "Ubah bahasa",
+    "showShortcuts": "Tampilkan pintasan keyboard"
   },
   "common": {
     "save": "Simpan"
@@ -276,7 +282,6 @@
     "searchLoading": "Mencari di Repovio.",
     "searchNavigation": "Navigasi",
     "searchNoResults": "Tidak ditemukan halaman, penyedia, repositori, atau eksekusi alur kerja yang cocok.",
-    "searchPartialError": "Beberapa kelompok hasil tidak dapat dimuat.",
     "searchPlaceholder": "Cari di Repovio",
     "searchProviders": "Akun penyedia",
     "searchRepositories": "Repositori",

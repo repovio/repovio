@@ -62,7 +62,13 @@
     "open": "Abrir pesquisa",
     "search": "Pesquisar comandos e recursos",
     "searchPlaceholder": "Pesquisar ou escrever um comando",
-    "title": "Pesquisa"
+    "title": "Pesquisa",
+    "groupFailed": "Não foi possível carregar: {group}.",
+    "addChannel": "Adicionar canal de notificação",
+    "addChannelDescription": "Envie mensagens por email, chat ou navegador.",
+    "changeTheme": "Alterar modo de cor",
+    "changeLanguage": "Alterar idioma",
+    "showShortcuts": "Mostrar atalhos de teclado"
   },
   "common": {
     "save": "Guardar"
@@ -276,7 +282,6 @@
     "searchLoading": "A pesquisar no Repovio.",
     "searchNavigation": "Navegação",
     "searchNoResults": "Não foram encontradas páginas, fornecedores, repositórios nem execuções de fluxos de trabalho correspondentes.",
-    "searchPartialError": "Não foi possível carregar alguns grupos de resultados.",
     "searchPlaceholder": "Pesquisar no Repovio",
     "searchProviders": "Contas de fornecedor",
     "searchRepositories": "Repositórios",

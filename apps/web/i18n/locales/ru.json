@@ -62,7 +62,13 @@
     "open": "Открыть поиск",
     "search": "Поиск команд и ресурсов",
     "searchPlaceholder": "Найдите ресурс или введите команду",
-    "title": "Поиск"
+    "title": "Поиск",
+    "groupFailed": "Не удалось загрузить: {group}.",
+    "addChannel": "Добавить канал уведомлений",
+    "addChannelDescription": "Отправляйте сообщения по почте, в чат или в браузер.",
+    "changeTheme": "Изменить цветовой режим",
+    "changeLanguage": "Изменить язык",
+    "showShortcuts": "Показать сочетания клавиш"
   },
   "common": {
     "save": "Сохранить"
@@ -276,7 +282,6 @@
     "searchLoading": "Поиск в Repovio.",
     "searchNavigation": "Навигация",
     "searchNoResults": "Подходящие страницы, провайдеры, репозитории или запуски рабочих процессов не найдены.",
-    "searchPartialError": "Не удалось загрузить некоторые группы результатов.",
     "searchPlaceholder": "Поиск в Repovio",
     "searchProviders": "Учётные записи провайдеров",
     "searchRepositories": "Репозитории",

@@ -62,7 +62,13 @@
     "open": "অনুসন্ধান খুলুন",
     "search": "কমান্ড ও রিসোর্স খুঁজুন",
     "searchPlaceholder": "খুঁজুন অথবা একটি কমান্ড লিখুন",
-    "title": "অনুসন্ধান"
+    "title": "অনুসন্ধান",
+    "groupFailed": "লোড করা যায়নি: {group}।",
+    "addChannel": "বিজ্ঞপ্তি চ্যানেল যোগ করুন",
+    "addChannelDescription": "ইমেইল, চ্যাট বা ব্রাউজারে বার্তা পাঠান।",
+    "changeTheme": "রঙের মোড পরিবর্তন করুন",
+    "changeLanguage": "ভাষা পরিবর্তন করুন",
+    "showShortcuts": "কীবোর্ড শর্টকাট দেখান"
   },
   "common": {
     "save": "সংরক্ষণ করুন"
@@ -276,7 +282,6 @@
     "searchLoading": "Repovio-তে খোঁজা হচ্ছে।",
     "searchNavigation": "নেভিগেশন",
     "searchNoResults": "কোনো মিল থাকা পৃষ্ঠা, প্রদানকারী, রিপোজিটরি বা ওয়ার্কফ্লো রান পাওয়া যায়নি।",
-    "searchPartialError": "কিছু ফলাফলের দল লোড করা যায়নি।",
     "searchPlaceholder": "Repovio-তে খুঁজুন",
     "searchProviders": "প্রদানকারীর অ্যাকাউন্ট",
     "searchRepositories": "রিপোজিটরি",

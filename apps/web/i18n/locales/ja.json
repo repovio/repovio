@@ -62,7 +62,13 @@
     "open": "検索を開く",
     "search": "コマンドとリソースを検索",
     "searchPlaceholder": "検索するかコマンドを入力",
-    "title": "検索"
+    "title": "検索",
+    "groupFailed": "読み込めませんでした: {group}。",
+    "addChannel": "通知チャネルを追加",
+    "addChannelDescription": "メール、チャット、ブラウザーでメッセージを送信します。",
+    "changeTheme": "カラーモードを変更",
+    "changeLanguage": "言語を変更",
+    "showShortcuts": "キーボードショートカットを表示"
   },
   "common": {
     "save": "保存"
@@ -276,7 +282,6 @@
     "searchLoading": "Repovio を検索中です。",
     "searchNavigation": "ナビゲーション",
     "searchNoResults": "一致するページ、プロバイダー、リポジトリ、ワークフロー実行が見つかりません。",
-    "searchPartialError": "一部の結果グループを読み込めませんでした。",
     "searchPlaceholder": "Repovio を検索",
     "searchProviders": "プロバイダーアカウント",
     "searchRepositories": "リポジトリ",

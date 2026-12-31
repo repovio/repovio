@@ -62,7 +62,13 @@
     "open": "تلاش کھولیں",
     "search": "کمانڈز اور وسائل تلاش کریں",
     "searchPlaceholder": "تلاش کریں یا کمانڈ لکھیں",
-    "title": "تلاش"
+    "title": "تلاش",
+    "groupFailed": "لوڈ نہیں ہو سکا: {group}۔",
+    "addChannel": "اطلاعات کا چینل شامل کریں",
+    "addChannelDescription": "ای میل، چیٹ یا براؤزر کے ذریعے پیغامات بھیجیں۔",
+    "changeTheme": "رنگ موڈ تبدیل کریں",
+    "changeLanguage": "زبان تبدیل کریں",
+    "showShortcuts": "کی بورڈ شارٹ کٹس دکھائیں"
   },
   "common": {
     "save": "محفوظ کریں"
@@ -276,7 +282,6 @@
     "searchLoading": "Repovio میں تلاش ہو رہی ہے۔",
     "searchNavigation": "نیویگیشن",
     "searchNoResults": "کوئی مماثل صفحہ، فراہم کنندہ، ریپوزٹری یا ورک فلو رن نہیں ملا۔",
-    "searchPartialError": "نتائج کے کچھ گروپ لوڈ نہیں ہو سکے۔",
     "searchPlaceholder": "Repovio میں تلاش کریں",
     "searchProviders": "فراہم کنندگان کے اکاؤنٹس",
     "searchRepositories": "ریپوزٹریز",

@@ -192,6 +192,7 @@ import { useGroupedTable } from '~/composables/api/grouped-table';
 import { useBrowserPush } from '~/composables/app/browser-push';
 import { useNotificationError } from '~/composables/app/notification-error';
 import { usePageErrors } from '~/composables/app/page-errors';
+import { addDialogName, useQueryDialog } from '~/composables/app/query-dialog';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import { useAuthStore } from '~/store/auth';
@@ -210,7 +211,12 @@ const push = useBrowserPush();
 const { formatDateTime } = useDateTime();
 const { formatNotificationError } = useNotificationError();
 const { isPending, run: runPendingAction } = usePendingActions();
-const dialogOpen = ref(false);
+const dialogOpen = useQueryDialog(addDialogName, {
+  allowed: /** Checks who can add channels. */ () => auth.user?.role === 'SYSTEM_ADMIN',
+  onOpen: /** Starts with an empty channel. */ () => {
+    selectedChannel.value = null;
+  },
+});
 const selectedChannel = ref<NotificationChannel | null>(null);
 const channelOptionsError = ref(false);
 const manageableRepositories = ref<Array<{ id: string; name: string; owner: string }>>([]);

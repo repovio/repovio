@@ -62,7 +62,13 @@
     "open": "Suche öffnen",
     "search": "Befehle und Ressourcen durchsuchen",
     "searchPlaceholder": "Suchen oder Befehl eingeben",
-    "title": "Suche"
+    "title": "Suche",
+    "groupFailed": "Konnte nicht geladen werden: {group}.",
+    "addChannel": "Benachrichtigungskanal hinzufügen",
+    "addChannelDescription": "Sende Meldungen per E-Mail, Chat oder Browser.",
+    "changeTheme": "Farbmodus ändern",
+    "changeLanguage": "Sprache ändern",
+    "showShortcuts": "Tastenkürzel anzeigen"
   },
   "common": {
     "save": "Speichern"
@@ -276,7 +282,6 @@
     "searchLoading": "Repovio wird durchsucht.",
     "searchNavigation": "Navigation",
     "searchNoResults": "Keine passenden Seiten, Anbieter, Repositories oder Workflow-Ausführungen gefunden.",
-    "searchPartialError": "Einige Ergebnisgruppen konnten nicht geladen werden.",
     "searchPlaceholder": "Repovio durchsuchen",
     "searchProviders": "Anbieter-Konten",
     "searchRepositories": "Repositories",

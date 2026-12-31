@@ -11,7 +11,7 @@ Each task contains its code, tests, and documentation, passes its checks, and is
 - [x] T003 Extend the grouping API to all lists of the contract. Check: for every field, the counts add up to the total for
       an administrator and for a member of a user group.
 - [x] T004 Group all tables by further fields and up to two levels. Check: web unit and browser tests pass.
-- [ ] T005 Add the missing results and actions to the search. Check: browser tests pass.
+- [x] T005 Add the missing results and actions to the search. Check: browser tests pass.
 - [ ] T006 Link settings areas to the handbook. Check: a test compares every link with the headings of all languages.
 - [ ] T007 Store guides per user and report the progress of the setup. Check: migration equals the original; API tests pass.
 - [ ] T008 Add the guides, the help window, and the setup guide. Check: browser tests with keyboard, reduced motion, and

@@ -62,7 +62,13 @@
     "open": "Zoeken openen",
     "search": "Opdrachten en bronnen zoeken",
     "searchPlaceholder": "Zoeken of een opdracht typen",
-    "title": "Zoeken"
+    "title": "Zoeken",
+    "groupFailed": "Kon niet laden: {group}.",
+    "addChannel": "Meldingskanaal toevoegen",
+    "addChannelDescription": "Verstuur berichten via e-mail, chat of browser.",
+    "changeTheme": "Kleurmodus wijzigen",
+    "changeLanguage": "Taal wijzigen",
+    "showShortcuts": "Sneltoetsen tonen"
   },
   "common": {
     "save": "Opslaan"
@@ -276,7 +282,6 @@
     "searchLoading": "Repovio wordt doorzocht.",
     "searchNavigation": "Navigatie",
     "searchNoResults": "Geen overeenkomende pagina’s, providers, repositories of workflowuitvoeringen gevonden.",
-    "searchPartialError": "Sommige resultaatgroepen konden niet worden geladen.",
     "searchPlaceholder": "Zoeken in Repovio",
     "searchProviders": "Provideraccounts",
     "searchRepositories": "Repositories",

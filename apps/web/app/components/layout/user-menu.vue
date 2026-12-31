@@ -50,14 +50,14 @@ import { useEventListener } from '@vueuse/core';
 
 import { useLocales } from '~/composables/app/locales';
 import { useShortcuts } from '~/composables/app/shortcuts';
+import { useSignOut } from '~/composables/app/sign-out';
 import { useThemes } from '~/composables/app/themes';
 import { useAuthStore } from '~/store/auth';
 import { globalShortcuts } from '~/util/shortcuts';
 import { getUserDisplayName } from '~/utils/user-identity';
 
 const auth = useAuthStore();
-const signingOut = ref(false);
-const cleanupFailed = ref(false);
+const { cleanupFailed, signingOut, signOut } = useSignOut();
 const menuTrigger = useTemplateRef('menuTrigger');
 const shortcutsRequested = ref(false);
 const menuOpen = ref(false);
@@ -158,23 +158,6 @@ const items = computed<DropdownMenuItem[]>(
     },
   ],
 );
-
-/** End the browser session before returning to the public sign-in route. */
-async function signOut(force = false): Promise<void> {
-  if (signingOut.value) return;
-
-  signingOut.value = true;
-  try {
-    await auth.signOut(force);
-    cleanupFailed.value = false;
-    await navigateTo('/auth/signin');
-  } catch {
-    if (auth.user) cleanupFailed.value = true;
-    else await navigateTo('/auth/signin');
-  } finally {
-    signingOut.value = false;
-  }
-}
 </script>
 
 <style lang="css">

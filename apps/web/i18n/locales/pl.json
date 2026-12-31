@@ -62,7 +62,13 @@
     "open": "Otwórz wyszukiwanie",
     "search": "Szukaj poleceń i zasobów",
     "searchPlaceholder": "Wyszukaj lub wpisz polecenie",
-    "title": "Wyszukiwanie"
+    "title": "Wyszukiwanie",
+    "groupFailed": "Nie udało się wczytać: {group}.",
+    "addChannel": "Dodaj kanał powiadomień",
+    "addChannelDescription": "Wysyłaj wiadomości e-mailem, przez czat lub przeglądarkę.",
+    "changeTheme": "Zmień tryb kolorów",
+    "changeLanguage": "Zmień język",
+    "showShortcuts": "Pokaż skróty klawiszowe"
   },
   "common": {
     "save": "Zapisz"
@@ -276,7 +282,6 @@
     "searchLoading": "Przeszukiwanie Repovio.",
     "searchNavigation": "Nawigacja",
     "searchNoResults": "Nie znaleziono pasujących stron, dostawców, repozytoriów ani uruchomień przepływów pracy.",
-    "searchPartialError": "Nie udało się wczytać niektórych grup wyników.",
     "searchPlaceholder": "Szukaj w Repovio",
     "searchProviders": "Konta dostawców",
     "searchRepositories": "Repozytoria",

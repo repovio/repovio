@@ -62,7 +62,13 @@
     "open": "Open search",
     "search": "Search commands and resources",
     "searchPlaceholder": "Search or type a command",
-    "title": "Search"
+    "title": "Search",
+    "groupFailed": "Could not load: {group}.",
+    "addChannel": "Add notification channel",
+    "addChannelDescription": "Send messages by email, chat, or browser.",
+    "changeTheme": "Change color mode",
+    "changeLanguage": "Change language",
+    "showShortcuts": "Show keyboard shortcuts"
   },
   "common": {
     "save": "Save"
@@ -276,7 +282,6 @@
     "searchLoading": "Searching Repovio.",
     "searchNavigation": "Navigation",
     "searchNoResults": "No matching pages, providers, repositories, or workflow runs found.",
-    "searchPartialError": "Some result groups could not be loaded.",
     "searchPlaceholder": "Search Repovio",
     "searchProviders": "Provider accounts",
     "searchRepositories": "Repositories",

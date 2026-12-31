@@ -62,7 +62,13 @@
     "open": "فتح البحث",
     "search": "البحث في الأوامر والموارد",
     "searchPlaceholder": "ابحث أو اكتب أمرًا",
-    "title": "بحث"
+    "title": "بحث",
+    "groupFailed": "تعذّر تحميل: {group}.",
+    "addChannel": "إضافة قناة إشعارات",
+    "addChannelDescription": "أرسل الرسائل عبر البريد الإلكتروني أو الدردشة أو المتصفح.",
+    "changeTheme": "تغيير وضع الألوان",
+    "changeLanguage": "تغيير اللغة",
+    "showShortcuts": "عرض اختصارات لوحة المفاتيح"
   },
   "common": {
     "save": "حفظ"
@@ -276,7 +282,6 @@
     "searchLoading": "جارٍ البحث في Repovio.",
     "searchNavigation": "التنقل",
     "searchNoResults": "لم يُعثر على صفحات أو موفرين أو مستودعات أو عمليات تشغيل سير عمل مطابقة.",
-    "searchPartialError": "تعذّر تحميل بعض مجموعات النتائج.",
     "searchPlaceholder": "البحث في Repovio",
     "searchProviders": "حسابات الموفرين",
     "searchRepositories": "المستودعات",

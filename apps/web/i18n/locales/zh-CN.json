@@ -62,7 +62,13 @@
     "open": "打开搜索",
     "search": "搜索命令和资源",
     "searchPlaceholder": "搜索或输入命令",
-    "title": "搜索"
+    "title": "搜索",
+    "groupFailed": "无法加载：{group}。",
+    "addChannel": "添加通知渠道",
+    "addChannelDescription": "通过电子邮件、聊天或浏览器发送消息。",
+    "changeTheme": "更改颜色模式",
+    "changeLanguage": "更改语言",
+    "showShortcuts": "显示键盘快捷键"
   },
   "common": {
     "save": "保存"
@@ -276,7 +282,6 @@
     "searchLoading": "正在搜索 Repovio。",
     "searchNavigation": "导航",
     "searchNoResults": "未找到匹配的页面、提供商、仓库或工作流运行。",
-    "searchPartialError": "无法加载部分结果组。",
     "searchPlaceholder": "搜索 Repovio",
     "searchProviders": "提供商账户",
     "searchRepositories": "仓库",

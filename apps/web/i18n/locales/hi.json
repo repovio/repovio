@@ -62,7 +62,13 @@
     "open": "खोज खोलें",
     "search": "कमांड और संसाधन खोजें",
     "searchPlaceholder": "खोजें या कमांड लिखें",
-    "title": "खोजें"
+    "title": "खोजें",
+    "groupFailed": "लोड नहीं हो सका: {group}।",
+    "addChannel": "सूचना चैनल जोड़ें",
+    "addChannelDescription": "ईमेल, चैट या ब्राउज़र से संदेश भेजें।",
+    "changeTheme": "रंग मोड बदलें",
+    "changeLanguage": "भाषा बदलें",
+    "showShortcuts": "कीबोर्ड शॉर्टकट दिखाएँ"
   },
   "common": {
     "save": "सहेजें"
@@ -276,7 +282,6 @@
     "searchLoading": "Repovio में खोज जारी है।",
     "searchNavigation": "नेविगेशन",
     "searchNoResults": "कोई मेल खाता पेज, प्रदाता, रिपॉज़िटरी या वर्कफ़्लो रन नहीं मिला।",
-    "searchPartialError": "कुछ परिणाम समूह लोड नहीं किए जा सके।",
     "searchPlaceholder": "Repovio में खोजें",
     "searchProviders": "प्रदाता खाते",
     "searchRepositories": "रिपॉज़िटरी",

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { ApiCreateRunnerSchema, ApiUpdateRunnerSchema } from './api/runners.js';
+import { ApiAssignRunnerSchema, ApiCreateRunnerSchema, ApiUpdateRunnerSchema } from './api/runners.js';
 
 const id = '30b7b20a-159a-42c7-a283-0246848d5ab3';
 
@@ -31,6 +31,15 @@ describe(
           { name: 'Builder', repositoryIds: [], tokenHash: 'x' },
         ])
           assert.equal(ApiCreateRunnerSchema.safeParse(invalid).success, false, JSON.stringify(invalid));
+      },
+    );
+
+    it(
+      'requires an explicit runner or null for an assignment',
+      /** Verifies that an empty body never clears an assignment. */ () => {
+        for (const runnerId of [id, null]) assert.deepEqual(ApiAssignRunnerSchema.parse({ runnerId }), { runnerId });
+        for (const invalid of [{}, { runnerId: '' }, { runnerId: 'first' }, { repositoryId: id, runnerId: id }])
+          assert.equal(ApiAssignRunnerSchema.safeParse(invalid).success, false, JSON.stringify(invalid));
       },
     );
   },

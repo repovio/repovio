@@ -8,6 +8,7 @@ import { ApiFixture } from '../api-tokens/api-token.fixture.js';
 import { ApiTokenService } from '../api-tokens/api-token.service.js';
 import { UpdateRequestFixture } from '../update-requests/update-request.fixture.js';
 import type { RunnerJobDto } from './runner-job.dto.js';
+import { RunnersService } from './runners.service.js';
 
 const oldHead = 'b'.repeat(40);
 const newHead = 'c'.repeat(40);
@@ -388,6 +389,25 @@ describe(
           cancelReason: 'ACCESS_LOST',
           state: 'CANCELLED',
         });
+      },
+    );
+
+    it(
+      'refuses the lease of a runner that lost the repository',
+      /** Verifies that the work continues with the new runner after the lease has expired. */ async () => {
+        await createRequest('alpha');
+        const job = await claim();
+        const other = await createRunner('other', []);
+        const { id } = await prisma.runner.findFirstOrThrow({ where: { name: 'other' } });
+        await api.app.get(RunnersService).assign(repositoryId, id);
+
+        expect((await send(`/${job.id}/heartbeat`, { leaseId: job.leaseId })).status).toBe(409);
+        expect(await finish(job, { headSha: newHead, outcome: 'SUCCEEDED', pullRequestNumber: 7 })).toBe(404);
+        expect((await send('/claim')).status).toBe(204);
+        expect((await send('/claim', undefined, other)).status).toBe(204);
+        await prisma.updateJob.update({ data: { leaseExpiresAt: new Date(0) }, where: { id: job.id } });
+        expect((await send('/claim')).status).toBe(204);
+        expect(await (await send('/claim', undefined, other)).json()).toMatchObject({ id: job.id });
       },
     );
 

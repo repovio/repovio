@@ -1,4 +1,5 @@
 import {
+  ApiAssignRunnerSchema,
   ApiCreateRunnerSchema,
   ApiRunnerRepositorySchema,
   ApiRunnerSchema,
@@ -27,6 +28,9 @@ export class CreateRunnerDto extends createZodDto(ApiCreateRunnerSchema) {}
 
 /** Validated changes to a runner. */
 export class UpdateRunnerDto extends createZodDto(ApiUpdateRunnerSchema) {}
+
+/** Validated assignment of a runner to one repository. */
+export class AssignRunnerDto extends createZodDto(ApiAssignRunnerSchema) {}
 
 /** Repository that a runner may work on. */
 export class RunnerRepositoryDto extends createZodDto(ApiRunnerRepositorySchema) {}

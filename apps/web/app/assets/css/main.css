@@ -93,6 +93,11 @@ h4 {
   padding-bottom: calc(var(--guide-sheet-height) + 1rem);
 }
 
+/* A guide highlights all metrics, so they do not shrink into their own scroll area. */
+[data-guide-sheet] [data-page-summary] {
+  flex-shrink: 0;
+}
+
 [data-guide-sheet] [data-slot='content'][role='dialog']:not([data-guide-bubble]) {
   max-height: calc(100dvh - var(--guide-sheet-height) - 1rem);
   top: calc((100dvh - var(--guide-sheet-height)) / 2);

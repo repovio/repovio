@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { testRepository } from './fixtures/repository-detail';
+import { mockWorkspace } from './fixtures/workspace';
 
 const emptyPage = {
   items: [],
@@ -1164,3 +1165,38 @@ test(
     await expect(header.getByRole('textbox')).toHaveCount(0);
   },
 );
+
+for (const path of ['/updates', '/updates?repositoryId=repository-1', '/issues', '/alerts/secrets', '/jobs']) {
+  test(
+    `keeps the table of ${path} usable without data at 360 pixels`,
+    /** Scroll the whole page instead of squeezing the table below metrics, notices, and controls. */ async (
+      { page },
+      testInfo,
+    ) => {
+      await page.setViewportSize({ height: 740, width: 360 });
+      await mockWorkspace(page, { role: 'MANAGER' });
+      await page.goto(path);
+      await expect(page.locator('[data-page-summary]')).toBeVisible();
+      // The notice appears only after the overview has loaded, and it takes the last free space.
+      if (path.startsWith('/updates')) await expect(page.getByText('No package data yet')).toBeVisible();
+      const content = page.locator('[data-page-content]');
+      await expect(content.locator('[aria-busy="true"]')).toHaveCount(0);
+      await expect(content).toBeVisible();
+      expect((await content.boundingBox())!.height).toBeGreaterThanOrEqual(256);
+      expect((await page.locator('[data-page-summary]').boundingBox())!.height).toBeGreaterThanOrEqual(144);
+      await page.screenshot({ path: testInfo.outputPath('top.png') });
+
+      const shell = page.locator('[data-page-shell]');
+      await shell.hover({ position: { x: 20, y: 20 } });
+      await page.mouse.wheel(0, 2_000);
+      await expect(content.locator('thead')).toBeInViewport({ ratio: 0.1 });
+      await expect(content.locator('footer')).toBeInViewport({ ratio: 1 });
+      expect(
+        await shell.evaluate(
+          /** Reads the horizontal overflow. */ (element) => element.scrollWidth - element.clientWidth,
+        ),
+      ).toBe(0);
+      await page.screenshot({ path: testInfo.outputPath('bottom.png') });
+    },
+  );
+}

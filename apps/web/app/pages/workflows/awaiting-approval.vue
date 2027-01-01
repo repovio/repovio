@@ -22,7 +22,7 @@
     <template #before-table>
       <UAlert
         color="warning"
-        class="rounded-none ring-0 border-0 [box-shadow:none]"
+        class="shrink-0 rounded-none ring-0 border-0 [box-shadow:none]"
         data-guide="approval-notice"
         data-provider-approval-notice
         icon="i-lucide-info"

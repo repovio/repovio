@@ -1,12 +1,13 @@
 import { accessibleBy } from '@casl/prisma';
 import { Injectable } from '@nestjs/common';
-import { QueryService, type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
+import { type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
 import { CaslAction } from '../../casl/casl-action.js';
 import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
+import { ReadableCursorQueryService } from '../../casl/readable-cursor-query.service.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -48,12 +49,9 @@ const groupFields: GroupFields<'pull-requests'> = {
 
 /** Query Kit pull-request service that always applies repository-scoped CASL access. */
 @Injectable()
-export class PullRequestsQueryService extends QueryService<
+export class PullRequestsQueryService extends ReadableCursorQueryService<
   typeof PrismaService.prototype.pullRequest,
   PullRequestTypeMap,
-  typeof PrismaService.prototype.pullRequest,
-  QueryOptionsMap<PullRequestTypeMap>,
-  AppAbility,
   CaslSubject.PullRequest
 > {
   /**

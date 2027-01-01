@@ -28,6 +28,19 @@ test('query scalar types, operators, relation paths, and includes are validated 
   );
 });
 
+test('relations stay limited to fields that every reader of the parent record may read', /** Verifies relations stay limited to fields that every reader of the parent record may read. */ () => {
+  for (const [where, accepted] of [
+    [{ providerAccount: { providerType: 'GITHUB' } }, true],
+    [{ providerAccount: { baseUrl: 'https://example.com' } }, false],
+    [{ providerAccount: { repositories: { some: { name: 'other' } } } }, false],
+    [{ memberships: { some: { user: { username: 'octocat' } } } }, true],
+    [{ memberships: { some: { user: { role: 'SYSTEM_ADMIN' } } } }, false],
+    [{ memberships: { some: { role: 'MANAGER' } } }, false],
+  ] as const)
+    for (const query of [{ where }, { include: { syncRequest: { include: { repository: { where } } } } }])
+      assert.equal(ApiRepositoryQuerySchema.safeParse(query).success, accepted, JSON.stringify(query));
+});
+
 test('the existing security alert file-path filter remains supported', /** Verifies the existing security alert file-path filter remains supported. */ () => {
   assert.equal(
     ApiSecurityAlertQuerySchema.safeParse({ where: { location: { path: ['path'], equals: 'src/main.ts' } } }).success,

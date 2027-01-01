@@ -5,7 +5,12 @@ import {
 } from './api/notification-values.js';
 import { packageUpdateTypes, updateRequestStates } from './api/package-updates.js';
 
-/** Explicit fields supported by public resource-query contracts. Credentials and internal model data are excluded. */
+/**
+ * Explicit fields supported by public resource-query contracts. Credentials and internal model data are excluded.
+ *
+ * Authorization restricts only the queried records, while a filter or sort also discloses the related records it uses.
+ * A relation must therefore lead only to records and fields that every reader of the parent record may read.
+ */
 export const queryFields = {
   PackageUpdate: {
     id: { type: 'String', list: false, nullable: false },
@@ -159,7 +164,7 @@ export const queryFields = {
       nullable: false,
     },
     user: {
-      type: 'User',
+      type: 'UserReference',
       list: false,
       nullable: false,
     },
@@ -316,11 +321,6 @@ export const queryFields = {
       list: false,
       nullable: false,
     },
-    repository: {
-      type: 'Repository',
-      list: false,
-      nullable: false,
-    },
   },
   ProviderAccount: {
     oauthStatus: { type: 'String', list: false, nullable: false },
@@ -366,25 +366,28 @@ export const queryFields = {
       list: false,
       nullable: true,
     },
-    repositories: {
-      type: 'Repository',
-      list: true,
+  },
+  /** Provider account of a readable record, limited to what every reader of its repositories sees in responses. */
+  ProviderAccountReference: {
+    id: {
+      type: 'String',
+      list: false,
+      nullable: false,
+    },
+    providerType: {
+      type: 'ProviderType',
+      list: false,
+      nullable: false,
+    },
+    displayName: {
+      type: 'String',
+      list: false,
       nullable: false,
     },
   },
   ProviderActor: {
     id: {
       type: 'String',
-      list: false,
-      nullable: false,
-    },
-    createdAt: {
-      type: 'DateTime',
-      list: false,
-      nullable: false,
-    },
-    updatedAt: {
-      type: 'DateTime',
       list: false,
       nullable: false,
     },
@@ -409,7 +412,7 @@ export const queryFields = {
       nullable: false,
     },
     providerAccount: {
-      type: 'ProviderAccount',
+      type: 'ProviderAccountReference',
       list: false,
       nullable: false,
     },
@@ -541,43 +544,13 @@ export const queryFields = {
     },
   },
   RepositoryMembership: {
-    id: {
-      type: 'String',
-      list: false,
-      nullable: false,
-    },
-    createdAt: {
-      type: 'DateTime',
-      list: false,
-      nullable: false,
-    },
-    updatedAt: {
-      type: 'DateTime',
-      list: false,
-      nullable: false,
-    },
-    role: {
-      type: 'RepositoryRole',
-      list: false,
-      nullable: false,
-    },
     userId: {
       type: 'String',
       list: false,
       nullable: false,
     },
     user: {
-      type: 'User',
-      list: false,
-      nullable: false,
-    },
-    repositoryId: {
-      type: 'String',
-      list: false,
-      nullable: false,
-    },
-    repository: {
-      type: 'Repository',
+      type: 'UserReference',
       list: false,
       nullable: false,
     },
@@ -686,17 +659,12 @@ export const queryFields = {
       nullable: false,
     },
     providerAccount: {
-      type: 'ProviderAccount',
+      type: 'ProviderAccountReference',
       list: false,
       nullable: false,
     },
     memberships: {
       type: 'RepositoryMembership',
-      list: true,
-      nullable: false,
-    },
-    securityAlertSyncStates: {
-      type: 'SecurityAlertSyncState',
       list: true,
       nullable: false,
     },
@@ -828,38 +796,6 @@ export const queryFields = {
       nullable: false,
     },
   },
-  SecurityAlertSyncState: {
-    id: {
-      type: 'String',
-      list: false,
-      nullable: false,
-    },
-    createdAt: {
-      type: 'DateTime',
-      list: false,
-      nullable: false,
-    },
-    updatedAt: {
-      type: 'DateTime',
-      list: false,
-      nullable: false,
-    },
-    kind: {
-      type: 'SecurityAlertKind',
-      list: false,
-      nullable: false,
-    },
-    repositoryId: {
-      type: 'String',
-      list: false,
-      nullable: false,
-    },
-    repository: {
-      type: 'Repository',
-      list: false,
-      nullable: false,
-    },
-  },
   User: {
     id: {
       type: 'String',
@@ -900,6 +836,29 @@ export const queryFields = {
       type: 'UserRole',
       list: false,
       nullable: false,
+    },
+  },
+  /** Member or recipient of a readable record, limited to the identity shown in responses. */
+  UserReference: {
+    id: {
+      type: 'String',
+      list: false,
+      nullable: false,
+    },
+    username: {
+      type: 'String',
+      list: false,
+      nullable: false,
+    },
+    firstName: {
+      type: 'String',
+      list: false,
+      nullable: true,
+    },
+    lastName: {
+      type: 'String',
+      list: false,
+      nullable: true,
     },
   },
   WorkItemLabel: {

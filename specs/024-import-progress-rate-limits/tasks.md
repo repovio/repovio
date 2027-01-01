@@ -9,7 +9,7 @@ Each task is one validated commit and includes its tests. No setup is necessary.
 
 **Goal**: Both API responses contain what the pages need. The queue does not change (FR-009, FR-010).
 
-- [ ] T001 Add `rateLimitedUntil` and, for `syncState`, `runAfter` to the schemas in
+- [x] T001 Add `rateLimitedUntil` and, for `syncState`, `runAfter` to the schemas in
       `libs/schemas/src/api/{providers,repositories}.ts`. Add the rule in
       `apps/api/src/modules/providers/rate-limit-hold.ts` and use it in `providers/dto/repository-sync-job.dto.ts` and
       `repositories/dto/resource.dto.ts`. Select only `rateLimitResetAt` in addition in `repository-sync-jobs.service.ts`

@@ -230,6 +230,8 @@ describe(
           syncState: {
             attempt: 2,
             lastError: 'Provider request failed.',
+            rateLimitedUntil: null,
+            runAfter: '2026-09-29T08:00:00.000Z',
             scopes: ['WORKFLOWS', 'ISSUES', 'PULL_REQUESTS', 'ALERTS'],
             status: 'FAILED',
             warningKinds: [],
@@ -242,6 +244,7 @@ describe(
             include: {
               _count: expect.anything(),
               memberships: expect.anything(),
+              providerAccount: { select: { rateLimitResetAt: true } },
               securityAlertSyncStates: expect.anything(),
               syncRequest: true,
             },

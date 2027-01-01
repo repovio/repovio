@@ -1,9 +1,13 @@
+import { NotFoundException } from '@nestjs/common';
+
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { TestDatabaseService } from '../../prisma/test-database.service.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { RepositoriesQueryService } from '../repositories/repositories-query.service.js';
+import { RepositoriesController } from '../repositories/repositories.controller.js';
 import { RepositorySyncJobsService } from './repository-sync-jobs.service.js';
+import { ProviderSyncQueueService } from './sync-queue.service.js';
 
 describe(
   'repository synchronization jobs integration',
@@ -74,6 +78,38 @@ describe(
         };
       },
     );
+    it(
+      'explains a hold that another repository of the provider account caused',
+      /** Verifies the hold after polling has queued the repository again without an error of its own. */ async () => {
+        const rateLimitResetAt = new Date(Date.now() + 10 * 60_000);
+        await prisma.providerAccount.updateMany({ data: { rateLimitResetAt } });
+        const queue = new ProviderSyncQueueService(prisma, {} as never, {} as never);
+        await queue.enqueueEnabledRepositories();
+
+        const held = await jobs.query(users.viewer, { page: 1, perPage: 10 });
+        expect(held.items).toMatchObject([
+          { lastError: null, rateLimitedUntil: rateLimitResetAt.toISOString(), status: 'PENDING' },
+        ]);
+        const controller = new RepositoriesController(prisma, {} as never, repositories);
+        const detail = await controller.findById({ user: users.viewer }, held.items[0]!.id);
+        expect(detail.syncState).toMatchObject({
+          lastError: null,
+          rateLimitedUntil: rateLimitResetAt.toISOString(),
+          runAfter: held.items[0]!.runAfter,
+          status: 'PENDING',
+        });
+        expect(detail).not.toHaveProperty('providerAccount');
+        await expect(controller.findById({ user: users.outsider }, held.items[0]!.id)).rejects.toBeInstanceOf(
+          NotFoundException,
+        );
+
+        await prisma.providerAccount.updateMany({ data: { rateLimitResetAt: new Date(Date.now() - 1_000) } });
+        await expect(jobs.query(users.viewer, { page: 1, perPage: 10 })).resolves.toMatchObject({
+          items: [{ rateLimitedUntil: null, status: 'PENDING' }],
+        });
+      },
+    );
+
     afterAll(/** Restores shared test state for afterAll. */ async () => prisma.onModuleDestroy());
 
     it.each([

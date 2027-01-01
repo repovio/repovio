@@ -10,6 +10,7 @@ import {
 } from '@repovio/schemas';
 import { createZodDto } from '../../../util/schema-dto.js';
 import { resolveAvatarMetadata } from '../../auth/avatar-metadata.js';
+import { rateLimitHold } from '../../providers/rate-limit-hold.js';
 import { normalizeWorkflowRunTiming } from '../../workflow-runs/workflow-run-timing.js';
 
 import { toWire } from '../../../util/to-wire.js';
@@ -147,7 +148,9 @@ export class RepositoryDetailDto extends createZodDto(ApiRepositoryDetailSchema)
         progressCurrent: request?.progressCurrent ?? null,
         progressPhase: request?.progressPhase ?? null,
         progressTotal: request?.progressTotal ?? null,
+        rateLimitedUntil: rateLimitHold(request, model.providerAccount),
         requestedAt: request?.requestedAt ?? null,
+        runAfter: request?.runAfter ?? null,
         scopes: request
           ? [
               ...(request.syncWorkflows ? ['WORKFLOWS' as const] : []),
@@ -182,6 +185,7 @@ export type RepositoryResourceModel = Repository & {
     };
     userId: string;
   }>;
+  providerAccount?: Pick<ProviderAccount, 'rateLimitResetAt'>;
   syncRequest?: RepositorySyncRequest | null;
   securityAlertSyncStates?: Array<{ availability: string; kind: string }>;
 };

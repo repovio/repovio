@@ -1179,6 +1179,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Bereiche der Repository-Einstellungen",
     "automationTab": "Updates und Automatisierung",
+    "runner": {
+      "title": "Runner",
+      "description": "Der Runner, der an diesem Repository arbeitet. Ein Repository kann höchstens einen haben.",
+      "none": "Kein Runner",
+      "revokes": "{name} verliert den Zugriff auf dieses Repository, sobald du speicherst.",
+      "save": "Runner speichern",
+      "error": "Der Runner konnte nicht zugewiesen werden. Vielleicht wurde er widerrufen.",
+      "empty": "Es gibt keinen aktiven Runner."
+    },
     "automation": {
       "title": "Automatisierung",
       "description": "Ein Runner in deinem Netzwerk führt diese Schritte aus. Repovio selbst liest nur.",

@@ -1179,6 +1179,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Onderdelen van repository-instellingen",
     "automationTab": "Updates en automatisering",
+    "runner": {
+      "title": "Runner",
+      "description": "De runner die aan deze repository werkt. Een repository kan er hoogstens één hebben.",
+      "none": "Geen runner",
+      "revokes": "{name} verliest de toegang tot deze repository zodra je opslaat.",
+      "save": "Runner opslaan",
+      "error": "De runner kon niet worden toegewezen. Mogelijk is hij ingetrokken.",
+      "empty": "Er is geen actieve runner."
+    },
     "automation": {
       "title": "Automatisering",
       "description": "Een runner in je netwerk voert deze stappen uit. Repovio zelf blijft alleen-lezen.",

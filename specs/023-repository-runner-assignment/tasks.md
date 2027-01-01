@@ -11,7 +11,7 @@ Each task is one validated commit and includes its tests. No setup or shared fou
 
 **Independent test**: Assign, change, and clear a Runner, and check the access of each Runner after every step.
 
-- [ ] T001 [US1] Add `ApiAssignRunnerSchema` in `libs/schemas/src/api/runners.ts`, and `RunnersService.assign` with
+- [x] T001 [US1] Add `ApiAssignRunnerSchema` in `libs/schemas/src/api/runners.ts`, and `RunnersService.assign` with
       `PUT /repositories/{repositoryId}/runner` in `apps/api/src/modules/runners/`, plus a Bruno request in
       `apps/api/bruno/runners/`.
       Check: schema tests; PostgreSQL integration tests for assigning, changing, clearing, repeating, emptied Repair Rules,

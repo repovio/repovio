@@ -1179,6 +1179,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Sections des paramètres du dépôt",
     "automationTab": "Mises à jour et automatisation",
+    "runner": {
+      "title": "Runner",
+      "description": "Le runner qui travaille sur ce dépôt. Un dépôt peut en avoir un au maximum.",
+      "none": "Aucun runner",
+      "revokes": "{name} perd l’accès à ce dépôt dès que vous enregistrez.",
+      "save": "Enregistrer le runner",
+      "error": "Le runner n’a pas pu être attribué. Il a peut-être été révoqué.",
+      "empty": "Il n’existe aucun runner actif."
+    },
     "automation": {
       "title": "Automatisation",
       "description": "Un runner de votre réseau effectue ces étapes. Repovio reste en lecture seule.",

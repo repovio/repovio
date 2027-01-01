@@ -1179,6 +1179,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Bagian pengaturan repositori",
     "automationTab": "Pembaruan dan otomatisasi",
+    "runner": {
+      "title": "Runner",
+      "description": "Runner yang mengerjakan repositori ini. Sebuah repositori hanya dapat memiliki paling banyak satu runner.",
+      "none": "Tanpa runner",
+      "revokes": "{name} kehilangan akses ke repositori ini segera setelah Anda menyimpan.",
+      "save": "Simpan runner",
+      "error": "Runner tidak dapat ditetapkan. Mungkin runner telah dicabut.",
+      "empty": "Tidak ada runner aktif."
+    },
     "automation": {
       "title": "Otomatisasi",
       "description": "Runner di jaringan Anda menjalankan langkah-langkah ini. Repovio sendiri tetap hanya baca.",

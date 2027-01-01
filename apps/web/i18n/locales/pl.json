@@ -1179,6 +1179,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Sekcje ustawień repozytorium",
     "automationTab": "Aktualizacje i automatyzacja",
+    "runner": {
+      "title": "Runner",
+      "description": "Runner, który pracuje nad tym repozytorium. Repozytorium może mieć najwyżej jeden.",
+      "none": "Brak runnera",
+      "revokes": "{name} straci dostęp do tego repozytorium, gdy tylko zapiszesz.",
+      "save": "Zapisz runner",
+      "error": "Nie udało się przypisać runnera. Mógł zostać unieważniony.",
+      "empty": "Nie ma aktywnego runnera."
+    },
     "automation": {
       "title": "Automatyzacja",
       "description": "Runner w Twojej sieci wykonuje te kroki. Sam Repovio pozostaje tylko do odczytu.",

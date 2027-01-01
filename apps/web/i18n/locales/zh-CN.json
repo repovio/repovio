@@ -1179,6 +1179,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "仓库设置分区",
     "automationTab": "更新与自动化",
+    "runner": {
+      "title": "运行器",
+      "description": "负责此仓库的运行器。每个仓库最多只能有一个运行器。",
+      "none": "无运行器",
+      "revokes": "保存后，{name} 将立即失去对此仓库的访问权限。",
+      "save": "保存运行器",
+      "error": "无法分配运行器。它可能已被撤销。",
+      "empty": "没有有效的运行器。"
+    },
     "automation": {
       "title": "自动化",
       "description": "您网络中的运行器执行这些步骤。Repovio 本身保持只读。",

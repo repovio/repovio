@@ -8,6 +8,7 @@ import { apiEndpoints } from '~/types/api/endpoints';
 import type {
   ApiToken,
   ApplicationSettings,
+  AssignRunner,
   AvailableWorkItemDecision,
   BrowserPushEnrollment,
   BrowserPushStatus,
@@ -406,6 +407,9 @@ export function useRepovioApi() {
       summary: (): Promise<AxiosResponse<PullRequestSummary>> => api.get(`${apiEndpoints.pullRequests}/summary`),
     },
     repositories: {
+      /** Replaces the runner of a repository, or clears it with null. */
+      assignRunner: (id: string, input: AssignRunner): Promise<AxiosResponse<void>> =>
+        api.put(`${apiEndpoints.repositories}/${id}/runner`, input),
       /** Permanently delete local repository tracking and owned history; rejects while synchronization runs. */
       delete: (id: string): Promise<AxiosResponse<void>> => api.delete(`${apiEndpoints.repositories}/${id}`),
       /** Clears webhook configuration. */

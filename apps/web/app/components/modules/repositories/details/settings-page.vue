@@ -39,9 +39,14 @@
         class="space-y-4"
         data-settings-section="automation"
       >
+        <ModulesRepositoriesDetailsRunnerCard :repository-id="repository.id" @assigned="runnerId = $event" />
         <ModulesRepositoriesDetailsCodingAgentCard :repository="repository" @updated="handleRepositoryUpdated" />
         <ModulesRepositoriesDetailsAutomationCard :repository="repository" @updated="handleRepositoryUpdated" />
-        <ModulesRepositoriesDetailsUpdatesCard :repository="repository" @updated="handleRepositoryUpdated" />
+        <ModulesRepositoriesDetailsUpdatesCard
+          :repository="repository"
+          :runner-id="runnerId"
+          @updated="handleRepositoryUpdated"
+        />
         <ModulesPromptsCard :repository-id="repository.id" />
       </div>
       <div v-if="visited.has('members')" v-show="section === 'members'" data-settings-section="members">
@@ -65,6 +70,8 @@ const { repository, handleRepositoryUpdated } = useRepositoryDetail();
 const route = useRoute();
 const router = useRouter();
 const { t } = useI18n();
+/** Runner stored during this visit, so that the other cards can update their hints. */
+const runnerId = ref<string | null>();
 const visited = ref(new Set<SettingsSection>());
 const section = computed<SettingsSection>(
   /** Resolve malformed and missing query values to the default section. */ () =>

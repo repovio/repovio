@@ -1179,6 +1179,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Sezioni delle impostazioni del repository",
     "automationTab": "Aggiornamenti e automazione",
+    "runner": {
+      "title": "Runner",
+      "description": "Il runner che lavora su questo repository. Un repository può averne al massimo uno.",
+      "none": "Nessun runner",
+      "revokes": "{name} perde l’accesso a questo repository non appena salvi.",
+      "save": "Salva runner",
+      "error": "Impossibile assegnare il runner. Potrebbe essere stato revocato.",
+      "empty": "Non esiste alcun runner attivo."
+    },
     "automation": {
       "title": "Automazione",
       "description": "Un runner nella tua rete esegue questi passaggi. Repovio resta in sola lettura.",

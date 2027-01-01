@@ -121,42 +121,51 @@ describe.each(['direct', 'group'] as const)(
       },
     );
 
-    it('blocks viewers even when they have repository membership', /** Verifies blocks viewers even when they have repository membership. */ async () => {
-      await expect(alerts.getReadAbility(users.viewer)).rejects.toBeInstanceOf(ForbiddenException);
-    });
+    it(
+      'blocks viewers even when they have repository membership',
+      /** Verifies blocks viewers even when they have repository membership. */ async () => {
+        await expect(alerts.getReadAbility(users.viewer)).rejects.toBeInstanceOf(ForbiddenException);
+      },
+    );
 
-    it('counts only filtered and authorized alerts in each group', /** Exercises grouped counts against PostgreSQL. */ async () => {
-      const query = {
-        by: ['severity'] as ['severity'],
-        orderBy: { severity: 'asc' as const },
-        _count: { _all: true as const },
-        skip: 0,
-        take: 25,
-      };
-      await expect(controller.groupBy({ user: users.manager }, query)).resolves.toEqual({
-        items: [{ severity: 'HIGH', _count: { _all: 1 } }],
-      });
-      await expect(controller.groupBy({ user: users.admin }, query)).resolves.toEqual({
-        items: [{ severity: 'HIGH', _count: { _all: 2 } }],
-      });
-      await expect(
-        controller.groupBy({ user: users.manager }, { ...query, where: { title: 'Hidden alert' } }),
-      ).resolves.toEqual({ items: [] });
-      await expect(controller.groupBy({ user: users.viewer }, query)).rejects.toBeInstanceOf(ForbiddenException);
-    });
+    it(
+      'counts only filtered and authorized alerts in each group',
+      /** Exercises grouped counts against PostgreSQL. */ async () => {
+        const query = {
+          by: ['severity'] as ['severity'],
+          orderBy: { severity: 'asc' as const },
+          _count: { _all: true as const },
+          skip: 0,
+          take: 25,
+        };
+        await expect(controller.groupBy({ user: users.manager }, query)).resolves.toEqual({
+          items: [{ severity: 'HIGH', _count: { _all: 1 } }],
+        });
+        await expect(controller.groupBy({ user: users.admin }, query)).resolves.toEqual({
+          items: [{ severity: 'HIGH', _count: { _all: 2 } }],
+        });
+        await expect(
+          controller.groupBy({ user: users.manager }, { ...query, where: { title: 'Hidden alert' } }),
+        ).resolves.toEqual({ items: [] });
+        await expect(controller.groupBy({ user: users.viewer }, query)).rejects.toBeInstanceOf(ForbiddenException);
+      },
+    );
 
-    it('returns permission-scoped summaries, filters, and safe details', /** Verifies returns permission-scoped summaries, filters, and safe details. */ async () => {
-      await expect(controller.summary({ user: users.manager })).resolves.toMatchObject({
-        open: { CODE: 0, DEPENDENCY: 1, SECRET: 0 },
-        unavailableRepositories: 1,
-      });
-      await expect(controller.filterOptions({ user: users.manager })).resolves.toMatchObject({
-        repositories: [{ name: 'visible', owner: 'repovio' }],
-      });
-      await expect(controller.findById({ user: users.manager }, visibleAlertId)).resolves.toMatchObject({
-        description: null,
-        title: 'Visible alert',
-      });
-    });
+    it(
+      'returns permission-scoped summaries, filters, and safe details',
+      /** Verifies returns permission-scoped summaries, filters, and safe details. */ async () => {
+        await expect(controller.summary({ user: users.manager })).resolves.toMatchObject({
+          open: { CODE: 0, DEPENDENCY: 1, SECRET: 0 },
+          unavailableRepositories: 1,
+        });
+        await expect(controller.filterOptions({ user: users.manager })).resolves.toMatchObject({
+          repositories: [{ name: 'visible', owner: 'repovio' }],
+        });
+        await expect(controller.findById({ user: users.manager }, visibleAlertId)).resolves.toMatchObject({
+          description: null,
+          title: 'Visible alert',
+        });
+      },
+    );
   },
 );

@@ -4,127 +4,138 @@ import type { SecurityUpdateService } from '../package-updates/security-update.s
 import type { ProviderAdapter, ProviderSecurityAlert } from './provider-adapter.js';
 import { SecurityAlertSyncService } from './security-alert-sync.service.js';
 
-describe('SecurityAlertSyncService', /** Groups scenarios for SecurityAlertSyncService. */ () => {
-  const context = { accessToken: 'token', baseUrl: null, providerAccountId: 'account' };
-  const repository = { id: 'repository', name: 'repovio', owner: 'octo', providerRepositoryId: '1' };
-  const dependencyAlert: ProviderSecurityAlert = {
-    description: 'Safe description',
-    ecosystem: 'npm',
-    fixedVersion: null,
-    identifiers: ['CVE-1'],
-    kind: 'DEPENDENCY',
-    location: null,
-    manifest: 'package.json',
-    packageName: 'vite',
-    providerAlertId: '1',
-    providerCreatedAt: new Date('2026-09-01T00:00:00Z'),
-    providerUpdatedAt: new Date('2026-09-02T00:00:00Z'),
-    providerUrl: 'https://github.test/alert/1',
-    resolution: null,
-    resolvedAt: null,
-    ruleId: null,
-    scanner: 'Dependabot',
-    secretProvider: null,
-    secretType: null,
-    severity: 'HIGH',
-    state: 'OPEN',
-    title: 'Dependency issue',
-    tool: null,
-    vulnerableRange: '<1.0.0',
-  };
+describe(
+  'SecurityAlertSyncService',
+  /** Groups scenarios for SecurityAlertSyncService. */ () => {
+    const context = { accessToken: 'token', baseUrl: null, providerAccountId: 'account' };
+    const repository = { id: 'repository', name: 'repovio', owner: 'octo', providerRepositoryId: '1' };
+    const dependencyAlert: ProviderSecurityAlert = {
+      description: 'Safe description',
+      ecosystem: 'npm',
+      fixedVersion: null,
+      identifiers: ['CVE-1'],
+      kind: 'DEPENDENCY',
+      location: null,
+      manifest: 'package.json',
+      packageName: 'vite',
+      providerAlertId: '1',
+      providerCreatedAt: new Date('2026-09-01T00:00:00Z'),
+      providerUpdatedAt: new Date('2026-09-02T00:00:00Z'),
+      providerUrl: 'https://github.test/alert/1',
+      resolution: null,
+      resolvedAt: null,
+      ruleId: null,
+      scanner: 'Dependabot',
+      secretProvider: null,
+      secretType: null,
+      severity: 'HIGH',
+      state: 'OPEN',
+      title: 'Dependency issue',
+      tool: null,
+      vulnerableRange: '<1.0.0',
+    };
 
-  it('establishes independent silent baselines and emits later state transitions once', /** Verifies establishes independent silent baselines and emits later state transitions once. */ async () => {
-    const prisma = createPrisma();
-    let syncRead = 0;
-    prisma.securityAlertSyncState.findUnique.mockImplementation(
-      /** Provides isolated security-alert-sync.service behavior for this test fixture. */ () => {
-        syncRead += 1;
-        return Promise.resolve(
-          syncRead <= 3 ? null : { baselineEstablished: true, synchronizedThrough: dependencyAlert.providerUpdatedAt },
+    it(
+      'establishes independent silent baselines and emits later state transitions once',
+      /** Verifies establishes independent silent baselines and emits later state transitions once. */ async () => {
+        const prisma = createPrisma();
+        let syncRead = 0;
+        prisma.securityAlertSyncState.findUnique.mockImplementation(
+          /** Provides isolated security-alert-sync.service behavior for this test fixture. */ () => {
+            syncRead += 1;
+            return Promise.resolve(
+              syncRead <= 3
+                ? null
+                : { baselineEstablished: true, synchronizedThrough: dependencyAlert.providerUpdatedAt },
+            );
+          },
+        );
+        prisma.securityAlert.findUnique
+          .mockResolvedValueOnce(null)
+          .mockResolvedValueOnce({ state: 'OPEN' })
+          .mockResolvedValueOnce({ state: 'RESOLVED' })
+          .mockResolvedValueOnce({ state: 'RESOLVED' })
+          .mockResolvedValueOnce({ state: 'OPEN' });
+        const notifications = { emitSecurityAlertEvent: jest.fn().mockResolvedValue(undefined) };
+        const adapter = createAdapter({ ...dependencyAlert });
+        const service = new SecurityAlertSyncService(
+          prisma as unknown as PrismaService,
+          notifications as unknown as NotificationsService,
+          { refresh: jest.fn() } as unknown as SecurityUpdateService,
+        );
+
+        await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
+        expect(notifications.emitSecurityAlertEvent).not.toHaveBeenCalled();
+
+        adapter.listSecurityAlerts = jest.fn().mockResolvedValue(
+          results({
+            ...dependencyAlert,
+            providerUpdatedAt: new Date('2026-09-03T00:00:00Z'),
+            resolution: 'fixed',
+            resolvedAt: new Date('2026-09-03T00:00:00Z'),
+            state: 'RESOLVED',
+          }),
+        );
+        await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
+
+        await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
+        adapter.listSecurityAlerts = jest.fn().mockResolvedValue(
+          results({
+            ...dependencyAlert,
+            providerUpdatedAt: new Date('2026-09-04T00:00:00Z'),
+            state: 'OPEN',
+          }),
+        );
+        await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
+        adapter.listSecurityAlerts = jest.fn().mockResolvedValue(
+          results({
+            ...dependencyAlert,
+            providerUpdatedAt: new Date('2026-09-05T00:00:00Z'),
+            resolution: 'tolerable risk',
+            resolvedAt: new Date('2026-09-05T00:00:00Z'),
+            state: 'DISMISSED',
+          }),
+        );
+        await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
+
+        expect(notifications.emitSecurityAlertEvent).toHaveBeenCalledTimes(3);
+        expect(notifications.emitSecurityAlertEvent).toHaveBeenNthCalledWith(
+          1,
+          'DEPENDENCY_ALERT_RESOLVED',
+          expect.objectContaining({ state: 'RESOLVED' }),
+        );
+        expect(notifications.emitSecurityAlertEvent).toHaveBeenNthCalledWith(
+          2,
+          'DEPENDENCY_ALERT_OPENED',
+          expect.objectContaining({ state: 'OPEN' }),
+        );
+        expect(notifications.emitSecurityAlertEvent).toHaveBeenNthCalledWith(
+          3,
+          'DEPENDENCY_ALERT_RESOLVED',
+          expect.objectContaining({ state: 'DISMISSED' }),
         );
       },
     );
-    prisma.securityAlert.findUnique
-      .mockResolvedValueOnce(null)
-      .mockResolvedValueOnce({ state: 'OPEN' })
-      .mockResolvedValueOnce({ state: 'RESOLVED' })
-      .mockResolvedValueOnce({ state: 'RESOLVED' })
-      .mockResolvedValueOnce({ state: 'OPEN' });
-    const notifications = { emitSecurityAlertEvent: jest.fn().mockResolvedValue(undefined) };
-    const adapter = createAdapter({ ...dependencyAlert });
-    const service = new SecurityAlertSyncService(
-      prisma as unknown as PrismaService,
-      notifications as unknown as NotificationsService,
-      { refresh: jest.fn() } as unknown as SecurityUpdateService,
-    );
 
-    await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
-    expect(notifications.emitSecurityAlertEvent).not.toHaveBeenCalled();
+    it(
+      'records unsupported providers without turning them into warnings',
+      /** Verifies records unsupported providers without turning them into warnings. */ async () => {
+        const prisma = createPrisma();
+        const service = new SecurityAlertSyncService(
+          prisma as unknown as PrismaService,
+          { emitSecurityAlertEvent: jest.fn() } as unknown as NotificationsService,
+          { refresh: jest.fn() } as unknown as SecurityUpdateService,
+        );
 
-    adapter.listSecurityAlerts = jest.fn().mockResolvedValue(
-      results({
-        ...dependencyAlert,
-        providerUpdatedAt: new Date('2026-09-03T00:00:00Z'),
-        resolution: 'fixed',
-        resolvedAt: new Date('2026-09-03T00:00:00Z'),
-        state: 'RESOLVED',
-      }),
+        await expect(service.synchronize(context, repository, {} as ProviderAdapter)).resolves.toEqual([]);
+        expect(prisma.securityAlertSyncState.upsert).toHaveBeenCalledTimes(3);
+        expect(prisma.securityAlertSyncState.upsert).toHaveBeenCalledWith(
+          expect.objectContaining({ create: expect.objectContaining({ availability: 'UNSUPPORTED' }) }),
+        );
+      },
     );
-    await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
-
-    await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
-    adapter.listSecurityAlerts = jest.fn().mockResolvedValue(
-      results({
-        ...dependencyAlert,
-        providerUpdatedAt: new Date('2026-09-04T00:00:00Z'),
-        state: 'OPEN',
-      }),
-    );
-    await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
-    adapter.listSecurityAlerts = jest.fn().mockResolvedValue(
-      results({
-        ...dependencyAlert,
-        providerUpdatedAt: new Date('2026-09-05T00:00:00Z'),
-        resolution: 'tolerable risk',
-        resolvedAt: new Date('2026-09-05T00:00:00Z'),
-        state: 'DISMISSED',
-      }),
-    );
-    await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
-
-    expect(notifications.emitSecurityAlertEvent).toHaveBeenCalledTimes(3);
-    expect(notifications.emitSecurityAlertEvent).toHaveBeenNthCalledWith(
-      1,
-      'DEPENDENCY_ALERT_RESOLVED',
-      expect.objectContaining({ state: 'RESOLVED' }),
-    );
-    expect(notifications.emitSecurityAlertEvent).toHaveBeenNthCalledWith(
-      2,
-      'DEPENDENCY_ALERT_OPENED',
-      expect.objectContaining({ state: 'OPEN' }),
-    );
-    expect(notifications.emitSecurityAlertEvent).toHaveBeenNthCalledWith(
-      3,
-      'DEPENDENCY_ALERT_RESOLVED',
-      expect.objectContaining({ state: 'DISMISSED' }),
-    );
-  });
-
-  it('records unsupported providers without turning them into warnings', /** Verifies records unsupported providers without turning them into warnings. */ async () => {
-    const prisma = createPrisma();
-    const service = new SecurityAlertSyncService(
-      prisma as unknown as PrismaService,
-      { emitSecurityAlertEvent: jest.fn() } as unknown as NotificationsService,
-      { refresh: jest.fn() } as unknown as SecurityUpdateService,
-    );
-
-    await expect(service.synchronize(context, repository, {} as ProviderAdapter)).resolves.toEqual([]);
-    expect(prisma.securityAlertSyncState.upsert).toHaveBeenCalledTimes(3);
-    expect(prisma.securityAlertSyncState.upsert).toHaveBeenCalledWith(
-      expect.objectContaining({ create: expect.objectContaining({ availability: 'UNSUPPORTED' }) }),
-    );
-  });
-});
+  },
+);
 
 /** Returns the configured security-alert synchronization fixtures. */
 function results(alert: ProviderSecurityAlert) {

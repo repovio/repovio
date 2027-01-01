@@ -45,60 +45,63 @@ async function repositoryStatus(page: Page, api: string, repositoryId: string): 
   return status;
 }
 
-test('isolates real local accounts with the production worker and disposable API', /** Verify actual server authorization, logout, deep links, and recovery independently of synthetic fixtures. */ async ({
-  page,
-  context,
-}) => {
-  const { api, repositoryId, password } = fixtureEnvironment();
-  await login(page, 'alice', password);
-  await controlPage(page);
-  await expect(page.getByRole('button', { name: 'Alice Fixture', exact: true })).toBeVisible();
-  expect(await repositoryStatus(page, api, repositoryId)).toBe(200);
-  await page.goto(`/repositories/${repositoryId}`);
-  await expect(page.getByRole('heading', { name: 'fixture/alice-private', level: 1, exact: true })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole('heading', { name: 'fixture/alice-private', level: 1, exact: true })).toBeVisible();
-  await expectPublicCachesOnly(page);
-  await page.getByRole('button', { name: 'Alice Fixture', exact: true }).click();
-  await page.getByRole('menuitem', { name: 'Sign out', exact: true }).click();
-  await expect(page).toHaveURL('/auth/signin');
-  expect(
-    await page.evaluate(
-      /** Verify sign-out clears persistence without returning the credential. */ () =>
-        localStorage.getItem('repovio.access-token') === null,
-    ),
-  ).toBe(true);
-  await login(page, 'bob', password);
-  expect([403, 404]).toContain(await repositoryStatus(page, api, repositoryId));
-  await expectPublicCachesOnly(page);
-  await context.setOffline(true);
-  expect(
-    await page.evaluate(
-      /** An authenticated endpoint must not be available through a worker cache offline. */ async (api) => {
-        try {
-          await fetch(`${api}/auth/me`);
-          return false;
-        } catch {
-          return true;
-        }
+test(
+  'isolates real local accounts with the production worker and disposable API',
+  /** Verify actual server authorization, logout, deep links, and recovery independently of synthetic fixtures. */ async ({
+    page,
+    context,
+  }) => {
+    const { api, repositoryId, password } = fixtureEnvironment();
+    await login(page, 'alice', password);
+    await controlPage(page);
+    await expect(page.getByRole('button', { name: 'Alice Fixture', exact: true })).toBeVisible();
+    expect(await repositoryStatus(page, api, repositoryId)).toBe(200);
+    await page.goto(`/repositories/${repositoryId}`);
+    await expect(page.getByRole('heading', { name: 'fixture/alice-private', level: 1, exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'fixture/alice-private', level: 1, exact: true })).toBeVisible();
+    await expectPublicCachesOnly(page);
+    await page.getByRole('button', { name: 'Alice Fixture', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Sign out', exact: true }).click();
+    await expect(page).toHaveURL('/auth/signin');
+    expect(
+      await page.evaluate(
+        /** Verify sign-out clears persistence without returning the credential. */ () =>
+          localStorage.getItem('repovio.access-token') === null,
+      ),
+    ).toBe(true);
+    await login(page, 'bob', password);
+    expect([403, 404]).toContain(await repositoryStatus(page, api, repositoryId));
+    await expectPublicCachesOnly(page);
+    await context.setOffline(true);
+    expect(
+      await page.evaluate(
+        /** An authenticated endpoint must not be available through a worker cache offline. */ async (api) => {
+          try {
+            await fetch(`${api}/auth/me`);
+            return false;
+          } catch {
+            return true;
+          }
+        },
+        api,
+      ),
+    ).toBe(true);
+    await context.setOffline(false);
+    const response = page.waitForResponse(
+      /** Observe the recovered authenticated response. */ (value) => value.url() === `${api}/auth/me`,
+    );
+    const recovered = await page.evaluate(
+      /** Fetch fresh authorized identity after connectivity is restored. */ async (api) => {
+        const result = await fetch(`${api}/auth/me`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('repovio.access-token')}` },
+        });
+        return { status: result.status, username: (await result.json()).username };
       },
       api,
-    ),
-  ).toBe(true);
-  await context.setOffline(false);
-  const response = page.waitForResponse(
-    /** Observe the recovered authenticated response. */ (value) => value.url() === `${api}/auth/me`,
-  );
-  const recovered = await page.evaluate(
-    /** Fetch fresh authorized identity after connectivity is restored. */ async (api) => {
-      const result = await fetch(`${api}/auth/me`, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('repovio.access-token')}` },
-      });
-      return { status: result.status, username: (await result.json()).username };
-    },
-    api,
-  );
-  expect(recovered).toEqual({ status: 200, username: 'bob' });
-  expect((await response).fromServiceWorker()).toBe(false);
-  await expectPublicCachesOnly(page);
-});
+    );
+    expect(recovered).toEqual({ status: 200, username: 'bob' });
+    expect((await response).fromServiceWorker()).toBe(false);
+    await expectPublicCachesOnly(page);
+  },
+);

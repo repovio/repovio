@@ -114,51 +114,58 @@ async function playToEnd(page: Page, guide: GuideDefinition): Promise<string[]> 
   return shown;
 }
 
-test('every entry of the navigation and the settings has a guide', /** Verifies that it every entry of the navigation and the settings has a guide. */ async ({
-  page,
-}) => {
-  await mockWorkspace(page, { role: 'SYSTEM_ADMIN' });
-  await page.goto('/admin/settings');
-  // The navigation renders the subpages of a group only while the group is expanded.
-  const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
-  for (const name of ['Workflow runs', 'Alerts']) await navigation.getByRole('button', { name }).click();
-  const links = page.locator('[data-guide="navigation"] a[href^="/"], [data-guide="settings-tabs"] a[href^="/"]');
-  await expect(links.filter({ hasText: 'Runners' })).toBeVisible();
-  const paths = await links.evaluateAll(
-    /** Runs in the browser page. */ (elements) =>
-      elements.map(/** Projects each entry. */ (element) => element.getAttribute('href')!),
-  );
-  expect(paths.length).toBeGreaterThan(15);
-  const routes = pageGuides.map(/** Projects each entry. */ ({ route }) => getGuidePath({ route }));
-  expect([...new Set(paths)].filter(/** Keeps matching entries. */ (path) => !routes.includes(path))).toEqual([]);
-});
+test(
+  'every entry of the navigation and the settings has a guide',
+  /** Verifies that it every entry of the navigation and the settings has a guide. */ async ({ page }) => {
+    await mockWorkspace(page, { role: 'SYSTEM_ADMIN' });
+    await page.goto('/admin/settings');
+    // The navigation renders the subpages of a group only while the group is expanded.
+    const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
+    for (const name of ['Workflow runs', 'Alerts']) await navigation.getByRole('button', { name }).click();
+    const links = page.locator('[data-guide="navigation"] a[href^="/"], [data-guide="settings-tabs"] a[href^="/"]');
+    await expect(links.filter({ hasText: 'Runners' })).toBeVisible();
+    const paths = await links.evaluateAll(
+      /** Runs in the browser page. */ (elements) =>
+        elements.map(/** Projects each entry. */ (element) => element.getAttribute('href')!),
+    );
+    expect(paths.length).toBeGreaterThan(15);
+    const routes = pageGuides.map(/** Projects each entry. */ ({ route }) => getGuidePath({ route }));
+    expect([...new Set(paths)].filter(/** Keeps matching entries. */ (path) => !routes.includes(path))).toEqual([]);
+  },
+);
 
 for (const { key, steps } of pageGuides) {
-  test(`plays the guide ${key} for every role`, /** Provides the callback of test. */ async ({ context }) => {
-    test.setTimeout(90_000);
-    const shown: string[] = [];
-    for (const { hasEntries, role, viewport } of situations) {
-      const guide = getAccessibleGuides(pageGuides, role).find(
-        /** Finds the matching entry. */ (candidate) => candidate.key === key,
-      );
-      if (!guide) continue;
-      await test.step(`${role} at ${viewport.width} pixels, ${hasEntries ? 'with' : 'without'} entries`, /** Provides the callback of step. */ async () => {
-        const page = await context.newPage();
-        await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.setViewportSize(viewport);
-        await mockWorkspace(page, { role });
-        if (hasEntries) await mockEntries(page);
-        const path = getGuidePath(guide, entryIds[key]);
-        await page.goto(path);
-        await expect(page.locator('[data-page-content]')).toBeVisible();
-        await expect(page.locator('[data-page-content] [aria-busy="true"]')).toHaveCount(0);
-        await play(page, guide);
-        shown.push(...(await playToEnd(page, guide)));
-        expect(new URL(page.url()).pathname.startsWith(path)).toBe(true);
-        await page.close();
-      });
-    }
-    // A target that never exists would otherwise stay unnoticed, because its step can be left out.
-    expect([...new Set(shown)].sort()).toEqual(steps.map(/** Projects each entry. */ ({ text }) => text).sort());
-  });
+  test(
+    `plays the guide ${key} for every role`,
+    /** Provides the callback of test. */ async ({ context }) => {
+      test.setTimeout(90_000);
+      const shown: string[] = [];
+      for (const { hasEntries, role, viewport } of situations) {
+        const guide = getAccessibleGuides(pageGuides, role).find(
+          /** Finds the matching entry. */ (candidate) => candidate.key === key,
+        );
+        if (!guide) continue;
+        await test.step(
+          `${role} at ${viewport.width} pixels, ${hasEntries ? 'with' : 'without'} entries`,
+          /** Provides the callback of step. */ async () => {
+            const page = await context.newPage();
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await page.setViewportSize(viewport);
+            await mockWorkspace(page, { role });
+            if (hasEntries) await mockEntries(page);
+            const path = getGuidePath(guide, entryIds[key]);
+            await page.goto(path);
+            await expect(page.locator('[data-page-content]')).toBeVisible();
+            await expect(page.locator('[data-page-content] [aria-busy="true"]')).toHaveCount(0);
+            await play(page, guide);
+            shown.push(...(await playToEnd(page, guide)));
+            expect(new URL(page.url()).pathname.startsWith(path)).toBe(true);
+            await page.close();
+          },
+        );
+      }
+      // A target that never exists would otherwise stay unnoticed, because its step can be left out.
+      expect([...new Set(shown)].sort()).toEqual(steps.map(/** Projects each entry. */ ({ text }) => text).sort());
+    },
+  );
 }

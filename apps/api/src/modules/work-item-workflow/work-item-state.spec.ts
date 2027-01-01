@@ -50,33 +50,36 @@ const cases = Object.entries(issueTransitions).flatMap(
     ),
 );
 
-describe('nextWorkItemState', /** Groups scenarios for nextWorkItemState. */ () => {
-  it.each(cases)(
-    '%s in %s after %s becomes %s',
-    /** Verifies that it %s in %s after %s becomes %s. */ (kind, state, type, expected) => {
-      expect(nextWorkItemState(kind, state, { type } as WorkItemEvent)).toBe(expected);
-    },
-  );
+describe(
+  'nextWorkItemState',
+  /** Groups scenarios for nextWorkItemState. */ () => {
+    it.each(cases)(
+      '%s in %s after %s becomes %s',
+      /** Verifies that it %s in %s after %s becomes %s. */ (kind, state, type, expected) => {
+        expect(nextWorkItemState(kind, state, { type } as WorkItemEvent)).toBe(expected);
+      },
+    );
 
-  it.each([
-    ['ISSUE', 'APPROVED', 'APPROVED'],
-    ['ISSUE', 'IN_PROGRESS', 'IN_PROGRESS'],
-    ['ISSUE', 'IN_REVIEW', 'IN_PROGRESS'],
-    ['ISSUE', 'NEW', null],
-    ['PULL_REQUEST', 'APPROVED', 'APPROVED'],
-    ['PULL_REQUEST', 'IN_REVIEW', null],
-    ['PULL_REQUEST', 'IN_PROGRESS', null],
-  ] as const)(
-    'retries a failed %s from %s as %s',
-    /** Verifies that it retries a failed %s from %s as %s. */ (kind, failedState, expected) => {
-      expect(nextWorkItemState(kind, 'FAILED', { failedState, type: 'RETRY' })).toBe(expected);
-    },
-  );
+    it.each([
+      ['ISSUE', 'APPROVED', 'APPROVED'],
+      ['ISSUE', 'IN_PROGRESS', 'IN_PROGRESS'],
+      ['ISSUE', 'IN_REVIEW', 'IN_PROGRESS'],
+      ['ISSUE', 'NEW', null],
+      ['PULL_REQUEST', 'APPROVED', 'APPROVED'],
+      ['PULL_REQUEST', 'IN_REVIEW', null],
+      ['PULL_REQUEST', 'IN_PROGRESS', null],
+    ] as const)(
+      'retries a failed %s from %s as %s',
+      /** Verifies that it retries a failed %s from %s as %s. */ (kind, failedState, expected) => {
+        expect(nextWorkItemState(kind, 'FAILED', { failedState, type: 'RETRY' })).toBe(expected);
+      },
+    );
 
-  it.each(Object.values(WorkItemState).filter(/** Keeps matching entries. */ (state) => state !== 'FAILED'))(
-    'does not retry %s',
-    /** Verifies that it does not retry %s. */ (state) => {
-      expect(nextWorkItemState('ISSUE', state, { failedState: 'APPROVED', type: 'RETRY' })).toBeNull();
-    },
-  );
-});
+    it.each(Object.values(WorkItemState).filter(/** Keeps matching entries. */ (state) => state !== 'FAILED'))(
+      'does not retry %s',
+      /** Verifies that it does not retry %s. */ (state) => {
+        expect(nextWorkItemState('ISSUE', state, { failedState: 'APPROVED', type: 'RETRY' })).toBeNull();
+      },
+    );
+  },
+);

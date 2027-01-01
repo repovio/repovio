@@ -5,185 +5,211 @@ import { ProviderRequestError } from './provider-request.error.js';
 import { ProviderSyncQueueService } from './sync-queue.service.js';
 import type { ProviderSyncService } from './sync.service.js';
 
-describe('provider sync queue integration', /** Groups scenarios for provider sync queue integration. */ () => {
-  const prisma = new PrismaService();
-  const database = new TestDatabaseService(prisma);
+describe(
+  'provider sync queue integration',
+  /** Groups scenarios for provider sync queue integration. */ () => {
+    const prisma = new PrismaService();
+    const database = new TestDatabaseService(prisma);
 
-  beforeAll(/** Prepares shared test state for beforeAll. */ async () => prisma.onModuleInit());
-  beforeEach(/** Prepares shared test state for beforeEach. */ async () => database.cleanup());
-  afterAll(/** Restores shared test state for afterAll. */ async () => prisma.onModuleDestroy());
+    beforeAll(/** Prepares shared test state for beforeAll. */ async () => prisma.onModuleInit());
+    beforeEach(/** Prepares shared test state for beforeEach. */ async () => database.cleanup());
+    afterAll(/** Restores shared test state for afterAll. */ async () => prisma.onModuleDestroy());
 
-  it('coalesces webhook deliveries for one repository with a trailing debounce', /** Verifies coalesces webhook deliveries for one repository with a trailing debounce. */ async () => {
-    const { repository } = await createRepository(prisma);
-    const service = createService(prisma, { syncRepositoryById: jest.fn() });
+    it(
+      'coalesces webhook deliveries for one repository with a trailing debounce',
+      /** Verifies coalesces webhook deliveries for one repository with a trailing debounce. */ async () => {
+        const { repository } = await createRepository(prisma);
+        const service = createService(prisma, { syncRepositoryById: jest.fn() });
 
-    await service.enqueueWebhookRepository(repository.id);
-    await service.enqueueWebhookRepository(repository.id);
+        await service.enqueueWebhookRepository(repository.id);
+        await service.enqueueWebhookRepository(repository.id);
 
-    const request = await prisma.repositorySyncRequest.findUniqueOrThrow({ where: { repositoryId: repository.id } });
-    expect(request.generation).toBe(2);
-    expect(request.runAfter.getTime() - request.requestedAt.getTime()).toBe(15_000);
-    expect(request.status).toBe('PENDING');
-  });
-
-  it('allows concurrent workers to execute a repository request only once', /** Verifies allows concurrent workers to execute a repository request only once. */ async () => {
-    const { repository } = await createRepository(prisma);
-    let releaseSync: (() => void) | undefined;
-    const syncStarted = new Promise<void>(
-      /** Signals when the test synchronization starts running. */ (resolve) => {
-        releaseSync = resolve;
+        const request = await prisma.repositorySyncRequest.findUniqueOrThrow({
+          where: { repositoryId: repository.id },
+        });
+        expect(request.generation).toBe(2);
+        expect(request.runAfter.getTime() - request.requestedAt.getTime()).toBe(15_000);
+        expect(request.status).toBe('PENDING');
       },
     );
-    const sync = {
-      syncRepositoryById: jest.fn(
-        /** Provides isolated syncRepositoryById behavior for this test fixture. */ async () => {
-          await syncStarted;
-          return true;
-        },
-      ),
-    };
-    const firstWorker = createService(prisma, sync);
-    const secondWorker = createService(prisma, sync);
-    await firstWorker.enqueueEnabledRepositories();
 
-    const processing = Promise.all([firstWorker.processDueRequests(), secondWorker.processDueRequests()]);
-    await new Promise(/** Returns `setImmediate(resolve)` to the caller. */ (resolve) => setImmediate(resolve));
-    releaseSync?.();
-    await processing;
+    it(
+      'allows concurrent workers to execute a repository request only once',
+      /** Verifies allows concurrent workers to execute a repository request only once. */ async () => {
+        const { repository } = await createRepository(prisma);
+        let releaseSync: (() => void) | undefined;
+        const syncStarted = new Promise<void>(
+          /** Signals when the test synchronization starts running. */ (resolve) => {
+            releaseSync = resolve;
+          },
+        );
+        const sync = {
+          syncRepositoryById: jest.fn(
+            /** Provides isolated syncRepositoryById behavior for this test fixture. */ async () => {
+              await syncStarted;
+              return true;
+            },
+          ),
+        };
+        const firstWorker = createService(prisma, sync);
+        const secondWorker = createService(prisma, sync);
+        await firstWorker.enqueueEnabledRepositories();
 
-    expect(sync.syncRepositoryById).toHaveBeenCalledTimes(1);
-    expect(sync.syncRepositoryById).toHaveBeenCalledWith(
-      repository.id,
-      ['WORKFLOWS', 'ISSUES', 'PULL_REQUESTS', 'ALERTS'],
-      expect.any(Function),
-    );
-    await expect(prisma.repositorySyncRequest.count()).resolves.toBe(0);
-  });
+        const processing = Promise.all([firstWorker.processDueRequests(), secondWorker.processDueRequests()]);
+        await new Promise(/** Returns `setImmediate(resolve)` to the caller. */ (resolve) => setImmediate(resolve));
+        releaseSync?.();
+        await processing;
 
-  it('serializes different repository synchronizations for the same provider account', /** Verifies serializes different repository synchronizations for the same provider account. */ async () => {
-    const { account } = await createRepository(prisma);
-    await prisma.repository.create({
-      data: {
-        name: 'second',
-        owner: 'octo',
-        providerAccountId: account.id,
-        providerRepositoryId: '43',
-        url: 'https://github.example.test/octo/second',
+        expect(sync.syncRepositoryById).toHaveBeenCalledTimes(1);
+        expect(sync.syncRepositoryById).toHaveBeenCalledWith(
+          repository.id,
+          ['WORKFLOWS', 'ISSUES', 'PULL_REQUESTS', 'ALERTS'],
+          expect.any(Function),
+        );
+        await expect(prisma.repositorySyncRequest.count()).resolves.toBe(0);
       },
-    });
-    let activeSyncs = 0;
-    let maximumActiveSyncs = 0;
-    const sync = {
-      syncRepositoryById: jest.fn(
-        /** Provides isolated syncRepositoryById behavior for this test fixture. */ async () => {
-          activeSyncs += 1;
-          maximumActiveSyncs = Math.max(maximumActiveSyncs, activeSyncs);
-          await new Promise(
-            /** Returns `setTimeout(resolve, 20)` to the caller. */ (resolve) => setTimeout(resolve, 20),
-          );
-          activeSyncs -= 1;
-          return true;
-        },
-      ),
-    };
-    const firstWorker = createService(prisma, sync);
-    const secondWorker = createService(prisma, sync);
-    await firstWorker.enqueueEnabledRepositories();
+    );
 
-    await Promise.all([firstWorker.processDueRequests(), secondWorker.processDueRequests()]);
+    it(
+      'serializes different repository synchronizations for the same provider account',
+      /** Verifies serializes different repository synchronizations for the same provider account. */ async () => {
+        const { account } = await createRepository(prisma);
+        await prisma.repository.create({
+          data: {
+            name: 'second',
+            owner: 'octo',
+            providerAccountId: account.id,
+            providerRepositoryId: '43',
+            url: 'https://github.example.test/octo/second',
+          },
+        });
+        let activeSyncs = 0;
+        let maximumActiveSyncs = 0;
+        const sync = {
+          syncRepositoryById: jest.fn(
+            /** Provides isolated syncRepositoryById behavior for this test fixture. */ async () => {
+              activeSyncs += 1;
+              maximumActiveSyncs = Math.max(maximumActiveSyncs, activeSyncs);
+              await new Promise(
+                /** Returns `setTimeout(resolve, 20)` to the caller. */ (resolve) => setTimeout(resolve, 20),
+              );
+              activeSyncs -= 1;
+              return true;
+            },
+          ),
+        };
+        const firstWorker = createService(prisma, sync);
+        const secondWorker = createService(prisma, sync);
+        await firstWorker.enqueueEnabledRepositories();
 
-    expect(sync.syncRepositoryById).toHaveBeenCalledTimes(2);
-    expect(maximumActiveSyncs).toBe(1);
-  });
+        await Promise.all([firstWorker.processDueRequests(), secondWorker.processDueRequests()]);
 
-  it('persists a provider-wide rate-limit delay for subsequent workers', /** Verifies persists a provider-wide rate-limit delay for subsequent workers. */ async () => {
-    const { account, repository } = await createRepository(prisma);
-    const retryAt = new Date(Date.now() + 10 * 60_000);
-    const service = createService(prisma, {
-      syncRepositoryById: jest.fn().mockRejectedValue(new ProviderRequestError('GitHub', 429, retryAt)),
-    });
-    await service.enqueueEnabledRepositories();
+        expect(sync.syncRepositoryById).toHaveBeenCalledTimes(2);
+        expect(maximumActiveSyncs).toBe(1);
+      },
+    );
 
-    await service.processDueRequests();
+    it(
+      'persists a provider-wide rate-limit delay for subsequent workers',
+      /** Verifies persists a provider-wide rate-limit delay for subsequent workers. */ async () => {
+        const { account, repository } = await createRepository(prisma);
+        const retryAt = new Date(Date.now() + 10 * 60_000);
+        const service = createService(prisma, {
+          syncRepositoryById: jest.fn().mockRejectedValue(new ProviderRequestError('GitHub', 429, retryAt)),
+        });
+        await service.enqueueEnabledRepositories();
 
-    await expect(
-      prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
-    ).resolves.toMatchObject({
-      attempt: 1,
-      runAfter: retryAt,
-      status: 'PENDING',
-    });
-    await expect(prisma.providerAccount.findUnique({ where: { id: account.id } })).resolves.toMatchObject({
-      rateLimitResetAt: retryAt,
-      syncLeaseExpiresAt: null,
-      syncLeaseToken: null,
-    });
-  });
+        await service.processDueRequests();
 
-  it('reactivates a permanently failed request when a new webhook arrives', /** Verifies reactivates a permanently failed request when a new webhook arrives. */ async () => {
-    const { repository } = await createRepository(prisma);
-    const service = createService(prisma, {
-      syncRepositoryById: jest.fn().mockRejectedValue(new ProviderRequestError('GitHub', 401, null)),
-    });
-    await service.enqueueEnabledRepositories();
-    await service.processDueRequests();
+        await expect(
+          prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
+        ).resolves.toMatchObject({
+          attempt: 1,
+          runAfter: retryAt,
+          status: 'PENDING',
+        });
+        await expect(prisma.providerAccount.findUnique({ where: { id: account.id } })).resolves.toMatchObject({
+          rateLimitResetAt: retryAt,
+          syncLeaseExpiresAt: null,
+          syncLeaseToken: null,
+        });
+      },
+    );
 
-    await expect(
-      prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
-    ).resolves.toMatchObject({
-      attempt: 1,
-      generation: 1,
-      status: 'FAILED',
-    });
+    it(
+      'reactivates a permanently failed request when a new webhook arrives',
+      /** Verifies reactivates a permanently failed request when a new webhook arrives. */ async () => {
+        const { repository } = await createRepository(prisma);
+        const service = createService(prisma, {
+          syncRepositoryById: jest.fn().mockRejectedValue(new ProviderRequestError('GitHub', 401, null)),
+        });
+        await service.enqueueEnabledRepositories();
+        await service.processDueRequests();
 
-    await service.enqueueWebhookRepository(repository.id);
+        await expect(
+          prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
+        ).resolves.toMatchObject({
+          attempt: 1,
+          generation: 1,
+          status: 'FAILED',
+        });
 
-    await expect(
-      prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
-    ).resolves.toMatchObject({
-      attempt: 0,
-      generation: 2,
-      lastError: null,
-      status: 'PENDING',
-    });
-  });
+        await service.enqueueWebhookRepository(repository.id);
 
-  it('enqueues each available repository once across repeated run-all requests', /** Verifies enqueues each available repository once across repeated run-all requests. */ async () => {
-    const { repository } = await createRepository(prisma);
-    const service = createService(prisma, { syncRepositoryById: jest.fn() });
+        await expect(
+          prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
+        ).resolves.toMatchObject({
+          attempt: 0,
+          generation: 2,
+          lastError: null,
+          status: 'PENDING',
+        });
+      },
+    );
 
-    await expect(service.enqueueAvailableRepositories()).resolves.toBe(1);
-    await expect(service.enqueueAvailableRepositories()).resolves.toBe(0);
-    await expect(prisma.repositorySyncRequest.count({ where: { repositoryId: repository.id } })).resolves.toBe(1);
-  });
+    it(
+      'enqueues each available repository once across repeated run-all requests',
+      /** Verifies enqueues each available repository once across repeated run-all requests. */ async () => {
+        const { repository } = await createRepository(prisma);
+        const service = createService(prisma, { syncRepositoryById: jest.fn() });
 
-  it('persists reported progress and returns successful jobs to idle', /** Verifies persists reported progress and returns successful jobs to idle. */ async () => {
-    const { repository } = await createRepository(prisma);
-    const sync = {
-      syncRepositoryById: jest.fn(
-        /** Provides isolated syncRepositoryById behavior for this test fixture. */ async (
-          _repositoryId,
-          _scopes,
-          reportProgress,
-        ) => {
-          await reportProgress({ current: 2, phase: 'SYNCING_ISSUES', total: 5 });
-          await expect(
-            prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
-          ).resolves.toMatchObject({ progressCurrent: 2, progressPhase: 'SYNCING_ISSUES', progressTotal: 5 });
-          return true;
-        },
-      ),
-    };
-    const service = createService(prisma, sync);
-    await service.enqueueAvailableRepositories();
+        await expect(service.enqueueAvailableRepositories()).resolves.toBe(1);
+        await expect(service.enqueueAvailableRepositories()).resolves.toBe(0);
+        await expect(prisma.repositorySyncRequest.count({ where: { repositoryId: repository.id } })).resolves.toBe(1);
+      },
+    );
 
-    await service.processDueRequests();
+    it(
+      'persists reported progress and returns successful jobs to idle',
+      /** Verifies persists reported progress and returns successful jobs to idle. */ async () => {
+        const { repository } = await createRepository(prisma);
+        const sync = {
+          syncRepositoryById: jest.fn(
+            /** Provides isolated syncRepositoryById behavior for this test fixture. */ async (
+              _repositoryId,
+              _scopes,
+              reportProgress,
+            ) => {
+              await reportProgress({ current: 2, phase: 'SYNCING_ISSUES', total: 5 });
+              await expect(
+                prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
+              ).resolves.toMatchObject({ progressCurrent: 2, progressPhase: 'SYNCING_ISSUES', progressTotal: 5 });
+              return true;
+            },
+          ),
+        };
+        const service = createService(prisma, sync);
+        await service.enqueueAvailableRepositories();
 
-    await expect(
-      prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
-    ).resolves.toBeNull();
-  });
-});
+        await service.processDueRequests();
+
+        await expect(
+          prisma.repositorySyncRequest.findUnique({ where: { repositoryId: repository.id } }),
+        ).resolves.toBeNull();
+      },
+    );
+  },
+);
 
 /** Creates service. */
 function createService(prisma: PrismaService, sync: object): ProviderSyncQueueService {

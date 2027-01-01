@@ -48,96 +48,117 @@ function lookup(content: object = report): { code: number; stderr: string; stdou
   return { code: 0, stderr: '', stdout: `${JSON.stringify(output)}\n` };
 }
 
-describe('n8n lookup workflow', /** Groups scenarios for n8n lookup workflow. */ () => {
-  it('reduces a Renovate report to a valid inventory without duplicates', /** Verifies that it reduces a Renovate report to a valid inventory without duplicates. */ async () => {
-    const [result] = build([lookup()]);
-    const inventory = result!.json.inventory!;
+describe(
+  'n8n lookup workflow',
+  /** Groups scenarios for n8n lookup workflow. */ () => {
+    it(
+      'reduces a Renovate report to a valid inventory without duplicates',
+      /** Verifies that it reduces a Renovate report to a valid inventory without duplicates. */ async () => {
+        const [result] = build([lookup()]);
+        const inventory = result!.json.inventory!;
 
-    const validated = PackageInventoryDto.schema.parse(inventory);
+        const validated = PackageInventoryDto.schema.parse(inventory);
 
-    expect(validated.updates).toContainEqual({
-      currentVersion: '17',
-      engineBranch: 'renovate/postgres-19.x',
-      manager: 'docker-compose',
-      manifest: 'compose.yml',
-      newVersion: '19',
-      packageName: 'postgres',
-      updateType: 'major',
-    });
-    expect(new Set(validated.updates.map(/** Projects each entry. */ (update) => JSON.stringify(update))).size).toBe(
-      validated.updates.length,
+        expect(validated.updates).toContainEqual({
+          currentVersion: '17',
+          engineBranch: 'renovate/postgres-19.x',
+          manager: 'docker-compose',
+          manifest: 'compose.yml',
+          newVersion: '19',
+          packageName: 'postgres',
+          updateType: 'major',
+        });
+        expect(
+          new Set(validated.updates.map(/** Projects each entry. */ (update) => JSON.stringify(update))).size,
+        ).toBe(validated.updates.length);
+      },
     );
-  });
 
-  it('reports the configured repair rules of the repository', /** Verifies that it reports the configured repair rules of the repository. */ () => {
-    const updateSettings = {
-      'owner/other': { repairRules: ['format'] },
-      'owner/repository-0': { repairRules: ['add-changeset', 'unknown', 'add-changeset'] },
-    };
-    const result = lookup();
-    result.stdout = JSON.stringify({ ...(JSON.parse(result.stdout) as object), updateSettings });
+    it(
+      'reports the configured repair rules of the repository',
+      /** Verifies that it reports the configured repair rules of the repository. */ () => {
+        const updateSettings = {
+          'owner/other': { repairRules: ['format'] },
+          'owner/repository-0': { repairRules: ['add-changeset', 'unknown', 'add-changeset'] },
+        };
+        const result = lookup();
+        result.stdout = JSON.stringify({ ...(JSON.parse(result.stdout) as object), updateSettings });
 
-    const [configured, unconfigured] = build([result, result]);
+        const [configured, unconfigured] = build([result, result]);
 
-    expect(configured!.json.inventory!.repairRules).toEqual(['add-changeset']);
-    expect(unconfigured!.json.inventory!.repairRules).toEqual([]);
-  });
+        expect(configured!.json.inventory!.repairRules).toEqual(['add-changeset']);
+        expect(unconfigured!.json.inventory!.repairRules).toEqual([]);
+      },
+    );
 
-  it('ignores updates that the overview does not support', /** Verifies that it ignores updates that the overview does not support. */ () => {
-    const update = { branchName: 'renovate/example', newVersion: '1.0.0' };
-    const deps = [
-      { currentValue: '1.0.0', depName: 'digest', updates: [{ ...update, updateType: 'digest' }] },
-      { depName: 'unpinned', updates: [{ ...update, updateType: 'minor' }] },
-      { currentValue: '0.9.0', depName: 'example', updates: [{ ...update, updateType: 'major' }] },
-    ];
-    const packageFiles = { npm: [{ deps, packageFile: 'package.json' }] };
+    it(
+      'ignores updates that the overview does not support',
+      /** Verifies that it ignores updates that the overview does not support. */ () => {
+        const update = { branchName: 'renovate/example', newVersion: '1.0.0' };
+        const deps = [
+          { currentValue: '1.0.0', depName: 'digest', updates: [{ ...update, updateType: 'digest' }] },
+          { depName: 'unpinned', updates: [{ ...update, updateType: 'minor' }] },
+          { currentValue: '0.9.0', depName: 'example', updates: [{ ...update, updateType: 'major' }] },
+        ];
+        const packageFiles = { npm: [{ deps, packageFile: 'package.json' }] };
 
-    const [result] = build([lookup({ repositories: { local: { packageFiles } } })]);
+        const [result] = build([lookup({ repositories: { local: { packageFiles } } })]);
 
-    expect(result!.json.inventory!.updates).toMatchObject([{ currentVersion: '0.9.0', packageName: 'example' }]);
-  });
+        expect(result!.json.inventory!.updates).toMatchObject([{ currentVersion: '0.9.0', packageName: 'example' }]);
+      },
+    );
 
-  it('keeps successful repositories when another lookup fails', /** Verifies that it keeps successful repositories when another lookup fails. */ () => {
-    const results = build([
-      { code: 3, stderr: 'The repository is not on the allowlist of this host.', stdout: '' },
-      { error: 'Connection refused' },
-      { code: 0, stderr: '', stdout: 'not JSON' },
-      lookup({ repositories: {} }),
-      lookup(),
-    ]);
+    it(
+      'keeps successful repositories when another lookup fails',
+      /** Verifies that it keeps successful repositories when another lookup fails. */ () => {
+        const results = build([
+          { code: 3, stderr: 'The repository is not on the allowlist of this host.', stdout: '' },
+          { error: 'Connection refused' },
+          { code: 0, stderr: '', stdout: 'not JSON' },
+          lookup({ repositories: {} }),
+          lookup(),
+        ]);
 
-    expect(results.map(/** Projects each entry. */ ({ json }) => json.succeeded)).toEqual([
-      false,
-      false,
-      false,
-      false,
-      true,
-    ]);
-    expect(results[0]!.json.error).toBe('The repository is not on the allowlist of this host.');
-    expect(results[1]!.json.error).toBe('Connection refused');
-    expect(results[4]!.json.id).toBe('id-4');
-  });
+        expect(results.map(/** Projects each entry. */ ({ json }) => json.succeeded)).toEqual([
+          false,
+          false,
+          false,
+          false,
+          true,
+        ]);
+        expect(results[0]!.json.error).toBe('The repository is not on the allowlist of this host.');
+        expect(results[1]!.json.error).toBe('Connection refused');
+        expect(results[4]!.json.id).toBe('id-4');
+      },
+    );
 
-  it('looks up only repositories on its own allowlist', /** Verifies that it looks up only repositories on its own allowlist. */ () => {
-    const input = [
-      { id: '1', name: 'repository', owner: 'owner' },
-      { id: '2', name: 'other', owner: 'owner' },
-      { id: '3', name: "x'; rm -rf /;'", owner: 'owner' },
-    ];
-    const settings = { repositories: ['owner/repository', "owner/x'; rm -rf /;'"] };
+    it(
+      'looks up only repositories on its own allowlist',
+      /** Verifies that it looks up only repositories on its own allowlist. */ () => {
+        const input = [
+          { id: '1', name: 'repository', owner: 'owner' },
+          { id: '2', name: 'other', owner: 'owner' },
+          { id: '3', name: "x'; rm -rf /;'", owner: 'owner' },
+        ];
+        const settings = { repositories: ['owner/repository', "owner/x'; rm -rf /;'"] };
 
-    expect(runCode('Select allowed repositories', input, { Settings: [settings] })).toEqual([
-      { json: { id: '1', repository: 'owner/repository' } },
-    ]);
-    expect(
-      /** Provides the callback of expect. */ () =>
-        runCode('Select allowed repositories', input, { Settings: [{ repositories: [] }] }),
-    ).toThrow();
-  });
+        expect(runCode('Select allowed repositories', input, { Settings: [settings] })).toEqual([
+          { json: { id: '1', repository: 'owner/repository' } },
+        ]);
+        expect(
+          /** Provides the callback of expect. */ () =>
+            runCode('Select allowed repositories', input, { Settings: [{ repositories: [] }] }),
+        ).toThrow();
+      },
+    );
 
-  it('contains no credentials or private hosts', /** Verifies that it contains no credentials or private hosts. */ () => {
-    expect(workflow.nodes.every(/** Checks one entry. */ (node) => node.credentials === undefined)).toBe(true);
-    expect(source.match(/https?:\/\/[^/"]+/g)).toEqual(['https://repovio.example.com']);
-    expect(source).not.toMatch(/repovio_(?:runner|api)_|\b\d{1,3}(?:\.\d{1,3}){3}\b/);
-  });
-});
+    it(
+      'contains no credentials or private hosts',
+      /** Verifies that it contains no credentials or private hosts. */ () => {
+        expect(workflow.nodes.every(/** Checks one entry. */ (node) => node.credentials === undefined)).toBe(true);
+        expect(source.match(/https?:\/\/[^/"]+/g)).toEqual(['https://repovio.example.com']);
+        expect(source).not.toMatch(/repovio_(?:runner|api)_|\b\d{1,3}(?:\.\d{1,3}){3}\b/);
+      },
+    );
+  },
+);

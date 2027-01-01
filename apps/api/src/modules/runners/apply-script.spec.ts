@@ -18,180 +18,211 @@ interface ProviderState {
   workflowRuns: object[];
 }
 
-describe('runner script for update jobs', /** Groups scenarios for runner script for update jobs. */ () => {
-  let server: Server;
-  let state: ProviderState;
-  let requests: { body: string; line: string }[];
-  let work: string;
+describe(
+  'runner script for update jobs',
+  /** Groups scenarios for runner script for update jobs. */ () => {
+    let server: Server;
+    let state: ProviderState;
+    let requests: { body: string; line: string }[];
+    let work: string;
 
-  beforeEach(
-    /** Prepares the state of one test. */ async () => {
-      requests = [];
-      state = {
-        checkRuns: [success, { conclusion: 'skipped', status: 'completed' }],
-        mergeStatus: 200,
-        pullRequest: {
-          head: { ref: branchName, repo: { full_name: 'owner/repository' }, sha: headSha },
-          merged: false,
-          state: 'open',
-        },
-        status: { state: 'pending', total_count: 0 },
-        workflowRuns: [],
-      };
-      server = createServer(
-        /** Provides the callback of createServer. */ (request, response) => {
-          let body = '';
-          request.on('data', /** Provides the callback of on. */ (chunk: Buffer) => (body += chunk.toString()));
-          request.on(
-            'end',
-            /** Provides the callback of on. */ () => {
-              const path = request.url!.split('?')[0]!;
-              requests.push({ body, line: `${request.method} ${path}` });
-              response.statusCode = request.method === 'PUT' ? state.mergeStatus : 200;
-              if (path.endsWith('/check-runs') && !state.checkRuns) response.statusCode = 403;
-              response.end(JSON.stringify(respond(path)));
-            },
-          );
-        },
-      );
-      await new Promise<void>(/** Provides the callback. */ (done) => server.listen(0, '127.0.0.1', done));
-      work = mkdtempSync(join(tmpdir(), 'repovio-apply-'));
-    },
-  );
-
-  afterEach(
-    /** Restores the state after one test. */ async () => {
-      await new Promise(/** Provides the callback. */ (done) => server.close(done));
-      rmSync(work, { force: true, recursive: true });
-    },
-  );
-
-  /** Answer like the GitHub REST API. */
-  function respond(path: string): unknown {
-    if (path.endsWith('/check-runs')) return { check_runs: state.checkRuns };
-    if (path.endsWith('/actions/runs')) return { workflow_runs: state.workflowRuns };
-    if (path.endsWith('/status')) return state.status;
-    if (path.endsWith('/pulls')) return [{ ...state.pullRequest, number: 12 }];
-    return { ...state.pullRequest, number: 12 };
-  }
-
-  /** Run the script for one job. The program "renovate" does not exist here, so starting it fails the job. */
-  async function runJob(job: object, repository = 'owner/repository'): Promise<object> {
-    const { port } = server.address() as AddressInfo;
-    const updates = { 'owner/repository': { endpoint: `http://127.0.0.1:${port}` } };
-    writeFileSync(join(work, 'updates.json'), JSON.stringify(updates));
-    writeFileSync(join(work, 'repository'), repository);
-    writeFileSync(
-      join(work, 'job.json'),
-      JSON.stringify({ branchName, expectedHeadSha: headSha, items: [], pullRequestNumber: 12, ...job }),
-    );
-    await new Promise(
-      /** Provides the callback. */ (done) =>
-        spawn(process.execPath, [script, 'start'], {
-          env: {
-            REPOVIO_UPDATES: join(work, 'updates.json'),
-            REPOVIO_WORK: work,
-            PATH: work,
-            RENOVATE_TOKEN: 'secret',
+    beforeEach(
+      /** Prepares the state of one test. */ async () => {
+        requests = [];
+        state = {
+          checkRuns: [success, { conclusion: 'skipped', status: 'completed' }],
+          mergeStatus: 200,
+          pullRequest: {
+            head: { ref: branchName, repo: { full_name: 'owner/repository' }, sha: headSha },
+            merged: false,
+            state: 'open',
           },
-        }).on('close', done),
+          status: { state: 'pending', total_count: 0 },
+          workflowRuns: [],
+        };
+        server = createServer(
+          /** Provides the callback of createServer. */ (request, response) => {
+            let body = '';
+            request.on('data', /** Provides the callback of on. */ (chunk: Buffer) => (body += chunk.toString()));
+            request.on(
+              'end',
+              /** Provides the callback of on. */ () => {
+                const path = request.url!.split('?')[0]!;
+                requests.push({ body, line: `${request.method} ${path}` });
+                response.statusCode = request.method === 'PUT' ? state.mergeStatus : 200;
+                if (path.endsWith('/check-runs') && !state.checkRuns) response.statusCode = 403;
+                response.end(JSON.stringify(respond(path)));
+              },
+            );
+          },
+        );
+        await new Promise<void>(/** Provides the callback. */ (done) => server.listen(0, '127.0.0.1', done));
+        work = mkdtempSync(join(tmpdir(), 'repovio-apply-'));
+      },
     );
-    return JSON.parse(readFileSync(join(work, 'result.json'), 'utf8')) as object;
-  }
 
-  /** Return the merge requests that reached the provider. */
-  function merges(): string[] {
-    return requests
-      .filter(/** Keeps matching entries. */ ({ line }) => line.startsWith('PUT'))
-      .map(/** Projects each entry. */ ({ body }) => body);
-  }
+    afterEach(
+      /** Restores the state after one test. */ async () => {
+        await new Promise(/** Provides the callback. */ (done) => server.close(done));
+        rmSync(work, { force: true, recursive: true });
+      },
+    );
 
-  it('merges the expected commit after all checks passed', /** Verifies that it merges the expected commit after all checks passed. */ async () => {
-    await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ outcome: 'SUCCEEDED' });
-    expect(merges().map(/** Projects each entry. */ (body) => JSON.parse(body) as object)).toEqual([
-      { merge_method: 'squash', sha: headSha },
-    ]);
-  });
+    /** Answer like the GitHub REST API. */
+    function respond(path: string): unknown {
+      if (path.endsWith('/check-runs')) return { check_runs: state.checkRuns };
+      if (path.endsWith('/actions/runs')) return { workflow_runs: state.workflowRuns };
+      if (path.endsWith('/status')) return state.status;
+      if (path.endsWith('/pulls')) return [{ ...state.pullRequest, number: 12 }];
+      return { ...state.pullRequest, number: 12 };
+    }
 
-  it('does not merge a changed head commit', /** Verifies that it does not merge a changed head commit. */ async () => {
-    state.pullRequest.head.sha = 'b'.repeat(40);
+    /** Run the script for one job. The program "renovate" does not exist here, so starting it fails the job. */
+    async function runJob(job: object, repository = 'owner/repository'): Promise<object> {
+      const { port } = server.address() as AddressInfo;
+      const updates = { 'owner/repository': { endpoint: `http://127.0.0.1:${port}` } };
+      writeFileSync(join(work, 'updates.json'), JSON.stringify(updates));
+      writeFileSync(join(work, 'repository'), repository);
+      writeFileSync(
+        join(work, 'job.json'),
+        JSON.stringify({ branchName, expectedHeadSha: headSha, items: [], pullRequestNumber: 12, ...job }),
+      );
+      await new Promise(
+        /** Provides the callback. */ (done) =>
+          spawn(process.execPath, [script, 'start'], {
+            env: {
+              REPOVIO_UPDATES: join(work, 'updates.json'),
+              REPOVIO_WORK: work,
+              PATH: work,
+              RENOVATE_TOKEN: 'secret',
+            },
+          }).on('close', done),
+      );
+      return JSON.parse(readFileSync(join(work, 'result.json'), 'utf8')) as object;
+    }
 
-    await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ errorCode: 'HEAD_CHANGED', outcome: 'FAILED' });
-    expect(merges()).toEqual([]);
-  });
+    /** Return the merge requests that reached the provider. */
+    function merges(): string[] {
+      return requests
+        .filter(/** Keeps matching entries. */ ({ line }) => line.startsWith('PUT'))
+        .map(/** Projects each entry. */ ({ body }) => body);
+    }
 
-  it('reports a head commit that changes during the merge', /** Verifies that it reports a head commit that changes during the merge. */ async () => {
-    state.mergeStatus = 409;
+    it(
+      'merges the expected commit after all checks passed',
+      /** Verifies that it merges the expected commit after all checks passed. */ async () => {
+        await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ outcome: 'SUCCEEDED' });
+        expect(merges().map(/** Projects each entry. */ (body) => JSON.parse(body) as object)).toEqual([
+          { merge_method: 'squash', sha: headSha },
+        ]);
+      },
+    );
 
-    await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ errorCode: 'HEAD_CHANGED', outcome: 'FAILED' });
-  });
+    it(
+      'does not merge a changed head commit',
+      /** Verifies that it does not merge a changed head commit. */ async () => {
+        state.pullRequest.head.sha = 'b'.repeat(40);
 
-  it.each([
-    ['a check failed', [success, { conclusion: 'failure', status: 'completed' }], { state: 'pending', total_count: 0 }],
-    [
-      'a check is running',
-      [success, { conclusion: null, status: 'in_progress' }],
-      { state: 'pending', total_count: 0 },
-    ],
-    ['a commit status is pending', [success], { state: 'pending', total_count: 1 }],
-    ['there are no checks', [], { state: 'pending', total_count: 0 }],
-  ])(
-    'does not merge when %s',
-    /** Verifies that it does not merge when %s. */ async (_, checkRuns, status) => {
-      Object.assign(state, { checkRuns, status });
+        await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ errorCode: 'HEAD_CHANGED', outcome: 'FAILED' });
+        expect(merges()).toEqual([]);
+      },
+    );
 
-      await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ errorCode: 'CHECKS_NOT_PASSED', outcome: 'FAILED' });
-      expect(merges()).toEqual([]);
-    },
-  );
+    it(
+      'reports a head commit that changes during the merge',
+      /** Verifies that it reports a head commit that changes during the merge. */ async () => {
+        state.mergeStatus = 409;
 
-  it.each([
-    ['success', { outcome: 'SUCCEEDED' }],
-    ['failure', { errorCode: 'CHECKS_NOT_PASSED', outcome: 'FAILED' }],
-  ])(
-    'uses workflow runs with the conclusion %s when the token cannot read checks',
-    /** Verifies that it uses workflow runs with the conclusion %s when the token cannot read checks. */ async (
-      conclusion,
-      result,
-    ) => {
-      Object.assign(state, { checkRuns: null, workflowRuns: [{ conclusion, status: 'completed' }] });
+        await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ errorCode: 'HEAD_CHANGED', outcome: 'FAILED' });
+      },
+    );
 
-      await expect(runJob({ kind: 'MERGE' })).resolves.toEqual(result);
-    },
-  );
+    it.each([
+      [
+        'a check failed',
+        [success, { conclusion: 'failure', status: 'completed' }],
+        { state: 'pending', total_count: 0 },
+      ],
+      [
+        'a check is running',
+        [success, { conclusion: null, status: 'in_progress' }],
+        { state: 'pending', total_count: 0 },
+      ],
+      ['a commit status is pending', [success], { state: 'pending', total_count: 1 }],
+      ['there are no checks', [], { state: 'pending', total_count: 0 }],
+    ])(
+      'does not merge when %s',
+      /** Verifies that it does not merge when %s. */ async (_, checkRuns, status) => {
+        Object.assign(state, { checkRuns, status });
 
-  it('treats a pull request that is already merged as success', /** Verifies that it treats a pull request that is already merged as success. */ async () => {
-    Object.assign(state.pullRequest, { merged: true, state: 'closed' });
+        await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ errorCode: 'CHECKS_NOT_PASSED', outcome: 'FAILED' });
+        expect(merges()).toEqual([]);
+      },
+    );
 
-    await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ outcome: 'SUCCEEDED' });
-    expect(merges()).toEqual([]);
-  });
+    it.each([
+      ['success', { outcome: 'SUCCEEDED' }],
+      ['failure', { errorCode: 'CHECKS_NOT_PASSED', outcome: 'FAILED' }],
+    ])(
+      'uses workflow runs with the conclusion %s when the token cannot read checks',
+      /** Verifies that it uses workflow runs with the conclusion %s when the token cannot read checks. */ async (
+        conclusion,
+        result,
+      ) => {
+        Object.assign(state, { checkRuns: null, workflowRuns: [{ conclusion, status: 'completed' }] });
 
-  it('merges only pull requests from the branch of the job', /** Verifies that it merges only pull requests from the branch of the job. */ async () => {
-    state.pullRequest.head.ref = 'feature/other';
+        await expect(runJob({ kind: 'MERGE' })).resolves.toEqual(result);
+      },
+    );
 
-    await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ errorCode: 'NOT_ALLOWED', outcome: 'FAILED' });
-    expect(merges()).toEqual([]);
-  });
+    it(
+      'treats a pull request that is already merged as success',
+      /** Verifies that it treats a pull request that is already merged as success. */ async () => {
+        Object.assign(state.pullRequest, { merged: true, state: 'closed' });
 
-  it('refuses a repository outside the allowlist without a request', /** Verifies that it refuses a repository outside the allowlist without a request. */ async () => {
-    const result = await runJob({ kind: 'APPLY' }, 'owner/other');
+        await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ outcome: 'SUCCEEDED' });
+        expect(merges()).toEqual([]);
+      },
+    );
 
-    expect(result).toEqual({ errorCode: 'NOT_ALLOWED', outcome: 'FAILED' });
-    expect(requests).toEqual([]);
-  });
+    it(
+      'merges only pull requests from the branch of the job',
+      /** Verifies that it merges only pull requests from the branch of the job. */ async () => {
+        state.pullRequest.head.ref = 'feature/other';
 
-  it('refuses a repair rule that is not configured', /** Verifies that it refuses a repair rule that is not configured. */ async () => {
-    const result = await runJob({ kind: 'REPAIR', repairRule: 'format' });
+        await expect(runJob({ kind: 'MERGE' })).resolves.toEqual({ errorCode: 'NOT_ALLOWED', outcome: 'FAILED' });
+        expect(merges()).toEqual([]);
+      },
+    );
 
-    expect(result).toEqual({ errorCode: 'NOT_ALLOWED', outcome: 'FAILED' });
-  });
+    it(
+      'refuses a repository outside the allowlist without a request',
+      /** Verifies that it refuses a repository outside the allowlist without a request. */ async () => {
+        const result = await runJob({ kind: 'APPLY' }, 'owner/other');
 
-  it('reuses the pull request of an interrupted job', /** Verifies that it reuses the pull request of an interrupted job. */ async () => {
-    await expect(runJob({ kind: 'APPLY' })).resolves.toEqual({
-      headSha,
-      outcome: 'SUCCEEDED',
-      pullRequestNumber: 12,
-    });
-  });
-});
+        expect(result).toEqual({ errorCode: 'NOT_ALLOWED', outcome: 'FAILED' });
+        expect(requests).toEqual([]);
+      },
+    );
+
+    it(
+      'refuses a repair rule that is not configured',
+      /** Verifies that it refuses a repair rule that is not configured. */ async () => {
+        const result = await runJob({ kind: 'REPAIR', repairRule: 'format' });
+
+        expect(result).toEqual({ errorCode: 'NOT_ALLOWED', outcome: 'FAILED' });
+      },
+    );
+
+    it(
+      'reuses the pull request of an interrupted job',
+      /** Verifies that it reuses the pull request of an interrupted job. */ async () => {
+        await expect(runJob({ kind: 'APPLY' })).resolves.toEqual({
+          headSha,
+          outcome: 'SUCCEEDED',
+          pullRequestNumber: 12,
+        });
+      },
+    );
+  },
+);

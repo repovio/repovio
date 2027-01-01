@@ -8,40 +8,49 @@ interface ResultFixture {
   label: string;
 }
 
-describe('global search ranking', /** Groups scenarios for global search ranking. */ () => {
-  /** Retrieves search text. */
-  const getSearchText = (item: ResultFixture) => ({
-    id: item.id,
-    label: item.label,
-    supportingText: item.context,
-  });
+describe(
+  'global search ranking',
+  /** Groups scenarios for global search ranking. */ () => {
+    /** Retrieves search text. */
+    const getSearchText = (item: ResultFixture) => ({
+      id: item.id,
+      label: item.label,
+      supportingText: item.context,
+    });
 
-  it('ranks exact, prefix, word-prefix, label, and contextual matches deterministically', /** Verifies ranks exact, prefix, word-prefix, label, and contextual matches deterministically. */ () => {
-    const items: ResultFixture[] = [
-      { context: 'deploy production', id: '5', label: 'Nightly checks' },
-      { id: '4', label: 'Nightly deployment' },
-      { id: '3', label: 'Production deploy' },
-      { id: '2', label: 'Deploy preview' },
-      { id: '1', label: 'deploy' },
-    ];
+    it(
+      'ranks exact, prefix, word-prefix, label, and contextual matches deterministically',
+      /** Verifies ranks exact, prefix, word-prefix, label, and contextual matches deterministically. */ () => {
+        const items: ResultFixture[] = [
+          { context: 'deploy production', id: '5', label: 'Nightly checks' },
+          { id: '4', label: 'Nightly deployment' },
+          { id: '3', label: 'Production deploy' },
+          { id: '2', label: 'Deploy preview' },
+          { id: '1', label: 'deploy' },
+        ];
 
-    expect(rankSearchResults(items, 'deploy', getSearchText)).toEqual([
-      items[4],
-      items[3],
-      items[2],
-      items[1],
-      items[0],
-    ]);
-  });
-
-  it('bounds every result group after applying ranking', /** Verifies bounds every result group after applying ranking. */ () => {
-    const items = Array.from(
-      { length: 10 },
-      /** Evaluates `({ id: String(index), label: `Result ${index}` })` when Array.from invokes this callback. */ (
-        _,
-        index,
-      ) => ({ id: String(index), label: `Result ${index}` }),
+        expect(rankSearchResults(items, 'deploy', getSearchText)).toEqual([
+          items[4],
+          items[3],
+          items[2],
+          items[1],
+          items[0],
+        ]);
+      },
     );
-    expect(rankSearchResults(items, 'result', getSearchText, 3)).toHaveLength(3);
-  });
-});
+
+    it(
+      'bounds every result group after applying ranking',
+      /** Verifies bounds every result group after applying ranking. */ () => {
+        const items = Array.from(
+          { length: 10 },
+          /** Evaluates `({ id: String(index), label: `Result ${index}` })` when Array.from invokes this callback. */ (
+            _,
+            index,
+          ) => ({ id: String(index), label: `Result ${index}` }),
+        );
+        expect(rankSearchResults(items, 'result', getSearchText, 3)).toHaveLength(3);
+      },
+    );
+  },
+);

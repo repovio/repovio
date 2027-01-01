@@ -7,9 +7,15 @@ const item = { fromVersion: '1.0.0', packageName: 'vite', toVersion: '1.0.1' } a
 /** Name a bundle by its size. */
 const bundleName = (count: number) => `${count} updates`;
 
-describe('updateRequestTitle', /** Groups scenarios for updateRequestTitle. */ () => {
-  it('names a single update by its versions and a bundle by its size', /** Verifies that it names a single update by its versions and a bundle by its size. */ () => {
-    expect(updateRequestTitle({ items: [item] }, bundleName)).toBe('vite 1.0.0 → 1.0.1');
-    expect(updateRequestTitle({ items: [item, item] }, bundleName)).toBe('2 updates');
-  });
-});
+describe(
+  'updateRequestTitle',
+  /** Groups scenarios for updateRequestTitle. */ () => {
+    it(
+      'names a single update by its versions and a bundle by its size',
+      /** Verifies that it names a single update by its versions and a bundle by its size. */ () => {
+        expect(updateRequestTitle({ items: [item] }, bundleName)).toBe('vite 1.0.0 → 1.0.1');
+        expect(updateRequestTitle({ items: [item, item] }, bundleName)).toBe('2 updates');
+      },
+    );
+  },
+);

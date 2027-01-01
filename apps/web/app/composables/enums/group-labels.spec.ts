@@ -30,20 +30,26 @@ const values: Record<string, string[]> = {
   workflowStatus: ['PENDING', 'RUNNING', 'SUCCESS', 'FAILED', 'CANCELLED', 'UNKNOWN'],
 };
 
-it('names every field of every list', /** Verifies the fields of the contract. */ () => {
-  const { fieldLabel } = useGroupLabels();
-  for (const fields of Object.values(groupFields))
-    for (const field of fields) expect(fieldLabel(field)).not.toBe(field);
-});
+it(
+  'names every field of every list',
+  /** Verifies the fields of the contract. */ () => {
+    const { fieldLabel } = useGroupLabels();
+    for (const fields of Object.values(groupFields))
+      for (const field of fields) expect(fieldLabel(field)).not.toBe(field);
+  },
+);
 
-it('names the values of every list', /** Verifies the values of the contract. */ () => {
-  const { valueLabel } = useGroupLabels();
-  for (const [list, fields] of Object.entries(groupFields) as [GroupedList, readonly string[]][])
-    for (const field of fields)
-      for (const value of values[field] ?? []) expect(valueLabel(list, field, value)).not.toBe(value);
-  expect(valueLabel('jobs/repository-sync', 'status', null)).toBe('Idle');
-  expect(valueLabel('issues', 'milestone', null)).toBe('No value');
-  expect(valueLabel('issues', 'milestone', 'v1')).toBe('v1');
-  expect(valueLabel('issues', 'repositoryId', 'id', 'team/app')).toBe('team/app');
-  expect(valueLabel('users', 'enabled', true)).toBe('Yes');
-});
+it(
+  'names the values of every list',
+  /** Verifies the values of the contract. */ () => {
+    const { valueLabel } = useGroupLabels();
+    for (const [list, fields] of Object.entries(groupFields) as [GroupedList, readonly string[]][])
+      for (const field of fields)
+        for (const value of values[field] ?? []) expect(valueLabel(list, field, value)).not.toBe(value);
+    expect(valueLabel('jobs/repository-sync', 'status', null)).toBe('Idle');
+    expect(valueLabel('issues', 'milestone', null)).toBe('No value');
+    expect(valueLabel('issues', 'milestone', 'v1')).toBe('v1');
+    expect(valueLabel('issues', 'repositoryId', 'id', 'team/app')).toBe('team/app');
+    expect(valueLabel('users', 'enabled', true)).toBe('Yes');
+  },
+);

@@ -26,29 +26,38 @@ const channel = {
   urlScheme: 'ntfys',
 } as unknown as NotificationChannelWithRelations;
 
-describe('NotificationsController', /** Groups scenarios for NotificationsController. */ () => {
-  const controller = new NotificationsController(
-    {
-      createChannel: jest.fn().mockResolvedValue(channel),
-      listChannels: jest.fn().mockResolvedValue([channel]),
-      updateChannel: jest.fn().mockResolvedValue(channel),
-    } as unknown as NotificationsService,
-    {} as NotificationChannelsQueryService,
-  );
+describe(
+  'NotificationsController',
+  /** Groups scenarios for NotificationsController. */ () => {
+    const controller = new NotificationsController(
+      {
+        createChannel: jest.fn().mockResolvedValue(channel),
+        listChannels: jest.fn().mockResolvedValue([channel]),
+        updateChannel: jest.fn().mockResolvedValue(channel),
+      } as unknown as NotificationsService,
+      {} as NotificationChannelsQueryService,
+    );
 
-  it('reports the permission to manage a channel after creating, updating, and listing it', /** Verifies that it reports the permission to manage a channel after creating, updating, and listing it. */ async () => {
-    const request = { user: administrator };
+    it(
+      'reports the permission to manage a channel after creating, updating, and listing it',
+      /** Verifies that it reports the permission to manage a channel after creating, updating, and listing it. */ async () => {
+        const request = { user: administrator };
 
-    expect((await controller.create(request, {} as CreateNotificationChannelDto)).canManage).toBe(true);
-    expect((await controller.update(request, 'channel', {})).canManage).toBe(true);
-    expect((await controller.list(request)).map(/** Projects each entry. */ ({ canManage }) => canManage)).toEqual([
-      true,
-    ]);
-  });
+        expect((await controller.create(request, {} as CreateNotificationChannelDto)).canManage).toBe(true);
+        expect((await controller.update(request, 'channel', {})).canManage).toBe(true);
+        expect((await controller.list(request)).map(/** Projects each entry. */ ({ canManage }) => canManage)).toEqual([
+          true,
+        ]);
+      },
+    );
 
-  it('reports that other users cannot manage a channel', /** Verifies that it reports that other users cannot manage a channel. */ async () => {
-    expect(
-      (await controller.list({ user: viewer })).map(/** Projects each entry. */ ({ canManage }) => canManage),
-    ).toEqual([false]);
-  });
-});
+    it(
+      'reports that other users cannot manage a channel',
+      /** Verifies that it reports that other users cannot manage a channel. */ async () => {
+        expect(
+          (await controller.list({ user: viewer })).map(/** Projects each entry. */ ({ canManage }) => canManage),
+        ).toEqual([false]);
+      },
+    );
+  },
+);

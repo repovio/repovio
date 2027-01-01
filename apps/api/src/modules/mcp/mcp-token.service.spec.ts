@@ -24,91 +24,112 @@ const persistedToken = {
   userId: viewer.id,
 };
 
-describe('McpTokenService', /** Groups scenarios for McpTokenService. */ () => {
-  const mcpAccessToken = {
-    create: jest.fn(),
-    findMany: jest.fn(),
-    findUnique: jest.fn(),
-    update: jest.fn(),
-  };
-  const service = new McpTokenService({ mcpAccessToken } as unknown as PrismaService);
+describe(
+  'McpTokenService',
+  /** Groups scenarios for McpTokenService. */ () => {
+    const mcpAccessToken = {
+      create: jest.fn(),
+      findMany: jest.fn(),
+      findUnique: jest.fn(),
+      update: jest.fn(),
+    };
+    const service = new McpTokenService({ mcpAccessToken } as unknown as PrismaService);
 
-  beforeEach(/** Prepares shared test state for beforeEach. */ () => jest.clearAllMocks());
+    beforeEach(/** Prepares shared test state for beforeEach. */ () => jest.clearAllMocks());
 
-  it('creates a 256-bit user-owned token while persisting only its hash and prefix', /** Verifies creates a 256-bit user-owned token while persisting only its hash and prefix. */ async () => {
-    mcpAccessToken.create.mockImplementation(
-      /** Provides isolated mcp-token.service behavior for this test fixture. */ ({ data }) => ({
-        ...persistedToken,
-        ...data,
-      }),
+    it(
+      'creates a 256-bit user-owned token while persisting only its hash and prefix',
+      /** Verifies creates a 256-bit user-owned token while persisting only its hash and prefix. */ async () => {
+        mcpAccessToken.create.mockImplementation(
+          /** Provides isolated mcp-token.service behavior for this test fixture. */ ({ data }) => ({
+            ...persistedToken,
+            ...data,
+          }),
+        );
+
+        const created = await service.create(viewer, { name: 'Editor' });
+
+        expect(created.token).toMatch(/^repovio_mcp_[A-Za-z0-9_-]{43}$/);
+        expect(created.tokenPrefix).toBe(created.token.slice(0, 20));
+        expect(mcpAccessToken.create).toHaveBeenCalledWith({
+          data: expect.objectContaining({
+            expiresAt: null,
+            name: 'Editor',
+            tokenHash: expect.stringMatching(/^[a-f0-9]{64}$/),
+            userId: viewer.id,
+          }),
+        });
+        expect(mcpAccessToken.create.mock.calls[0][0].data.tokenHash).not.toContain(created.token);
+      },
     );
 
-    const created = await service.create(viewer, { name: 'Editor' });
-
-    expect(created.token).toMatch(/^repovio_mcp_[A-Za-z0-9_-]{43}$/);
-    expect(created.tokenPrefix).toBe(created.token.slice(0, 20));
-    expect(mcpAccessToken.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({
-        expiresAt: null,
-        name: 'Editor',
-        tokenHash: expect.stringMatching(/^[a-f0-9]{64}$/),
-        userId: viewer.id,
-      }),
-    });
-    expect(mcpAccessToken.create.mock.calls[0][0].data.tokenHash).not.toContain(created.token);
-  });
-
-  it('rejects an expiration that is not in the future', /** Verifies rejects an expiration that is not in the future. */ async () => {
-    await expect(service.create(viewer, { expiresAt: '2020-01-01T00:00:00.000Z', name: 'Expired' })).rejects.toThrow(
-      BadRequestException,
+    it(
+      'rejects an expiration that is not in the future',
+      /** Verifies rejects an expiration that is not in the future. */ async () => {
+        await expect(
+          service.create(viewer, { expiresAt: '2020-01-01T00:00:00.000Z', name: 'Expired' }),
+        ).rejects.toThrow(BadRequestException);
+        expect(mcpAccessToken.create).not.toHaveBeenCalled();
+      },
     );
-    expect(mcpAccessToken.create).not.toHaveBeenCalled();
-  });
 
-  it('authenticates an active token and returns the current persisted user', /** Verifies authenticates an active token and returns the current persisted user. */ async () => {
-    const user = { ...viewer, createdAt: new Date(), updatedAt: new Date(), passwordHash: 'hidden' };
-    mcpAccessToken.findUnique.mockResolvedValue({ ...persistedToken, user });
-    mcpAccessToken.update.mockResolvedValue({ ...persistedToken, lastUsedAt: new Date() });
+    it(
+      'authenticates an active token and returns the current persisted user',
+      /** Verifies authenticates an active token and returns the current persisted user. */ async () => {
+        const user = { ...viewer, createdAt: new Date(), updatedAt: new Date(), passwordHash: 'hidden' };
+        mcpAccessToken.findUnique.mockResolvedValue({ ...persistedToken, user });
+        mcpAccessToken.update.mockResolvedValue({ ...persistedToken, lastUsedAt: new Date() });
 
-    await expect(service.authenticate('repovio_mcp_valid')).resolves.toEqual(
-      expect.objectContaining({ user: viewer, record: expect.not.objectContaining({ user: expect.anything() }) }),
+        await expect(service.authenticate('repovio_mcp_valid')).resolves.toEqual(
+          expect.objectContaining({ user: viewer, record: expect.not.objectContaining({ user: expect.anything() }) }),
+        );
+        expect(mcpAccessToken.update).toHaveBeenCalledWith({
+          data: { lastUsedAt: expect.any(Date) },
+          where: { id: persistedToken.id },
+        });
+      },
     );
-    expect(mcpAccessToken.update).toHaveBeenCalledWith({
-      data: { lastUsedAt: expect.any(Date) },
-      where: { id: persistedToken.id },
-    });
-  });
 
-  it.each([{ revokedAt: new Date() }, { expiresAt: new Date('2020-01-01T00:00:00.000Z') }])(
-    'rejects inactive tokens',
-    /** Verifies rejects inactive tokens. */
-    async (state) => {
-      mcpAccessToken.findUnique.mockResolvedValue({ ...persistedToken, ...state, user: viewer });
-      await expect(service.authenticate('repovio_mcp_inactive')).rejects.toThrow(UnauthorizedException);
-      expect(mcpAccessToken.update).not.toHaveBeenCalled();
-    },
-  );
+    it.each([{ revokedAt: new Date() }, { expiresAt: new Date('2020-01-01T00:00:00.000Z') }])(
+      'rejects inactive tokens',
+      /** Verifies rejects inactive tokens. */
+      async (state) => {
+        mcpAccessToken.findUnique.mockResolvedValue({ ...persistedToken, ...state, user: viewer });
+        await expect(service.authenticate('repovio_mcp_inactive')).rejects.toThrow(UnauthorizedException);
+        expect(mcpAccessToken.update).not.toHaveBeenCalled();
+      },
+    );
 
-  it('rejects a token after its owning user has been deleted', /** Verifies rejects a token after its owning user has been deleted. */ async () => {
-    mcpAccessToken.findUnique.mockResolvedValue(null);
+    it(
+      'rejects a token after its owning user has been deleted',
+      /** Verifies rejects a token after its owning user has been deleted. */ async () => {
+        mcpAccessToken.findUnique.mockResolvedValue(null);
 
-    await expect(service.authenticate('repovio_mcp_deleted_user')).rejects.toThrow(UnauthorizedException);
-    expect(mcpAccessToken.update).not.toHaveBeenCalled();
-  });
+        await expect(service.authenticate('repovio_mcp_deleted_user')).rejects.toThrow(UnauthorizedException);
+        expect(mcpAccessToken.update).not.toHaveBeenCalled();
+      },
+    );
 
-  it('allows administrators to inspect metadata and revoke another user token', /** Verifies allows administrators to inspect metadata and revoke another user token. */ async () => {
-    mcpAccessToken.findMany.mockResolvedValue([persistedToken]);
-    mcpAccessToken.findUnique.mockResolvedValue(persistedToken);
-    mcpAccessToken.update.mockResolvedValue({ ...persistedToken, revokedAt: new Date() });
+    it(
+      'allows administrators to inspect metadata and revoke another user token',
+      /** Verifies allows administrators to inspect metadata and revoke another user token. */ async () => {
+        mcpAccessToken.findMany.mockResolvedValue([persistedToken]);
+        mcpAccessToken.findUnique.mockResolvedValue(persistedToken);
+        mcpAccessToken.update.mockResolvedValue({ ...persistedToken, revokedAt: new Date() });
 
-    await expect(service.list(admin, viewer.id)).resolves.toEqual([
-      expect.not.objectContaining({ tokenHash: expect.anything() }),
-    ]);
-    await expect(service.revoke(admin, persistedToken.id)).resolves.toBeUndefined();
-  });
+        await expect(service.list(admin, viewer.id)).resolves.toEqual([
+          expect.not.objectContaining({ tokenHash: expect.anything() }),
+        ]);
+        await expect(service.revoke(admin, persistedToken.id)).resolves.toBeUndefined();
+      },
+    );
 
-  it('prevents users from inspecting another user tokens', /** Verifies prevents users from inspecting another user tokens. */ async () => {
-    await expect(service.list(viewer, 'another-user')).rejects.toThrow(ForbiddenException);
-    expect(mcpAccessToken.findMany).not.toHaveBeenCalled();
-  });
-});
+    it(
+      'prevents users from inspecting another user tokens',
+      /** Verifies prevents users from inspecting another user tokens. */ async () => {
+        await expect(service.list(viewer, 'another-user')).rejects.toThrow(ForbiddenException);
+        expect(mcpAccessToken.findMany).not.toHaveBeenCalled();
+      },
+    );
+  },
+);

@@ -102,13 +102,16 @@ describe.each(['direct', 'group'] as const)(
       },
     );
 
-    it('allows an assigned detail while hiding an unassigned repository as not found', /** Verifies allows an assigned detail while hiding an unassigned repository as not found. */ async () => {
-      const ability = await repositories.getReadAbility(users.viewer);
+    it(
+      'allows an assigned detail while hiding an unassigned repository as not found',
+      /** Verifies allows an assigned detail while hiding an unassigned repository as not found. */ async () => {
+        const ability = await repositories.getReadAbility(users.viewer);
 
-      await expect(repositories.findById(visibleRepositoryId, {}, ability)).resolves.toMatchObject({
-        id: visibleRepositoryId,
-      });
-      await expect(repositories.findById(hiddenRepositoryId, {}, ability)).rejects.toMatchObject({ status: 404 });
-    });
+        await expect(repositories.findById(visibleRepositoryId, {}, ability)).resolves.toMatchObject({
+          id: visibleRepositoryId,
+        });
+        await expect(repositories.findById(hiddenRepositoryId, {}, ability)).rejects.toMatchObject({ status: 404 });
+      },
+    );
   },
 );

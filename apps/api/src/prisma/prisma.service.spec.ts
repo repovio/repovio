@@ -38,40 +38,52 @@ jest.unstable_mockModule(
 
 const { PrismaService } = await import('./prisma.service.js');
 
-describe('PrismaService', /** Groups scenarios for PrismaService. */ () => {
-  beforeEach(
-    /** Prepares shared test state for beforeEach. */ () => {
-      jest.clearAllMocks();
-    },
-  );
-
-  it('creates a PostgreSQL adapter from the configured database URL', /** Verifies creates a PostgreSQL adapter from the configured database URL. */ () => {
-    new PrismaService();
-
-    expect(mockPrismaPg).toHaveBeenCalledWith({
-      connectionString: 'postgresql://repovio:repovio@localhost:5432/repovio_test',
-    });
-  });
-
-  it('connects and disconnects with the Nest lifecycle', /** Verifies connects and disconnects with the Nest lifecycle. */ async () => {
-    const service = new PrismaService();
-
-    await service.onModuleInit();
-    await service.onModuleDestroy();
-
-    expect(mockConnect).toHaveBeenCalledTimes(1);
-    expect(mockDisconnect).toHaveBeenCalledTimes(1);
-  });
-
-  it('executes a callback through an interactive transaction', /** Verifies executes a callback through an interactive transaction. */ async () => {
-    const service = new PrismaService();
-    const callback = jest.fn<() => Promise<string>>().mockResolvedValue('completed');
-    mockTransaction.mockImplementation(
-      /** Provides isolated prisma.service behavior for this test fixture. */ (transactionCallback) =>
-        transactionCallback({ id: 'transaction' }),
+describe(
+  'PrismaService',
+  /** Groups scenarios for PrismaService. */ () => {
+    beforeEach(
+      /** Prepares shared test state for beforeEach. */ () => {
+        jest.clearAllMocks();
+      },
     );
 
-    await expect(service.transaction(callback)).resolves.toBe('completed');
-    expect(callback).toHaveBeenCalledWith({ id: 'transaction' });
-  });
-});
+    it(
+      'creates a PostgreSQL adapter from the configured database URL',
+      /** Verifies creates a PostgreSQL adapter from the configured database URL. */ () => {
+        new PrismaService();
+
+        expect(mockPrismaPg).toHaveBeenCalledWith({
+          connectionString: 'postgresql://repovio:repovio@localhost:5432/repovio_test',
+        });
+      },
+    );
+
+    it(
+      'connects and disconnects with the Nest lifecycle',
+      /** Verifies connects and disconnects with the Nest lifecycle. */ async () => {
+        const service = new PrismaService();
+
+        await service.onModuleInit();
+        await service.onModuleDestroy();
+
+        expect(mockConnect).toHaveBeenCalledTimes(1);
+        expect(mockDisconnect).toHaveBeenCalledTimes(1);
+      },
+    );
+
+    it(
+      'executes a callback through an interactive transaction',
+      /** Verifies executes a callback through an interactive transaction. */ async () => {
+        const service = new PrismaService();
+        const callback = jest.fn<() => Promise<string>>().mockResolvedValue('completed');
+        mockTransaction.mockImplementation(
+          /** Provides isolated prisma.service behavior for this test fixture. */ (transactionCallback) =>
+            transactionCallback({ id: 'transaction' }),
+        );
+
+        await expect(service.transaction(callback)).resolves.toBe('completed');
+        expect(callback).toHaveBeenCalledWith({ id: 'transaction' });
+      },
+    );
+  },
+);

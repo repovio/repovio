@@ -75,236 +75,243 @@ async function delayObsoleteSearch(route: Route): Promise<void> {
   }
 }
 
-test('groups authorized global results and keeps stale responses from replacing a newer query', /** Verifies groups authorized global results and keeps stale responses from replacing a newer query. */ async ({
-  page,
-}, testInfo) => {
-  await mockApplicationShell(page, 'SYSTEM_ADMIN');
-  const requestedSearchUrls: string[] = [];
-  await page.route(
-    /\/api\/v1\/provider-accounts(?:\?.*)?$/,
-    /** Supplies the mocked response for the intercepted request. */ async (route) => {
-      const url = new URL(route.request().url());
-      const search = url.searchParams.get('search');
-      if (!search) return route.fulfill({ json: emptyPage });
-      requestedSearchUrls.push(url.toString());
-      if (search === 'obsolete') return delayObsoleteSearch(route);
-      return route.fulfill({
-        json: {
-          ...emptyPage,
-          items: [
-            {
-              baseUrl: null,
-              displayName: 'Repovio GitHub',
-              enabled: true,
-              id: 'provider-1',
-              lastSyncAt: null,
-              providerType: 'GITHUB',
-            },
-          ],
-        },
-      });
-    },
-  );
-  await page.route(
-    /\/api\/v1\/repositories(?:\?.*)?$/,
-    /** Supplies the mocked response for the intercepted request. */ async (route) => {
-      const url = new URL(route.request().url());
-      const search = url.searchParams.get('search');
-      if (!search) return route.fulfill({ json: emptyPage });
-      requestedSearchUrls.push(url.toString());
-      if (search === 'obsolete') return delayObsoleteSearch(route);
-      return route.fulfill({
-        json: {
-          ...emptyPage,
-          items: [
-            {
-              enabled: true,
-              id: 'repository-1',
-              lastSyncAt: null,
-              name: 'repovio',
-              owner: 'tobiaswaelde',
-              providerAccountId: 'provider-1',
-              url: 'https://github.com/repovio/repovio',
-              workflowRunRetentionDays: null,
-            },
-          ],
-        },
-      });
-    },
-  );
-  await page.route(
-    /\/api\/v1\/workflow-runs(?:\?.*)?$/,
-    /** Supplies the mocked response for the intercepted request. */ async (route) => {
-      const url = new URL(route.request().url());
-      const search = url.searchParams.get('search');
-      requestedSearchUrls.push(url.toString());
-      if (search === 'obsolete') return delayObsoleteSearch(route);
-      return route.fulfill({
-        json: {
-          ...emptyPage,
-          items: [
-            {
-              completedAt: '2026-09-10T00:01:00.000Z',
-              displayTitle: 'Deploy main',
-              durationMs: 60_000,
-              id: 'workflow-run-1',
-              providerCreatedAt: '2026-09-10T00:00:00.000Z',
-              providerRunId: '42',
-              providerType: 'GITHUB',
-              repositoryId: 'repository-1',
-              repositoryName: 'repovio',
-              repositoryOwner: 'tobiaswaelde',
-              startedAt: '2026-09-10T00:00:00.000Z',
-              status: 'SUCCESS',
-              url: 'https://github.com/repovio/repovio/actions/runs/42',
-              workflowName: 'Repovio deployment',
-            },
-          ],
-        },
-      });
-    },
-  );
-  await page.route(
-    '**/api/v1/repositories/repository-1',
-    /** Supplies the mocked response for `/api/v1/repositories/repository-1`. */ (route) =>
-      route.fulfill({
-        json: {
-          ...testRepository(),
-          enabled: true,
-          id: 'repository-1',
-          lastSyncAt: null,
-          name: 'repovio',
-          owner: 'tobiaswaelde',
-          providerAccountId: 'provider-1',
-          url: 'https://github.com/repovio/repovio',
-          workflowRunRetentionDays: null,
-        },
-      }),
-  );
-  await page.route(
-    '**/api/v1/repositories/repository-1/workflow-filters',
-    /** Supplies the mocked response for `/api/v1/repositories/repository-1/workflow-filters`. */ (route) =>
-      route.fulfill({ json: [] }),
-  );
-  await page.route(
-    '**/api/v1/repositories/repository-1/memberships',
-    /** Supplies the mocked response for `/api/v1/repositories/repository-1/memberships`. */ (route) =>
-      route.fulfill({ json: [] }),
-  );
-  await page.route(
-    /\/api\/v1\/users(?:\?.*)?$/,
-    /** Supplies the mocked response for the intercepted request. */ (route) => route.fulfill({ json: emptyPage }),
-  );
+test(
+  'groups authorized global results and keeps stale responses from replacing a newer query',
+  /** Verifies groups authorized global results and keeps stale responses from replacing a newer query. */ async (
+    { page },
+    testInfo,
+  ) => {
+    await mockApplicationShell(page, 'SYSTEM_ADMIN');
+    const requestedSearchUrls: string[] = [];
+    await page.route(
+      /\/api\/v1\/provider-accounts(?:\?.*)?$/,
+      /** Supplies the mocked response for the intercepted request. */ async (route) => {
+        const url = new URL(route.request().url());
+        const search = url.searchParams.get('search');
+        if (!search) return route.fulfill({ json: emptyPage });
+        requestedSearchUrls.push(url.toString());
+        if (search === 'obsolete') return delayObsoleteSearch(route);
+        return route.fulfill({
+          json: {
+            ...emptyPage,
+            items: [
+              {
+                baseUrl: null,
+                displayName: 'Repovio GitHub',
+                enabled: true,
+                id: 'provider-1',
+                lastSyncAt: null,
+                providerType: 'GITHUB',
+              },
+            ],
+          },
+        });
+      },
+    );
+    await page.route(
+      /\/api\/v1\/repositories(?:\?.*)?$/,
+      /** Supplies the mocked response for the intercepted request. */ async (route) => {
+        const url = new URL(route.request().url());
+        const search = url.searchParams.get('search');
+        if (!search) return route.fulfill({ json: emptyPage });
+        requestedSearchUrls.push(url.toString());
+        if (search === 'obsolete') return delayObsoleteSearch(route);
+        return route.fulfill({
+          json: {
+            ...emptyPage,
+            items: [
+              {
+                enabled: true,
+                id: 'repository-1',
+                lastSyncAt: null,
+                name: 'repovio',
+                owner: 'tobiaswaelde',
+                providerAccountId: 'provider-1',
+                url: 'https://github.com/repovio/repovio',
+                workflowRunRetentionDays: null,
+              },
+            ],
+          },
+        });
+      },
+    );
+    await page.route(
+      /\/api\/v1\/workflow-runs(?:\?.*)?$/,
+      /** Supplies the mocked response for the intercepted request. */ async (route) => {
+        const url = new URL(route.request().url());
+        const search = url.searchParams.get('search');
+        requestedSearchUrls.push(url.toString());
+        if (search === 'obsolete') return delayObsoleteSearch(route);
+        return route.fulfill({
+          json: {
+            ...emptyPage,
+            items: [
+              {
+                completedAt: '2026-09-10T00:01:00.000Z',
+                displayTitle: 'Deploy main',
+                durationMs: 60_000,
+                id: 'workflow-run-1',
+                providerCreatedAt: '2026-09-10T00:00:00.000Z',
+                providerRunId: '42',
+                providerType: 'GITHUB',
+                repositoryId: 'repository-1',
+                repositoryName: 'repovio',
+                repositoryOwner: 'tobiaswaelde',
+                startedAt: '2026-09-10T00:00:00.000Z',
+                status: 'SUCCESS',
+                url: 'https://github.com/repovio/repovio/actions/runs/42',
+                workflowName: 'Repovio deployment',
+              },
+            ],
+          },
+        });
+      },
+    );
+    await page.route(
+      '**/api/v1/repositories/repository-1',
+      /** Supplies the mocked response for `/api/v1/repositories/repository-1`. */ (route) =>
+        route.fulfill({
+          json: {
+            ...testRepository(),
+            enabled: true,
+            id: 'repository-1',
+            lastSyncAt: null,
+            name: 'repovio',
+            owner: 'tobiaswaelde',
+            providerAccountId: 'provider-1',
+            url: 'https://github.com/repovio/repovio',
+            workflowRunRetentionDays: null,
+          },
+        }),
+    );
+    await page.route(
+      '**/api/v1/repositories/repository-1/workflow-filters',
+      /** Supplies the mocked response for `/api/v1/repositories/repository-1/workflow-filters`. */ (route) =>
+        route.fulfill({ json: [] }),
+    );
+    await page.route(
+      '**/api/v1/repositories/repository-1/memberships',
+      /** Supplies the mocked response for `/api/v1/repositories/repository-1/memberships`. */ (route) =>
+        route.fulfill({ json: [] }),
+    );
+    await page.route(
+      /\/api\/v1\/users(?:\?.*)?$/,
+      /** Supplies the mocked response for the intercepted request. */ (route) => route.fulfill({ json: emptyPage }),
+    );
 
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Open search' }).click();
-  const search = page.getByPlaceholder('Search or type a command');
-  await search.fill('obsolete');
-  await expect
-    .poll(
-      /** Evaluates `requestedSearchUrls.filter((url) => url.includes('search=obsolete')).length` when expect.poll invokes this callback. */ () =>
-        requestedSearchUrls.filter(
-          /** Keeps entries matching `url.includes('search=obsolete')`. */ (url) => url.includes('search=obsolete'),
-        ).length,
-    )
-    .toBe(3);
-  await search.fill('flow');
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open search' }).click();
+    const search = page.getByPlaceholder('Search or type a command');
+    await search.fill('obsolete');
+    await expect
+      .poll(
+        /** Evaluates `requestedSearchUrls.filter((url) => url.includes('search=obsolete')).length` when expect.poll invokes this callback. */ () =>
+          requestedSearchUrls.filter(
+            /** Keeps entries matching `url.includes('search=obsolete')`. */ (url) => url.includes('search=obsolete'),
+          ).length,
+      )
+      .toBe(3);
+    await search.fill('flow');
 
-  const results = page.getByRole('dialog', { name: 'Search', exact: true });
-  await expect(results.getByText('Provider accounts', { exact: true })).toBeVisible();
-  await expect(results.getByRole('option', { name: /Repovio GitHub/ })).toHaveAttribute('href', '/admin/providers');
-  await expect(results.getByText('Repositories', { exact: true })).toBeVisible();
-  await expect(results.getByRole('option', { name: /^tobiaswaelde\/repovio/ })).toHaveAttribute(
-    'href',
-    '/repositories/repository-1',
-  );
-  await expect(results.getByText('Workflow runs', { exact: true })).toBeVisible();
-  await expect(results.getByRole('option', { name: /Repovio deployment/ })).toHaveAttribute(
-    'href',
-    'https://github.com/repovio/repovio/actions/runs/42',
-  );
-  await expect(results).not.toContainText('obsolete');
-  expect(
-    requestedSearchUrls.filter(
-      /** Keeps entries matching `url.includes('search=flow')`. */ (url) => url.includes('search=flow'),
-    ),
-  ).toHaveLength(3);
-  expect(
-    requestedSearchUrls.every(
-      /** Checks whether every entry satisfies `url.includes('perPage=20')`. */ (url) => url.includes('perPage=20'),
-    ),
-  ).toBe(true);
-  await page.screenshot({ path: testInfo.outputPath('global-search-groups.png'), fullPage: true });
+    const results = page.getByRole('dialog', { name: 'Search', exact: true });
+    await expect(results.getByText('Provider accounts', { exact: true })).toBeVisible();
+    await expect(results.getByRole('option', { name: /Repovio GitHub/ })).toHaveAttribute('href', '/admin/providers');
+    await expect(results.getByText('Repositories', { exact: true })).toBeVisible();
+    await expect(results.getByRole('option', { name: /^tobiaswaelde\/repovio/ })).toHaveAttribute(
+      'href',
+      '/repositories/repository-1',
+    );
+    await expect(results.getByText('Workflow runs', { exact: true })).toBeVisible();
+    await expect(results.getByRole('option', { name: /Repovio deployment/ })).toHaveAttribute(
+      'href',
+      'https://github.com/repovio/repovio/actions/runs/42',
+    );
+    await expect(results).not.toContainText('obsolete');
+    expect(
+      requestedSearchUrls.filter(
+        /** Keeps entries matching `url.includes('search=flow')`. */ (url) => url.includes('search=flow'),
+      ),
+    ).toHaveLength(3);
+    expect(
+      requestedSearchUrls.every(
+        /** Checks whether every entry satisfies `url.includes('perPage=20')`. */ (url) => url.includes('perPage=20'),
+      ),
+    ).toBe(true);
+    await page.screenshot({ path: testInfo.outputPath('global-search-groups.png'), fullPage: true });
 
-  await page.setViewportSize({ height: 844, width: 390 });
-  await expect(results).toBeVisible();
-  await expect
-    .poll(
-      /** Evaluates `page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)` when expect .poll invokes this callback. */ () =>
-        page.evaluate(
-          /** Reads or updates browser state for the global search scenario. */ () =>
-            document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-        ),
-    )
-    .toBe(true);
-  await page.screenshot({ path: testInfo.outputPath('global-search-mobile.png'), fullPage: true });
-  await page.keyboard.press('Escape');
-  await expect(results).not.toBeVisible();
-  await page.keyboard.press('/');
-  await expect(search).toBeFocused();
-  await expect(search).toHaveValue('');
-  await search.fill('flow');
-  await results.getByRole('option', { name: /^tobiaswaelde\/repovio/ }).click();
-  await expect(page).toHaveURL(/\/repositories\/repository-1$/);
-  await expect(page.getByRole('navigation', { name: 'Repository navigation', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Synchronization', exact: true })).toBeVisible();
-  await expect(page.getByRole('dialog', { name: 'tobiaswaelde/repovio' })).toHaveCount(0);
-});
+    await page.setViewportSize({ height: 844, width: 390 });
+    await expect(results).toBeVisible();
+    await expect
+      .poll(
+        /** Evaluates `page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)` when expect .poll invokes this callback. */ () =>
+          page.evaluate(
+            /** Reads or updates browser state for the global search scenario. */ () =>
+              document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+          ),
+      )
+      .toBe(true);
+    await page.screenshot({ path: testInfo.outputPath('global-search-mobile.png'), fullPage: true });
+    await page.keyboard.press('Escape');
+    await expect(results).not.toBeVisible();
+    await page.keyboard.press('/');
+    await expect(search).toBeFocused();
+    await expect(search).toHaveValue('');
+    await search.fill('flow');
+    await results.getByRole('option', { name: /^tobiaswaelde\/repovio/ }).click();
+    await expect(page).toHaveURL(/\/repositories\/repository-1$/);
+    await expect(page.getByRole('navigation', { name: 'Repository navigation', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Synchronization', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'tobiaswaelde/repovio' })).toHaveCount(0);
+  },
+);
 
-test('does not request or expose provider accounts to a viewer and preserves successful groups on partial failure', /** Verifies does not request or expose provider accounts to a viewer and preserves successful groups on partial failure. */ async ({
-  page,
-}) => {
-  await mockApplicationShell(page, 'VIEWER');
-  let providerRequestCount = 0;
-  await page.route(
-    /\/api\/v1\/provider-accounts(?:\?.*)?$/,
-    /** Supplies the mocked response for the intercepted request. */ (route) => {
-      providerRequestCount += 1;
-      return route.fulfill({ status: 403 });
-    },
-  );
-  await page.route(
-    /\/api\/v1\/repositories(?:\?.*)?$/,
-    /** Supplies the mocked response for the intercepted request. */ (route) =>
-      route.fulfill({
-        json: {
-          ...emptyPage,
-          items: [
-            {
-              enabled: true,
-              id: 'repository-1',
-              lastSyncAt: null,
-              name: 'repovio',
-              owner: 'tobiaswaelde',
-              providerAccountId: 'provider-1',
-              url: 'https://github.com/repovio/repovio',
-              workflowRunRetentionDays: null,
-            },
-          ],
-        },
-      }),
-  );
-  await page.route(
-    /\/api\/v1\/workflow-runs(?:\?.*)?$/,
-    /** Supplies the mocked response for the intercepted request. */ (route) => route.fulfill({ status: 503 }),
-  );
+test(
+  'does not request or expose provider accounts to a viewer and preserves successful groups on partial failure',
+  /** Verifies does not request or expose provider accounts to a viewer and preserves successful groups on partial failure. */ async ({
+    page,
+  }) => {
+    await mockApplicationShell(page, 'VIEWER');
+    let providerRequestCount = 0;
+    await page.route(
+      /\/api\/v1\/provider-accounts(?:\?.*)?$/,
+      /** Supplies the mocked response for the intercepted request. */ (route) => {
+        providerRequestCount += 1;
+        return route.fulfill({ status: 403 });
+      },
+    );
+    await page.route(
+      /\/api\/v1\/repositories(?:\?.*)?$/,
+      /** Supplies the mocked response for the intercepted request. */ (route) =>
+        route.fulfill({
+          json: {
+            ...emptyPage,
+            items: [
+              {
+                enabled: true,
+                id: 'repository-1',
+                lastSyncAt: null,
+                name: 'repovio',
+                owner: 'tobiaswaelde',
+                providerAccountId: 'provider-1',
+                url: 'https://github.com/repovio/repovio',
+                workflowRunRetentionDays: null,
+              },
+            ],
+          },
+        }),
+    );
+    await page.route(
+      /\/api\/v1\/workflow-runs(?:\?.*)?$/,
+      /** Supplies the mocked response for the intercepted request. */ (route) => route.fulfill({ status: 503 }),
+    );
 
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Open search' }).click();
-  await page.getByPlaceholder('Search or type a command').fill('flow');
-  const results = page.getByRole('dialog', { name: 'Search', exact: true });
-  await expect(results.getByRole('option', { name: /^tobiaswaelde\/repovio/ })).toBeVisible();
-  await expect(results.getByRole('option', { name: /Could not load: Workflow runs\./ })).toBeVisible();
-  await expect(results.getByText('Workflow runs', { exact: true })).toBeVisible();
-  expect(providerRequestCount).toBe(0);
-});
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open search' }).click();
+    await page.getByPlaceholder('Search or type a command').fill('flow');
+    const results = page.getByRole('dialog', { name: 'Search', exact: true });
+    await expect(results.getByRole('option', { name: /^tobiaswaelde\/repovio/ })).toBeVisible();
+    await expect(results.getByRole('option', { name: /Could not load: Workflow runs\./ })).toBeVisible();
+    await expect(results.getByText('Workflow runs', { exact: true })).toBeVisible();
+    expect(providerRequestCount).toBe(0);
+  },
+);

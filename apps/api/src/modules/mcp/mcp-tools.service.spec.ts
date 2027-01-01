@@ -4,47 +4,53 @@ import type { RepositoriesQueryService } from '../repositories/repositories-quer
 import type { WorkflowRunsQueryService } from '../workflow-runs/workflow-runs-query.service.js';
 import { McpToolsService } from './mcp-tools.service.js';
 
-describe('McpToolsService', /** Groups scenarios for McpToolsService. */ () => {
-  it('uses the centralized actionable approval query for items and totals', /** Verifies uses the centralized actionable approval query for items and totals. */ async () => {
-    const ability = {};
-    const workflowRuns = {
-      findAwaitingApproval: jest
-        .fn()
-        .mockResolvedValueOnce([])
-        .mockResolvedValueOnce([{ id: 'approval' }]),
-      getReadAbility: jest.fn().mockResolvedValue(ability),
-    };
-    const service = new McpToolsService(
-      {} as DashboardService,
-      {} as RepositoriesQueryService,
-      workflowRuns as unknown as WorkflowRunsQueryService,
-    );
-    const user: AuthenticatedUser = {
-      authProvider: 'LOCAL',
-      id: 'viewer',
-      role: 'VIEWER',
-      username: 'viewer',
-    };
+describe(
+  'McpToolsService',
+  /** Groups scenarios for McpToolsService. */ () => {
+    it(
+      'uses the centralized actionable approval query for items and totals',
+      /** Verifies uses the centralized actionable approval query for items and totals. */ async () => {
+        const ability = {};
+        const workflowRuns = {
+          findAwaitingApproval: jest
+            .fn()
+            .mockResolvedValueOnce([])
+            .mockResolvedValueOnce([{ id: 'approval' }]),
+          getReadAbility: jest.fn().mockResolvedValue(ability),
+        };
+        const service = new McpToolsService(
+          {} as DashboardService,
+          {} as RepositoriesQueryService,
+          workflowRuns as unknown as WorkflowRunsQueryService,
+        );
+        const user: AuthenticatedUser = {
+          authProvider: 'LOCAL',
+          id: 'viewer',
+          role: 'VIEWER',
+          username: 'viewer',
+        };
 
-    await expect(
-      service.listAwaitingApproval(user, { limit: 25, page: 2, repositoryId: 'repository' }),
-    ).resolves.toEqual({
-      items: [],
-      page: 2,
-      perPage: 25,
-      total: 1,
-    });
-    const where = { AND: [{ repositoryId: 'repository' }, {}, {}, {}, {}] };
-    expect(workflowRuns.findAwaitingApproval).toHaveBeenNthCalledWith(
-      1,
-      {
-        include: expect.anything(),
-        skip: 25,
-        take: 25,
-        where,
+        await expect(
+          service.listAwaitingApproval(user, { limit: 25, page: 2, repositoryId: 'repository' }),
+        ).resolves.toEqual({
+          items: [],
+          page: 2,
+          perPage: 25,
+          total: 1,
+        });
+        const where = { AND: [{ repositoryId: 'repository' }, {}, {}, {}, {}] };
+        expect(workflowRuns.findAwaitingApproval).toHaveBeenNthCalledWith(
+          1,
+          {
+            include: expect.anything(),
+            skip: 25,
+            take: 25,
+            where,
+          },
+          ability,
+        );
+        expect(workflowRuns.findAwaitingApproval).toHaveBeenNthCalledWith(2, { select: { id: true }, where }, ability);
       },
-      ability,
     );
-    expect(workflowRuns.findAwaitingApproval).toHaveBeenNthCalledWith(2, { select: { id: true }, where }, ability);
-  });
-});
+  },
+);

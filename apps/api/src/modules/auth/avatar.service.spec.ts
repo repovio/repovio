@@ -6,176 +6,226 @@ import sharp from 'sharp';
 
 import { AvatarService } from './avatar.service.js';
 
-describe('AvatarService', /** Groups scenarios for AvatarService. */ () => {
-  const updatedAt = new Date('2026-09-12T10:00:00.000Z');
-  const prisma = {
-    user: { findUniqueOrThrow: jest.fn() },
-    oidcUserAvatar: { deleteMany: jest.fn(), findUnique: jest.fn(), upsert: jest.fn() },
-    userAvatar: {
-      deleteMany: jest.fn(),
-      findUnique: jest.fn(),
-      upsert: jest.fn().mockResolvedValue({ updatedAt }),
-    },
-  };
-  const service = new AvatarService(prisma as never);
+describe(
+  'AvatarService',
+  /** Groups scenarios for AvatarService. */ () => {
+    const updatedAt = new Date('2026-09-12T10:00:00.000Z');
+    const prisma = {
+      user: { findUniqueOrThrow: jest.fn() },
+      oidcUserAvatar: { deleteMany: jest.fn(), findUnique: jest.fn(), upsert: jest.fn() },
+      userAvatar: {
+        deleteMany: jest.fn(),
+        findUnique: jest.fn(),
+        upsert: jest.fn().mockResolvedValue({ updatedAt }),
+      },
+    };
+    const service = new AvatarService(prisma as never);
 
-  beforeEach(/** Prepares shared test state for beforeEach. */ () => jest.clearAllMocks());
+    beforeEach(/** Prepares shared test state for beforeEach. */ () => jest.clearAllMocks());
 
-  it('normalizes uploaded images to a metadata-free 256 pixel WebP', /** Verifies normalizes uploaded images to a metadata-free 256 pixel WebP. */ async () => {
-    const source = await sharp({
-      create: { background: '#79c1b6', channels: 3, height: 200, width: 400 },
-    })
-      .png()
-      .withMetadata({ exif: { IFD0: { Copyright: 'must be removed' } } })
-      .toBuffer();
+    it(
+      'normalizes uploaded images to a metadata-free 256 pixel WebP',
+      /** Verifies normalizes uploaded images to a metadata-free 256 pixel WebP. */ async () => {
+        const source = await sharp({
+          create: { background: '#79c1b6', channels: 3, height: 200, width: 400 },
+        })
+          .png()
+          .withMetadata({ exif: { IFD0: { Copyright: 'must be removed' } } })
+          .toBuffer();
 
-    await expect(service.save('user-id', { data: source, mimeType: 'image/png' })).resolves.toBe(updatedAt);
+        await expect(service.save('user-id', { data: source, mimeType: 'image/png' })).resolves.toBe(updatedAt);
 
-    const create = prisma.userAvatar.upsert.mock.calls[0]?.[0].create as { data: Uint8Array; etag: string };
-    const metadata = await sharp(create.data).metadata();
-    expect(metadata).toMatchObject({ format: 'webp', height: 256, width: 256 });
-    expect(metadata.exif).toBeUndefined();
-    expect(create.etag).toMatch(/^[a-f0-9]{64}$/);
-  });
-
-  it('rejects files over two megabytes before decoding', /** Verifies rejects files over two megabytes before decoding. */ async () => {
-    await expect(
-      service.save('user-id', { data: Buffer.alloc(2 * 1024 * 1024 + 1), mimeType: 'image/png' }),
-    ).rejects.toBeInstanceOf(PayloadTooLargeException);
-  });
-
-  it('rejects a declared image type that does not match the encoded data', /** Verifies rejects a declared image type that does not match the encoded data. */ async () => {
-    const source = await sharp({ create: { background: 'white', channels: 3, height: 10, width: 10 } })
-      .png()
-      .toBuffer();
-    await expect(service.save('user-id', { data: source, mimeType: 'image/jpeg' })).rejects.toBeInstanceOf(
-      BadRequestException,
+        const create = prisma.userAvatar.upsert.mock.calls[0]?.[0].create as { data: Uint8Array; etag: string };
+        const metadata = await sharp(create.data).metadata();
+        expect(metadata).toMatchObject({ format: 'webp', height: 256, width: 256 });
+        expect(metadata.exif).toBeUndefined();
+        expect(create.etag).toMatch(/^[a-f0-9]{64}$/);
+      },
     );
-  });
 
-  it('blocks insecure and private remote avatar targets', /** Verifies blocks insecure and private remote avatar targets. */ async () => {
-    await expect(service.download('http://example.com/avatar.png')).rejects.toBeInstanceOf(BadRequestException);
-    await expect(service.download('https://example.com:8443/avatar.png')).rejects.toBeInstanceOf(BadRequestException);
-    await expect(service.download('https://127.0.0.1/avatar.png')).rejects.toBeInstanceOf(BadRequestException);
-    await expect(service.download('https://[::1]/avatar.png')).rejects.toBeInstanceOf(BadRequestException);
-  });
+    it(
+      'rejects files over two megabytes before decoding',
+      /** Verifies rejects files over two megabytes before decoding. */ async () => {
+        await expect(
+          service.save('user-id', { data: Buffer.alloc(2 * 1024 * 1024 + 1), mimeType: 'image/png' }),
+        ).rejects.toBeInstanceOf(PayloadTooLargeException);
+      },
+    );
 
-  /** Builds the remote image response consumed by avatar validation. */
-  function remoteResponse(chunks: Buffer[], headers: IncomingMessage['headers'], statusCode = 200): IncomingMessage {
-    return Object.assign(Readable.from(chunks), { headers, statusCode }) as unknown as IncomingMessage;
-  }
+    it(
+      'rejects a declared image type that does not match the encoded data',
+      /** Verifies rejects a declared image type that does not match the encoded data. */ async () => {
+        const source = await sharp({ create: { background: 'white', channels: 3, height: 10, width: 10 } })
+          .png()
+          .toBuffer();
+        await expect(service.save('user-id', { data: source, mimeType: 'image/jpeg' })).rejects.toBeInstanceOf(
+          BadRequestException,
+        );
+      },
+    );
 
-  it('reads a streamed remote image and validates the declared format', /** Verifies reads a streamed remote image and validates the declared format. */ async () => {
-    const data = await sharp({ create: { background: 'white', channels: 3, height: 10, width: 10 } })
-      .png()
-      .toBuffer();
-    const response = remoteResponse([data.subarray(0, 20), data.subarray(20)], {
-      'content-type': 'IMAGE/PNG; charset=binary',
-    });
+    it(
+      'blocks insecure and private remote avatar targets',
+      /** Verifies blocks insecure and private remote avatar targets. */ async () => {
+        await expect(service.download('http://example.com/avatar.png')).rejects.toBeInstanceOf(BadRequestException);
+        await expect(service.download('https://example.com:8443/avatar.png')).rejects.toBeInstanceOf(
+          BadRequestException,
+        );
+        await expect(service.download('https://127.0.0.1/avatar.png')).rejects.toBeInstanceOf(BadRequestException);
+        await expect(service.download('https://[::1]/avatar.png')).rejects.toBeInstanceOf(BadRequestException);
+      },
+    );
 
-    await expect(
-      service['handleDownloadResponse'](response, new URL('https://example.test/avatar.png'), 0),
-    ).resolves.toEqual({ data, mimeType: 'image/png' });
-
-    await expect(
-      service['handleDownloadResponse'](
-        remoteResponse([data], { 'content-type': 'image/jpeg' }),
-        new URL('https://example.test/avatar.png'),
-        0,
-      ),
-    ).rejects.toBeInstanceOf(BadRequestException);
-  });
-
-  it.each(['declared', 'streamed'])(
-    'enforces the %s remote image size limit',
-    /** Verifies enforces the %s remote image size limit. */ async (lengthSource) => {
-      const response = remoteResponse(
-        lengthSource === 'streamed' ? [Buffer.alloc(2 * 1024 * 1024), Buffer.from([1])] : [],
-        {
-          'content-type': 'image/png',
-          ...(lengthSource === 'declared' ? { 'content-length': String(2 * 1024 * 1024 + 1) } : {}),
-        },
-      );
-
-      await expect(
-        service['handleDownloadResponse'](response, new URL('https://example.test/avatar.png'), 0),
-      ).rejects.toBeInstanceOf(PayloadTooLargeException);
-      expect(response.destroyed).toBe(true);
-    },
-  );
-
-  it('revalidates redirect destinations and enforces the redirect limit', /** Verifies revalidates redirect destinations and enforces the redirect limit. */ async () => {
-    const url = new URL('https://example.test/avatar.png');
-    await expect(
-      service['handleDownloadResponse'](remoteResponse([], { location: 'https://127.0.0.1/avatar.png' }, 302), url, 0),
-    ).rejects.toBeInstanceOf(BadRequestException);
-    await expect(
-      service['handleDownloadResponse'](remoteResponse([], { location: '/next.png' }, 302), url, 3),
-    ).rejects.toBeInstanceOf(BadRequestException);
-    await expect(
-      service['handleDownloadResponse'](remoteResponse([], { location: 'https://[invalid' }, 302), url, 0),
-    ).rejects.toBeInstanceOf(BadGatewayException);
-  });
-
-  it('rejects unsuccessful remote responses before decoding their body', /** Verifies rejects unsuccessful remote responses before decoding their body. */ async () => {
-    await expect(
-      service['handleDownloadResponse'](remoteResponse([], {}, 503), new URL('https://example.test/avatar.png'), 0),
-    ).rejects.toBeInstanceOf(BadGatewayException);
-  });
-
-  it('removes and retrieves stored avatar records without loading a user', /** Verifies removes and retrieves stored avatar records without loading a user. */ async () => {
-    prisma.userAvatar.findUnique.mockResolvedValue({ data: new Uint8Array([1, 2, 3]), etag: 'etag' });
-    await expect(service.get('user-id')).resolves.toEqual({ data: new Uint8Array([1, 2, 3]), etag: 'etag' });
-    await service.remove('user-id');
-    expect(prisma.userAvatar.deleteMany).toHaveBeenCalledWith({ where: { userId: 'user-id' } });
-  });
-  it('imports and refreshes provider images without touching a manual avatar', /** Normalize provider images through the same protected image path. */ async () => {
-    const source = await sharp({ create: { background: 'red', channels: 3, height: 20, width: 40 } })
-      .png()
-      .toBuffer();
-    const download = jest.spyOn(service, 'download').mockResolvedValue({ data: source, mimeType: 'image/png' });
-    try {
-      await service.synchronizeOidc('user-id', 'https://images.example/avatar.png');
-      await service.synchronizeOidc('user-id', 'https://images.example/avatar.png');
-      expect(download).toHaveBeenCalledWith('https://images.example/avatar.png');
-      expect(prisma.oidcUserAvatar.upsert).toHaveBeenCalledTimes(2);
-      const create = prisma.oidcUserAvatar.upsert.mock.calls[0]?.[0].create;
-      expect(await sharp(create.data).metadata()).toMatchObject({ format: 'webp', width: 256, height: 256 });
-      expect(create.etag).toMatch(/^[a-f0-9]{64}$/);
-      expect(prisma.userAvatar.upsert).not.toHaveBeenCalled();
-    } finally {
-      download.mockRestore();
+    /** Builds the remote image response consumed by avatar validation. */
+    function remoteResponse(chunks: Buffer[], headers: IncomingMessage['headers'], statusCode = 200): IncomingMessage {
+      return Object.assign(Readable.from(chunks), { headers, statusCode }) as unknown as IncomingMessage;
     }
-  });
 
-  it('clears missing pictures and ignores malformed claims', /** A removed claim must clear only provider-owned data. */ async () => {
-    await service.synchronizeOidc('user-id', undefined);
-    expect(prisma.oidcUserAvatar.deleteMany).toHaveBeenCalledWith({ where: { userId: 'user-id' } });
-    prisma.oidcUserAvatar.deleteMany.mockClear();
-    await service.synchronizeOidc('user-id', { url: 'https://images.example/avatar.png' });
-    expect(prisma.oidcUserAvatar.deleteMany).not.toHaveBeenCalled();
-    expect(prisma.userAvatar.deleteMany).not.toHaveBeenCalled();
-  });
+    it(
+      'reads a streamed remote image and validates the declared format',
+      /** Verifies reads a streamed remote image and validates the declared format. */ async () => {
+        const data = await sharp({ create: { background: 'white', channels: 3, height: 10, width: 10 } })
+          .png()
+          .toBuffer();
+        const response = remoteResponse([data.subarray(0, 20), data.subarray(20)], {
+          'content-type': 'IMAGE/PNG; charset=binary',
+        });
 
-  it('retains existing provider images when URLs are blocked or downloads fail', /** Never turn image availability into a login requirement. */ async () => {
-    await expect(service.synchronizeOidc('user-id', 'https://127.0.0.1/avatar.png')).resolves.toBeUndefined();
-    const download = jest.spyOn(service, 'download').mockRejectedValue(new Error('unavailable'));
-    try {
-      await expect(service.synchronizeOidc('user-id', 'https://images.example/avatar.png')).resolves.toBeUndefined();
-      expect(prisma.oidcUserAvatar.upsert).not.toHaveBeenCalled();
-      expect(prisma.oidcUserAvatar.deleteMany).not.toHaveBeenCalled();
-    } finally {
-      download.mockRestore();
-    }
-  });
+        await expect(
+          service['handleDownloadResponse'](response, new URL('https://example.test/avatar.png'), 0),
+        ).resolves.toEqual({ data, mimeType: 'image/png' });
 
-  it('serves the provider fallback and reports its revision after manual removal', /** Resolve image bytes and metadata with identical precedence. */ async () => {
-    prisma.userAvatar.findUnique.mockResolvedValue(null);
-    prisma.oidcUserAvatar.findUnique.mockResolvedValue({ data: new Uint8Array([4]), etag: 'provider' });
-    prisma.user.findUniqueOrThrow.mockResolvedValue({ avatar: null, oidcAvatar: { updatedAt } });
-    await service.remove('user-id');
-    await expect(service.get('user-id')).resolves.toEqual({ data: new Uint8Array([4]), etag: 'provider' });
-    await expect(service.metadata('user-id')).resolves.toEqual({ avatarSource: 'OIDC', avatarUpdatedAt: updatedAt });
-    expect(prisma.oidcUserAvatar.deleteMany).not.toHaveBeenCalled();
-  });
-});
+        await expect(
+          service['handleDownloadResponse'](
+            remoteResponse([data], { 'content-type': 'image/jpeg' }),
+            new URL('https://example.test/avatar.png'),
+            0,
+          ),
+        ).rejects.toBeInstanceOf(BadRequestException);
+      },
+    );
+
+    it.each(['declared', 'streamed'])(
+      'enforces the %s remote image size limit',
+      /** Verifies enforces the %s remote image size limit. */ async (lengthSource) => {
+        const response = remoteResponse(
+          lengthSource === 'streamed' ? [Buffer.alloc(2 * 1024 * 1024), Buffer.from([1])] : [],
+          {
+            'content-type': 'image/png',
+            ...(lengthSource === 'declared' ? { 'content-length': String(2 * 1024 * 1024 + 1) } : {}),
+          },
+        );
+
+        await expect(
+          service['handleDownloadResponse'](response, new URL('https://example.test/avatar.png'), 0),
+        ).rejects.toBeInstanceOf(PayloadTooLargeException);
+        expect(response.destroyed).toBe(true);
+      },
+    );
+
+    it(
+      'revalidates redirect destinations and enforces the redirect limit',
+      /** Verifies revalidates redirect destinations and enforces the redirect limit. */ async () => {
+        const url = new URL('https://example.test/avatar.png');
+        await expect(
+          service['handleDownloadResponse'](
+            remoteResponse([], { location: 'https://127.0.0.1/avatar.png' }, 302),
+            url,
+            0,
+          ),
+        ).rejects.toBeInstanceOf(BadRequestException);
+        await expect(
+          service['handleDownloadResponse'](remoteResponse([], { location: '/next.png' }, 302), url, 3),
+        ).rejects.toBeInstanceOf(BadRequestException);
+        await expect(
+          service['handleDownloadResponse'](remoteResponse([], { location: 'https://[invalid' }, 302), url, 0),
+        ).rejects.toBeInstanceOf(BadGatewayException);
+      },
+    );
+
+    it(
+      'rejects unsuccessful remote responses before decoding their body',
+      /** Verifies rejects unsuccessful remote responses before decoding their body. */ async () => {
+        await expect(
+          service['handleDownloadResponse'](remoteResponse([], {}, 503), new URL('https://example.test/avatar.png'), 0),
+        ).rejects.toBeInstanceOf(BadGatewayException);
+      },
+    );
+
+    it(
+      'removes and retrieves stored avatar records without loading a user',
+      /** Verifies removes and retrieves stored avatar records without loading a user. */ async () => {
+        prisma.userAvatar.findUnique.mockResolvedValue({ data: new Uint8Array([1, 2, 3]), etag: 'etag' });
+        await expect(service.get('user-id')).resolves.toEqual({ data: new Uint8Array([1, 2, 3]), etag: 'etag' });
+        await service.remove('user-id');
+        expect(prisma.userAvatar.deleteMany).toHaveBeenCalledWith({ where: { userId: 'user-id' } });
+      },
+    );
+    it(
+      'imports and refreshes provider images without touching a manual avatar',
+      /** Normalize provider images through the same protected image path. */ async () => {
+        const source = await sharp({ create: { background: 'red', channels: 3, height: 20, width: 40 } })
+          .png()
+          .toBuffer();
+        const download = jest.spyOn(service, 'download').mockResolvedValue({ data: source, mimeType: 'image/png' });
+        try {
+          await service.synchronizeOidc('user-id', 'https://images.example/avatar.png');
+          await service.synchronizeOidc('user-id', 'https://images.example/avatar.png');
+          expect(download).toHaveBeenCalledWith('https://images.example/avatar.png');
+          expect(prisma.oidcUserAvatar.upsert).toHaveBeenCalledTimes(2);
+          const create = prisma.oidcUserAvatar.upsert.mock.calls[0]?.[0].create;
+          expect(await sharp(create.data).metadata()).toMatchObject({ format: 'webp', width: 256, height: 256 });
+          expect(create.etag).toMatch(/^[a-f0-9]{64}$/);
+          expect(prisma.userAvatar.upsert).not.toHaveBeenCalled();
+        } finally {
+          download.mockRestore();
+        }
+      },
+    );
+
+    it(
+      'clears missing pictures and ignores malformed claims',
+      /** A removed claim must clear only provider-owned data. */ async () => {
+        await service.synchronizeOidc('user-id', undefined);
+        expect(prisma.oidcUserAvatar.deleteMany).toHaveBeenCalledWith({ where: { userId: 'user-id' } });
+        prisma.oidcUserAvatar.deleteMany.mockClear();
+        await service.synchronizeOidc('user-id', { url: 'https://images.example/avatar.png' });
+        expect(prisma.oidcUserAvatar.deleteMany).not.toHaveBeenCalled();
+        expect(prisma.userAvatar.deleteMany).not.toHaveBeenCalled();
+      },
+    );
+
+    it(
+      'retains existing provider images when URLs are blocked or downloads fail',
+      /** Never turn image availability into a login requirement. */ async () => {
+        await expect(service.synchronizeOidc('user-id', 'https://127.0.0.1/avatar.png')).resolves.toBeUndefined();
+        const download = jest.spyOn(service, 'download').mockRejectedValue(new Error('unavailable'));
+        try {
+          await expect(
+            service.synchronizeOidc('user-id', 'https://images.example/avatar.png'),
+          ).resolves.toBeUndefined();
+          expect(prisma.oidcUserAvatar.upsert).not.toHaveBeenCalled();
+          expect(prisma.oidcUserAvatar.deleteMany).not.toHaveBeenCalled();
+        } finally {
+          download.mockRestore();
+        }
+      },
+    );
+
+    it(
+      'serves the provider fallback and reports its revision after manual removal',
+      /** Resolve image bytes and metadata with identical precedence. */ async () => {
+        prisma.userAvatar.findUnique.mockResolvedValue(null);
+        prisma.oidcUserAvatar.findUnique.mockResolvedValue({ data: new Uint8Array([4]), etag: 'provider' });
+        prisma.user.findUniqueOrThrow.mockResolvedValue({ avatar: null, oidcAvatar: { updatedAt } });
+        await service.remove('user-id');
+        await expect(service.get('user-id')).resolves.toEqual({ data: new Uint8Array([4]), etag: 'provider' });
+        await expect(service.metadata('user-id')).resolves.toEqual({
+          avatarSource: 'OIDC',
+          avatarUpdatedAt: updatedAt,
+        });
+        expect(prisma.oidcUserAvatar.deleteMany).not.toHaveBeenCalled();
+      },
+    );
+  },
+);

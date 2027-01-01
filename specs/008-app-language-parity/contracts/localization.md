@@ -5,7 +5,7 @@
 | Code    | Native name        | Direction | New local flag | Nuxt UI export |
 | ------- | ------------------ | --------- | -------------- | -------------- |
 | `zh-CN` | 简体中文           | ltr       | `cn.svg`       | `zh_cn`        |
-| `hi`    | हिन्दी             | ltr       | `in.svg`       | `hi`           |
+| `hi`    | हिन्दी              | ltr       | `in.svg`       | `hi`           |
 | `ar`    | العربية            | rtl       | `sa.svg`       | `ar`           |
 | `bn`    | বাংলা              | ltr       | `bd.svg`       | `bn`           |
 | `pt-BR` | Português (Brasil) | ltr       | `br.svg`       | `pt_br`        |

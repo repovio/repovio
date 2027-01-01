@@ -48,59 +48,73 @@ beforeEach(
 
 afterEach(/** Restore global Nuxt boundaries for unrelated unit suites. */ () => vi.unstubAllGlobals());
 
-describe('useLocales selection transaction', /** Verify loading lifetime, deduplication, and library failure recovery. */ () => {
-  it('keeps every initiating control busy until the complete locale operation settles', /** Delay the actual async setter and observe all consumers. */ async () => {
-    let release!: () => void;
-    const pending = new Promise<void>(
-      /** Expose a deterministic release boundary without timers. */ (resolve) => {
-        release = resolve;
+describe(
+  'useLocales selection transaction',
+  /** Verify loading lifetime, deduplication, and library failure recovery. */ () => {
+    it(
+      'keeps every initiating control busy until the complete locale operation settles',
+      /** Delay the actual async setter and observe all consumers. */ async () => {
+        let release!: () => void;
+        const pending = new Promise<void>(
+          /** Expose a deterministic release boundary without timers. */ (resolve) => {
+            release = resolve;
+          },
+        );
+        setLocale.mockImplementation(
+          /** Keep activation pending until the simulated download finishes. */ async (code: string) => {
+            await pending;
+            locale.value = code;
+          },
+        );
+        const first = useLocales();
+        const second = useLocales();
+        const operation = first.handleSelectLocale('ar');
+        expect(first.isChangingLocale.value).toBe(true);
+        expect(second.isChangingLocale.value).toBe(true);
+        expect(
+          second.dropdownMenuItems.value.every(
+            /** Check that a second selection cannot start. */ (item) => item.disabled,
+          ),
+        ).toBe(true);
+        await second.handleSelectLocale('de');
+        expect(setLocale).toHaveBeenCalledTimes(1);
+        release();
+        await operation;
+        expect(locale.value).toBe('ar');
+        expect(first.isChangingLocale.value).toBe(false);
+        expect(toast.add).not.toHaveBeenCalled();
       },
     );
-    setLocale.mockImplementation(
-      /** Keep activation pending until the simulated download finishes. */ async (code: string) => {
-        await pending;
-        locale.value = code;
+
+    it(
+      'recovers the original selection when Nuxt swallows a failed catalog download',
+      /** Prevent English fallback from being reported as a successful new language. */ async () => {
+        messages.ar = {};
+        const controls = useLocales();
+        await controls.handleSelectLocale('ar');
+        expect(
+          setLocale.mock.calls.map(/** Inspect activation and rollback through the public setter. */ (call) => call[0]),
+        ).toEqual(['ar', 'en']);
+        expect(locale.value).toBe('en');
+        expect(controls.isChangingLocale.value).toBe(false);
+        const failure = toast.add.mock.calls[0]![0];
+        expect(failure.color).toBe('error');
+        const message = failure.title();
+        expect(message.props.role).toBe('alert');
+        expect(message.children).toBe('The language could not be changed. Try again.');
       },
     );
-    const first = useLocales();
-    const second = useLocales();
-    const operation = first.handleSelectLocale('ar');
-    expect(first.isChangingLocale.value).toBe(true);
-    expect(second.isChangingLocale.value).toBe(true);
-    expect(
-      second.dropdownMenuItems.value.every(/** Check that a second selection cannot start. */ (item) => item.disabled),
-    ).toBe(true);
-    await second.handleSelectLocale('de');
-    expect(setLocale).toHaveBeenCalledTimes(1);
-    release();
-    await operation;
-    expect(locale.value).toBe('ar');
-    expect(first.isChangingLocale.value).toBe(false);
-    expect(toast.add).not.toHaveBeenCalled();
-  });
 
-  it('recovers the original selection when Nuxt swallows a failed catalog download', /** Prevent English fallback from being reported as a successful new language. */ async () => {
-    messages.ar = {};
-    const controls = useLocales();
-    await controls.handleSelectLocale('ar');
-    expect(
-      setLocale.mock.calls.map(/** Inspect activation and rollback through the public setter. */ (call) => call[0]),
-    ).toEqual(['ar', 'en']);
-    expect(locale.value).toBe('en');
-    expect(controls.isChangingLocale.value).toBe(false);
-    const failure = toast.add.mock.calls[0]![0];
-    expect(failure.color).toBe('error');
-    const message = failure.title();
-    expect(message.props.role).toBe('alert');
-    expect(message.children).toBe('The language could not be changed. Try again.');
-  });
-
-  it('announces rejected setters and releases loading without unhandled rejection', /** Exercise a real rejected promise rather than only empty message state. */ async () => {
-    setLocale.mockRejectedValueOnce(new Error('Network unavailable'));
-    const controls = useLocales();
-    await expect(controls.handleSelectLocale('ja')).resolves.toBeUndefined();
-    expect(locale.value).toBe('en');
-    expect(controls.isChangingLocale.value).toBe(false);
-    expect(toast.add).toHaveBeenCalledOnce();
-  });
-});
+    it(
+      'announces rejected setters and releases loading without unhandled rejection',
+      /** Exercise a real rejected promise rather than only empty message state. */ async () => {
+        setLocale.mockRejectedValueOnce(new Error('Network unavailable'));
+        const controls = useLocales();
+        await expect(controls.handleSelectLocale('ja')).resolves.toBeUndefined();
+        expect(locale.value).toBe('en');
+        expect(controls.isChangingLocale.value).toBe(false);
+        expect(toast.add).toHaveBeenCalledOnce();
+      },
+    );
+  },
+);

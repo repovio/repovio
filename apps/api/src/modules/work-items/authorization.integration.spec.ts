@@ -204,39 +204,45 @@ describe.each(['direct', 'group'] as const)(
       },
     );
 
-    it('applies label AND semantics and excludes hidden filter metadata and summaries', /** Verifies applies label AND semantics and excludes hidden filter metadata and summaries. */ async () => {
-      const ability = await issues.getReadAbility(users.viewer);
-      await expect(
-        issues.findMany(issues.toQueryOptions({ labels: ['BUG', 'urgent'] } as never), ability),
-      ).resolves.toEqual([expect.objectContaining({ id: visibleIssueId })]);
-      await expect(
-        issues.findMany(issues.toQueryOptions({ labels: ['bug', 'missing'] } as never), ability),
-      ).resolves.toEqual([]);
-      await expect(issueController.summary({ user: users.viewer })).resolves.toMatchObject({ open: 1 });
-      await expect(issueController.filterOptions({ user: users.viewer })).resolves.toEqual({
-        assignees: [],
-        authors: ['visible-author'],
-        labels: ['Bug', 'Urgent'],
-        milestones: ['Visible milestone'],
-      });
-      await expect(pullRequestController.summary({ user: users.viewer })).resolves.toEqual({
-        drafts: 0,
-        failedWorkflows: 1,
-        open: 1,
-        workflowApprovalRequired: 1,
-      });
-    });
+    it(
+      'applies label AND semantics and excludes hidden filter metadata and summaries',
+      /** Verifies applies label AND semantics and excludes hidden filter metadata and summaries. */ async () => {
+        const ability = await issues.getReadAbility(users.viewer);
+        await expect(
+          issues.findMany(issues.toQueryOptions({ labels: ['BUG', 'urgent'] } as never), ability),
+        ).resolves.toEqual([expect.objectContaining({ id: visibleIssueId })]);
+        await expect(
+          issues.findMany(issues.toQueryOptions({ labels: ['bug', 'missing'] } as never), ability),
+        ).resolves.toEqual([]);
+        await expect(issueController.summary({ user: users.viewer })).resolves.toMatchObject({ open: 1 });
+        await expect(issueController.filterOptions({ user: users.viewer })).resolves.toEqual({
+          assignees: [],
+          authors: ['visible-author'],
+          labels: ['Bug', 'Urgent'],
+          milestones: ['Visible milestone'],
+        });
+        await expect(pullRequestController.summary({ user: users.viewer })).resolves.toEqual({
+          drafts: 0,
+          failedWorkflows: 1,
+          open: 1,
+          workflowApprovalRequired: 1,
+        });
+      },
+    );
 
-    it('protects details and cascades repository-owned work-item data', /** Verifies protects details and cascades repository-owned work-item data. */ async () => {
-      await expect(issueController.findById({ user: users.viewer }, visibleIssueId)).resolves.toMatchObject({
-        body: 'visible body',
-        id: visibleIssueId,
-      });
-      await expect(issueController.findById({ user: users.viewer }, hiddenIssueId)).rejects.toThrow();
-      await prisma.repository.delete({ where: { id: visibleRepositoryId } });
-      await expect(prisma.issue.count()).resolves.toBe(1);
-      await expect(prisma.pullRequest.count()).resolves.toBe(1);
-      await expect(prisma.workItemLabel.count()).resolves.toBe(1);
-    });
+    it(
+      'protects details and cascades repository-owned work-item data',
+      /** Verifies protects details and cascades repository-owned work-item data. */ async () => {
+        await expect(issueController.findById({ user: users.viewer }, visibleIssueId)).resolves.toMatchObject({
+          body: 'visible body',
+          id: visibleIssueId,
+        });
+        await expect(issueController.findById({ user: users.viewer }, hiddenIssueId)).rejects.toThrow();
+        await prisma.repository.delete({ where: { id: visibleRepositoryId } });
+        await expect(prisma.issue.count()).resolves.toBe(1);
+        await expect(prisma.pullRequest.count()).resolves.toBe(1);
+        await expect(prisma.workItemLabel.count()).resolves.toBe(1);
+      },
+    );
   },
 );

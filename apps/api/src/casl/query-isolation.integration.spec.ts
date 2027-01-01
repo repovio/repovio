@@ -153,368 +153,374 @@ function sortsFor(model: string, visited: string[] = []): Query[] {
 }
 
 /** Prove that queries by non-administrators never depend on data that those callers cannot read. */
-describe('resource query isolation', /** Groups scenarios for resource query isolation. */ () => {
-  let app: NestFastifyApplication;
-  let prisma: PrismaService;
-  let database: TestDatabaseService;
-  let users: Record<Role, AuthenticatedUser>;
-  let changedSince: string;
-  let ids: Awaited<ReturnType<typeof seedRepository>>[];
+describe(
+  'resource query isolation',
+  /** Groups scenarios for resource query isolation. */ () => {
+    let app: NestFastifyApplication;
+    let prisma: PrismaService;
+    let database: TestDatabaseService;
+    let users: Record<Role, AuthenticatedUser>;
+    let changedSince: string;
+    let ids: Awaited<ReturnType<typeof seedRepository>>[];
 
-  /** Create one repository with one record of every monitored resource. */
-  async function seedRepository(name: string, providerAccountId: string, actorId: string) {
-    const url = `https://example.com/${name}`;
-    const times = { providerCreatedAt: date, providerUpdatedAt: date };
-    const repository = await prisma.repository.create({
-      data: { name, owner: 'fixture', providerAccountId, providerRepositoryId: name, url },
-    });
-    const repositoryId = repository.id;
-    const label = await prisma.workItemLabel.create({ data: { name, normalizedName: name, repositoryId } });
-    const item = {
-      ...times,
-      assignees: { create: { actorId } },
-      authorId: actorId,
-      labels: { create: { labelId: label.id } },
-      number: '1',
-      repositoryId,
-      state: 'OPEN' as const,
-      title: name,
-      url,
-    };
-    const workflow = await prisma.workflow.create({
-      data: { lastSeenAt: date, name, providerWorkflowId: name, repositoryId },
-    });
-    const update = { repositoryId, updateType: 'MINOR' as const };
-    await prisma.packageUpdate.create({
-      data: {
-        ...update,
-        currentVersion: '1.0.0',
-        engineBranch: name,
-        fixesSecurityAlert: true,
-        manager: 'npm',
-        manifest: name,
-        newVersion: '1.1.0',
-        packageName: name,
-      },
-    });
-    await prisma.updateRequest.create({ data: update });
-    return {
-      'security-alerts': (
-        await prisma.securityAlert.create({
-          data: {
-            ...times,
-            kind: 'CODE',
-            providerAlertId: name,
-            providerUrl: url,
-            repositoryId,
-            severity: 'HIGH',
-            state: 'OPEN',
-            title: name,
-          },
-        })
-      ).id,
-      'workflow-runs': (
-        await prisma.workflowRun.create({
-          data: {
-            completedAt: date,
-            displayTitle: name,
-            providerCreatedAt: date,
-            providerRunId: name,
-            repositoryId,
-            scopeKey: name,
-            status: 'FAILED',
-            url,
-            workflowId: workflow.id,
-            workflowName: name,
-          },
-        })
-      ).id,
-      issues: (await prisma.issue.create({ data: { ...item, providerIssueId: name } })).id,
-      'pull-requests': (
-        await prisma.pullRequest.create({
-          data: { ...item, providerPullRequestId: name, sourceBranch: 'topic', targetBranch: 'main' },
-        })
-      ).id,
-      repositories: repositoryId,
-    };
-  }
-
-  /** Request one API route as a non-administrator and keep only what the caller can observe. */
-  async function get(role: Role, route: string, query: Record<string, unknown> = {}) {
-    const params = new URLSearchParams(
-      Object.entries(query).map(
-        /** Encodes structured options as JSON. */ ([key, value]) => [
-          key,
-          typeof value === 'string' ? value : JSON.stringify(value),
-        ],
-      ),
-    );
-    const response = await app.inject({
-      headers: { authorization: role },
-      method: 'GET',
-      url: `/api/v1/${route}?${params}`,
-    });
-    return { body: response.json(), status: response.statusCode };
-  }
-
-  /** Change every seeded value that viewers and managers cannot read, without touching what they can read. */
-  async function changeUnreadableData(): Promise<void> {
-    await prisma.repository.delete({ where: { id: ids[3].repositories } });
-    await prisma.repository.update({ data: { name: 'renamed' }, where: { id: ids[2].repositories } });
-    for (const username of ['colleague', 'recipient'])
-      await prisma.user.update({
+    /** Create one repository with one record of every monitored resource. */
+    async function seedRepository(name: string, providerAccountId: string, actorId: string) {
+      const url = `https://example.com/${name}`;
+      const times = { providerCreatedAt: date, providerUpdatedAt: date };
+      const repository = await prisma.repository.create({
+        data: { name, owner: 'fixture', providerAccountId, providerRepositoryId: name, url },
+      });
+      const repositoryId = repository.id;
+      const label = await prisma.workItemLabel.create({ data: { name, normalizedName: name, repositoryId } });
+      const item = {
+        ...times,
+        assignees: { create: { actorId } },
+        authorId: actorId,
+        labels: { create: { labelId: label.id } },
+        number: '1',
+        repositoryId,
+        state: 'OPEN' as const,
+        title: name,
+        url,
+      };
+      const workflow = await prisma.workflow.create({
+        data: { lastSeenAt: date, name, providerWorkflowId: name, repositoryId },
+      });
+      const update = { repositoryId, updateType: 'MINOR' as const };
+      await prisma.packageUpdate.create({
         data: {
-          authProvider: 'OIDC',
-          oidcIssuer: 'https://example.com',
-          oidcSubject: username,
-          passwordHash: null,
-          role: 'VIEWER',
+          ...update,
+          currentVersion: '1.0.0',
+          engineBranch: name,
+          fixesSecurityAlert: true,
+          manager: 'npm',
+          manifest: name,
+          newVersion: '1.1.0',
+          packageName: name,
         },
-        where: { username },
       });
-    await prisma.repositoryMembership.updateMany({
-      data: { role: 'VIEWER' },
-      where: { user: { username: 'colleague' } },
-    });
-    await prisma.providerAccount.updateMany({ data: plainAccount, where: { displayName: 'b' } });
-    await prisma.providerAccount.updateMany({ data: secretAccount, where: { displayName: 'a' } });
-    await prisma.providerActor.updateMany({ data: { providerActorId: '2' } });
-    await prisma.securityAlertSyncState.deleteMany();
-  }
+      await prisma.updateRequest.create({ data: update });
+      return {
+        'security-alerts': (
+          await prisma.securityAlert.create({
+            data: {
+              ...times,
+              kind: 'CODE',
+              providerAlertId: name,
+              providerUrl: url,
+              repositoryId,
+              severity: 'HIGH',
+              state: 'OPEN',
+              title: name,
+            },
+          })
+        ).id,
+        'workflow-runs': (
+          await prisma.workflowRun.create({
+            data: {
+              completedAt: date,
+              displayTitle: name,
+              providerCreatedAt: date,
+              providerRunId: name,
+              repositoryId,
+              scopeKey: name,
+              status: 'FAILED',
+              url,
+              workflowId: workflow.id,
+              workflowName: name,
+            },
+          })
+        ).id,
+        issues: (await prisma.issue.create({ data: { ...item, providerIssueId: name } })).id,
+        'pull-requests': (
+          await prisma.pullRequest.create({
+            data: { ...item, providerPullRequestId: name, sourceBranch: 'topic', targetBranch: 'main' },
+          })
+        ).id,
+        repositories: repositoryId,
+      };
+    }
 
-  /** Move every seeded run to the approval queue, which excludes runs that need attention. */
-  async function prepareList(list: string): Promise<void> {
-    if (list === 'workflow-runs/awaiting-approval')
-      await prisma.workflowRun.updateMany({ data: { awaitingApproval: true, changeRequestState: 'OPEN' } });
-  }
-
-  /** Return the probes whose response differs after a change of unreadable data, and the unfiltered response. */
-  async function findLeaks(probes: Query[], request: (probe: Query) => ReturnType<typeof get>) {
-    const before = await Promise.all(probes.map(request));
-    // A refused probe would compare equal without testing anything.
-    expect(new Set(before.map(/** Projects the status. */ ({ status }) => status)).size).toBe(1);
-    await changeUnreadableData();
-    const after = await Promise.all(probes.map(request));
-    return {
-      leaks: probes.filter(
-        /** Keeps probes with a changed response. */ (_, index) =>
-          JSON.stringify(after[index]) !== JSON.stringify(before[index]),
-      ),
-      unfiltered: before[0],
-    };
-  }
-
-  beforeAll(
-    /** Starts the real controllers, validation, and query services with a synthetic session. */ async () => {
-      const moduleRef = await Test.createTestingModule({
-        imports: [
-          PrismaModule,
-          AuthModule,
-          IssuesModule,
-          NotificationsModule,
-          PackageUpdatesModule,
-          ProvidersModule,
-          PullRequestsModule,
-          RepositoriesModule,
-          SecurityAlertsModule,
-          UpdateRequestsModule,
-          UserGroupsModule,
-          WorkflowRunsModule,
-        ],
-      })
-        .overrideGuard(ApiTokenGuard)
-        .useValue({
-          /** Resolves the synthetic session named by the authorization header. */
-          canActivate(context: ExecutionContext) {
-            const request = context
-              .switchToHttp()
-              .getRequest<{ headers: { authorization: Role }; user: AuthenticatedUser }>();
-            request.user = users[request.headers.authorization];
-            return true;
-          },
-        })
-        .compile();
-      app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter());
-      configureApiRoutes(app);
-      app.useGlobalPipes(new PublicQueryPipe(), new ZodValidationPipe());
-      app.useGlobalInterceptors(new ZodSerializerInterceptor(app.get(Reflector)), new WireInterceptor());
-      app.useGlobalFilters(new PrismaExceptionFilter(), new HttpExceptionFilter());
-      await app.init();
-      await app.getHttpAdapter().getInstance().ready();
-      prisma = app.get(PrismaService);
-      database = app.get(TestDatabaseService);
-    },
-  );
-  afterAll(/** Closes the application and its database connection. */ async () => app?.close());
-
-  beforeEach(
-    /** Seeds two readable and two unreadable repositories that share provider accounts and people. */ async () => {
-      await database.cleanup();
-      const account = { encryptedAccessToken: 'synthetic', providerType: 'GITHUB' as const };
-      const accounts = [
-        await prisma.providerAccount.create({ data: { ...account, ...plainAccount, displayName: 'a' } }),
-        await prisma.providerAccount.create({ data: { ...account, ...secretAccount, displayName: 'b' } }),
-      ];
-      const actors = [];
-      for (const { id } of accounts)
-        actors.push(
-          await prisma.providerActor.create({
-            data: { providerAccountId: id, providerActorId: '1', username: 'octocat' },
-          }),
-        );
-      ids = [];
-      for (const [index, name] of ['first', 'second', 'secret', 'secret'].entries())
-        ids.push(await seedRepository(name, accounts[index % 2].id, actors[index % 2].id));
-      await prisma.securityAlertSyncState.create({
-        data: { availability: 'AVAILABLE', kind: 'CODE', repositoryId: ids[0].repositories },
-      });
-
-      const [viewer, manager, colleague, recipient] = await Promise.all(
-        (
-          [
-            ['viewer', 'VIEWER'],
-            ['manager', 'MANAGER'],
-            ['colleague', 'SYSTEM_ADMIN'],
-            ['recipient', 'SYSTEM_ADMIN'],
-          ] as const
-        ).map(
-          /** Creates one synthetic account. */ ([username, role]) =>
-            prisma.user.create({ data: { passwordHash: 'synthetic', role, username } }),
+    /** Request one API route as a non-administrator and keep only what the caller can observe. */
+    async function get(role: Role, route: string, query: Record<string, unknown> = {}) {
+      const params = new URLSearchParams(
+        Object.entries(query).map(
+          /** Encodes structured options as JSON. */ ([key, value]) => [
+            key,
+            typeof value === 'string' ? value : JSON.stringify(value),
+          ],
         ),
       );
-      for (const { repositories: repositoryId } of ids.slice(0, 2))
-        await prisma.repositoryMembership.createMany({
-          data: [
-            { repositoryId, role: 'VIEWER', userId: viewer.id },
-            { repositoryId, role: 'MANAGER', userId: manager.id },
-            { repositoryId, role: 'MANAGER', userId: colleague.id },
-          ],
-        });
-      await prisma.notificationChannel.create({
-        data: {
-          eventSubscriptions: {
-            create: {
-              eventType: 'ISSUE_OPENED',
-              repositories: { create: { repositoryId: ids[2].repositories } },
-              workflowPatterns: [],
-            },
+      const response = await app.inject({
+        headers: { authorization: role },
+        method: 'GET',
+        url: `/api/v1/${route}?${params}`,
+      });
+      return { body: response.json(), status: response.statusCode };
+    }
+
+    /** Change every seeded value that viewers and managers cannot read, without touching what they can read. */
+    async function changeUnreadableData(): Promise<void> {
+      await prisma.repository.delete({ where: { id: ids[3].repositories } });
+      await prisma.repository.update({ data: { name: 'renamed' }, where: { id: ids[2].repositories } });
+      for (const username of ['colleague', 'recipient'])
+        await prisma.user.update({
+          data: {
+            authProvider: 'OIDC',
+            oidcIssuer: 'https://example.com',
+            oidcSubject: username,
+            passwordHash: null,
+            role: 'VIEWER',
           },
-          deliveries: { create: { deduplicationKey: 'delivery', repositoryId: ids[2].repositories } },
-          name: 'channel',
-          recipients: { create: { userId: recipient.id } },
-        },
+          where: { username },
+        });
+      await prisma.repositoryMembership.updateMany({
+        data: { role: 'VIEWER' },
+        where: { user: { username: 'colleague' } },
       });
-      users = {
-        MANAGER: { authProvider: 'LOCAL', id: manager.id, role: 'MANAGER', username: 'manager' },
-        VIEWER: { authProvider: 'LOCAL', id: viewer.id, role: 'VIEWER', username: 'viewer' },
+      await prisma.providerAccount.updateMany({ data: plainAccount, where: { displayName: 'b' } });
+      await prisma.providerAccount.updateMany({ data: secretAccount, where: { displayName: 'a' } });
+      await prisma.providerActor.updateMany({ data: { providerActorId: '2' } });
+      await prisma.securityAlertSyncState.deleteMany();
+    }
+
+    /** Move every seeded run to the approval queue, which excludes runs that need attention. */
+    async function prepareList(list: string): Promise<void> {
+      if (list === 'workflow-runs/awaiting-approval')
+        await prisma.workflowRun.updateMany({ data: { awaitingApproval: true, changeRequestState: 'OPEN' } });
+    }
+
+    /** Return the probes whose response differs after a change of unreadable data, and the unfiltered response. */
+    async function findLeaks(probes: Query[], request: (probe: Query) => ReturnType<typeof get>) {
+      const before = await Promise.all(probes.map(request));
+      // A refused probe would compare equal without testing anything.
+      expect(new Set(before.map(/** Projects the status. */ ({ status }) => status)).size).toBe(1);
+      await changeUnreadableData();
+      const after = await Promise.all(probes.map(request));
+      return {
+        leaks: probes.filter(
+          /** Keeps probes with a changed response. */ (_, index) =>
+            JSON.stringify(after[index]) !== JSON.stringify(before[index]),
+        ),
+        unfiltered: before[0],
       };
-      changedSince = new Date().toISOString();
-    },
-  );
+    }
 
-  describe.each(['VIEWER', 'MANAGER'] as const)(
-    'for a %s session',
-    /** Groups the scenarios of one role. */ (role) => {
-      it.each(Object.entries(lists))(
-        'keeps every filter and sort of %s independent of unreadable data',
-        /** Compares all public query paths before and after unreadable data changes. */ async (route, model) => {
-          await prepareList(route);
-          const probes = [
-            {},
-            ...(['package-updates', 'update-requests'].includes(route) ? [] : [{ search: 'secret' }]),
-            ...filtersFor(model, changedSince).map(/** Uses the probe as filter. */ (where) => ({ where })),
-            ...sortsFor(model)
-              // The API refuses this order because it would disclose alerts.
-              .filter(/** Keeps supported sorts. */ (orderBy) => !('fixesSecurityAlert' in orderBy))
-              .map(/** Uses the probe as sort. */ (orderBy) => ({ orderBy: [orderBy, { id: 'asc' }] })),
-          ];
-          const { leaks, unfiltered } = await findLeaks(
-            probes,
-            /** Requests one page. */ (probe) => get(role, route, probe),
+    beforeAll(
+      /** Starts the real controllers, validation, and query services with a synthetic session. */ async () => {
+        const moduleRef = await Test.createTestingModule({
+          imports: [
+            PrismaModule,
+            AuthModule,
+            IssuesModule,
+            NotificationsModule,
+            PackageUpdatesModule,
+            ProvidersModule,
+            PullRequestsModule,
+            RepositoriesModule,
+            SecurityAlertsModule,
+            UpdateRequestsModule,
+            UserGroupsModule,
+            WorkflowRunsModule,
+          ],
+        })
+          .overrideGuard(ApiTokenGuard)
+          .useValue({
+            /** Resolves the synthetic session named by the authorization header. */
+            canActivate(context: ExecutionContext) {
+              const request = context
+                .switchToHttp()
+                .getRequest<{ headers: { authorization: Role }; user: AuthenticatedUser }>();
+              request.user = users[request.headers.authorization];
+              return true;
+            },
+          })
+          .compile();
+        app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter());
+        configureApiRoutes(app);
+        app.useGlobalPipes(new PublicQueryPipe(), new ZodValidationPipe());
+        app.useGlobalInterceptors(new ZodSerializerInterceptor(app.get(Reflector)), new WireInterceptor());
+        app.useGlobalFilters(new PrismaExceptionFilter(), new HttpExceptionFilter());
+        await app.init();
+        await app.getHttpAdapter().getInstance().ready();
+        prisma = app.get(PrismaService);
+        database = app.get(TestDatabaseService);
+      },
+    );
+    afterAll(/** Closes the application and its database connection. */ async () => app?.close());
+
+    beforeEach(
+      /** Seeds two readable and two unreadable repositories that share provider accounts and people. */ async () => {
+        await database.cleanup();
+        const account = { encryptedAccessToken: 'synthetic', providerType: 'GITHUB' as const };
+        const accounts = [
+          await prisma.providerAccount.create({ data: { ...account, ...plainAccount, displayName: 'a' } }),
+          await prisma.providerAccount.create({ data: { ...account, ...secretAccount, displayName: 'b' } }),
+        ];
+        const actors = [];
+        for (const { id } of accounts)
+          actors.push(
+            await prisma.providerActor.create({
+              data: { providerAccountId: id, providerActorId: '1', username: 'octocat' },
+            }),
           );
-          if (route === 'security-alerts' && role === 'VIEWER') expect(unfiltered.status).toBe(403);
-          else expect(unfiltered.body.items.length).toBeGreaterThan(0);
-          expect(leaks).toEqual([]);
-        },
-        30_000,
-      );
+        ids = [];
+        for (const [index, name] of ['first', 'second', 'secret', 'secret'].entries())
+          ids.push(await seedRepository(name, accounts[index % 2].id, actors[index % 2].id));
+        await prisma.securityAlertSyncState.create({
+          data: { availability: 'AVAILABLE', kind: 'CODE', repositoryId: ids[0].repositories },
+        });
 
-      it.each(groupedLists)(
-        'keeps every filter and group of %s independent of unreadable data',
-        /** Compares all public group queries before and after unreadable data changes. */ async (list) => {
-          await prepareList(list);
-          const fields: readonly string[] = groupFields[list as keyof typeof groupFields];
-          const probes = [
-            ...fields
-              // Viewers cannot read alerts, so the API refuses this group for them.
-              .filter(/** Keeps supported groups. */ (by) => role === 'MANAGER' || by !== 'fixesSecurityAlert')
-              .flatMap(
-                /** Requests the groups in both orders. */ (by) => [
-                  { by: [by], orderBy: { [by]: 'asc' } },
-                  { by: [by], orderBy: { _count: { _all: 'desc' } } },
-                ],
+        const [viewer, manager, colleague, recipient] = await Promise.all(
+          (
+            [
+              ['viewer', 'VIEWER'],
+              ['manager', 'MANAGER'],
+              ['colleague', 'SYSTEM_ADMIN'],
+              ['recipient', 'SYSTEM_ADMIN'],
+            ] as const
+          ).map(
+            /** Creates one synthetic account. */ ([username, role]) =>
+              prisma.user.create({ data: { passwordHash: 'synthetic', role, username } }),
+          ),
+        );
+        for (const { repositories: repositoryId } of ids.slice(0, 2))
+          await prisma.repositoryMembership.createMany({
+            data: [
+              { repositoryId, role: 'VIEWER', userId: viewer.id },
+              { repositoryId, role: 'MANAGER', userId: manager.id },
+              { repositoryId, role: 'MANAGER', userId: colleague.id },
+            ],
+          });
+        await prisma.notificationChannel.create({
+          data: {
+            eventSubscriptions: {
+              create: {
+                eventType: 'ISSUE_OPENED',
+                repositories: { create: { repositoryId: ids[2].repositories } },
+                workflowPatterns: [],
+              },
+            },
+            deliveries: { create: { deduplicationKey: 'delivery', repositoryId: ids[2].repositories } },
+            name: 'channel',
+            recipients: { create: { userId: recipient.id } },
+          },
+        });
+        users = {
+          MANAGER: { authProvider: 'LOCAL', id: manager.id, role: 'MANAGER', username: 'manager' },
+          VIEWER: { authProvider: 'LOCAL', id: viewer.id, role: 'VIEWER', username: 'viewer' },
+        };
+        changedSince = new Date().toISOString();
+      },
+    );
+
+    describe.each(['VIEWER', 'MANAGER'] as const)(
+      'for a %s session',
+      /** Groups the scenarios of one role. */ (role) => {
+        it.each(Object.entries(lists))(
+          'keeps every filter and sort of %s independent of unreadable data',
+          /** Compares all public query paths before and after unreadable data changes. */ async (route, model) => {
+            await prepareList(route);
+            const probes = [
+              {},
+              ...(['package-updates', 'update-requests'].includes(route) ? [] : [{ search: 'secret' }]),
+              ...filtersFor(model, changedSince).map(/** Uses the probe as filter. */ (where) => ({ where })),
+              ...sortsFor(model)
+                // The API refuses this order because it would disclose alerts.
+                .filter(/** Keeps supported sorts. */ (orderBy) => !('fixesSecurityAlert' in orderBy))
+                .map(/** Uses the probe as sort. */ (orderBy) => ({ orderBy: [orderBy, { id: 'asc' }] })),
+            ];
+            const { leaks, unfiltered } = await findLeaks(
+              probes,
+              /** Requests one page. */ (probe) => get(role, route, probe),
+            );
+            if (route === 'security-alerts' && role === 'VIEWER') expect(unfiltered.status).toBe(403);
+            else expect(unfiltered.body.items.length).toBeGreaterThan(0);
+            expect(leaks).toEqual([]);
+          },
+          30_000,
+        );
+
+        it.each(groupedLists)(
+          'keeps every filter and group of %s independent of unreadable data',
+          /** Compares all public group queries before and after unreadable data changes. */ async (list) => {
+            await prepareList(list);
+            const fields: readonly string[] = groupFields[list as keyof typeof groupFields];
+            const probes = [
+              ...fields
+                // Viewers cannot read alerts, so the API refuses this group for them.
+                .filter(/** Keeps supported groups. */ (by) => role === 'MANAGER' || by !== 'fixesSecurityAlert')
+                .flatMap(
+                  /** Requests the groups in both orders. */ (by) => [
+                    { by: [by], orderBy: { [by]: 'asc' } },
+                    { by: [by], orderBy: { _count: { _all: 'desc' } } },
+                  ],
+                ),
+              ...filtersFor(lists[list], changedSince).map(
+                /** Uses the probe as filter. */ (where) => ({ by: [fields[0]], where }),
               ),
-            ...filtersFor(lists[list], changedSince).map(
-              /** Uses the probe as filter. */ (where) => ({ by: [fields[0]], where }),
-            ),
-          ];
-          const { leaks, unfiltered } = await findLeaks(
-            probes,
-            /** Requests the group counts. */ (probe) => get(role, `${list}/group-by`, probe),
-          );
-          if (list === 'security-alerts' && role === 'VIEWER') expect(unfiltered.status).toBe(403);
-          else expect(unfiltered.body.items[0]._count._all).toBeGreaterThan(0);
-          expect(leaks).toEqual([]);
-        },
-        30_000,
-      );
+            ];
+            const { leaks, unfiltered } = await findLeaks(
+              probes,
+              /** Requests the group counts. */ (probe) => get(role, `${list}/group-by`, probe),
+            );
+            if (list === 'security-alerts' && role === 'VIEWER') expect(unfiltered.status).toBe(403);
+            else expect(unfiltered.body.items[0]._count._all).toBeGreaterThan(0);
+            expect(leaks).toEqual([]);
+          },
+          30_000,
+        );
 
-      it.each(['issues', 'pull-requests', 'repositories', 'security-alerts', 'workflow-runs'] as const)(
-        'answers a cursor on an unreadable record of %s like a cursor on a missing record',
-        /** Prevents positioning by unreadable records. */ async (route) => {
-          for (const orderBy of [{ id: 'asc' }, { id: 'desc' }, { createdAt: 'desc' }]) {
-            const missing = await get(role, route, { cursor: { id: randomUUID() }, orderBy });
-            expect(await get(role, route, { cursor: { id: ids[2][route] }, orderBy })).toEqual(missing);
-          }
-          if (route === 'security-alerts' && role === 'VIEWER') return;
-          const readable = await get(role, route, { cursor: { id: ids[0][route] }, orderBy: { createdAt: 'asc' } });
-          expect(readable.body.items).toHaveLength(2);
-          expect((await get(role, route, { cursor: { id: 'malformed' } })).status).toBe(400);
-        },
-      );
+        it.each(['issues', 'pull-requests', 'repositories', 'security-alerts', 'workflow-runs'] as const)(
+          'answers a cursor on an unreadable record of %s like a cursor on a missing record',
+          /** Prevents positioning by unreadable records. */ async (route) => {
+            for (const orderBy of [{ id: 'asc' }, { id: 'desc' }, { createdAt: 'desc' }]) {
+              const missing = await get(role, route, { cursor: { id: randomUUID() }, orderBy });
+              expect(await get(role, route, { cursor: { id: ids[2][route] }, orderBy })).toEqual(missing);
+            }
+            if (route === 'security-alerts' && role === 'VIEWER') return;
+            const readable = await get(role, route, { cursor: { id: ids[0][route] }, orderBy: { createdAt: 'asc' } });
+            expect(readable.body.items).toHaveLength(2);
+            expect((await get(role, route, { cursor: { id: 'malformed' } })).status).toBe(400);
+          },
+        );
 
-      it.each(tableFilters)(
-        'still filters %s by %j',
-        /** Verifies the relation filters of the web application. */ async (route, where, count) => {
-          const { body, status } = await get(role, route, { where });
-          if (route === 'security-alerts' && role === 'VIEWER') expect(status).toBe(403);
-          else expect(body.meta?.itemCount).toBe(count);
-        },
-      );
+        it.each(tableFilters)(
+          'still filters %s by %j',
+          /** Verifies the relation filters of the web application. */ async (route, where, count) => {
+            const { body, status } = await get(role, route, { where });
+            if (route === 'security-alerts' && role === 'VIEWER') expect(status).toBe(403);
+            else expect(body.meta?.itemCount).toBe(count);
+          },
+        );
 
-      it.each(refused)(
-        'refuses a query of %s by %j',
-        /** Verifies that former disclosure paths are no part of the public contract. */ async (route, query) => {
-          expect((await get(role, route, query)).status).toBe(400);
-        },
-      );
+        it.each(refused)(
+          'refuses a query of %s by %j',
+          /** Verifies that former disclosure paths are no part of the public contract. */ async (route, query) => {
+            expect((await get(role, route, query)).status).toBe(400);
+          },
+        );
 
-      it('returns no notification deliveries', /** Verifies that only administrators read the delivery history. */ async () => {
-        for (const query of [{}, { search: 'secret' }, { where: { kind: 'EVENT' } }]) {
-          const { body, status } = await get(role, 'notification-deliveries/query', query);
-          expect(status).toBe(200);
-          expect(body).toMatchObject({ items: [], meta: { itemCount: 0 } });
-        }
-        const groups = await get(role, 'notification-deliveries/query/group-by', { by: ['repositoryId'] });
-        expect(groups).toEqual({ body: { items: [], labels: {} }, status: 200 });
-      });
+        it(
+          'returns no notification deliveries',
+          /** Verifies that only administrators read the delivery history. */ async () => {
+            for (const query of [{}, { search: 'secret' }, { where: { kind: 'EVENT' } }]) {
+              const { body, status } = await get(role, 'notification-deliveries/query', query);
+              expect(status).toBe(200);
+              expect(body).toMatchObject({ items: [], meta: { itemCount: 0 } });
+            }
+            const groups = await get(role, 'notification-deliveries/query/group-by', { by: ['repositoryId'] });
+            expect(groups).toEqual({ body: { items: [], labels: {} }, status: 200 });
+          },
+        );
 
-      it.each(adminRoutes)(
-        'denies %s',
-        /** Verifies that administrator resources stay unavailable. */ async (route) => {
-          expect((await get(role, route)).status).toBe(403);
-        },
-      );
-    },
-  );
-});
+        it.each(adminRoutes)(
+          'denies %s',
+          /** Verifies that administrator resources stay unavailable. */ async (route) => {
+            expect((await get(role, route)).status).toBe(403);
+          },
+        );
+      },
+    );
+  },
+);

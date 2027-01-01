@@ -31,17 +31,17 @@ Repovio पिछली भाषा बहाल करता है और स
 
 भाषा और झंडे के देश का मानचित्र इस प्रकार है:
 
-| लोकेल | देश | लोकेल   | देश |
-| ----- | --- | ------- | --- |
-| `en`  | GB  | `zh-CN` | CN  |
-| `de`  | DE  | `hi`    | IN  |
-| `es`  | ES  | `ar`    | SA  |
-| `fr`  | FR  | `bn`    | BD  |
-| `it`  | IT  | `pt-BR` | BR  |
-| `nl`  | NL  | `id`    | ID  |
-| `pl`  | PL  | `ur`    | PK  |
-| `pt`  | PT  | `ru`    | RU  |
-| `ja`  | JP  |         |     |
+| लोकेल | देश  | लोकेल    | देश  |
+| ---- | --- | ------- | --- |
+| `en` | GB  | `zh-CN` | CN  |
+| `de` | DE  | `hi`    | IN  |
+| `es` | ES  | `ar`    | SA  |
+| `fr` | FR  | `bn`    | BD  |
+| `it` | IT  | `pt-BR` | BR  |
+| `nl` | NL  | `id`    | ID  |
+| `pl` | PL  | `ur`    | PK  |
+| `pt` | PT  | `ru`    | RU  |
+| `ja` | JP  |         |     |
 
 `apps/web/public/flags` के संसाधन [flag-icons v7.5.0](https://github.com/lipis/flag-icons/tree/v7.5.0) से लिए गए हैं और
 साथ दिए गए MIT लाइसेंस के अंतर्गत आते हैं। उनके लिए बाहरी चित्र या अनुवाद सेवा की आवश्यकता नहीं है।

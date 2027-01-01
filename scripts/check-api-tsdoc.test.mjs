@@ -10,8 +10,10 @@ function source(text) {
   return ts.createSourceFile('example.ts', text, ts.ScriptTarget.Latest, true);
 }
 
-test('checks private methods, accessors, constructors, arrows, and method contracts', /** Verifies checks private methods, accessors, constructors, arrows, and method contracts. */ () => {
-  const input = source(`
+test(
+  'checks private methods, accessors, constructors, arrows, and method contracts',
+  /** Verifies checks private methods, accessors, constructors, arrows, and method contracts. */ () => {
+    const input = source(`
     class Example {
       constructor(value: string) {}
       private run(value: string) {}
@@ -23,17 +25,20 @@ test('checks private methods, accessors, constructors, arrows, and method contra
     const helper = (value: string) => value;
     const helpers = { map: (value: string) => value };
   `);
-  assert.equal(documentedDeclarations(input).length, 8);
-  assert.equal(
-    checkSource(input).filter(
-      /** Keeps entries matching `error.includes('summary')`. */ (error) => error.includes('summary'),
-    ).length,
-    8,
-  );
-});
+    assert.equal(documentedDeclarations(input).length, 8);
+    assert.equal(
+      checkSource(input).filter(
+        /** Keeps entries matching `error.includes('summary')`. */ (error) => error.includes('summary'),
+      ).length,
+      8,
+    );
+  },
+);
 
-test('ignores anonymous callbacks and accepts complete generic documentation', /** Verifies ignores anonymous callbacks and accepts complete generic documentation. */ () => {
-  const input = source(`
+test(
+  'ignores anonymous callbacks and accepts complete generic documentation',
+  /** Verifies ignores anonymous callbacks and accepts complete generic documentation. */ () => {
+    const input = source(`
     /** Map a value.
      * @typeParam T - Value type.
      * @param value - Value to return.
@@ -43,27 +48,33 @@ test('ignores anonymous callbacks and accepts complete generic documentation', /
     [1].map((value) => value + 1);
     register({ callback: () => 1 });
   `);
-  assert.equal(documentedDeclarations(input).length, 1);
-  assert.deepEqual(checkSource(input), []);
-});
+    assert.equal(documentedDeclarations(input).length, 1);
+    assert.deepEqual(checkSource(input), []);
+  },
+);
 
-test('detects stale, empty, and missing signature tags', /** Verifies detects stale, empty, and missing signature tags. */ () => {
-  const errors = checkSource(
-    source(`
+test(
+  'detects stale, empty, and missing signature tags',
+  /** Verifies detects stale, empty, and missing signature tags. */ () => {
+    const errors = checkSource(
+      source(`
     /** Return a value.
      * @param oldName - Stale parameter name.
      * @returns
      */
     function identity<T>(value: T): T { return value; }
   `),
-  );
-  assert.equal(errors.length, 3);
-});
+    );
+    assert.equal(errors.length, 3);
+  },
+);
 
-test('does not require return tags for constructors or setters', /** Verifies does not require return tags for constructors or setters. */ () => {
-  assert.deepEqual(
-    checkSource(
-      source(`
+test(
+  'does not require return tags for constructors or setters',
+  /** Verifies does not require return tags for constructors or setters. */ () => {
+    assert.deepEqual(
+      checkSource(
+        source(`
     class Example {
       /** Initialize state. @param value - Initial value. */
       constructor(value: string) {}
@@ -71,20 +82,24 @@ test('does not require return tags for constructors or setters', /** Verifies do
       set current(value: string) {}
     }
   `),
-    ),
-    [],
-  );
-});
+      ),
+      [],
+    );
+  },
+);
 
-test('requires throws documentation for escaping errors but not handled failures', /** Verifies requires throws documentation for escaping errors but not handled failures. */ () => {
-  const undocumented = source(`
+test(
+  'requires throws documentation for escaping errors but not handled failures',
+  /** Verifies requires throws documentation for escaping errors but not handled failures. */ () => {
+    const undocumented = source(`
     /** Validate input. @returns No return value. */
     function validate() { throw new Error('Invalid input.'); }
   `);
-  assert.match(checkSource(undocumented)[0], /@throws/);
-  const handled = source(`
+    assert.match(checkSource(undocumented)[0], /@throws/);
+    const handled = source(`
     /** Use a fallback. @returns The fallback value. */
     function fallback() { try { throw new Error('Missing value.'); } catch { return null; } }
   `);
-  assert.deepEqual(checkSource(handled), []);
-});
+    assert.deepEqual(checkSource(handled), []);
+  },
+);

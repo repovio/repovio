@@ -47,146 +47,188 @@ function prepare(response: object, name = 'repository') {
   });
 }
 
-describe('n8n update workflow', /** Groups scenarios for n8n update workflow. */ () => {
-  it('passes a job of an allowed repository to the host', /** Verifies that it passes a job of an allowed repository to the host. */ () => {
-    const [prepared] = prepare({ body: job, statusCode: 200 });
+describe(
+  'n8n update workflow',
+  /** Groups scenarios for n8n update workflow. */ () => {
+    it(
+      'passes a job of an allowed repository to the host',
+      /** Verifies that it passes a job of an allowed repository to the host. */ () => {
+        const [prepared] = prepare({ body: job, statusCode: 200 });
 
-    expect(prepared!.json).toMatchObject({ allowed: true, jobId: job.id, repository: 'owner/repository' });
-    expect(JSON.parse(Buffer.from(prepared!.json.encodedJob as string, 'base64').toString())).toEqual(job);
-  });
-
-  it('refuses a job of a repository outside the allowlist', /** Verifies that it refuses a job of a repository outside the allowlist. */ () => {
-    const [prepared] = prepare({ body: job, statusCode: 200 }, 'other');
-
-    expect(prepared!.json).toMatchObject({
-      allowed: false,
-      result: { errorCode: 'NOT_ALLOWED', leaseId: job.leaseId, outcome: 'FAILED' },
-    });
-  });
-
-  it('stops without a job and rejects an unsafe job ID', /** Verifies that it stops without a job and rejects an unsafe job ID. */ () => {
-    expect(prepare({ body: '', statusCode: 204 })).toEqual([]);
-    expect(
-      /** Provides the callback of expect. */ () => prepare({ body: { ...job, id: "'; id" }, statusCode: 200 }),
-    ).toThrow('not valid');
-  });
-
-  it('reports only the known fields of a finished job', /** Verifies that it reports only the known fields of a finished job. */ () => {
-    const outputs = { 'Prepare job': [{ leaseId: job.leaseId }] };
-    const stdout = JSON.stringify({ log: 'secret', outcome: 'NO_CHANGE' });
-
-    const [running] = runCode('Read status', { code: 0, stdout: '{"running":true}' }, outputs);
-    const [finished] = runCode('Read status', { code: 0, stdout }, outputs);
-
-    expect(running!.json).toEqual({ running: true });
-    expect(JSON.parse(JSON.stringify(finished!.json))).toEqual({
-      result: { leaseId: job.leaseId, outcome: 'NO_CHANGE' },
-      running: false,
-    });
-  });
-
-  it('reports nothing for an interrupted job', /** Verifies that it reports nothing for an interrupted job. */ () => {
-    const interrupted = { code: 4, stderr: 'The job was interrupted.', stdout: '' };
-
-    expect(/** Provides the callback of expect. */ () => runCode('Read status', interrupted, {})).toThrow(
-      'interrupted',
-    );
-  });
-
-  it('contains no credentials', /** Verifies that it contains no credentials. */ () => {
-    expect(workflow.nodes.filter(/** Keeps matching entries. */ (node) => node.credentials)).toEqual([]);
-  });
-
-  it('matches the AI repair workflow, which claims only AI repairs', /** Verifies that it matches the AI repair workflow, which claims only AI repairs. */ () => {
-    const repair = readWorkflow('ai-repair.json');
-    const claim = repair.nodes.find(/** Finds the matching entry. */ ({ name }) => name === 'Claim job')!;
-
-    expect(JSON.parse(claim.parameters.jsonBody!)).toEqual({ kinds: ['AI_REPAIR'] });
-    const plain = workflow.nodes.find(/** Finds the matching entry. */ ({ name }) => name === 'Claim job')!;
-    // The API accepts only a JSON object, so the workflow must not omit the body.
-    expect(ApiClaimRunnerJobSchema.parse(JSON.parse(plain.parameters.jsonBody!)).kinds).not.toContain('AI_REPAIR');
-    /** Removes the only node that may differ. */
-    const others = (nodes: typeof repair.nodes) =>
-      nodes
-        .filter(/** Keeps matching entries. */ ({ name }) => name !== 'Claim job')
-        .map(/** Projects each entry. */ ({ name, parameters }) => ({ name, parameters }));
-    expect(others(repair.nodes)).toEqual(others(workflow.nodes));
-    expect(repair.nodes.filter(/** Keeps matching entries. */ (node) => node.credentials)).toEqual([]);
-  });
-});
-
-describe('n8n agent workflow', /** Groups scenarios for n8n agent workflow. */ () => {
-  const { nodes } = readWorkflow('agent.json');
-  const repositories = [{ id: 'repository-id', name: 'repository', owner: 'owner', providerType: 'GITHUB' }];
-  const outputs = {
-    'List assigned repositories': repositories,
-    'Prepare task': [{ leaseId: job.leaseId }],
-    Settings: [{ repositories: ['owner/repository'] }],
-  };
-
-  it('sends a long task in parts that fit into one command', /** Verifies that it sends a long task in parts that fit into one command. */ () => {
-    const task = { ...job, prompt: 'ä'.repeat(150_000) };
-
-    const items = runCode('Prepare task', { body: task, statusCode: 200 }, outputs, nodes).map(
-      /** Projects each entry. */ ({ json }) => json,
-    );
-
-    expect(items.length).toBeGreaterThan(1);
-    expect(
-      items.every(
-        /** Checks one entry. */ ({ part, parts }) => (part as string).length <= 100_000 && parts === items.length,
-      ),
-    ).toBe(true);
-    const encoded = items.map(/** Projects each entry. */ ({ part }) => part).join('');
-    expect(JSON.parse(Buffer.from(encoded, 'base64').toString())).toEqual(task);
-  });
-
-  it('refuses a task of a repository outside the allowlist', /** Verifies that it refuses a task of a repository outside the allowlist. */ () => {
-    const response = { body: { ...job, repositoryId: 'other' }, statusCode: 200 };
-
-    expect(runCode('Prepare task', response, outputs, nodes)).toEqual([
-      {
-        json: expect.objectContaining({
-          allowed: false,
-          result: expect.objectContaining({ errorCode: 'NOT_ALLOWED' }),
-        }),
+        expect(prepared!.json).toMatchObject({ allowed: true, jobId: job.id, repository: 'owner/repository' });
+        expect(JSON.parse(Buffer.from(prepared!.json.encodedJob as string, 'base64').toString())).toEqual(job);
       },
-    ]);
-  });
+    );
 
-  it('reports only the known fields of a finished task', /** Verifies that it reports only the known fields of a finished task. */ () => {
-    const stdout = JSON.stringify({ log: 'secret', outcome: 'SUCCEEDED', plan: { body: 'Plan' } });
+    it(
+      'refuses a job of a repository outside the allowlist',
+      /** Verifies that it refuses a job of a repository outside the allowlist. */ () => {
+        const [prepared] = prepare({ body: job, statusCode: 200 }, 'other');
 
-    const [finished] = runCode('Read status', { code: 0, stdout }, outputs, nodes);
+        expect(prepared!.json).toMatchObject({
+          allowed: false,
+          result: { errorCode: 'NOT_ALLOWED', leaseId: job.leaseId, outcome: 'FAILED' },
+        });
+      },
+    );
 
-    expect(JSON.parse(JSON.stringify(finished!.json))).toEqual({
-      result: { leaseId: job.leaseId, outcome: 'SUCCEEDED', plan: { body: 'Plan' } },
-      running: false,
-    });
-  });
+    it(
+      'stops without a job and rejects an unsafe job ID',
+      /** Verifies that it stops without a job and rejects an unsafe job ID. */ () => {
+        expect(prepare({ body: '', statusCode: 204 })).toEqual([]);
+        expect(
+          /** Provides the callback of expect. */ () => prepare({ body: { ...job, id: "'; id" }, statusCode: 200 }),
+        ).toThrow('not valid');
+      },
+    );
 
-  it('cancels a refused task and tries again while Repovio is not available', /** Verifies that it cancels a refused task and tries again while Repovio is not available. */ () => {
-    /** Read the cancellation that a node derives from a status code. */
-    const read = (name: string, statusCode: number) =>
-      runCode(name, { statusCode }, outputs, nodes).map(/** Projects each entry. */ ({ json }) => json.cancelled);
+    it(
+      'reports only the known fields of a finished job',
+      /** Verifies that it reports only the known fields of a finished job. */ () => {
+        const outputs = { 'Prepare job': [{ leaseId: job.leaseId }] };
+        const stdout = JSON.stringify({ log: 'secret', outcome: 'NO_CHANGE' });
 
-    expect([204, 409, 503].map(/** Projects each entry. */ (status) => read('Read lease', status))).toEqual([
-      [false],
-      [true],
-      [false],
-    ]);
-    expect([204, 409, 400, 503].map(/** Projects each entry. */ (status) => read('Read answer', status))).toEqual([
-      [],
-      [true],
-      [true],
-      [false],
-    ]);
-  });
+        const [running] = runCode('Read status', { code: 0, stdout: '{"running":true}' }, outputs);
+        const [finished] = runCode('Read status', { code: 0, stdout }, outputs);
 
-  it('claims only plans and contains no credentials', /** Verifies that it claims only plans and contains no credentials. */ () => {
-    const claim = nodes.find(/** Finds the matching entry. */ ({ name }) => name === 'Claim task')!;
+        expect(running!.json).toEqual({ running: true });
+        expect(JSON.parse(JSON.stringify(finished!.json))).toEqual({
+          result: { leaseId: job.leaseId, outcome: 'NO_CHANGE' },
+          running: false,
+        });
+      },
+    );
 
-    expect(JSON.parse(claim.parameters.jsonBody!)).toEqual({ kinds: ['PLAN'] });
-    expect(nodes.filter(/** Keeps matching entries. */ (node) => node.credentials)).toEqual([]);
-  });
-});
+    it(
+      'reports nothing for an interrupted job',
+      /** Verifies that it reports nothing for an interrupted job. */ () => {
+        const interrupted = { code: 4, stderr: 'The job was interrupted.', stdout: '' };
+
+        expect(/** Provides the callback of expect. */ () => runCode('Read status', interrupted, {})).toThrow(
+          'interrupted',
+        );
+      },
+    );
+
+    it(
+      'contains no credentials',
+      /** Verifies that it contains no credentials. */ () => {
+        expect(workflow.nodes.filter(/** Keeps matching entries. */ (node) => node.credentials)).toEqual([]);
+      },
+    );
+
+    it(
+      'matches the AI repair workflow, which claims only AI repairs',
+      /** Verifies that it matches the AI repair workflow, which claims only AI repairs. */ () => {
+        const repair = readWorkflow('ai-repair.json');
+        const claim = repair.nodes.find(/** Finds the matching entry. */ ({ name }) => name === 'Claim job')!;
+
+        expect(JSON.parse(claim.parameters.jsonBody!)).toEqual({ kinds: ['AI_REPAIR'] });
+        const plain = workflow.nodes.find(/** Finds the matching entry. */ ({ name }) => name === 'Claim job')!;
+        // The API accepts only a JSON object, so the workflow must not omit the body.
+        expect(ApiClaimRunnerJobSchema.parse(JSON.parse(plain.parameters.jsonBody!)).kinds).not.toContain('AI_REPAIR');
+        /** Removes the only node that may differ. */
+        const others = (nodes: typeof repair.nodes) =>
+          nodes
+            .filter(/** Keeps matching entries. */ ({ name }) => name !== 'Claim job')
+            .map(/** Projects each entry. */ ({ name, parameters }) => ({ name, parameters }));
+        expect(others(repair.nodes)).toEqual(others(workflow.nodes));
+        expect(repair.nodes.filter(/** Keeps matching entries. */ (node) => node.credentials)).toEqual([]);
+      },
+    );
+  },
+);
+
+describe(
+  'n8n agent workflow',
+  /** Groups scenarios for n8n agent workflow. */ () => {
+    const { nodes } = readWorkflow('agent.json');
+    const repositories = [{ id: 'repository-id', name: 'repository', owner: 'owner', providerType: 'GITHUB' }];
+    const outputs = {
+      'List assigned repositories': repositories,
+      'Prepare task': [{ leaseId: job.leaseId }],
+      Settings: [{ repositories: ['owner/repository'] }],
+    };
+
+    it(
+      'sends a long task in parts that fit into one command',
+      /** Verifies that it sends a long task in parts that fit into one command. */ () => {
+        const task = { ...job, prompt: 'ä'.repeat(150_000) };
+
+        const items = runCode('Prepare task', { body: task, statusCode: 200 }, outputs, nodes).map(
+          /** Projects each entry. */ ({ json }) => json,
+        );
+
+        expect(items.length).toBeGreaterThan(1);
+        expect(
+          items.every(
+            /** Checks one entry. */ ({ part, parts }) => (part as string).length <= 100_000 && parts === items.length,
+          ),
+        ).toBe(true);
+        const encoded = items.map(/** Projects each entry. */ ({ part }) => part).join('');
+        expect(JSON.parse(Buffer.from(encoded, 'base64').toString())).toEqual(task);
+      },
+    );
+
+    it(
+      'refuses a task of a repository outside the allowlist',
+      /** Verifies that it refuses a task of a repository outside the allowlist. */ () => {
+        const response = { body: { ...job, repositoryId: 'other' }, statusCode: 200 };
+
+        expect(runCode('Prepare task', response, outputs, nodes)).toEqual([
+          {
+            json: expect.objectContaining({
+              allowed: false,
+              result: expect.objectContaining({ errorCode: 'NOT_ALLOWED' }),
+            }),
+          },
+        ]);
+      },
+    );
+
+    it(
+      'reports only the known fields of a finished task',
+      /** Verifies that it reports only the known fields of a finished task. */ () => {
+        const stdout = JSON.stringify({ log: 'secret', outcome: 'SUCCEEDED', plan: { body: 'Plan' } });
+
+        const [finished] = runCode('Read status', { code: 0, stdout }, outputs, nodes);
+
+        expect(JSON.parse(JSON.stringify(finished!.json))).toEqual({
+          result: { leaseId: job.leaseId, outcome: 'SUCCEEDED', plan: { body: 'Plan' } },
+          running: false,
+        });
+      },
+    );
+
+    it(
+      'cancels a refused task and tries again while Repovio is not available',
+      /** Verifies that it cancels a refused task and tries again while Repovio is not available. */ () => {
+        /** Read the cancellation that a node derives from a status code. */
+        const read = (name: string, statusCode: number) =>
+          runCode(name, { statusCode }, outputs, nodes).map(/** Projects each entry. */ ({ json }) => json.cancelled);
+
+        expect([204, 409, 503].map(/** Projects each entry. */ (status) => read('Read lease', status))).toEqual([
+          [false],
+          [true],
+          [false],
+        ]);
+        expect([204, 409, 400, 503].map(/** Projects each entry. */ (status) => read('Read answer', status))).toEqual([
+          [],
+          [true],
+          [true],
+          [false],
+        ]);
+      },
+    );
+
+    it(
+      'claims only plans and contains no credentials',
+      /** Verifies that it claims only plans and contains no credentials. */ () => {
+        const claim = nodes.find(/** Finds the matching entry. */ ({ name }) => name === 'Claim task')!;
+
+        expect(JSON.parse(claim.parameters.jsonBody!)).toEqual({ kinds: ['PLAN'] });
+        expect(nodes.filter(/** Keeps matching entries. */ (node) => node.credentials)).toEqual([]);
+      },
+    );
+  },
+);

@@ -12,7 +12,9 @@ for (const interval of [0, 15000, 30000, 60000, 300000]) {
       const manual = page.locator('[data-manual-refresh]');
       await expect(manual).toBeEnabled();
       await page.clock.pauseAt(
-        await page.evaluate(/** Freeze wall-clock drift before exact deadline assertions. */ () => Date.now() + 100),
+        await page.evaluate(
+          /** Freeze clock drift; the margin covers a slow round trip to the page. */ () => Date.now() + 2_000,
+        ),
       );
       await page.locator('[data-auto-refresh-control]').click();
       await page.locator('input[name="auto-refresh-interval"][value="0"]').check();

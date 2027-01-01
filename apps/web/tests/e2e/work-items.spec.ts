@@ -244,6 +244,8 @@ test(
     await page.getByRole('option', { name: 'Bug' }).click();
     await page.getByRole('option', { name: 'Priority: High' }).click();
     await page.keyboard.press('Escape');
+    // While the label menu is still closing, it would receive the Escape meant for the filter popover.
+    await expect(page.getByRole('listbox')).toHaveCount(0);
     await page.getByLabel('Updated from').fill('2026-09-01');
     await page.getByLabel('Updated to').fill('2026-09-13');
     await expect

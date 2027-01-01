@@ -43,8 +43,7 @@ secret_scanning_alert
 
 ## Repovio を設定
 
-Webhook を有効にし、以下の公開 HTTPS エンドポイントを使用します。PUBLIC_URL は外部から接続可能なデプロイを指す必要があります。16 文字以上のランダムなシークレットを生成し、GitHub と Repovio に同じ値を設定します。GitHub で RSA 秘密鍵を生成し PEM ファイルを取得します。管理、プロバイダーアカウント、GitHub
-App で App
+Webhook を有効にし、以下の公開 HTTPS エンドポイントを使用します。PUBLIC_URL は外部から接続可能なデプロイを指す必要があります。16 文字以上のランダムなシークレットを生成し、GitHub と Repovio に同じ値を設定します。GitHub で RSA 秘密鍵を生成し PEM ファイルを取得します。管理、プロバイダーアカウント、プロバイダーを追加、GitHub App で App
 ID、slug、秘密鍵全体、Webhook シークレットを入力し、検証して保存します。API はアプリの識別情報を確認し両方のシークレットを PostgreSQL に暗号化して保存します。デプロイの暗号化キーを保護してください。保存済みシークレットはブラウザーに返されません。
 
 ```text

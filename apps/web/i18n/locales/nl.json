@@ -564,7 +564,10 @@
     "reauthorizationRequired": "Opnieuw autoriseren vereist",
     "oauthCancelled": "GitLab-autorisatie geannuleerd. Bestaande verbinding behouden.",
     "oauthUnavailable": "Configureer GitLab OAuth in de API-omgeving om deze verbinding te autoriseren.",
-    "actionsFor": "Acties voor {name}"
+    "actionsFor": "Acties voor {name}",
+    "back": "Terug",
+    "chooseDescription": "Kies hoe Repovio verbinding moet maken met de provider.",
+    "gitlabOAuthApp": "GitLab OAuth App"
   },
   "querrykit": {
     "table": {
@@ -1277,7 +1280,6 @@
     "title": "GitHub App",
     "description": "Verbind GitHub App-installaties met alleen-lezen toegang.",
     "setup": "Registreer je app",
-    "setupHelp": "Maak je eigen GitHub App met leesrechten voor Actions, Issues en Pull requests. Stel hieronder de webhook-URL in.",
     "appId": "App-ID",
     "slug": "App-slug",
     "privateKey": "Privésleutel (PEM)",
@@ -1299,6 +1301,14 @@
     "states": {
       "SUSPENDED": "Opgeschort",
       "REMOVED": "Verwijderd"
+    },
+    "register": "Registreren op GitHub",
+    "guide": {
+      "register": "Open op GitHub Settings → Developer settings → GitHub Apps → New GitHub App. Begin voor een organisatie in de instellingen daarvan. Voer een unieke naam in en het adres van Repovio als homepage. Een callback-URL is niet nodig.",
+      "permissions": "Kies onder Repository permissions Read-only voor Actions, Issues en Pull requests. Metadata wordt automatisch toegevoegd. Voeg voor beveiligingsmeldingen ook Dependabot alerts, Code scanning alerts en Secret scanning alerts toe.",
+      "webhook": "Activeer de webhook en voer de webhook-URL hieronder in. Kies een willekeurig geheim van minstens 16 tekens en voer het in op GitHub en hier. Abonneer je op Workflow run, Issues en Pull request, en indien nodig op de gebeurtenissen voor meldingen.",
+      "privateKey": "Na het aanmaken toont GitHub de App ID. De slug is het laatste deel van de openbare link. Kies onder Private keys voor Generate a private key en plak hieronder de volledige inhoud van het gedownloade PEM-bestand.",
+      "install": "Controleer en bewaar de configuratie hier. Installeer de app daarna op GitHub, selecteer de repositories, vernieuw de installaties en verbind de gewenste."
     }
   },
   "destructiveAction": {

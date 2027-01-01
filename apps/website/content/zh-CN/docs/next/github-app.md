@@ -42,8 +42,7 @@ secret_scanning_alert
 
 ## 配置 Repovio
 
-启用 Webhook 并使用下面的公共 HTTPS 地址。PUBLIC_URL 必须指向外部可访问的部署。生成至少 16 个字符的随机 Webhook 密钥，在 GitHub 和 Repovio 中填写相同值。在 GitHub 生成 RSA 私钥并下载 PEM 文件。在 Repovio 管理、提供商账户、GitHub
-App 中填写 App
+启用 Webhook 并使用下面的公共 HTTPS 地址。PUBLIC_URL 必须指向外部可访问的部署。生成至少 16 个字符的随机 Webhook 密钥，在 GitHub 和 Repovio 中填写相同值。在 GitHub 生成 RSA 私钥并下载 PEM 文件。在 Repovio 管理、提供商账户、添加提供商、GitHub App 中填写 App
 ID、slug、完整私钥和 Webhook 密钥，然后验证并保存。API 验证身份并将两个密钥加密保存到 PostgreSQL。妥善保管部署加密密钥；已保存的密钥不会返回浏览器。
 
 ```text

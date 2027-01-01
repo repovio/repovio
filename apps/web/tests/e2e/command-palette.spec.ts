@@ -251,6 +251,7 @@ test(
 
     const providerDialog = page.getByRole('dialog', { name: 'Add provider account' });
     await expect(providerDialog).toBeVisible();
+    await providerDialog.getByRole('button', { name: 'GitHub', exact: true }).click();
     await expect(providerDialog.getByRole('button', { name: 'Verify and add provider' })).toBeEnabled();
   },
 );
@@ -411,6 +412,7 @@ test(
     await page.getByRole('option', { name: /Add provider account/ }).click();
     const providerDialog = page.getByRole('dialog', { name: 'Add provider account' });
     await expect(providerDialog).toBeVisible();
+    await providerDialog.getByRole('button', { name: 'GitHub', exact: true }).click();
     const input = providerDialog.getByRole('textbox').first();
     await input.fill('');
     await input.press('/');

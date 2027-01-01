@@ -19,7 +19,9 @@ Listendaten zurückgegeben.
 
 ## Verbinden Sie einen Anbieter
 
-Wählen Sie **Anbieter hinzufügen** und dann GitHub, GitLab, Forgejo oder Gitea. Geben Sie einen erkennbaren Namen und
+Wählen Sie **Anbieter hinzufügen** und dann GitHub, GitLab, Forgejo oder Gitea. Derselbe Dialog startet die [Einrichtung
+der GitHub App](/docs/next/github-app) und die Autorisierung über eine
+[GitLab-OAuth-Anwendung](/docs/next/provider-oauth#gitlab-connection-lifecycle). Geben Sie einen erkennbaren Namen und
 die korrekte Instanz-Basis-URL ein. Gitea erfordert eines. Wählen Sie eine der Authentifizierungsmethoden aus, die die
 API gemäß der Konfiguration meldet. Ohne passenden OAuth-Client verwenden Sie ein persönliches Zugriffstoken. **Anbieter
 überprüfen und hinzufügen** prüft die PAT-Anmeldeinformationen, bevor sie gespeichert werden.**Connect-Anbieter** leitet

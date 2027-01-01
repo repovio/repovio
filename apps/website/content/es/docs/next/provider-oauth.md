@@ -71,9 +71,9 @@ Registre una aplicación OAuth confidencial de GitLab con la URL de retorno exac
 arriba. Guarde el secreto del cliente en el entorno de la API. Solo la instancia GitLab configurada puede utilizar esta
 aplicación; otra instancia necesita una configuración de despliegue correspondiente.
 
-Para una cuenta de proveedor nueva, elija **Añadir proveedor**, GitLab y OAuth, y complete el consentimiento. En una
-conexión GitLab existente, elija **Conectar con GitLab OAuth** para convertirla sin reemplazarla. Las conexiones OAuth
-administradas ofrecen **Volver a autorizar**. La conversión vincula el ID numérico del usuario de GitLab; las
+Para una cuenta de proveedor nueva, elija **Añadir proveedor** y **GitLab OAuth App**, y complete el consentimiento. En
+una conexión GitLab existente, elija **Conectar con GitLab OAuth** para convertirla sin reemplazarla. Las conexiones
+OAuth administradas ofrecen **Volver a autorizar**. La conversión vincula el ID numérico del usuario de GitLab; las
 autorizaciones posteriores deben utilizar el mismo usuario, aunque cambie su nombre. Se conservan el ID, el nombre
 actual y el estado habilitado de la cuenta de proveedor, los repositorios seguidos, las membresías, la configuración y
 el historial. Cancelar o fallar el consentimiento no modifica la conexión existente.

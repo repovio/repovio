@@ -47,9 +47,9 @@ secret_scanning_alert
 
 Aktifkan webhook dengan endpoint HTTPS publik berikut. PUBLIC_URL harus menunjuk instalasi yang dapat diakses dari luar.
 Buat rahasia acak minimal 16 karakter dan masukkan nilai sama di GitHub serta Repovio. Buat kunci RSA di GitHub dan
-unduh PEM. Dalam administrasi akun penyedia, buka GitHub App, masukkan App ID, slug, seluruh kunci privat dan rahasia
-webhook, lalu verifikasi dan simpan. API memvalidasi identitas dan mengenkripsi kedua rahasia di PostgreSQL. Lindungi
-kunci enkripsi penerapan; rahasia tersimpan tidak dikembalikan ke browser.
+unduh PEM. Dalam administrasi akun penyedia, buka Tambahkan penyedia, GitHub App, masukkan App ID, slug, seluruh kunci
+privat dan rahasia webhook, lalu verifikasi dan simpan. API memvalidasi identitas dan mengenkripsi kedua rahasia di
+PostgreSQL. Lindungi kunci enkripsi penerapan; rahasia tersimpan tidak dikembalikan ke browser.
 
 ```text
 https://repovio.example.com/api/v1/webhooks/github-app

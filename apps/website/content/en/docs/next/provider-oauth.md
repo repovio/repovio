@@ -4,7 +4,7 @@ description: 'Register OAuth applications and configure read-only provider authe
 ---
 
 The PAT/OAuth instructions on this page use per-repository webhooks. GitHub App connections instead use one central
-webhook and are configured through the GitHub App dialog.
+webhook and are configured through **GitHub App** in the **Add provider** dialog.
 
 Repovio connects provider accounts through OAuth or a personal access token (PAT). OAuth is available when at least one
 provider OAuth client is configured. Without any configured OAuth clients, the provider-account screen offers only PAT
@@ -69,7 +69,7 @@ Register a confidential GitLab OAuth application with the exact callback URL and
 client secret in the API environment. Only the configured GitLab instance can use this application; a different instance
 requires its own matching deployment configuration.
 
-For a new Provider Account, choose **Add provider**, select GitLab and OAuth, and complete consent. For an existing
+For a new Provider Account, choose **Add provider**, select **GitLab OAuth App**, and complete consent. For an existing
 GitLab connection, choose **Connect with GitLab OAuth** to convert it in place. Managed OAuth connections offer
 **Reauthorize**. Conversion binds the numeric GitLab user ID; later authorizations must use the same GitLab user, even
 if its username changes. The Provider Account ID, current name and enabled state, tracked Repositories, memberships,

@@ -33,15 +33,6 @@
           <CommonTablePopoverTrigger kind="options" :open="open" :toggle="toggle" />
         </template>
       </QTableOptions>
-      <UButton
-        color="neutral"
-        icon="i-simple-icons-github"
-        variant="outline"
-        :aria-label="$t('githubApp.title')"
-        @click="githubAppOpen = true"
-      >
-        <span class="hidden sm:inline">{{ $t('githubApp.title') }}</span>
-      </UButton>
       <UButton data-guide="provider-add" icon="i-lucide-plus" :aria-label="$t('providers.add')" @click="openAddDialog">
         <span class="hidden sm:inline">{{ $t('providers.add') }}</span>
       </UButton>
@@ -143,8 +134,7 @@
       :total-items="totalItems"
       @load-more="loadMore"
     />
-    <ModulesProvidersGithubAppDialog v-model:open="githubAppOpen" :refresh-accounts="handleProviderCreated" />
-    <ModulesProvidersAddDialog v-model:open="dialogOpen" @created="handleProviderCreated" />
+    <ModulesProvidersAddDialog v-model:open="dialogOpen" :refresh-accounts="handleProviderCreated" />
     <ModulesProvidersOrganizationWebhooksDialog
       v-if="organizationProvider"
       :key="organizationProvider.id"
@@ -180,7 +170,6 @@ const { formatDateTime } = useDateTime();
 const api = useRepovioApi();
 const route = useRoute();
 const dialogOpen = ref(false);
-const githubAppOpen = ref(false);
 const organizationProvider = ref<ProviderAccount>();
 const organizationWebhooksOpen = ref(false);
 
@@ -312,7 +301,7 @@ defineShortcuts({
   shift_n: () => openAddDialog(),
 });
 
-/** Refresh the list from its first page after the dialog creates an account. */
+/** Refresh the list from its first page after the dialog connects an account. */
 async function handleProviderCreated(): Promise<void> {
   page.value = 1;
   await providerTable.refresh();

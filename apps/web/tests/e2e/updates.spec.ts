@@ -85,77 +85,89 @@ async function mockUpdates(
   return filters;
 }
 
-test('lists updates with security and outdated markers and applies filters', /** Verifies that it lists updates with security and outdated markers and applies filters. */ async ({
-  page,
-}) => {
-  const overview = { available: 2, inventories, major: 1, managers: ['github-actions', 'npm'], security: 1 };
-  const filters = await mockUpdates(page, 'MANAGER', updates, overview);
+test(
+  'lists updates with security and outdated markers and applies filters',
+  /** Verifies that it lists updates with security and outdated markers and applies filters. */ async ({ page }) => {
+    const overview = { available: 2, inventories, major: 1, managers: ['github-actions', 'npm'], security: 1 };
+    const filters = await mockUpdates(page, 'MANAGER', updates, overview);
 
-  await page.goto('/updates');
+    await page.goto('/updates');
 
-  await expect(page.getByRole('heading', { name: 'Package updates' })).toBeVisible();
-  const security = page.getByRole('row', { name: /vite/ });
-  await expect(security).toContainText('7.1.0');
-  await expect(security).toContainText('7.1.2');
-  await expect(security).toContainText('Security');
-  await expect(security).toContainText('apps/web/package.json');
-  await expect(page.getByRole('row', { name: /actions\/checkout/ })).toContainText('Major');
-  await expect(page.getByText(/more than 48 hours old: team\/website/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Package updates' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Package updates' })).toBeVisible();
+    const security = page.getByRole('row', { name: /vite/ });
+    await expect(security).toContainText('7.1.0');
+    await expect(security).toContainText('7.1.2');
+    await expect(security).toContainText('Security');
+    await expect(security).toContainText('apps/web/package.json');
+    await expect(page.getByRole('row', { name: /actions\/checkout/ })).toContainText('Major');
+    await expect(page.getByText(/more than 48 hours old: team\/website/)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Package updates' })).toBeVisible();
 
-  await page.getByRole('textbox', { name: 'Search packages' }).fill('vite');
-  await expect.poll(/** Provides the callback of poll. */ () => filters.at(-1)).toContain('"contains":"vite"');
-  await page.getByRole('switch', { name: 'Security updates only' }).click();
-  await expect.poll(/** Provides the callback of poll. */ () => filters.at(-1)).toContain('"fixesSecurityAlert":true');
+    await page.getByRole('textbox', { name: 'Search packages' }).fill('vite');
+    await expect.poll(/** Provides the callback of poll. */ () => filters.at(-1)).toContain('"contains":"vite"');
+    await page.getByRole('switch', { name: 'Security updates only' }).click();
+    await expect
+      .poll(/** Provides the callback of poll. */ () => filters.at(-1))
+      .toContain('"fixesSecurityAlert":true');
 
-  await page.setViewportSize({ height: 844, width: 390 });
-  await expect
-    .poll(
-      /** Provides the callback of poll. */ () =>
-        page.evaluate(
-          /** Runs in the browser page. */ () =>
-            document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-        ),
-    )
-    .toBe(true);
-});
+    await page.setViewportSize({ height: 844, width: 390 });
+    await expect
+      .poll(
+        /** Provides the callback of poll. */ () =>
+          page.evaluate(
+            /** Runs in the browser page. */ () =>
+              document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+          ),
+      )
+      .toBe(true);
+  },
+);
 
-test('opens the updates of one repository from a notification link', /** Verifies that it opens the updates of one repository from a notification link. */ async ({
-  page,
-}) => {
-  const overview = { available: 2, inventories, major: 1, managers: ['npm'], security: 1 };
-  const filters = await mockUpdates(page, 'MANAGER', updates.slice(0, 1), overview);
+test(
+  'opens the updates of one repository from a notification link',
+  /** Verifies that it opens the updates of one repository from a notification link. */ async ({ page }) => {
+    const overview = { available: 2, inventories, major: 1, managers: ['npm'], security: 1 };
+    const filters = await mockUpdates(page, 'MANAGER', updates.slice(0, 1), overview);
 
-  await page.goto('/updates?repositoryId=repository-1');
+    await page.goto('/updates?repositoryId=repository-1');
 
-  await expect
-    .poll(/** Provides the callback of poll. */ () => filters.at(-1))
-    .toContain('"repositoryId":"repository-1"');
-  await page.getByRole('link', { name: 'Show all repositories' }).click();
-  await expect.poll(/** Provides the callback of poll. */ () => filters.at(-1)).not.toContain('repository-1');
-});
+    await expect
+      .poll(/** Provides the callback of poll. */ () => filters.at(-1))
+      .toContain('"repositoryId":"repository-1"');
+    await page.getByRole('link', { name: 'Show all repositories' }).click();
+    await expect.poll(/** Provides the callback of poll. */ () => filters.at(-1)).not.toContain('repository-1');
+  },
+);
 
-test('hides security information from viewers', /** Verifies that it hides security information from viewers. */ async ({
-  page,
-}) => {
-  const overview = { available: 1, inventories: inventories.slice(0, 1), major: 0, managers: ['npm'], security: null };
-  await mockUpdates(page, 'VIEWER', [{ ...updates[0]!, fixesSecurityAlert: null }], overview);
+test(
+  'hides security information from viewers',
+  /** Verifies that it hides security information from viewers. */ async ({ page }) => {
+    const overview = {
+      available: 1,
+      inventories: inventories.slice(0, 1),
+      major: 0,
+      managers: ['npm'],
+      security: null,
+    };
+    await mockUpdates(page, 'VIEWER', [{ ...updates[0]!, fixesSecurityAlert: null }], overview);
 
-  await page.goto('/updates');
+    await page.goto('/updates');
 
-  await expect(page.getByRole('row', { name: /vite/ })).toBeVisible();
-  await expect(page.getByText('Security', { exact: true })).toHaveCount(0);
-  await expect(page.getByRole('switch', { name: 'Security updates only' })).toHaveCount(0);
-  await expect(page.getByText('Outdated data')).toHaveCount(0);
-});
+    await expect(page.getByRole('row', { name: /vite/ })).toBeVisible();
+    await expect(page.getByText('Security', { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('switch', { name: 'Security updates only' })).toHaveCount(0);
+    await expect(page.getByText('Outdated data')).toHaveCount(0);
+  },
+);
 
-test('explains the empty page to users without package data', /** Verifies that it explains the empty page to users without package data. */ async ({
-  page,
-}) => {
-  await mockUpdates(page, 'VIEWER', [], { available: 0, inventories: [], major: 0, managers: [], security: null });
+test(
+  'explains the empty page to users without package data',
+  /** Verifies that it explains the empty page to users without package data. */ async ({ page }) => {
+    await mockUpdates(page, 'VIEWER', [], { available: 0, inventories: [], major: 0, managers: [], security: null });
 
-  await page.goto('/updates');
+    await page.goto('/updates');
 
-  await expect(page.getByText('No package data yet')).toBeVisible();
-  await expect(page.getByText('No package updates match.')).toBeVisible();
-});
+    await expect(page.getByText('No package data yet')).toBeVisible();
+    await expect(page.getByText('No package updates match.')).toBeVisible();
+  },
+);

@@ -4,161 +4,191 @@ import { ProviderRequestError } from './provider-request.error.js';
 import { ProviderSyncQueueService } from './sync-queue.service.js';
 import type { ProviderSyncService } from './sync.service.js';
 
-describe('ProviderSyncQueueService', /** Groups scenarios for ProviderSyncQueueService. */ () => {
-  it('enqueues repository webhooks with a 15-second database debounce', /** Verifies enqueues repository webhooks with a 15-second database debounce. */ async () => {
-    const executeRaw = jest.fn().mockResolvedValue(1);
-    const service = createService({
-      $executeRaw: executeRaw,
-      repository: { findFirst: jest.fn().mockResolvedValue({ id: '00000000-0000-0000-0000-000000000001' }) },
-    });
+describe(
+  'ProviderSyncQueueService',
+  /** Groups scenarios for ProviderSyncQueueService. */ () => {
+    it(
+      'enqueues repository webhooks with a 15-second database debounce',
+      /** Verifies enqueues repository webhooks with a 15-second database debounce. */ async () => {
+        const executeRaw = jest.fn().mockResolvedValue(1);
+        const service = createService({
+          $executeRaw: executeRaw,
+          repository: { findFirst: jest.fn().mockResolvedValue({ id: '00000000-0000-0000-0000-000000000001' }) },
+        });
 
-    await expect(service.enqueueWebhookRepository('00000000-0000-0000-0000-000000000001')).resolves.toBe(true);
+        await expect(service.enqueueWebhookRepository('00000000-0000-0000-0000-000000000001')).resolves.toBe(true);
 
-    const query = executeRaw.mock.calls[0]?.[0] as { values: unknown[] };
-    const requestedAt = query.values[1] as Date;
-    const runAfter = query.values[2] as Date;
-    expect(runAfter.getTime() - requestedAt.getTime()).toBe(15_000);
-  });
-
-  it('enqueues direct repository requests without a delay', /** Verifies enqueues direct repository requests without a delay. */ async () => {
-    const executeRaw = jest.fn().mockResolvedValue(1);
-    const service = createService({ $executeRaw: executeRaw });
-
-    await service.enqueueRepositorySync('00000000-0000-0000-0000-000000000001');
-
-    const query = executeRaw.mock.calls[0]?.[0] as { values: unknown[] };
-    const requestedAt = query.values[1] as Date;
-    const runAfter = query.values[2] as Date;
-    expect(runAfter.getTime()).toBe(requestedAt.getTime());
-  });
-
-  it('atomically claims one account and removes a completed request', /** Verifies atomically claims one account and removes a completed request. */ async () => {
-    const mocks = processingMocks();
-    const service = createService(mocks.prisma, mocks.sync);
-
-    await service.processDueRequests();
-
-    expect(mocks.sync.syncRepositoryById).toHaveBeenCalledWith(
-      mocks.candidate.repositoryId,
-      ['WORKFLOWS', 'ISSUES', 'PULL_REQUESTS', 'ALERTS'],
-      expect.any(Function),
-    );
-    expect(mocks.transaction.repositorySyncRequest.delete).toHaveBeenCalledWith({
-      where: { id: mocks.candidate.id },
-    });
-    expect(mocks.transaction.providerAccount.updateMany).toHaveBeenLastCalledWith(
-      expect.objectContaining({ data: expect.objectContaining({ syncLeaseToken: null }) }),
-    );
-  });
-
-  it('retains a follow-up request when another delivery arrives during synchronization', /** Verifies retains a follow-up request when another delivery arrives during synchronization. */ async () => {
-    const mocks = processingMocks({ completedGeneration: 2 });
-    const service = createService(mocks.prisma, mocks.sync);
-
-    await service.processDueRequests();
-
-    expect(mocks.transaction.repositorySyncRequest.delete).not.toHaveBeenCalled();
-    expect(mocks.transaction.repositorySyncRequest.update).toHaveBeenCalledWith({
-      data: expect.objectContaining({ attempt: 0, status: 'PENDING' }),
-      where: { id: mocks.candidate.id },
-    });
-  });
-
-  it('retains a warning request when an alert kind is unavailable', /** Verifies retains a warning request when an alert kind is unavailable. */ async () => {
-    const mocks = processingMocks({ warningKinds: ['SECRET'] });
-    const service = createService(mocks.prisma, mocks.sync);
-
-    await service.processDueRequests();
-
-    expect(mocks.transaction.repositorySyncRequest.delete).not.toHaveBeenCalled();
-    expect(mocks.transaction.repositorySyncRequest.update).toHaveBeenCalledWith({
-      data: expect.objectContaining({ lastError: 'Security alerts unavailable: SECRET.', status: 'WARNING' }),
-      where: { id: mocks.candidate.id },
-    });
-  });
-
-  it('defers the repository and provider account to a supplied rate-limit reset', /** Verifies defers the repository and provider account to a supplied rate-limit reset. */ async () => {
-    const retryAt = new Date(Date.now() + 10 * 60_000);
-    const error = new ProviderRequestError('GitHub', 429, retryAt);
-    const mocks = processingMocks({ error });
-    const service = createService(mocks.prisma, mocks.sync);
-
-    await service.processDueRequests();
-
-    expect(mocks.transaction.repositorySyncRequest.update).toHaveBeenCalledWith({
-      data: expect.objectContaining({ runAfter: retryAt, status: 'PENDING' }),
-      where: { id: mocks.candidate.id },
-    });
-    expect(mocks.transaction.providerAccount.updateMany).toHaveBeenLastCalledWith(
-      expect.objectContaining({ data: expect.objectContaining({ rateLimitResetAt: retryAt }) }),
-    );
-  });
-
-  it.each([
-    [new ProviderRequestError('GitHub', 429, new Date(Date.now() + 60_000)), 'Provider rate limit reached.'],
-    [new ProviderRequestError('GitHub', 401, null), 'Provider credentials were rejected.'],
-    [new ProviderRequestError('GitHub', 403, null), 'Provider permissions are insufficient.'],
-    [new TypeError('fetch failed'), 'Provider network request failed.'],
-  ])(
-    'persists a distinct safe provider failure for %s',
-    /** Verifies persists a distinct safe provider failure for %s. */ async (error, message) => {
-      const mocks = processingMocks({ error });
-      const service = createService(mocks.prisma, mocks.sync);
-
-      await service.processDueRequests();
-
-      expect(mocks.transaction.repositorySyncRequest.update).toHaveBeenCalledWith({
-        data: expect.objectContaining({ lastError: message }),
-        where: { id: mocks.candidate.id },
-      });
-    },
-  );
-
-  it('enqueues only idle or failed repositories for a manual run-all request', /** Verifies enqueues only idle or failed repositories for a manual run-all request. */ async () => {
-    const repository = { id: '00000000-0000-0000-0000-000000000001' };
-    const service = createService({
-      repository: {
-        findFirst: jest.fn().mockResolvedValue({ ...repository, syncRequest: null }),
-        findMany: jest.fn().mockResolvedValue([repository]),
-      },
-      repositorySyncRequest: { create: jest.fn().mockResolvedValue(undefined) },
-    });
-
-    await expect(service.enqueueAvailableRepositories()).resolves.toBe(1);
-  });
-
-  it('does not enqueue a repository that is already waiting or running', /** Verifies does not enqueue a repository that is already waiting or running. */ async () => {
-    const service = createService({
-      repository: {
-        findFirst: jest.fn().mockResolvedValue({ id: 'repository-id', syncRequest: { status: 'RUNNING' } }),
-      },
-    });
-
-    await expect(service.enqueueRepositorySyncIfAvailable('repository-id')).resolves.toBe(false);
-  });
-
-  it('persists progress only for the active request lease', /** Verifies persists progress only for the active request lease. */ async () => {
-    const mocks = processingMocks();
-    mocks.sync.syncRepositoryById.mockImplementation(
-      /** Provides isolated sync-queue.service behavior for this test fixture. */ async (
-        _repositoryId,
-        _scopes,
-        reportProgress,
-      ) => {
-        await reportProgress({ current: 2, phase: 'SYNCING_ISSUES', total: 5 });
-        return true;
+        const query = executeRaw.mock.calls[0]?.[0] as { values: unknown[] };
+        const requestedAt = query.values[1] as Date;
+        const runAfter = query.values[2] as Date;
+        expect(runAfter.getTime() - requestedAt.getTime()).toBe(15_000);
       },
     );
-    const service = createService(mocks.prisma, mocks.sync);
 
-    await service.processDueRequests();
+    it(
+      'enqueues direct repository requests without a delay',
+      /** Verifies enqueues direct repository requests without a delay. */ async () => {
+        const executeRaw = jest.fn().mockResolvedValue(1);
+        const service = createService({ $executeRaw: executeRaw });
 
-    expect(mocks.prisma.repositorySyncRequest.updateMany).toHaveBeenCalledWith({
-      data: { progressCurrent: 2, progressPhase: 'SYNCING_ISSUES', progressTotal: 5 },
-      where: { id: mocks.candidate.id, leaseToken: expect.any(String), status: 'RUNNING' },
-    });
-  });
-});
+        await service.enqueueRepositorySync('00000000-0000-0000-0000-000000000001');
+
+        const query = executeRaw.mock.calls[0]?.[0] as { values: unknown[] };
+        const requestedAt = query.values[1] as Date;
+        const runAfter = query.values[2] as Date;
+        expect(runAfter.getTime()).toBe(requestedAt.getTime());
+      },
+    );
+
+    it(
+      'atomically claims one account and removes a completed request',
+      /** Verifies atomically claims one account and removes a completed request. */ async () => {
+        const mocks = processingMocks();
+        const service = createService(mocks.prisma, mocks.sync);
+
+        await service.processDueRequests();
+
+        expect(mocks.sync.syncRepositoryById).toHaveBeenCalledWith(
+          mocks.candidate.repositoryId,
+          ['WORKFLOWS', 'ISSUES', 'PULL_REQUESTS', 'ALERTS'],
+          expect.any(Function),
+        );
+        expect(mocks.transaction.repositorySyncRequest.delete).toHaveBeenCalledWith({
+          where: { id: mocks.candidate.id },
+        });
+        expect(mocks.transaction.providerAccount.updateMany).toHaveBeenLastCalledWith(
+          expect.objectContaining({ data: expect.objectContaining({ syncLeaseToken: null }) }),
+        );
+      },
+    );
+
+    it(
+      'retains a follow-up request when another delivery arrives during synchronization',
+      /** Verifies retains a follow-up request when another delivery arrives during synchronization. */ async () => {
+        const mocks = processingMocks({ completedGeneration: 2 });
+        const service = createService(mocks.prisma, mocks.sync);
+
+        await service.processDueRequests();
+
+        expect(mocks.transaction.repositorySyncRequest.delete).not.toHaveBeenCalled();
+        expect(mocks.transaction.repositorySyncRequest.update).toHaveBeenCalledWith({
+          data: expect.objectContaining({ attempt: 0, status: 'PENDING' }),
+          where: { id: mocks.candidate.id },
+        });
+      },
+    );
+
+    it(
+      'retains a warning request when an alert kind is unavailable',
+      /** Verifies retains a warning request when an alert kind is unavailable. */ async () => {
+        const mocks = processingMocks({ warningKinds: ['SECRET'] });
+        const service = createService(mocks.prisma, mocks.sync);
+
+        await service.processDueRequests();
+
+        expect(mocks.transaction.repositorySyncRequest.delete).not.toHaveBeenCalled();
+        expect(mocks.transaction.repositorySyncRequest.update).toHaveBeenCalledWith({
+          data: expect.objectContaining({ lastError: 'Security alerts unavailable: SECRET.', status: 'WARNING' }),
+          where: { id: mocks.candidate.id },
+        });
+      },
+    );
+
+    it(
+      'defers the repository and provider account to a supplied rate-limit reset',
+      /** Verifies defers the repository and provider account to a supplied rate-limit reset. */ async () => {
+        const retryAt = new Date(Date.now() + 10 * 60_000);
+        const error = new ProviderRequestError('GitHub', 429, retryAt);
+        const mocks = processingMocks({ error });
+        const service = createService(mocks.prisma, mocks.sync);
+
+        await service.processDueRequests();
+
+        expect(mocks.transaction.repositorySyncRequest.update).toHaveBeenCalledWith({
+          data: expect.objectContaining({ runAfter: retryAt, status: 'PENDING' }),
+          where: { id: mocks.candidate.id },
+        });
+        expect(mocks.transaction.providerAccount.updateMany).toHaveBeenLastCalledWith(
+          expect.objectContaining({ data: expect.objectContaining({ rateLimitResetAt: retryAt }) }),
+        );
+      },
+    );
+
+    it.each([
+      [new ProviderRequestError('GitHub', 429, new Date(Date.now() + 60_000)), 'Provider rate limit reached.'],
+      [new ProviderRequestError('GitHub', 401, null), 'Provider credentials were rejected.'],
+      [new ProviderRequestError('GitHub', 403, null), 'Provider permissions are insufficient.'],
+      [new TypeError('fetch failed'), 'Provider network request failed.'],
+    ])(
+      'persists a distinct safe provider failure for %s',
+      /** Verifies persists a distinct safe provider failure for %s. */ async (error, message) => {
+        const mocks = processingMocks({ error });
+        const service = createService(mocks.prisma, mocks.sync);
+
+        await service.processDueRequests();
+
+        expect(mocks.transaction.repositorySyncRequest.update).toHaveBeenCalledWith({
+          data: expect.objectContaining({ lastError: message }),
+          where: { id: mocks.candidate.id },
+        });
+      },
+    );
+
+    it(
+      'enqueues only idle or failed repositories for a manual run-all request',
+      /** Verifies enqueues only idle or failed repositories for a manual run-all request. */ async () => {
+        const repository = { id: '00000000-0000-0000-0000-000000000001' };
+        const service = createService({
+          repository: {
+            findFirst: jest.fn().mockResolvedValue({ ...repository, syncRequest: null }),
+            findMany: jest.fn().mockResolvedValue([repository]),
+          },
+          repositorySyncRequest: { create: jest.fn().mockResolvedValue(undefined) },
+        });
+
+        await expect(service.enqueueAvailableRepositories()).resolves.toBe(1);
+      },
+    );
+
+    it(
+      'does not enqueue a repository that is already waiting or running',
+      /** Verifies does not enqueue a repository that is already waiting or running. */ async () => {
+        const service = createService({
+          repository: {
+            findFirst: jest.fn().mockResolvedValue({ id: 'repository-id', syncRequest: { status: 'RUNNING' } }),
+          },
+        });
+
+        await expect(service.enqueueRepositorySyncIfAvailable('repository-id')).resolves.toBe(false);
+      },
+    );
+
+    it(
+      'persists progress only for the active request lease',
+      /** Verifies persists progress only for the active request lease. */ async () => {
+        const mocks = processingMocks();
+        mocks.sync.syncRepositoryById.mockImplementation(
+          /** Provides isolated sync-queue.service behavior for this test fixture. */ async (
+            _repositoryId,
+            _scopes,
+            reportProgress,
+          ) => {
+            await reportProgress({ current: 2, phase: 'SYNCING_ISSUES', total: 5 });
+            return true;
+          },
+        );
+        const service = createService(mocks.prisma, mocks.sync);
+
+        await service.processDueRequests();
+
+        expect(mocks.prisma.repositorySyncRequest.updateMany).toHaveBeenCalledWith({
+          data: { progressCurrent: 2, progressPhase: 'SYNCING_ISSUES', progressTotal: 5 },
+          where: { id: mocks.candidate.id, leaseToken: expect.any(String), status: 'RUNNING' },
+        });
+      },
+    );
+  },
+);
 
 /** Creates service. */
 function createService(prisma: object, sync: object = { syncRepositoryById: jest.fn() }): ProviderSyncQueueService {

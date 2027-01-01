@@ -46,19 +46,22 @@ const table: Array<[UpdateRequestEvent, Transitions]> = [
   [{ type: 'CANCELLED' }, anyActive('CANCELLED')],
 ];
 
-describe('update request state', /** Groups scenarios for update request state. */ () => {
-  const cases = table.flatMap(
-    /** Projects and flattens each entry. */ ([event, transitions]) =>
-      Object.values(UpdateRequestState).map(
-        /** Projects each entry. */ (state) =>
-          [state, JSON.stringify(event), transitions[state] ?? null, event] as const,
-      ),
-  );
+describe(
+  'update request state',
+  /** Groups scenarios for update request state. */ () => {
+    const cases = table.flatMap(
+      /** Projects and flattens each entry. */ ([event, transitions]) =>
+        Object.values(UpdateRequestState).map(
+          /** Projects each entry. */ (state) =>
+            [state, JSON.stringify(event), transitions[state] ?? null, event] as const,
+        ),
+    );
 
-  it.each(cases)(
-    'moves %s on %s to %s',
-    /** Verifies that it moves %s on %s to %s. */ (state, _, expected, event) => {
-      expect(nextUpdateRequestState(state, event)).toBe(expected);
-    },
-  );
-});
+    it.each(cases)(
+      'moves %s on %s to %s',
+      /** Verifies that it moves %s on %s to %s. */ (state, _, expected, event) => {
+        expect(nextUpdateRequestState(state, event)).toBe(expected);
+      },
+    );
+  },
+);

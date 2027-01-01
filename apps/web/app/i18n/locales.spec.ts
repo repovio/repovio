@@ -29,55 +29,78 @@ function loadLocale(localeCode: string): Record<string, unknown> {
   >;
 }
 
-describe('locale messages', /** Groups scenarios for locale messages. */ () => {
-  it('keeps every shipped locale complete relative to English fallback messages', /** Verifies keeps every shipped locale complete relative to English fallback messages. */ () => {
-    const englishKeys = messageKeys(loadLocale('en')).sort();
+describe(
+  'locale messages',
+  /** Groups scenarios for locale messages. */ () => {
+    it(
+      'keeps every shipped locale complete relative to English fallback messages',
+      /** Verifies keeps every shipped locale complete relative to English fallback messages. */ () => {
+        const englishKeys = messageKeys(loadLocale('en')).sort();
 
-    for (const localeCode of localeCodes) {
-      expect(messageKeys(loadLocale(localeCode)).sort(), localeCode).toEqual(englishKeys);
-    }
-  });
-});
+        for (const localeCode of localeCodes) {
+          expect(messageKeys(loadLocale(localeCode)).sort(), localeCode).toEqual(englishKeys);
+        }
+      },
+    );
+  },
+);
 
-describe('locale metadata', /** Validate registration, UI mapping, and local assets together. */ () => {
-  it('preserves the original language identifiers and regional flags', /** Protect saved preferences and native labels. */ () => {
-    expect(appLocales.slice(0, 8).map(/** Read each configured identifier. */ (entry) => entry.code)).toEqual([
-      'en',
-      'de',
-      'es',
-      'fr',
-      'it',
-      'nl',
-      'pl',
-      'pt',
-    ]);
-    expect(getAppLocale('en').flagCountry).toBe('gb');
-    expect(getAppLocale('pt').flagCountry).toBe('pt');
-    expect(getAppLocale('unsupported').code).toBe('en');
-  });
+describe(
+  'locale metadata',
+  /** Validate registration, UI mapping, and local assets together. */ () => {
+    it(
+      'preserves the original language identifiers and regional flags',
+      /** Protect saved preferences and native labels. */ () => {
+        expect(appLocales.slice(0, 8).map(/** Read each configured identifier. */ (entry) => entry.code)).toEqual([
+          'en',
+          'de',
+          'es',
+          'fr',
+          'it',
+          'nl',
+          'pl',
+          'pt',
+        ]);
+        expect(getAppLocale('en').flagCountry).toBe('gb');
+        expect(getAppLocale('pt').flagCountry).toBe('pt');
+        expect(getAppLocale('unsupported').code).toBe('en');
+      },
+    );
 
-  it('resolves every UI locale and its licensed local flag', /** Check integration inputs before Nuxt builds. */ () => {
-    for (const entry of appLocales) {
-      expect(entry.language).toMatch(/^[a-z]{2}(?:-[A-Z]{2})?$/);
-      expect(entry.name.trim()).not.toBe('');
-      expect(entry.file).toBe(`${entry.code}.json`);
-      expect(entry.dir).toBe(['ar', 'ur'].includes(entry.code) ? 'rtl' : 'ltr');
-      expect(getUiLocale(entry.code).code.toLowerCase()).toBe(entry.ui.replace('_', '-').toLowerCase());
-      expect(readFileSync(new URL(`../../public/flags/${entry.flagCountry}.svg`, import.meta.url), 'utf8')).toContain(
-        '<svg',
-      );
-    }
-  });
-});
+    it(
+      'resolves every UI locale and its licensed local flag',
+      /** Check integration inputs before Nuxt builds. */ () => {
+        for (const entry of appLocales) {
+          expect(entry.language).toMatch(/^[a-z]{2}(?:-[A-Z]{2})?$/);
+          expect(entry.name.trim()).not.toBe('');
+          expect(entry.file).toBe(`${entry.code}.json`);
+          expect(entry.dir).toBe(['ar', 'ur'].includes(entry.code) ? 'rtl' : 'ltr');
+          expect(getUiLocale(entry.code).code.toLowerCase()).toBe(entry.ui.replace('_', '-').toLowerCase());
+          expect(
+            readFileSync(new URL(`../../public/flags/${entry.flagCountry}.svg`, import.meta.url), 'utf8'),
+          ).toContain('<svg');
+        }
+      },
+    );
+  },
+);
 
-describe('website language coverage', /** Prevent the website from offering languages absent from the app. */ () => {
-  it('includes every website language without removing existing app options', /** Compare real registries rather than duplicate expected additions. */ () => {
-    const website = JSON.parse(readFileSync(new URL('../../../website/content/locales.json', import.meta.url), 'utf8'));
-    expect(appLocales).toHaveLength(17);
-    for (const code of Object.keys(website)) expect(localeCodes).toContain(code);
-    expect(new Set(localeCodes).size).toBe(localeCodes.length);
-  });
-});
+describe(
+  'website language coverage',
+  /** Prevent the website from offering languages absent from the app. */ () => {
+    it(
+      'includes every website language without removing existing app options',
+      /** Compare real registries rather than duplicate expected additions. */ () => {
+        const website = JSON.parse(
+          readFileSync(new URL('../../../website/content/locales.json', import.meta.url), 'utf8'),
+        );
+        expect(appLocales).toHaveLength(17);
+        for (const code of Object.keys(website)) expect(localeCodes).toContain(code);
+        expect(new Set(localeCodes).size).toBe(localeCodes.length);
+      },
+    );
+  },
+);
 
 /** Flatten and validate message leaves without silently accepting arrays or other nonmessage values. */
 function flattenMessages(messages: Record<string, unknown>, prefix = ''): Record<string, string> {
@@ -171,80 +194,99 @@ function validateRegistry(
   }
 }
 
-describe('catalog validation', /** Check the shipped resources and prove failure cases actually fail. */ () => {
-  it('compiles and renders every complete translated message', /** Catch syntax and parameter regressions beyond key parity. */ () => {
-    const english = loadLocale('en');
-    for (const code of localeCodes) validateCatalog(loadLocale(code), english);
-  });
-
-  it('rejects omitted, empty, and malformed messages and incompatible substitutions', /** Exercise actual failure paths with isolated fixtures. */ () => {
-    expect(/** Validate an omitted leaf. */ () => validateCatalog({}, { hello: 'Hello' })).toThrow('Catalog keys');
-    expect(/** Validate an empty leaf. */ () => validateCatalog({ hello: '' }, { hello: 'Hello' })).toThrow(
-      'Invalid message',
+describe(
+  'catalog validation',
+  /** Check the shipped resources and prove failure cases actually fail. */ () => {
+    it(
+      'compiles and renders every complete translated message',
+      /** Catch syntax and parameter regressions beyond key parity. */ () => {
+        const english = loadLocale('en');
+        for (const code of localeCodes) validateCatalog(loadLocale(code), english);
+      },
     );
-    expect(
-      /** Validate a wrong placeholder. */ () => validateCatalog({ hello: 'Hello {other}' }, { hello: 'Hello {name}' }),
-    ).toThrow('Parameters differ');
-    expect(
-      /** Validate malformed message syntax. */ () => validateCatalog({ hello: 'Hello {name' }, { hello: 'Hello' }),
-    ).toThrow();
-    expect(
-      /** Validate a broken linked message. */ () => validateCatalog({ hello: '@:missing' }, { hello: 'Hello' }),
-    ).toThrow('Linked target');
-  });
 
-  it('accepts valid linked messages, plural branches, and unchanged technical names', /** Avoid rejecting legitimate translations. */ () => {
-    validateCatalog(
-      { hello: 'Repovio', linked: '@:hello', count: 'none | one | {count} items' },
-      { hello: 'Repovio', linked: '@:hello', count: '{count} items' },
+    it(
+      'rejects omitted, empty, and malformed messages and incompatible substitutions',
+      /** Exercise actual failure paths with isolated fixtures. */ () => {
+        expect(/** Validate an omitted leaf. */ () => validateCatalog({}, { hello: 'Hello' })).toThrow('Catalog keys');
+        expect(/** Validate an empty leaf. */ () => validateCatalog({ hello: '' }, { hello: 'Hello' })).toThrow(
+          'Invalid message',
+        );
+        expect(
+          /** Validate a wrong placeholder. */ () =>
+            validateCatalog({ hello: 'Hello {other}' }, { hello: 'Hello {name}' }),
+        ).toThrow('Parameters differ');
+        expect(
+          /** Validate malformed message syntax. */ () => validateCatalog({ hello: 'Hello {name' }, { hello: 'Hello' }),
+        ).toThrow();
+        expect(
+          /** Validate a broken linked message. */ () => validateCatalog({ hello: '@:missing' }, { hello: 'Hello' }),
+        ).toThrow('Linked target');
+      },
     );
-  });
 
-  it('validates actual registration and rejects missing website languages, flags, direction, and UI mappings', /** Prove metadata failures cannot pass the coverage gate. */ () => {
-    const website = Object.keys(
-      JSON.parse(readFileSync(new URL('../../../website/content/locales.json', import.meta.url), 'utf8')),
+    it(
+      'accepts valid linked messages, plural branches, and unchanged technical names',
+      /** Avoid rejecting legitimate translations. */ () => {
+        validateCatalog(
+          { hello: 'Repovio', linked: '@:hello', count: 'none | one | {count} items' },
+          { hello: 'Repovio', linked: '@:hello', count: '{count} items' },
+        );
+      },
     );
-    /** Resolve assets from the checked-in public directory. */
-    const assetExists = (country: string): boolean =>
-      existsSync(new URL(`../../public/flags/${country}.svg`, import.meta.url));
-    validateRegistry(appLocales, website, assetExists);
-    expect(
-      /** Remove one required website entry. */ () =>
-        validateRegistry(
-          appLocales.filter(/** Omit Arabic. */ (entry) => entry.code !== 'ar'),
-          website,
-          assetExists,
-        ),
-    ).toThrow('Missing');
-    expect(
-      /** Simulate an absent licensed asset. */ () =>
-        validateRegistry(appLocales, website, /** Simulate a missing flag. */ () => false),
-    ).toThrow('Flag');
-    expect(
-      /** Supply an invalid reading direction. */ () =>
-        validateRegistry([{ ...appLocales[0], dir: 'rtl' }], [], assetExists),
-    ).toThrow('direction');
-    expect(
-      /** Supply an unmapped UI identifier. */ () =>
-        validateRegistry([{ ...appLocales[0], ui: 'missing' }], [], assetExists),
-    ).toThrow('UI locale');
-  });
-});
 
-it('ships translated prose in previously incomplete feature areas', /** Keep English fallback from masking untranslated screens. */ () => {
-  const english = flattenMessages(loadLocale('en'));
-  const proseKeys = [
-    'dashboard.totalDurationContext',
-    'jobs.errors.invalidCredentials',
-    'jobs.diagnostics.description',
-    'notifications.channels.dialogDescription',
-    'repositoryDetails.syncStatus.description',
-    'securityAlerts.description',
-    'changelog.empty',
-    'organizationWebhooks.secretHelp',
-  ];
-  for (const code of localeCodes.filter(/** Exclude the source language. */ (code) => code !== 'en')) {
-    const translated = flattenMessages(loadLocale(code));
-    for (const key of proseKeys) expect(translated[key], `${code}: ${key}`).not.toBe(english[key]);
-  }
-});
+    it(
+      'validates actual registration and rejects missing website languages, flags, direction, and UI mappings',
+      /** Prove metadata failures cannot pass the coverage gate. */ () => {
+        const website = Object.keys(
+          JSON.parse(readFileSync(new URL('../../../website/content/locales.json', import.meta.url), 'utf8')),
+        );
+        /** Resolve assets from the checked-in public directory. */
+        const assetExists = (country: string): boolean =>
+          existsSync(new URL(`../../public/flags/${country}.svg`, import.meta.url));
+        validateRegistry(appLocales, website, assetExists);
+        expect(
+          /** Remove one required website entry. */ () =>
+            validateRegistry(
+              appLocales.filter(/** Omit Arabic. */ (entry) => entry.code !== 'ar'),
+              website,
+              assetExists,
+            ),
+        ).toThrow('Missing');
+        expect(
+          /** Simulate an absent licensed asset. */ () =>
+            validateRegistry(appLocales, website, /** Simulate a missing flag. */ () => false),
+        ).toThrow('Flag');
+        expect(
+          /** Supply an invalid reading direction. */ () =>
+            validateRegistry([{ ...appLocales[0], dir: 'rtl' }], [], assetExists),
+        ).toThrow('direction');
+        expect(
+          /** Supply an unmapped UI identifier. */ () =>
+            validateRegistry([{ ...appLocales[0], ui: 'missing' }], [], assetExists),
+        ).toThrow('UI locale');
+      },
+    );
+  },
+);
+
+it(
+  'ships translated prose in previously incomplete feature areas',
+  /** Keep English fallback from masking untranslated screens. */ () => {
+    const english = flattenMessages(loadLocale('en'));
+    const proseKeys = [
+      'dashboard.totalDurationContext',
+      'jobs.errors.invalidCredentials',
+      'jobs.diagnostics.description',
+      'notifications.channels.dialogDescription',
+      'repositoryDetails.syncStatus.description',
+      'securityAlerts.description',
+      'changelog.empty',
+      'organizationWebhooks.secretHelp',
+    ];
+    for (const code of localeCodes.filter(/** Exclude the source language. */ (code) => code !== 'en')) {
+      const translated = flattenMessages(loadLocale(code));
+      for (const key of proseKeys) expect(translated[key], `${code}: ${key}`).not.toBe(english[key]);
+    }
+  },
+);

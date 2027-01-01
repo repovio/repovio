@@ -15,36 +15,45 @@ const base = {
   user: { id: 1, login: 'author' },
 };
 
-describe('Gitea-compatible work-item normalization', /** Groups scenarios for Gitea-compatible work-item normalization. */ () => {
-  it('retains issue actors, labels, milestone, and timestamps', /** Verifies retains issue actors, labels, milestone, and timestamps. */ () => {
-    expect(toProviderIssue({ ...base, milestone: { title: 'v1' } })).toMatchObject({
-      assignees: [{ providerActorId: '2', username: 'reviewer' }],
-      author: { providerActorId: '1', username: 'author' },
-      body: 'Provider **Markdown**',
-      labels: [{ color: 'ff0000', name: 'bug', providerLabelId: '3' }],
-      milestone: 'v1',
-      number: '7',
-      providerIssueId: '70',
-      state: 'OPEN',
-    });
-  });
+describe(
+  'Gitea-compatible work-item normalization',
+  /** Groups scenarios for Gitea-compatible work-item normalization. */ () => {
+    it(
+      'retains issue actors, labels, milestone, and timestamps',
+      /** Verifies retains issue actors, labels, milestone, and timestamps. */ () => {
+        expect(toProviderIssue({ ...base, milestone: { title: 'v1' } })).toMatchObject({
+          assignees: [{ providerActorId: '2', username: 'reviewer' }],
+          author: { providerActorId: '1', username: 'author' },
+          body: 'Provider **Markdown**',
+          labels: [{ color: 'ff0000', name: 'bug', providerLabelId: '3' }],
+          milestone: 'v1',
+          number: '7',
+          providerIssueId: '70',
+          state: 'OPEN',
+        });
+      },
+    );
 
-  it('keeps pull-request lifecycle and branches separate from workflow state', /** Verifies keeps pull-request lifecycle and branches separate from workflow state. */ () => {
-    expect(
-      toProviderPullRequest({
-        ...base,
-        base: { ref: 'main' },
-        draft: true,
-        head: { ref: 'feature/work' },
-        html_url: 'https://forge.example.test/owner/repo/pulls/7',
-        merged: false,
-      }),
-    ).toMatchObject({
-      draft: true,
-      providerPullRequestId: '70',
-      sourceBranch: 'feature/work',
-      state: 'OPEN',
-      targetBranch: 'main',
-    });
-  });
-});
+    it(
+      'keeps pull-request lifecycle and branches separate from workflow state',
+      /** Verifies keeps pull-request lifecycle and branches separate from workflow state. */ () => {
+        expect(
+          toProviderPullRequest({
+            ...base,
+            base: { ref: 'main' },
+            draft: true,
+            head: { ref: 'feature/work' },
+            html_url: 'https://forge.example.test/owner/repo/pulls/7',
+            merged: false,
+          }),
+        ).toMatchObject({
+          draft: true,
+          providerPullRequestId: '70',
+          sourceBranch: 'feature/work',
+          state: 'OPEN',
+          targetBranch: 'main',
+        });
+      },
+    );
+  },
+);

@@ -110,106 +110,109 @@ async function fixture(page: Page, role = 'SYSTEM_ADMIN', failRefreshOnce = fals
 for (const locale of ['en', 'de']) {
   for (const surface of ['page', 'legacy']) {
     for (const width of [390, 1440]) {
-      test(`deletes local repository with cancellation, errors and retry (${locale}, ${surface}, ${width})`, /** Verify the real shared action and its parent refresh/navigation. */ async ({
-        page,
-      }, testInfo) => {
-        const de = locale === 'de';
-        await page.setViewportSize({ width, height: 900 });
-        await page
-          .context()
-          .addCookies([{ name: 'repovio-locale', value: locale, url: testInfo.project.use.baseURL! }]);
-        const state = await fixture(page);
-        await page.goto(surface === 'page' ? '/repositories/repository-1' : '/repositories?repository=repository-1');
-        const trigger = page.getByRole('button', {
-          name: de ? 'Repository löschen' : 'Delete repository',
-          exact: true,
-        });
-        const dialog = page.getByRole('dialog', { name: de ? 'Entfernen bestätigen' : 'Confirm removal' });
-        await expect(trigger).toBeVisible();
-        await trigger.click();
-        await expect(dialog).toContainText('fixture/disposable');
-        await expect(dialog).toContainText(
-          de ? 'beim Anbieter bleiben unverändert' : 'at the provider remain unchanged',
-        );
-        await dialog.getByRole('button', { name: de ? 'Abbrechen' : 'Cancel', exact: true }).click();
-        await expect(dialog).toBeHidden();
-        await expect(trigger).toBeFocused();
-        expect(state.requests()).toBe(0);
-        await trigger.click();
-        const confirm = dialog.getByRole('button', { name: de ? 'Entfernen' : 'Remove', exact: true });
-        await confirm.click();
-        await expect(dialog.getByRole('alert')).toContainText(de ? 'nicht abgeschlossen' : 'could not be completed');
-        await confirm.click();
-        await expect(dialog.getByRole('alert')).toContainText(
-          de ? 'Synchronisierung läuft' : 'Synchronization is running',
-        );
-        await page.screenshot({ path: testInfo.outputPath('repository-delete-conflict.png') });
-        await confirm.click();
-        await expect(confirm).toBeDisabled();
-        await expect(
-          page.getByRole('button', {
+      test(
+        `deletes local repository with cancellation, errors and retry (${locale}, ${surface}, ${width})`,
+        /** Verify the real shared action and its parent refresh/navigation. */ async ({ page }, testInfo) => {
+          const de = locale === 'de';
+          await page.setViewportSize({ width, height: 900 });
+          await page
+            .context()
+            .addCookies([{ name: 'repovio-locale', value: locale, url: testInfo.project.use.baseURL! }]);
+          const state = await fixture(page);
+          await page.goto(surface === 'page' ? '/repositories/repository-1' : '/repositories?repository=repository-1');
+          const trigger = page.getByRole('button', {
             name: de ? 'Repository löschen' : 'Delete repository',
             exact: true,
-            includeHidden: true,
-          }),
-        ).toBeDisabled();
-        await expect(dialog.getByRole('button', { name: de ? 'Abbrechen' : 'Cancel', exact: true })).toBeDisabled();
-        await page.keyboard.press('Escape');
-        await expect(dialog).toBeVisible();
-        await expect.poll(state.requests).toBe(3);
-        await state.complete();
-        await expect(dialog).toBeHidden();
-        await expect(page).toHaveURL(/\/repositories$/);
-        await expect(page.getByRole('link', { name: 'disposable', exact: true })).toHaveCount(0);
-        await expect(trigger).toHaveCount(0);
-        await expect
-          .poll(
-            /** Ensure the refreshed layout fits the viewport. */ () =>
-              page.evaluate(
-                /** Compare document width with the visible viewport. */ () =>
-                  document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-              ),
-          )
-          .toBe(true);
-      });
+          });
+          const dialog = page.getByRole('dialog', { name: de ? 'Entfernen bestätigen' : 'Confirm removal' });
+          await expect(trigger).toBeVisible();
+          await trigger.click();
+          await expect(dialog).toContainText('fixture/disposable');
+          await expect(dialog).toContainText(
+            de ? 'beim Anbieter bleiben unverändert' : 'at the provider remain unchanged',
+          );
+          await dialog.getByRole('button', { name: de ? 'Abbrechen' : 'Cancel', exact: true }).click();
+          await expect(dialog).toBeHidden();
+          await expect(trigger).toBeFocused();
+          expect(state.requests()).toBe(0);
+          await trigger.click();
+          const confirm = dialog.getByRole('button', { name: de ? 'Entfernen' : 'Remove', exact: true });
+          await confirm.click();
+          await expect(dialog.getByRole('alert')).toContainText(de ? 'nicht abgeschlossen' : 'could not be completed');
+          await confirm.click();
+          await expect(dialog.getByRole('alert')).toContainText(
+            de ? 'Synchronisierung läuft' : 'Synchronization is running',
+          );
+          await page.screenshot({ path: testInfo.outputPath('repository-delete-conflict.png') });
+          await confirm.click();
+          await expect(confirm).toBeDisabled();
+          await expect(
+            page.getByRole('button', {
+              name: de ? 'Repository löschen' : 'Delete repository',
+              exact: true,
+              includeHidden: true,
+            }),
+          ).toBeDisabled();
+          await expect(dialog.getByRole('button', { name: de ? 'Abbrechen' : 'Cancel', exact: true })).toBeDisabled();
+          await page.keyboard.press('Escape');
+          await expect(dialog).toBeVisible();
+          await expect.poll(state.requests).toBe(3);
+          await state.complete();
+          await expect(dialog).toBeHidden();
+          await expect(page).toHaveURL(/\/repositories$/);
+          await expect(page.getByRole('link', { name: 'disposable', exact: true })).toHaveCount(0);
+          await expect(trigger).toHaveCount(0);
+          await expect
+            .poll(
+              /** Ensure the refreshed layout fits the viewport. */ () =>
+                page.evaluate(
+                  /** Compare document width with the visible viewport. */ () =>
+                    document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+                ),
+            )
+            .toBe(true);
+        },
+      );
     }
   }
 }
 
 for (const role of ['VIEWER', 'MANAGER']) {
-  test(`hides repository deletion from ${role}`, /** Keep role restrictions consistent on the page and dialog. */ async ({
-    page,
-  }) => {
-    await fixture(page, role);
-    for (const url of ['/repositories/repository-1', '/repositories?repository=repository-1']) {
-      await page.goto(url);
-      await expect(page.getByRole('link', { name: 'Open in provider' }).last()).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Delete repository', exact: true })).toHaveCount(0);
-    }
-  });
+  test(
+    `hides repository deletion from ${role}`,
+    /** Keep role restrictions consistent on the page and dialog. */ async ({ page }) => {
+      await fixture(page, role);
+      for (const url of ['/repositories/repository-1', '/repositories?repository=repository-1']) {
+        await page.goto(url);
+        await expect(page.getByRole('link', { name: 'Open in provider' }).last()).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Delete repository', exact: true })).toHaveCount(0);
+      }
+    },
+  );
 }
 
-test('a failed destination list load never repeats successful deletion', /** Keep the full action pending and retain successful deletion across refresh failures. */ async ({
-  page,
-}) => {
-  const state = await fixture(page, 'SYSTEM_ADMIN', true);
-  await page.goto('/repositories?repository=repository-1');
-  await page.getByRole('button', { name: 'Delete repository', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: 'Confirm removal' });
-  const confirm = dialog.getByRole('button', { name: 'Remove', exact: true });
-  await confirm.click();
-  await expect(dialog.getByRole('alert')).toBeVisible();
-  await confirm.click();
-  await expect(dialog.getByRole('alert')).toContainText('Synchronization is running');
-  await confirm.click();
-  await expect.poll(state.requests).toBe(3);
-  await state.complete();
-  await expect(page).toHaveURL(/\/repositories$/);
-  await expect.poll(state.refreshRequests).toBe(1);
-  await state.completeRefresh();
-  await expect(page.getByText('Could not load: Repositories', { exact: true })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole('link', { name: 'disposable', exact: true })).toHaveCount(0);
-  expect(state.requests()).toBe(3);
-  await expect.poll(state.refreshRequests).toBe(2);
-});
+test(
+  'a failed destination list load never repeats successful deletion',
+  /** Keep the full action pending and retain successful deletion across refresh failures. */ async ({ page }) => {
+    const state = await fixture(page, 'SYSTEM_ADMIN', true);
+    await page.goto('/repositories?repository=repository-1');
+    await page.getByRole('button', { name: 'Delete repository', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Confirm removal' });
+    const confirm = dialog.getByRole('button', { name: 'Remove', exact: true });
+    await confirm.click();
+    await expect(dialog.getByRole('alert')).toBeVisible();
+    await confirm.click();
+    await expect(dialog.getByRole('alert')).toContainText('Synchronization is running');
+    await confirm.click();
+    await expect.poll(state.requests).toBe(3);
+    await state.complete();
+    await expect(page).toHaveURL(/\/repositories$/);
+    await expect.poll(state.refreshRequests).toBe(1);
+    await state.completeRefresh();
+    await expect(page.getByText('Could not load: Repositories', { exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('link', { name: 'disposable', exact: true })).toHaveCount(0);
+    expect(state.requests()).toBe(3);
+    await expect.poll(state.refreshRequests).toBe(2);
+  },
+);

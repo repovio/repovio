@@ -14,71 +14,89 @@ function setRequiredEnvironment(): void {
   process.env.TOKEN_ENCRYPTION_KEY = 'MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=';
 }
 
-describe('environment configuration', /** Groups scenarios for environment configuration. */ () => {
-  beforeEach(
-    /** Prepares shared test state for beforeEach. */ () => {
-      process.env = { ...originalEnv, NODE_ENV: 'test' };
-      setRequiredEnvironment();
-      delete process.env.WEB_PUSH_VAPID_PUBLIC_KEY;
-      delete process.env.WEB_PUSH_VAPID_PRIVATE_KEY;
-      delete process.env.WEB_PUSH_VAPID_SUBJECT;
-    },
-  );
-
-  afterAll(
-    /** Restores shared test state for afterAll. */ () => {
-      process.env = originalEnv;
-    },
-  );
-
-  it('loads defaults for a valid configuration', /** Verifies loads defaults for a valid configuration. */ () => {
-    const environment = loadEnvironment(process.env);
-
-    expect(environment.CORS_ORIGIN).toBe('http://localhost:3000');
-    expect(environment.PORT).toBe(3001);
-    expect(environment.SCHEDULER_ENABLED).toBe(true);
-    expect(environment.SCHEDULER_SYNC_INTERVAL_SECONDS).toBe(1_800);
-    expect(environment.WEB_PUSH_VAPID_PUBLIC_KEY).toBe('');
-    expect(environment.isTest).toBe(true);
-  });
-
-  it('requires a complete browser-push VAPID configuration', /** Verifies requires a complete browser-push VAPID configuration. */ () => {
-    process.env.WEB_PUSH_VAPID_PUBLIC_KEY = 'public-key';
-
-    expect(
-      /** Evaluates `loadEnvironment(process.env)` when expect invokes this callback. */ () =>
-        loadEnvironment(process.env),
-    ).toThrow('WEB_PUSH_VAPID_PRIVATE_KEY');
-  });
-
-  it('rejects an encryption key that is not 32 bytes', /** Verifies rejects an encryption key that is not 32 bytes. */ () => {
-    process.env.TOKEN_ENCRYPTION_KEY = 'not-a-valid-32-byte-key';
-
-    expect(
-      /** Evaluates `loadEnvironment(process.env)` when expect invokes this callback. */ () =>
-        loadEnvironment(process.env),
-    ).toThrow('TOKEN_ENCRYPTION_KEY');
-  });
-
-  it('requires an OAuth client secret when an OAuth client ID is configured', /** Verifies requires an OAuth client secret when an OAuth client ID is configured. */ () => {
-    process.env.GITHUB_OAUTH_CLIENT_ID = 'github-client';
-
-    expect(
-      /** Evaluates `loadEnvironment(process.env)` when expect invokes this callback. */ () =>
-        loadEnvironment(process.env),
-    ).toThrow('GITHUB_OAUTH_CLIENT_SECRET');
-  });
-
-  it('uses deliberately unusable secret placeholders in the environment template', /** Verifies uses deliberately unusable secret placeholders in the environment template. */ () => {
-    const template = readFileSync(
-      resolve(fileURLToPath(new URL('.', import.meta.url)), '../../../../.env.example'),
-      'utf8',
+describe(
+  'environment configuration',
+  /** Groups scenarios for environment configuration. */ () => {
+    beforeEach(
+      /** Prepares shared test state for beforeEach. */ () => {
+        process.env = { ...originalEnv, NODE_ENV: 'test' };
+        setRequiredEnvironment();
+        delete process.env.WEB_PUSH_VAPID_PUBLIC_KEY;
+        delete process.env.WEB_PUSH_VAPID_PRIVATE_KEY;
+        delete process.env.WEB_PUSH_VAPID_SUBJECT;
+      },
     );
 
-    expect(template).toContain('POSTGRES_PASSWORD=replace-with-a-unique-postgresql-password');
-    expect(template).not.toContain('INITIAL_ADMIN_PASSWORD');
-    expect(template).not.toContain('INITIAL_ADMIN_USERNAME');
-    expect(template).toContain('TOKEN_ENCRYPTION_KEY=replace-with-a-base64-encoded-32-byte-key');
-    expect(template).not.toContain('MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=');
-  });
-});
+    afterAll(
+      /** Restores shared test state for afterAll. */ () => {
+        process.env = originalEnv;
+      },
+    );
+
+    it(
+      'loads defaults for a valid configuration',
+      /** Verifies loads defaults for a valid configuration. */ () => {
+        const environment = loadEnvironment(process.env);
+
+        expect(environment.CORS_ORIGIN).toBe('http://localhost:3000');
+        expect(environment.PORT).toBe(3001);
+        expect(environment.SCHEDULER_ENABLED).toBe(true);
+        expect(environment.SCHEDULER_SYNC_INTERVAL_SECONDS).toBe(1_800);
+        expect(environment.WEB_PUSH_VAPID_PUBLIC_KEY).toBe('');
+        expect(environment.isTest).toBe(true);
+      },
+    );
+
+    it(
+      'requires a complete browser-push VAPID configuration',
+      /** Verifies requires a complete browser-push VAPID configuration. */ () => {
+        process.env.WEB_PUSH_VAPID_PUBLIC_KEY = 'public-key';
+
+        expect(
+          /** Evaluates `loadEnvironment(process.env)` when expect invokes this callback. */ () =>
+            loadEnvironment(process.env),
+        ).toThrow('WEB_PUSH_VAPID_PRIVATE_KEY');
+      },
+    );
+
+    it(
+      'rejects an encryption key that is not 32 bytes',
+      /** Verifies rejects an encryption key that is not 32 bytes. */ () => {
+        process.env.TOKEN_ENCRYPTION_KEY = 'not-a-valid-32-byte-key';
+
+        expect(
+          /** Evaluates `loadEnvironment(process.env)` when expect invokes this callback. */ () =>
+            loadEnvironment(process.env),
+        ).toThrow('TOKEN_ENCRYPTION_KEY');
+      },
+    );
+
+    it(
+      'requires an OAuth client secret when an OAuth client ID is configured',
+      /** Verifies requires an OAuth client secret when an OAuth client ID is configured. */ () => {
+        process.env.GITHUB_OAUTH_CLIENT_ID = 'github-client';
+
+        expect(
+          /** Evaluates `loadEnvironment(process.env)` when expect invokes this callback. */ () =>
+            loadEnvironment(process.env),
+        ).toThrow('GITHUB_OAUTH_CLIENT_SECRET');
+      },
+    );
+
+    it(
+      'uses deliberately unusable secret placeholders in the environment template',
+      /** Verifies uses deliberately unusable secret placeholders in the environment template. */ () => {
+        const template = readFileSync(
+          resolve(fileURLToPath(new URL('.', import.meta.url)), '../../../../.env.example'),
+          'utf8',
+        );
+
+        expect(template).toContain('POSTGRES_PASSWORD=replace-with-a-unique-postgresql-password');
+        expect(template).not.toContain('INITIAL_ADMIN_PASSWORD');
+        expect(template).not.toContain('INITIAL_ADMIN_USERNAME');
+        expect(template).toContain('TOKEN_ENCRYPTION_KEY=replace-with-a-base64-encoded-32-byte-key');
+        expect(template).not.toContain('MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=');
+      },
+    );
+  },
+);

@@ -260,7 +260,8 @@
       "retry": "Po poprawieniu dostępu lub dostępności funkcji zamknij to okno i ponów zadanie. Samo ponowienie nie nadaje uprawnień.",
       "providerAccounts": "Zarządzaj kontami dostawców"
     },
-    "retryAt": "Następna próba najwcześniej: {time}"
+    "retryAt": "Następna próba najwcześniej: {time}",
+    "paused": "Synchronizacja wstrzymana"
   },
   "layout": {
     "toggleMetrics": "Pokaż lub ukryj wskaźniki",
@@ -745,7 +746,8 @@
       "running": "Import w toku",
       "failed": "Import nie powiódł się",
       "emptyActive": "Trwa pobieranie wykonań workflow.",
-      "emptyNever": "Wykonania workflow nie zostały jeszcze zaimportowane."
+      "emptyNever": "Wykonania workflow nie zostały jeszcze zaimportowane.",
+      "paused": "Import wstrzymany"
     }
   },
   "notifications": {

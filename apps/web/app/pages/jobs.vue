@@ -107,16 +107,19 @@
           <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.requestedAt) }}</span>
         </template>
         <template #runAfter-cell="{ row }">
-          <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.runAfter) }}</span>
+          <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(scheduledTime(row.original)) }}</span>
         </template>
         <template #startedAt-cell="{ row }">
           <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.startedAt) }}</span>
         </template>
         <template #lastError-cell="{ row }">
           <ModulesJobsWarningDetails v-if="row.original.status === 'WARNING'" :job="row.original" />
-          <p v-else-if="row.original.lastError" class="max-w-72 whitespace-normal text-xs text-error">
-            {{ $t(`jobs.errors.${syncErrorKind(row.original.lastError)}`) }}
-          </p>
+          <ModulesJobsSyncNote
+            v-else-if="currentSyncError(row.original)"
+            class="block max-w-72 whitespace-normal text-xs"
+            :class="row.original.rateLimitedUntil ? 'text-warning' : 'text-error'"
+            :sync="row.original"
+          />
           <span v-else class="text-sm text-muted">—</span>
         </template>
         <template v-if="isAdmin" #actions-header="{ column }">
@@ -175,7 +178,7 @@ import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import { useAuthStore } from '~/store/auth';
 import type { RepositorySyncJob, RepositorySyncJobStatus, RepositorySyncJobSummary } from '~/types/api/resources';
-import { syncErrorKind } from '~/util/sync-error';
+import { currentSyncError, scheduledTime } from '~/util/sync-status';
 
 const refreshIntervalMs = 5_000;
 const { t } = useI18n();

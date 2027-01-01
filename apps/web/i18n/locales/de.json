@@ -260,7 +260,8 @@
       "retry": "Schließe nach der Korrektur von Zugriff oder Funktionsverfügbarkeit diesen Dialog und versuche den Job erneut. Ein erneuter Versuch allein erteilt keinen Zugriff.",
       "providerAccounts": "Provider-Konten verwalten"
     },
-    "retryAt": "Nächster Versuch frühestens: {time}"
+    "retryAt": "Nächster Versuch frühestens: {time}",
+    "paused": "Synchronisierung pausiert"
   },
   "layout": {
     "toggleMetrics": "Kennzahlen ein- oder ausblenden",
@@ -745,7 +746,8 @@
       "running": "Import läuft",
       "failed": "Import fehlgeschlagen",
       "emptyActive": "Workflow-Ausführungen werden abgerufen.",
-      "emptyNever": "Es wurden noch keine Workflow-Ausführungen importiert."
+      "emptyNever": "Es wurden noch keine Workflow-Ausführungen importiert.",
+      "paused": "Import pausiert"
     }
   },
   "notifications": {

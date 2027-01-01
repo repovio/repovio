@@ -52,7 +52,7 @@ Each task is one validated commit and includes its tests. No setup is necessary.
 
 **Independent test**: Hold a Provider Account with a queued Repository, open both pages, and let the hold expire.
 
-- [ ] T004 [US2] Extend `apps/web/app/util/sync-status.ts` by the hold and the earliest retry time, the later of
+- [x] T004 [US2] Extend `apps/web/app/util/sync-status.ts` by the hold and the earliest retry time, the later of
       `rateLimitedUntil` and `runAfter`. Show it in `workflow-runs/import-status.vue`, and in the notes and the
       **Scheduled** column of `apps/web/app/pages/jobs.vue`. Use the shared note in
       `repositories/details/sync-status-card.vue`, so that no page shows an outdated rate-limit error. Add the texts in

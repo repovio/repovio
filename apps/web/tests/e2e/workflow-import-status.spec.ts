@@ -159,6 +159,40 @@ test(
   },
 );
 
+for (const [timezoneId, time] of [
+  ['America/New_York', 'Jan 1, 2027, 07:30'],
+  ['Asia/Tokyo', 'Jan 1, 2027, 21:30'],
+] as const) {
+  test.describe(
+    `rate limit in ${timezoneId}`,
+    /** Use the timezone of the browser. */ () => {
+      test.use({ timezoneId });
+      test(
+        'explains a hold and clears it when it expires',
+        /** Checks a hold that another repository caused, then an outdated error of this job. */ async ({ page }) => {
+          const server = await openImport(page, {
+            rateLimitedUntil: '2027-01-01T12:30:00.000Z',
+            runAfter: '2027-01-01T11:59:00.000Z',
+            status: 'PENDING',
+          });
+          const status = page.locator('[data-import-status]');
+          await expect(status.getByRole('status')).toHaveText('Import paused');
+          await expect(status).toContainText(
+            'The provider rate limit was reached. Synchronization will resume automatically.',
+          );
+          await expect(status).toContainText(`Earliest next attempt: ${time}`);
+          await expect(page.getByText('Workflow runs are being retrieved.')).toBeVisible();
+
+          server.syncState = { lastError: 'Provider rate limit reached.', status: 'PENDING' };
+          await page.clock.runFor(5_500);
+          await expect(status.getByRole('status')).toHaveText('Import queued');
+          await expect(status).not.toContainText('rate limit');
+        },
+      );
+    },
+  );
+}
+
 for (const locale of ['en', 'de', 'ar']) {
   test(
     `keeps the status readable in ${locale}`,
@@ -170,12 +204,13 @@ for (const locale of ['en', 'de', 'ar']) {
       );
       const status = page.locator('[data-import-status]');
       await expect(status.getByRole('progressbar')).toBeVisible();
-      for (const state of ['running', 'retry', 'failed']) {
+      for (const state of ['running', 'paused', 'retry', 'failed']) {
         if (state !== 'running') {
           server.syncState = {
             lastError: 'Provider network request failed.',
+            rateLimitedUntil: state === 'paused' ? '2027-01-01T12:30:00.000Z' : null,
             runAfter: '2027-01-01T12:05:00.000Z',
-            status: state === 'retry' ? 'PENDING' : 'FAILED',
+            status: state === 'failed' ? 'FAILED' : 'PENDING',
           };
           const text = await status.textContent();
           await page.clock.runFor(5_500);

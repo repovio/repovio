@@ -260,7 +260,8 @@
       "retry": "Setelah memperbaiki akses atau ketersediaan fitur, tutup dialog ini dan coba lagi pekerjaannya. Mencoba ulang saja tidak memberikan akses.",
       "providerAccounts": "Kelola akun penyedia"
     },
-    "retryAt": "Percobaan berikutnya paling cepat: {time}"
+    "retryAt": "Percobaan berikutnya paling cepat: {time}",
+    "paused": "Sinkronisasi dijeda"
   },
   "layout": {
     "toggleMetrics": "Tampilkan atau sembunyikan metrik ringkasan",
@@ -745,7 +746,8 @@
       "running": "Impor sedang berjalan",
       "failed": "Impor gagal",
       "emptyActive": "Eksekusi alur kerja sedang diambil.",
-      "emptyNever": "Eksekusi alur kerja belum diimpor."
+      "emptyNever": "Eksekusi alur kerja belum diimpor.",
+      "paused": "Impor dijeda"
     }
   },
   "notifications": {

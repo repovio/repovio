@@ -260,7 +260,8 @@
       "retry": "Después de corregir el acceso o la disponibilidad de las funciones, cierra este diálogo y vuelve a intentar la tarea. Reintentarlo por sí solo no concede acceso.",
       "providerAccounts": "Gestionar cuentas de proveedores"
     },
-    "retryAt": "Próximo intento como muy pronto: {time}"
+    "retryAt": "Próximo intento como muy pronto: {time}",
+    "paused": "Sincronización en pausa"
   },
   "layout": {
     "toggleMetrics": "Mostrar u ocultar indicadores",
@@ -745,7 +746,8 @@
       "running": "Importación en curso",
       "failed": "La importación falló",
       "emptyActive": "Se están obteniendo las ejecuciones de flujo.",
-      "emptyNever": "Las ejecuciones de flujo aún no se han importado."
+      "emptyNever": "Las ejecuciones de flujo aún no se han importado.",
+      "paused": "Importación en pausa"
     }
   },
   "notifications": {

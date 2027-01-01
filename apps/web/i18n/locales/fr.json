@@ -260,7 +260,8 @@
       "retry": "Après avoir corrigé l’accès ou la disponibilité des fonctionnalités, fermez cette boîte de dialogue et relancez la tâche. Réessayer ne suffit pas à accorder un accès.",
       "providerAccounts": "Gérer les comptes fournisseurs"
     },
-    "retryAt": "Prochaine tentative au plus tôt : {time}"
+    "retryAt": "Prochaine tentative au plus tôt : {time}",
+    "paused": "Synchronisation en pause"
   },
   "layout": {
     "toggleMetrics": "Afficher ou masquer les indicateurs",
@@ -745,7 +746,8 @@
       "running": "Importation en cours",
       "failed": "Échec de l’importation",
       "emptyActive": "Les exécutions de flux sont en cours de récupération.",
-      "emptyNever": "Les exécutions de flux n’ont pas encore été importées."
+      "emptyNever": "Les exécutions de flux n’ont pas encore été importées.",
+      "paused": "Importation en pause"
     }
   },
   "notifications": {

@@ -260,7 +260,8 @@
       "retry": "Após corrigir o acesso ou a disponibilidade das funcionalidades, feche esta janela e tente executar a tarefa novamente. Repetir a tentativa por si só não concede acesso.",
       "providerAccounts": "Gerir contas de fornecedores"
     },
-    "retryAt": "Próxima tentativa, no mínimo: {time}"
+    "retryAt": "Próxima tentativa, no mínimo: {time}",
+    "paused": "Sincronização em pausa"
   },
   "layout": {
     "toggleMetrics": "Mostrar ou ocultar indicadores",
@@ -745,7 +746,8 @@
       "running": "Importação em curso",
       "failed": "A importação falhou",
       "emptyActive": "As execuções de workflow estão a ser obtidas.",
-      "emptyNever": "As execuções de workflow ainda não foram importadas."
+      "emptyNever": "As execuções de workflow ainda não foram importadas.",
+      "paused": "Importação em pausa"
     }
   },
   "notifications": {

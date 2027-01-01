@@ -260,7 +260,8 @@
       "retry": "Dopo aver corretto l’accesso o la disponibilità delle funzionalità, chiudi questa finestra e riprova il processo. Riprovare da solo non concede l’accesso.",
       "providerAccounts": "Gestisci gli account provider"
     },
-    "retryAt": "Prossimo tentativo non prima di: {time}"
+    "retryAt": "Prossimo tentativo non prima di: {time}",
+    "paused": "Sincronizzazione in pausa"
   },
   "layout": {
     "toggleMetrics": "Mostra o nascondi gli indicatori",
@@ -745,7 +746,8 @@
       "running": "Importazione in corso",
       "failed": "Importazione non riuscita",
       "emptyActive": "Le esecuzioni workflow sono in fase di recupero.",
-      "emptyNever": "Le esecuzioni workflow non sono ancora state importate."
+      "emptyNever": "Le esecuzioni workflow non sono ancora state importate.",
+      "paused": "Importazione in pausa"
     }
   },
   "notifications": {

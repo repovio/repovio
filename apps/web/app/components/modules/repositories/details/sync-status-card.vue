@@ -69,14 +69,17 @@
       :title="$t('jobs.status.WARNING')"
     />
     <UAlert
-      v-else-if="repository.syncState.lastError"
+      v-else-if="currentSyncError(repository.syncState)"
       class="mt-4"
-      color="error"
-      icon="i-lucide-circle-alert"
       variant="subtle"
-      :description="$t(`jobs.errors.${syncErrorKind(repository.syncState.lastError)}`)"
-      :title="$t('repositoryDetails.syncStatus.latestError')"
-    />
+      :color="repository.syncState.rateLimitedUntil ? 'warning' : 'error'"
+      :icon="repository.syncState.rateLimitedUntil ? 'i-lucide-hourglass' : 'i-lucide-circle-alert'"
+      :title="$t(repository.syncState.rateLimitedUntil ? 'jobs.paused' : 'repositoryDetails.syncStatus.latestError')"
+    >
+      <template #description>
+        <ModulesJobsSyncNote :sync="repository.syncState" />
+      </template>
+    </UAlert>
     <p v-if="activeJob" class="mt-4 text-sm text-muted">
       {{ $t('repositoryDetails.syncStatus.activeJob', { scopes: scopeLabels }) }}
     </p>
@@ -90,7 +93,7 @@ import { computed } from 'vue';
 import { defineProps } from 'vue';
 import { useDateTime } from '~/composables/use-date-time';
 import type { RepositoryDetail } from '~/types/api/resources';
-import { syncErrorKind } from '~/util/sync-error';
+import { currentSyncError } from '~/util/sync-status';
 
 const props = defineProps<{ repository: RepositoryDetail }>();
 const { t } = useI18n();

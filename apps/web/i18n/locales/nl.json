@@ -260,7 +260,8 @@
       "retry": "Sluit dit dialoogvenster nadat je de toegang of beschikbaarheid hebt hersteld en probeer de taak opnieuw. Alleen opnieuw proberen verleent geen toegang.",
       "providerAccounts": "Provideraccounts beheren"
     },
-    "retryAt": "Volgende poging op zijn vroegst: {time}"
+    "retryAt": "Volgende poging op zijn vroegst: {time}",
+    "paused": "Synchronisatie gepauzeerd"
   },
   "layout": {
     "toggleMetrics": "Kerncijfers tonen of verbergen",
@@ -745,7 +746,8 @@
       "running": "Import wordt uitgevoerd",
       "failed": "Import mislukt",
       "emptyActive": "Workflowuitvoeringen worden opgehaald.",
-      "emptyNever": "Er zijn nog geen workflowuitvoeringen geïmporteerd."
+      "emptyNever": "Er zijn nog geen workflowuitvoeringen geïmporteerd.",
+      "paused": "Import gepauzeerd"
     }
   },
   "notifications": {

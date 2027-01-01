@@ -235,8 +235,17 @@ for (const { locale, width } of [
       expect(colors.actual).toBe(colors.expected);
       await page.screenshot({ path: testInfo.outputPath(`organization-badge-${locale}.png`), fullPage: true });
       await page
-        .getByRole('button', { name: locale === 'de' ? 'Repository bearbeiten' : 'Edit repository', exact: true })
+        .getByRole('link', { name: locale === 'de' ? 'Repository bearbeiten' : 'Edit repository', exact: true })
         .click();
+      await expect(page).toHaveURL(`/repositories/${repositoryId}/settings`);
+      await page
+        .getByRole('navigation', {
+          name: locale === 'de' ? 'Bereiche der Repository-Einstellungen' : 'Repository settings sections',
+          exact: true,
+        })
+        .getByRole('link', { name: 'Webhook', exact: true })
+        .click();
+      await expect(page).toHaveURL(`/repositories/${repositoryId}/settings?tab=webhook`);
       const inherited = page.getByText(locale === 'de' ? 'Organisations-Webhook: acme' : 'Organization webhook: acme', {
         exact: true,
       });

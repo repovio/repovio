@@ -125,12 +125,13 @@ export const applicationSettingsSchema = ApiUpdateApplicationSettingsSchema;
 export const providerTypes = ['GITHUB', 'GITLAB', 'FORGEJO', 'GITEA'] as const;
 
 /** Validate the fields required for an OAuth provider authorization. */
-export const providerOAuthFormSchema = ApiCreateProviderAccountSchema.omit({ accessToken: true, enabled: true }).extend(
-  {
+export const providerOAuthFormSchema = ApiCreateProviderAccountSchema.omit({ accessToken: true, enabled: true })
+  .extend({
     baseUrl: ApiCreateProviderAccountSchema.shape.baseUrl.or(z.literal('')),
     displayName: ApiCreateProviderAccountSchema.shape.displayName.trim().min(1),
-  },
-);
+  })
+  // The form keeps its empty token field in OAuth mode. A strict schema would reject it without a visible error.
+  .strip();
 
 /** Validate the fields required for a personal-access-token provider account. */
 export const providerPatFormSchema = providerOAuthFormSchema

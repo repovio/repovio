@@ -564,7 +564,11 @@
     "reauthorizationRequired": "需要重新授权",
     "oauthCancelled": "已取消 GitLab 授权。现有连接已保留。",
     "oauthUnavailable": "请在 API 环境中配置 GitLab OAuth，以授权此连接。",
-    "actionsFor": "{name} 的操作"
+    "actionsFor": "{name} 的操作",
+    "back": "返回",
+    "chooseDescription": "选择 Repovio 连接提供商的方式。",
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "登录 GitLab，授予 Repovio 只读访问权限。"
   },
   "querrykit": {
     "table": {
@@ -1286,7 +1290,6 @@
     "title": "GitHub App",
     "description": "以只读访问权限连接 GitHub App 安装实例。",
     "setup": "注册您的应用",
-    "setupHelp": "创建自己的 GitHub App，并授予 Actions、Issues 和 Pull requests 的只读权限。在下方配置其 Webhook URL。",
     "appId": "应用 ID",
     "slug": "应用标识符",
     "privateKey": "私钥（PEM）",
@@ -1308,6 +1311,14 @@
     "states": {
       "SUSPENDED": "已暂停",
       "REMOVED": "已移除"
+    },
+    "register": "在 GitHub 上注册",
+    "guide": {
+      "register": "在 GitHub 上打开 Settings → Developer settings → GitHub Apps → New GitHub App。如果是组织，请从组织设置开始。输入唯一的名称，并将 Repovio 的地址填写为主页。无需回调 URL。",
+      "permissions": "在 Repository permissions 中，将 Actions、Issues 和 Pull requests 设为 Read-only。Metadata 会自动添加。如需安全警报，还请添加 Dependabot alerts、Code scanning alerts 和 Secret scanning alerts。",
+      "webhook": "启用 Webhook 并填写下方的 Webhook URL。选择至少 16 个字符的随机密钥，并在 GitHub 和此处填写。订阅 Workflow run、Issues 和 Pull request，如有需要，再订阅警报事件。",
+      "privateKey": "创建应用后，GitHub 会显示 App ID。Slug 是公开链接的最后一部分。在 Private keys 中选择 Generate a private key，并将下载的 PEM 文件的全部内容粘贴到下方。",
+      "install": "在此处验证并保存配置。然后在 GitHub 上安装应用，选择仓库，刷新安装实例，并连接所需的安装实例。"
     }
   },
   "destructiveAction": {

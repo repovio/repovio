@@ -99,6 +99,8 @@ test(
     await expect(step(page, 'Add a provider account')).toBeVisible();
     await page.locator('[data-guide="provider-add"]').click();
     await expect(step(page, 'Enter the access')).toBeVisible();
+    await providerDialog.getByRole('button', { exact: true, name: 'GitHub' }).click();
+    await expect(step(page, 'Enter the access')).toBeVisible();
     await providerDialog.getByLabel('Name').fill('Main');
     await providerDialog.getByLabel('Personal access token').fill('invented-token');
     expect(writes).toEqual([]);

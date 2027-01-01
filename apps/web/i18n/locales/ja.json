@@ -564,7 +564,11 @@
     "reauthorizationRequired": "再認証が必要",
     "oauthCancelled": "GitLab の認可をキャンセルしました。既存の接続は保持されています。",
     "oauthUnavailable": "この接続を認可するには、API 環境に GitLab OAuth を設定してください。",
-    "actionsFor": "{name} の操作"
+    "actionsFor": "{name} の操作",
+    "back": "戻る",
+    "chooseDescription": "Repovio がプロバイダーに接続する方法を選択してください。",
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "GitLab にサインインして、Repovio に読み取り専用のアクセス権を付与します。"
   },
   "querrykit": {
     "table": {
@@ -1286,7 +1290,6 @@
     "title": "GitHub App",
     "description": "GitHub App のインストールに読み取り専用で接続します。",
     "setup": "アプリを登録",
-    "setupHelp": "Actions、Issues、Pull requests の読み取り専用権限を持つ独自の GitHub App を作成してください。Webhook URL は下で設定します。",
     "appId": "アプリ ID",
     "slug": "アプリのスラッグ",
     "privateKey": "秘密鍵（PEM）",
@@ -1308,6 +1311,14 @@
     "states": {
       "SUSPENDED": "一時停止中",
       "REMOVED": "削除済み"
+    },
+    "register": "GitHub で登録",
+    "guide": {
+      "register": "GitHub で Settings → Developer settings → GitHub Apps → New GitHub App を開きます。組織の場合は、その組織の設定から始めてください。一意の名前と、ホームページとして Repovio のアドレスを入力します。コールバック URL は不要です。",
+      "permissions": "Repository permissions で、Actions、Issues、Pull requests に Read-only を選択します。Metadata は自動的に追加されます。セキュリティアラートには、Dependabot alerts、Code scanning alerts、Secret scanning alerts も追加してください。",
+      "webhook": "Webhook を有効にし、下の Webhook URL を入力します。16 文字以上のランダムなシークレットを決め、GitHub とここに入力します。Workflow run、Issues、Pull request を購読し、必要に応じてアラートのイベントも購読してください。",
+      "privateKey": "アプリを作成すると、GitHub に App ID が表示されます。スラッグは公開リンクの最後の部分です。Private keys で Generate a private key を選択し、ダウンロードした PEM ファイルの内容全体を下に貼り付けます。",
+      "install": "ここで設定を検証して保存します。次に GitHub にアプリをインストールし、リポジトリを選択してから、インストール一覧を更新し、目的のものを接続します。"
     }
   },
   "destructiveAction": {

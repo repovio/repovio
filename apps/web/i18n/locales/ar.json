@@ -564,7 +564,11 @@
     "reauthorizationRequired": "تلزم إعادة التفويض",
     "oauthCancelled": "أُلغي تفويض GitLab. تم الاحتفاظ بالاتصال الحالي.",
     "oauthUnavailable": "أعدّ GitLab OAuth في بيئة API لتفويض هذا الاتصال.",
-    "actionsFor": "إجراءات {name}"
+    "actionsFor": "إجراءات {name}",
+    "back": "رجوع",
+    "chooseDescription": "اختر طريقة اتصال Repovio بالموفر.",
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "سجّل الدخول إلى GitLab لمنح Repovio صلاحية القراءة فقط."
   },
   "querrykit": {
     "table": {
@@ -1286,7 +1290,6 @@
     "title": "GitHub App",
     "description": "اربط تثبيتات GitHub App بصلاحية القراءة فقط.",
     "setup": "تسجيل تطبيقك",
-    "setupHelp": "أنشئ GitHub App خاصًا بك بأذونات القراءة فقط لـ Actions وIssues وPull requests. أعدّ عنوان URL لخطاف الويب أدناه.",
     "appId": "معرّف التطبيق",
     "slug": "الاسم المختصر للتطبيق",
     "privateKey": "المفتاح الخاص (PEM)",
@@ -1308,6 +1311,14 @@
     "states": {
       "SUSPENDED": "معلّق",
       "REMOVED": "مُزال"
+    },
+    "register": "التسجيل على GitHub",
+    "guide": {
+      "register": "على GitHub، افتح Settings ثم Developer settings ثم GitHub Apps ثم New GitHub App. للمؤسسة، ابدأ من إعداداتها. أدخل اسمًا فريدًا وعنوان Repovio كصفحة رئيسية. لا حاجة إلى عنوان URL لرد النداء.",
+      "permissions": "ضمن Repository permissions، اختر Read-only لكل من Actions وIssues وPull requests. تُضاف Metadata تلقائيًا. لتنبيهات الأمان، أضف أيضًا Dependabot alerts وCode scanning alerts وSecret scanning alerts.",
+      "webhook": "فعّل خطاف الويب وأدخل عنوان URL لخطاف الويب أدناه. اختر سرًا عشوائيًا من 16 محرفًا على الأقل وأدخله على GitHub وهنا. اشترك في Workflow run وIssues وPull request، وفي أحداث التنبيهات إذا احتجت إليها.",
+      "privateKey": "بعد إنشاء التطبيق، يعرض GitHub قيمة App ID. الـ slug هو الجزء الأخير من رابطه العام. ضمن Private keys، اختر Generate a private key والصق أدناه المحتوى الكامل لملف PEM الذي نزّلته.",
+      "install": "تحقق من الإعدادات واحفظها هنا. ثم ثبّت التطبيق على GitHub، واختر المستودعات، وحدّث التثبيتات، واربط التثبيت المطلوب."
     }
   },
   "destructiveAction": {

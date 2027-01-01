@@ -4,7 +4,7 @@ description: 'Connect and administer encrypted, read-only provider credentials.'
 ---
 
 The PAT/OAuth instructions on this page use per-repository webhooks. GitHub App connections instead use one central
-webhook and are configured through the GitHub App dialog.
+webhook and are configured through **GitHub App** in the **Add provider** dialog.
 
 <a id="access-and-list"></a>
 
@@ -18,7 +18,9 @@ provider accounts. Tokens and OAuth secrets are never returned in list data.
 
 ## Connect a provider
 
-Choose **Add provider** and select GitHub, GitLab, Forgejo, or Gitea. Enter a recognizable name and the correct instance
+Choose **Add provider** and select GitHub, GitLab, Forgejo, or Gitea. The same dialog starts the [GitHub App
+setup](/docs/next/github-app) and the authorization through a [GitLab OAuth
+application](/docs/next/provider-oauth#gitlab-connection-lifecycle). Enter a recognizable name and the correct instance
 base URL; Gitea requires one. Choose from the authentication methods the API reports as configured. Without a matching
 OAuth client, use a personal access token. **Verify and add provider** checks PAT credentials before storing them.
 **Connect provider** redirects to provider consent and returns with a success or failure notice.

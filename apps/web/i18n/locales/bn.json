@@ -564,7 +564,11 @@
     "reauthorizationRequired": "আবার অনুমোদন প্রয়োজন",
     "oauthCancelled": "GitLab অনুমোদন বাতিল হয়েছে। বিদ্যমান সংযোগ অক্ষুণ্ণ আছে।",
     "oauthUnavailable": "এই সংযোগ অনুমোদন করতে API পরিবেশে GitLab OAuth কনফিগার করুন।",
-    "actionsFor": "{name} এর কার্যক্রম"
+    "actionsFor": "{name} এর কার্যক্রম",
+    "back": "পেছনে",
+    "chooseDescription": "Repovio কীভাবে প্রদানকারীর সঙ্গে সংযুক্ত হবে তা বেছে নিন।",
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Repovio-কে শুধু পড়ার অ্যাক্সেস দিতে GitLab-এ সাইন ইন করুন।"
   },
   "querrykit": {
     "table": {
@@ -1286,7 +1290,6 @@
     "title": "GitHub App",
     "description": "শুধু পড়ার অ্যাক্সেস দিয়ে GitHub App ইনস্টলেশন সংযুক্ত করুন।",
     "setup": "আপনার App নিবন্ধন করুন",
-    "setupHelp": "শুধু পড়ার Actions, Issues ও Pull requests অনুমতি দিয়ে নিজের GitHub App তৈরি করুন। নিচে এর ওয়েবহুক URL কনফিগার করুন।",
     "appId": "App ID",
     "slug": "App স্লাগ",
     "privateKey": "ব্যক্তিগত কী (PEM)",
@@ -1308,6 +1311,14 @@
     "states": {
       "SUSPENDED": "স্থগিত",
       "REMOVED": "সরানো হয়েছে"
+    },
+    "register": "GitHub-এ নিবন্ধন করুন",
+    "guide": {
+      "register": "GitHub-এ Settings → Developer settings → GitHub Apps → New GitHub App খুলুন। সংগঠনের জন্য তার সেটিংস থেকে শুরু করুন। একটি অনন্য নাম এবং হোমপেজ হিসেবে Repovio-এর ঠিকানা দিন। কলব্যাক URL দরকার নেই।",
+      "permissions": "Repository permissions-এ Actions, Issues ও Pull requests-এর জন্য Read-only বেছে নিন। Metadata স্বয়ংক্রিয়ভাবে যুক্ত হয়। নিরাপত্তা সতর্কতার জন্য Dependabot alerts, Code scanning alerts ও Secret scanning alerts-ও যোগ করুন।",
+      "webhook": "ওয়েবহুক চালু করে নিচের ওয়েবহুক URL দিন। অন্তত 16 অক্ষরের একটি এলোমেলো সিক্রেট বেছে নিয়ে GitHub-এ ও এখানে দিন। Workflow run, Issues ও Pull request-এ সাবস্ক্রাইব করুন, প্রয়োজনে সতর্কতার ইভেন্টেও।",
+      "privateKey": "App তৈরির পর GitHub তার App ID দেখায়। Slug হলো পাবলিক লিংকের শেষ অংশ। Private keys-এ Generate a private key বেছে নিয়ে ডাউনলোড করা PEM ফাইলের সম্পূর্ণ লেখা নিচে পেস্ট করুন।",
+      "install": "এখানে কনফিগারেশন যাচাই করে সংরক্ষণ করুন। তারপর GitHub-এ App ইনস্টল করুন, রিপোজিটরি নির্বাচন করুন, ইনস্টলেশন রিফ্রেশ করুন এবং পছন্দেরটি সংযুক্ত করুন।"
     }
   },
   "destructiveAction": {

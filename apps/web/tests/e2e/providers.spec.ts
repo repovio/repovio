@@ -97,25 +97,80 @@ test(
     await page.keyboard.press('Shift+N');
 
     await expect(page.getByRole('heading', { name: /add provider account|anbieter-konto hinzufügen/i })).toBeVisible();
+    const setups = page.getByRole('dialog').getByRole('listitem').getByRole('button');
+    await expect(setups).toHaveText(['GitHub', 'GitLab', 'Forgejo', 'Gitea', 'GitHub App', 'GitLab OAuth App']);
+    for (const setup of await setups.all()) await expect(setup.locator('[data-slot="leadingIcon"]')).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath('provider-setups.png') });
+    await page.getByRole('button', { name: 'GitHub', exact: true }).click();
     const submitButton = page.getByRole('button', { name: 'Verify and add provider' });
     await expect(submitButton).toBeDisabled();
     await expect(submitButton.locator('[data-slot="leadingIcon"]')).toBeVisible();
     releaseAuthenticationOptions?.();
     await expect(submitButton).toBeEnabled();
     await expect(page.getByPlaceholder(/production github|produktion github/i)).toBeVisible();
-    await expect(page.getByRole('combobox').first()).toBeVisible();
     await expect(page.getByPlaceholder(/read-only token|schreibgeschützten token/i)).toBeVisible();
     await expect(page.getByPlaceholder('https://provider.example.com')).toBeVisible();
 
-    await page.getByRole('combobox').first().click();
-    await page.getByRole('option', { name: 'Gitea' }).click();
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await page.getByRole('button', { name: 'Gitea', exact: true }).click();
 
-    await expect(page.getByRole('option', { name: 'Gitea' })).not.toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Gitea', exact: true })).toBeVisible();
     await expect(page.getByPlaceholder('https://provider.example.com')).toBeVisible();
 
     await page.screenshot({ path: testInfo.outputPath('provider-account-form.png'), fullPage: true });
   },
 );
+
+for (const locale of ['en', 'de'] as const) {
+  test(
+    `GitLab OAuth App starts the authorization or explains the missing client (${locale})`,
+    /** Covers the OAuth entry with and without a configured client. */ async ({ context, page }, testInfo) => {
+      const baseURL = testInfo.project.use.baseURL ?? 'http://[::1]:3000';
+      await context.addCookies([{ name: 'repovio-locale', url: baseURL, value: locale }]);
+      await page.addInitScript(
+        /** Authenticate synthetic administration. */ () => localStorage.setItem('repovio.access-token', 'synthetic'),
+      );
+      let oauthProviderTypes: string[] = [];
+      let authorization: unknown;
+      await page.route(
+        '**/api/v1/**',
+        /** Keep all provider operations synthetic and observable. */ async (route) => {
+          const path = new URL(route.request().url()).pathname;
+          if (path.endsWith('/auth/me'))
+            await route.fulfill({ json: { id: 'admin', role: 'SYSTEM_ADMIN', username: 'admin' } });
+          else if (path.endsWith('/authentication-options')) await route.fulfill({ json: { oauthProviderTypes } });
+          else if (path === '/api/v1/provider-accounts')
+            await route.fulfill({ json: { items: [], meta: { itemCount: 0, pageCount: 1 } } });
+          else if (route.request().method() === 'POST') {
+            authorization = route.request().postDataJSON();
+            await route.fulfill({ json: { authorizationUrl: '/admin/providers?oauth=connected' } });
+          } else await route.abort();
+        },
+      );
+      await page.goto('/admin/providers');
+      await page.getByRole('button', { name: locale === 'en' ? 'Add provider' : 'Anbieter hinzufügen' }).click();
+      const dialog = page.getByRole('dialog');
+      const setup = dialog.getByRole('button', { name: 'GitLab OAuth App', exact: true });
+      const connect = dialog.getByRole('button', {
+        name: locale === 'en' ? 'Connect provider' : 'Anbieter verbinden',
+      });
+      await setup.click();
+      await expect(dialog.getByRole('alert')).toContainText('GitLab OAuth');
+      await expect(connect).toBeDisabled();
+
+      oauthProviderTypes = ['GITLAB'];
+      await dialog.getByRole('button', { name: locale === 'en' ? 'Back' : 'Zurück', exact: true }).click();
+      await setup.click();
+      await expect(connect).toBeEnabled();
+      await expect(dialog.getByRole('alert')).toHaveCount(0);
+      await expect(dialog.getByRole('combobox')).toHaveCount(0);
+      await dialog.getByLabel('Name', { exact: true }).fill('Team GitLab');
+      await connect.click();
+      await expect(page).toHaveURL(/oauth=connected/);
+      expect(authorization).toEqual({ displayName: 'Team GitLab', providerType: 'GITLAB' });
+    },
+  );
+}
 
 test(
   'provider menus preserve capabilities and pending row actions',

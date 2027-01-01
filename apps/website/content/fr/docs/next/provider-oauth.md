@@ -72,7 +72,7 @@ Enregistrez une application OAuth GitLab confidentielle avec l’URL de retour e
 ci-dessus. Conservez le secret client dans l’environnement de l’API. Seule l’instance GitLab configurée peut utiliser
 cette application ; une autre instance exige une configuration de déploiement correspondante.
 
-Pour un nouveau compte fournisseur, choisissez **Ajouter un fournisseur**, GitLab et OAuth, puis accordez le
+Pour un nouveau compte fournisseur, choisissez **Ajouter un fournisseur** et **GitLab OAuth App**, puis accordez le
 consentement. Pour une connexion GitLab existante, choisissez **Connecter avec GitLab OAuth** pour la convertir sur
 place. Les connexions OAuth gérées proposent **Autoriser à nouveau**. La conversion associe l’identifiant numérique de
 l’utilisateur GitLab ; les autorisations suivantes doivent utiliser le même utilisateur, même si son nom change.

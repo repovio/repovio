@@ -17,7 +17,7 @@ Each task is one validated commit and includes its tests. No setup or shared fou
       Check: schema tests; PostgreSQL integration tests for assigning, changing, clearing, repeating, emptied Repair Rules,
       unknown Repositories, revoked Runners, parallel requests, refused roles and tokens, and refused access of the
       previous Runner, including a held Lease; OpenAPI export.
-- [ ] T002 [US1] Add `runner-card.vue` in `apps/web/app/components/modules/repositories/details/` to `settings-page.vue`,
+- [x] T002 [US1] Add `runner-card.vue` in `apps/web/app/components/modules/repositories/details/` to `settings-page.vue`,
       reload the status in `updates-card.vue` after a change, and add the API client and the texts in all 17 files of
       `apps/web/i18n/locales/`.
       Check: `apps/web/tests/e2e/repository-settings.spec.ts` for every state in the specification, the loading button, and

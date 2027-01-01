@@ -81,6 +81,19 @@ describe(
       },
     );
 
+    it(
+      'registers a runner with only a name and keeps its assignments when it is renamed',
+      /** Verifies the requests of the web application. */ async () => {
+        const created = await fixture.call('POST /runners', session, { payload: { name: 'Builder' } });
+        expect(created.statusCode).toBe(201);
+        const { id, repositories } = created.json<Runner>();
+        expect(repositories).toEqual([]);
+        await fixture.call('PUT /repositories/:id/runner', session, { id: first, payload: { runnerId: id } });
+        const renamed = await fixture.call('PATCH /runners/:id', session, { id, payload: { name: 'New' } });
+        expect(renamed.json()).toMatchObject({ name: 'New', repositories: [{ id: first }] });
+      },
+    );
+
     it.each<UserRole>(['MANAGER', 'VIEWER'])(
       'refuses administration to the role %s',
       /** Verifies that only system administrators manage runners. */ async (role) => {

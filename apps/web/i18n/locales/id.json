@@ -1413,7 +1413,6 @@
   "runners": {
     "createToken": "Buat token",
     "revoke": "Cabut",
-    "repositories": "Repositori",
     "active": "Aktif",
     "revoked": "Dicabut",
     "title": "Runner",
@@ -1423,16 +1422,14 @@
     "edit": "Edit",
     "save": "Simpan",
     "saveError": "Runner tidak dapat disimpan.",
-    "conflict": "Runner lain sudah memakai salah satu repositori.",
     "name": "Nama",
-    "repositoriesHelp": "Setiap repositori dapat dimiliki satu runner.",
     "noRepositories": "Tidak ada repositori yang ditetapkan",
     "empty": "Tidak ada runner.",
     "lastSeen": "Kontak terakhir {date}",
     "neverSeen": "Belum ada kontak",
     "createdAt": "Ditambahkan {date}",
     "revokeDescription": "Cabut runner ‘{name}’? Semua tokennya berhenti berfungsi dan repositorinya tersedia kembali.",
-    "createDescription": "Pilih nama dan repositori yang boleh diakses runner ini."
+    "createDescription": "Pilih nama. Runner ditetapkan di pengaturan setiap repositori."
   },
   "packageUpdates": {
     "title": "Pembaruan paket",
@@ -2188,7 +2185,7 @@
       "runners": {
         "create": {
           "title": "Menambahkan runner",
-          "description": "Runner menjalankan pembaruan yang disetujui di jaringan Anda. Pilih repositori yang menjadi tanggung jawabnya."
+          "description": "Runner menjalankan pembaruan yang disetujui di jaringan Anda. Setelah menambahkannya, tetapkan runner di pengaturan setiap repositori."
         },
         "list": {
           "title": "Apakah runner aktif?",

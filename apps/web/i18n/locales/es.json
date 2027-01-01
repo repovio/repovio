@@ -1413,7 +1413,6 @@
   "runners": {
     "createToken": "Crear token",
     "revoke": "Revocar",
-    "repositories": "Repositorios",
     "active": "Activo",
     "revoked": "Revocado",
     "title": "Runners",
@@ -1423,16 +1422,14 @@
     "edit": "Editar",
     "save": "Guardar",
     "saveError": "No se pudo guardar el runner.",
-    "conflict": "Otro runner ya usa uno de los repositorios.",
     "name": "Nombre",
-    "repositoriesHelp": "Cada repositorio puede pertenecer a un runner.",
     "noRepositories": "No hay repositorios asignados",
     "empty": "No hay runners.",
     "lastSeen": "Último contacto {date}",
     "neverSeen": "Aún sin contacto",
     "createdAt": "Añadido {date}",
     "revokeDescription": "¿Revocar el runner «{name}»? Todos sus tokens dejarán de funcionar y sus repositorios volverán a estar disponibles.",
-    "createDescription": "Elige un nombre y los repositorios a los que puede acceder este runner."
+    "createDescription": "Elige un nombre. El runner se asigna en la configuración de cada repositorio."
   },
   "packageUpdates": {
     "title": "Actualizaciones de paquetes",
@@ -2188,7 +2185,7 @@
       "runners": {
         "create": {
           "title": "Añadir un runner",
-          "description": "Un runner ejecuta las actualizaciones aprobadas en tu red. Elige de qué repositorios se encarga."
+          "description": "Un runner ejecuta las actualizaciones aprobadas en tu red. Después de añadirlo, asígnalo en la configuración de cada repositorio."
         },
         "list": {
           "title": "¿Funciona el runner?",

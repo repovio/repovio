@@ -15,6 +15,8 @@ describe(
           name: 'Builder',
           repositoryIds: [id],
         });
+        assert.deepEqual(ApiCreateRunnerSchema.parse({ name: 'Builder' }), { name: 'Builder', repositoryIds: [] });
+        assert.deepEqual(ApiUpdateRunnerSchema.parse({ name: 'Builder' }), { name: 'Builder' });
         assert.deepEqual(ApiUpdateRunnerSchema.parse({ repositoryIds: [] }), { repositoryIds: [] });
       },
     );
@@ -23,7 +25,7 @@ describe(
       'rejects incomplete, duplicate, and unknown values',
       /** Verifies strict input. */ () => {
         for (const invalid of [
-          { name: 'Builder' },
+          {},
           { name: ' ', repositoryIds: [] },
           { name: 'x'.repeat(101), repositoryIds: [] },
           { name: 'Builder', repositoryIds: [id, id] },

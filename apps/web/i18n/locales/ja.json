@@ -1413,7 +1413,6 @@
   "runners": {
     "createToken": "トークンを作成",
     "revoke": "失効",
-    "repositories": "リポジトリ",
     "active": "有効",
     "revoked": "失効済み",
     "title": "ランナー",
@@ -1423,16 +1422,14 @@
     "edit": "編集",
     "save": "保存",
     "saveError": "ランナーを保存できませんでした。",
-    "conflict": "いずれかのリポジトリは、すでに別のランナーが使用しています。",
     "name": "名前",
-    "repositoriesHelp": "各リポジトリは 1 つのランナーにのみ割り当てられます。",
     "noRepositories": "割り当てられたリポジトリはありません",
     "empty": "ランナーはありません。",
     "lastSeen": "最終接続 {date}",
     "neverSeen": "まだ接続がありません",
     "createdAt": "追加日 {date}",
     "revokeDescription": "ランナー「{name}」を失効させますか？すべてのトークンが使用できなくなり、リポジトリは再び割り当て可能になります。",
-    "createDescription": "名前と、このランナーがアクセスできるリポジトリを選択してください。"
+    "createDescription": "名前を選択してください。ランナーは各リポジトリの設定で割り当てます。"
   },
   "packageUpdates": {
     "title": "パッケージの更新",
@@ -2188,7 +2185,7 @@
       "runners": {
         "create": {
           "title": "ランナーの追加",
-          "description": "ランナーは、承認された更新をネットワーク内で実行します。担当するリポジトリを選択します。"
+          "description": "ランナーは、承認された更新をネットワーク内で実行します。追加した後、各リポジトリの設定で割り当てます。"
         },
         "list": {
           "title": "ランナーは動いていますか？",

@@ -1413,7 +1413,6 @@
   "runners": {
     "createToken": "创建令牌",
     "revoke": "撤销",
-    "repositories": "仓库",
     "active": "有效",
     "revoked": "已撤销",
     "title": "运行器",
@@ -1423,16 +1422,14 @@
     "edit": "编辑",
     "save": "保存",
     "saveError": "无法保存运行器。",
-    "conflict": "另一个运行器已使用其中一个仓库。",
     "name": "名称",
-    "repositoriesHelp": "每个仓库只能属于一个运行器。",
     "noRepositories": "未分配仓库",
     "empty": "没有运行器。",
     "lastSeen": "上次联系 {date}",
     "neverSeen": "尚无联系",
     "createdAt": "添加于 {date}",
     "revokeDescription": "撤销运行器“{name}”？它的所有令牌将停止工作，其仓库将重新可用。",
-    "createDescription": "选择名称以及此运行器可以访问的仓库。"
+    "createDescription": "选择名称。运行器在各仓库的设置中分配。"
   },
   "packageUpdates": {
     "title": "软件包更新",
@@ -2188,7 +2185,7 @@
       "runners": {
         "create": {
           "title": "添加运行器",
-          "description": "运行器在您的网络中执行已批准的更新。选择它负责的仓库。"
+          "description": "运行器在您的网络中执行已批准的更新。添加后，在各仓库的设置中分配它。"
         },
         "list": {
           "title": "运行器是否在工作？",

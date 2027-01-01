@@ -1413,7 +1413,6 @@
   "runners": {
     "createToken": "Utwórz token",
     "revoke": "Unieważnij",
-    "repositories": "Repozytoria",
     "active": "Aktywny",
     "revoked": "Unieważniony",
     "title": "Runnery",
@@ -1423,16 +1422,14 @@
     "edit": "Edytuj",
     "save": "Zapisz",
     "saveError": "Nie udało się zapisać runnera.",
-    "conflict": "Inny runner używa już jednego z repozytoriów.",
     "name": "Nazwa",
-    "repositoriesHelp": "Każde repozytorium może należeć do jednego runnera.",
     "noRepositories": "Brak przypisanych repozytoriów",
     "empty": "Nie ma żadnych runnerów.",
     "lastSeen": "Ostatni kontakt {date}",
     "neverSeen": "Jeszcze bez kontaktu",
     "createdAt": "Dodano {date}",
     "revokeDescription": "Unieważnić runner „{name}”? Wszystkie jego tokeny przestaną działać, a jego repozytoria znów będą dostępne.",
-    "createDescription": "Wybierz nazwę i repozytoria, do których ten runner ma dostęp."
+    "createDescription": "Wybierz nazwę. Runner przypisuje się w ustawieniach każdego repozytorium."
   },
   "packageUpdates": {
     "title": "Aktualizacje pakietów",
@@ -2188,7 +2185,7 @@
       "runners": {
         "create": {
           "title": "Dodaj runner",
-          "description": "Runner wykonuje zatwierdzone aktualizacje w Twojej sieci. Wybierz repozytoria, za które odpowiada."
+          "description": "Runner wykonuje zatwierdzone aktualizacje w Twojej sieci. Po dodaniu przypisz go w ustawieniach każdego repozytorium."
         },
         "list": {
           "title": "Czy runner działa?",

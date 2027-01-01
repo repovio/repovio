@@ -14,9 +14,22 @@ approve. Other kinds of jobs follow in later versions.
 ## Add a runner
 
 1. As a system administrator, open **Settings** > **Runners** and select **Add runner**.
-2. Enter a name and select the repositories. Each repository can belong to only one runner.
+2. Enter a name. The runner has no repositories at first.
 3. Create a token with the required permissions and copy it into the secret store of the runner. You can add further
    tokens later with **Create token**.
+
+<a id="assign-a-runner"></a>
+
+## Assign a runner to a repository
+
+1. As a system administrator, open the repository and select **Repository settings** > **Updates and automation**.
+2. Select the runner under **Runner** and then **Save runner**. **No runner** clears the assignment.
+
+A repository can have at most one runner. If you change or clear the assignment, the previous runner loses access to
+this repository immediately. Work that it has already started is offered to the new runner after at most ten minutes.
+
+If a token is limited to selected repositories, it does not cover repositories that you assign later. Create a new token
+for them.
 
 <a id="token-permissions"></a>
 

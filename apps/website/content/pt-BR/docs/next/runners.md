@@ -14,9 +14,23 @@ que você aprova. Outros tipos de tarefas virão em versões posteriores.
 ## Adicionar um runner
 
 1. Como administrador do sistema, abra **Configurações** > **Runners** e selecione **Adicionar runner**.
-2. Digite um nome e selecione os repositórios. Cada repositório pode pertencer a apenas um runner.
+2. Digite um nome. No início, o runner não tem repositórios.
 3. Crie um token com as permissões necessárias e copie-o para o cofre de segredos do runner. Você pode adicionar outros
    tokens depois com **Criar token**.
+
+<a id="assign-a-runner"></a>
+
+## Atribuir um runner a um repositório
+
+1. Como administrador do sistema, abra o repositório e selecione **Configurações do repositório** > **Atualizações e
+   automação**.
+2. Selecione o runner em **Runner** e depois **Salvar runner**. **Sem runner** remove a atribuição.
+
+Um repositório pode ter no máximo um runner. Se você alterar ou remover a atribuição, o runner anterior perde
+imediatamente o acesso a este repositório. O trabalho já iniciado é oferecido ao novo runner após no máximo dez minutos.
+
+Se um token estiver limitado a repositórios selecionados, ele não abrange os que você atribuir depois. Crie um novo
+token para eles.
 
 <a id="token-permissions"></a>
 

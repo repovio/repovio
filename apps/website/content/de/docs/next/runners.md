@@ -14,9 +14,24 @@ Sie freigeben. Weitere Arten von Aufträgen folgen in späteren Versionen.
 ## Runner hinzufügen
 
 1. Öffnen Sie als Systemadministrator **Einstellungen** > **Runner** und wählen Sie **Runner hinzufügen**.
-2. Geben Sie einen Namen ein und wählen Sie die Repositories. Jedes Repository kann nur zu einem Runner gehören.
+2. Geben Sie einen Namen ein. Der Runner hat zunächst keine Repositories.
 3. Erstellen Sie ein Token mit den nötigen Berechtigungen und kopieren Sie es in den Geheimnisspeicher des Runners.
    Weitere Tokens erstellen Sie später mit **Token erstellen**.
+
+<a id="assign-a-runner"></a>
+
+## Runner einem Repository zuweisen
+
+1. Öffnen Sie als Systemadministrator das Repository und wählen Sie **Repository-Einstellungen** > **Updates und
+   Automatisierung**.
+2. Wählen Sie unter **Runner** den Runner und dann **Runner speichern**. **Kein Runner** entfernt die Zuweisung.
+
+Ein Repository kann höchstens einen Runner haben. Wenn Sie die Zuweisung ändern oder entfernen, verliert der bisherige
+Runner sofort den Zugriff auf dieses Repository. Bereits begonnene Arbeit wird dem neuen Runner nach höchstens zehn
+Minuten angeboten.
+
+Ist ein Token auf ausgewählte Repositories beschränkt, umfasst es später zugewiesene Repositories nicht. Erstellen Sie
+dafür ein neues Token.
 
 <a id="token-permissions"></a>
 

@@ -31,7 +31,7 @@ Each task is one validated commit and includes its tests. No setup or shared fou
 
 **Independent test**: Add and rename a Runner; the first has no Repositories, and renaming keeps the assignments.
 
-- [ ] T003 [US2] Make `repositoryIds` optional for creation in `libs/schemas/src/api/runners.ts`, remove the selection of
+- [x] T003 [US2] Make `repositoryIds` optional for creation in `libs/schemas/src/api/runners.ts`, remove the selection of
       Repositories from `apps/web/app/components/modules/runners/runner-dialog.vue`, and update the dialog and guide texts
       in all 17 locale files. Remove unused texts.
       Check: schema and integration tests with and without `repositoryIds`; `apps/web/tests/e2e/runners.spec.ts` for

@@ -34,7 +34,7 @@ description: 'リポジトリを追跡し、アクティビティを検査し、
 | 一般                   | 保持期間の上書き                 | `/repositories/:id/settings` |
 | Webhook                | リポジトリ Webhook の設定        | `?tab=webhook`               |
 | ワークフローフィルター | 許可・拒否のワークフローパターン | `?tab=workflow-filters`      |
-| 更新と自動化           | 割り当てたランナーに許可する操作 | `?tab=automation`            |
+| 更新と自動化           | 割り当てたランナーと許可する操作 | `?tab=automation`            |
 | メンバー               | ユーザーの直接アクセスとロール   | `?tab=members`               |
 | グループのアクセス権   | ローカルグループの追加アクセス   | `?tab=groups`                |
 

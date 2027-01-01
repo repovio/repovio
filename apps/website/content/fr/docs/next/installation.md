@@ -15,6 +15,10 @@ et le fournisseur d’identité auto-hébergé (Authentik ou Keycloak). Les imag
 une installation existante, suivez les guides de déploiement et de mise à niveau PostgreSQL correspondant à la version ;
 ne réutilisez pas un ancien volume avec ces exemples.
 
+Dans ces exemples, la base de données Repovio utilise PostgreSQL 19. Le conteneur de base de données ne démarre pas avec
+un volume PostgreSQL 17 ou 18 et n’en migre pas les données. Suivez d’abord le guide [Mise à niveau vers PostgreSQL 19
+(en anglais)](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md).
+
 <a id="shared-compose-configuration"></a>
 
 ## Configuration commune
@@ -46,7 +50,7 @@ OIDC désactivé ; créez les autres comptes sous Administration → Utilisateur
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -115,7 +119,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -246,7 +250,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

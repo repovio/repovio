@@ -15,6 +15,10 @@ description: 'Установка и настройка локальных уче
 установок используйте инструкции развертывания и обновления PostgreSQL своей версии; старые тома в этих примерах не
 используйте.
 
+База данных Repovio в этих примерах использует PostgreSQL 19. Контейнер базы данных не запускается с томом PostgreSQL 17
+или 18 и не переносит его данные. Сначала выполните инструкцию [Обновление до PostgreSQL 19 (на
+английском)](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md).
+
 <a id="shared-compose-configuration"></a>
 
 ## Общая конфигурация
@@ -45,7 +49,7 @@ TOKEN_ENCRYPTION_KEY=REPLACE_WITH_BASE64_32_BYTE_KEY
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -114,7 +118,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -245,7 +249,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

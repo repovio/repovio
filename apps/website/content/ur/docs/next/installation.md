@@ -15,6 +15,10 @@ description: 'مقامی اکاؤنٹس، Authentik، Keycloak اور موجود
 تنصیب میں متعلقہ ورژن کی تعیناتی اور PostgreSQL اپ گریڈ ہدایات اپنائیں؛ ان نمونوں میں پرانا ڈیٹابیس والیوم استعمال نہ
 کریں۔
 
+ان نمونوں میں Repovio ڈیٹابیس PostgreSQL 19 استعمال کرتا ہے۔ PostgreSQL 17 یا 18 کے والیوم کے ساتھ ڈیٹابیس کنٹینر شروع
+نہیں ہوتا اور نہ اس کا ڈیٹا منتقل کرتا ہے۔ پہلے [PostgreSQL 19 پر اپ گریڈ
+(انگریزی)](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md) ہدایات پر عمل کریں۔
+
 <a id="shared-compose-configuration"></a>
 
 ## مشترک ترتیب
@@ -45,7 +49,7 @@ TOKEN_ENCRYPTION_KEY=REPLACE_WITH_BASE64_32_BYTE_KEY
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -114,7 +118,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -245,7 +249,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

@@ -12,6 +12,8 @@ description: '本地账户、Authentik、Keycloak 和现有 OIDC 服务的安装
 需要 Docker Engine、Compose
 v2、公共 DNS 和 TLS 反向代理。Repovio 与 自托管身份提供程序（Authentik 或 Keycloak） 使用不同的 HTTPS 主机名。私有镜像需要 GHCR 访问权限。现有部署必须遵循对应版本的部署及 PostgreSQL 升级指南；不要在这些全新安装示例中重用旧数据库卷。
 
+这些示例中的 Repovio 数据库使用 PostgreSQL 19。数据库容器无法使用 PostgreSQL 17 或 18 的数据卷启动，也不会迁移其中的数据。请先按照 [升级到 PostgreSQL 19（英文）](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md) 操作。
+
 <a id="shared-compose-configuration"></a>
 
 ## 通用配置
@@ -39,7 +41,7 @@ TOKEN_ENCRYPTION_KEY=REPLACE_WITH_BASE64_32_BYTE_KEY
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -106,7 +108,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -237,7 +239,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

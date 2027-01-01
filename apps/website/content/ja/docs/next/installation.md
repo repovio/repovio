@@ -12,6 +12,8 @@ description: 'ローカルアカウント、Authentik、Keycloak、既存 OIDC �
 Docker Engine、Compose
 v2、公開 DNS、TLS リバースプロキシが必要です。Repovio と 自前の ID プロバイダー（Authentik または Keycloak） は別の HTTPS ホスト名を使います。非公開イメージには GHCR 権限が必要です。既存環境では対応バージョンの展開と PostgreSQL 更新手順を使用し、古いデータボリュームを本例で再利用しないでください。
 
+これらの例の Repovio データベースは PostgreSQL 19 を使用します。PostgreSQL 17 または 18 のボリュームではデータベースコンテナは起動せず、データも移行されません。先に [PostgreSQL 19 へのアップグレード（英語）](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md) の手順に従ってください。
+
 <a id="shared-compose-configuration"></a>
 
 ## 共通設定
@@ -39,7 +41,7 @@ TOKEN_ENCRYPTION_KEY=REPLACE_WITH_BASE64_32_BYTE_KEY
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -106,7 +108,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -237,7 +239,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

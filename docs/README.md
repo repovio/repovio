@@ -16,6 +16,7 @@ bundled assets until a reviewed archive is published. Released versions retain t
 
 - [Branding upgrade](../apps/website/content/en/docs/next/branding-upgrade.md)
 - [PostgreSQL 19 upgrade](postgresql-19-upgrade.md)
+- [Move an installation of the predecessor to Repovio](predecessor-migration.md)
 - [PostgreSQL 17 to 18 upgrade for earlier releases](../apps/website/content/en/docs/next/postgresql-18-upgrade.md)
 - [Interface localization](../apps/website/content/en/docs/next/localization.md)
 

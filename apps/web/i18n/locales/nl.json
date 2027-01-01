@@ -1183,6 +1183,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Onderdelen van repository-instellingen",
     "automationTab": "Updates en automatisering",
+    "runner": {
+      "title": "Runner",
+      "description": "De runner die aan deze repository werkt. Een repository kan er hoogstens één hebben.",
+      "none": "Geen runner",
+      "revokes": "{name} verliest de toegang tot deze repository zodra je opslaat.",
+      "save": "Runner opslaan",
+      "error": "De runner kon niet worden toegewezen. Mogelijk is hij ingetrokken.",
+      "empty": "Er is geen actieve runner."
+    },
     "automation": {
       "title": "Automatisering",
       "description": "Een runner in je netwerk voert deze stappen uit. Repovio zelf blijft alleen-lezen.",
@@ -1415,7 +1424,6 @@
   "runners": {
     "createToken": "Token maken",
     "revoke": "Intrekken",
-    "repositories": "Repositories",
     "active": "Actief",
     "revoked": "Ingetrokken",
     "title": "Runners",
@@ -1425,16 +1433,14 @@
     "edit": "Bewerken",
     "save": "Opslaan",
     "saveError": "De runner kon niet worden opgeslagen.",
-    "conflict": "Een andere runner gebruikt een van de repositories al.",
     "name": "Naam",
-    "repositoriesHelp": "Elke repository kan bij één runner horen.",
     "noRepositories": "Geen repositories toegewezen",
     "empty": "Er zijn geen runners.",
     "lastSeen": "Laatste contact {date}",
     "neverSeen": "Nog geen contact",
     "createdAt": "Toegevoegd {date}",
     "revokeDescription": "Runner ‘{name}’ intrekken? Al zijn tokens werken dan niet meer en zijn repositories komen weer beschikbaar.",
-    "createDescription": "Kies een naam en de repositories waartoe deze runner toegang heeft."
+    "createDescription": "Kies een naam. Je wijst de runner toe in de instellingen van elke repository."
   },
   "packageUpdates": {
     "title": "Pakketupdates",
@@ -2190,7 +2196,7 @@
       "runners": {
         "create": {
           "title": "Runner toevoegen",
-          "description": "Een runner voert goedgekeurde updates uit in je netwerk. Kies voor welke repository’s hij zorgt."
+          "description": "Een runner voert goedgekeurde updates uit in je netwerk. Wijs hem na het toevoegen toe in de instellingen van elke repository."
         },
         "list": {
           "title": "Werkt de runner?",

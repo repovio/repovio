@@ -14,11 +14,17 @@ const repositoryIdsSchema = z
   );
 const timestampSchema = z.iso.datetime({ offset: true });
 
-/** Registration of an external program that works on assigned repositories. */
-export const ApiCreateRunnerSchema = z.strictObject({ name: nameSchema, repositoryIds: repositoryIdsSchema });
+/** Registration of an external program. Repositories are usually assigned to it later. */
+export const ApiCreateRunnerSchema = z.strictObject({
+  name: nameSchema,
+  repositoryIds: repositoryIdsSchema.default([]),
+});
 
 /** Changes to an active runner. Omitted fields stay unchanged; repositories are replaced as a whole. */
-export const ApiUpdateRunnerSchema = ApiCreateRunnerSchema.partial();
+export const ApiUpdateRunnerSchema = z.strictObject({ name: nameSchema, repositoryIds: repositoryIdsSchema }).partial();
+
+/** Runner that a repository gets instead of its current one. Null clears the assignment. */
+export const ApiAssignRunnerSchema = z.strictObject({ runnerId: z.uuid().nullable() });
 
 /** Runner with its assigned repositories. It holds no credential of its own. */
 export const ApiRunnerSchema = z.strictObject({
@@ -41,9 +47,11 @@ export const ApiRunnerRepositorySchema = z.strictObject({
   codingProjectKey: z.string().nullable(),
 });
 
-/** Validated input for a new runner. */
-export type CreateRunner = z.output<typeof ApiCreateRunnerSchema>;
+/** Input for a new runner. */
+export type CreateRunner = z.input<typeof ApiCreateRunnerSchema>;
 /** Validated changes to a runner. */
 export type UpdateRunner = z.output<typeof ApiUpdateRunnerSchema>;
+/** Validated assignment of a runner to one repository. */
+export type AssignRunner = z.output<typeof ApiAssignRunnerSchema>;
 /** Runner with its assigned repositories. */
 export type Runner = z.infer<typeof ApiRunnerSchema>;

@@ -1,0 +1,21 @@
+meta {
+  name: assign runner to repository
+  type: http
+  seq: 13
+}
+
+put {
+  url: {{host}}/api/v1/repositories/{{repositoryId}}/runner
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "runnerId": "{{runnerId}}"
+  }
+}

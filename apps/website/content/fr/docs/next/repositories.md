@@ -40,14 +40,14 @@ Les paramètres du dépôt proposent six onglets secondaires. Chaque section uti
 champs s’empilent sur les petits écrans. Les liens des onglets peuvent être partagés et restaurés après rechargement ou
 navigation Précédent/Suivant. Général est sélectionné par défaut.
 
-| Section                        | Fonction                                 | Adresse                      |
-| ------------------------------ | ---------------------------------------- | ---------------------------- |
-| Général                        | Durées de conservation                   | `/repositories/:id/settings` |
-| Webhook                        | Configuration du webhook du dépôt        | `?tab=webhook`               |
-| Filtres de flux                | Motifs d’autorisation et d’exclusion     | `?tab=workflow-filters`      |
-| Mises à jour et automatisation | Ce que le runner attribué peut faire     | `?tab=automation`            |
-| Membres                        | Accès directs et rôles des utilisateurs  | `?tab=members`               |
-| Accès des groupes              | Accès supplémentaires des groupes locaux | `?tab=groups`                |
+| Section                        | Fonction                                  | Adresse                      |
+| ------------------------------ | ----------------------------------------- | ---------------------------- |
+| Général                        | Durées de conservation                    | `/repositories/:id/settings` |
+| Webhook                        | Configuration du webhook du dépôt         | `?tab=webhook`               |
+| Filtres de flux                | Motifs d’autorisation et d’exclusion      | `?tab=workflow-filters`      |
+| Mises à jour et automatisation | Le runner attribué et ce qu’il peut faire | `?tab=automation`            |
+| Membres                        | Accès directs et rôles des utilisateurs   | `?tab=members`               |
+| Accès des groupes              | Accès supplémentaires des groupes locaux  | `?tab=groups`                |
 
 Les saisies non enregistrées et les requêtes en cours sont conservées lors du changement d’onglet pendant une même visite. Quitter les paramètres ou changer de dépôt efface ces brouillons, y compris les secrets de webhook générés. Utilisez l’action d’enregistrement ou d’attribution de la section pour conserver les modifications.
 

@@ -1183,6 +1183,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Sections des paramètres du dépôt",
     "automationTab": "Mises à jour et automatisation",
+    "runner": {
+      "title": "Runner",
+      "description": "Le runner qui travaille sur ce dépôt. Un dépôt peut en avoir un au maximum.",
+      "none": "Aucun runner",
+      "revokes": "{name} perd l’accès à ce dépôt dès que vous enregistrez.",
+      "save": "Enregistrer le runner",
+      "error": "Le runner n’a pas pu être attribué. Il a peut-être été révoqué.",
+      "empty": "Il n’existe aucun runner actif."
+    },
     "automation": {
       "title": "Automatisation",
       "description": "Un runner de votre réseau effectue ces étapes. Repovio reste en lecture seule.",
@@ -1415,7 +1424,6 @@
   "runners": {
     "createToken": "Créer un jeton",
     "revoke": "Révoquer",
-    "repositories": "Dépôts",
     "active": "Actif",
     "revoked": "Révoqué",
     "title": "Runners",
@@ -1425,16 +1433,14 @@
     "edit": "Modifier",
     "save": "Enregistrer",
     "saveError": "Le runner n’a pas pu être enregistré.",
-    "conflict": "Un autre runner utilise déjà l’un des dépôts.",
     "name": "Nom",
-    "repositoriesHelp": "Chaque dépôt peut appartenir à un seul runner.",
     "noRepositories": "Aucun dépôt attribué",
     "empty": "Il n’y a aucun runner.",
     "lastSeen": "Dernier contact {date}",
     "neverSeen": "Aucun contact pour l’instant",
     "createdAt": "Ajouté {date}",
     "revokeDescription": "Révoquer le runner « {name} » ? Tous ses jetons cessent de fonctionner et ses dépôts redeviennent disponibles.",
-    "createDescription": "Choisissez un nom et les dépôts auxquels ce runner peut accéder."
+    "createDescription": "Choisissez un nom. Le runner s’attribue dans les paramètres de chaque dépôt."
   },
   "packageUpdates": {
     "title": "Mises à jour de paquets",
@@ -2190,7 +2196,7 @@
       "runners": {
         "create": {
           "title": "Ajouter un runner",
-          "description": "Un runner exécute les mises à jour approuvées dans votre réseau. Choisissez les dépôts dont il s’occupe."
+          "description": "Un runner exécute les mises à jour approuvées dans votre réseau. Après l’avoir ajouté, attribuez-le dans les paramètres de chaque dépôt."
         },
         "list": {
           "title": "Le runner est-il actif ?",

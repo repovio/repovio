@@ -41,7 +41,11 @@
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import type { Repository, UpdateRepositoryStatus } from '~/types/api/resources';
 
-const props = defineProps<{ repository: Repository }>();
+const props = defineProps<{
+  repository: Repository;
+  /** Runner stored since the page was opened. Each change can remove or add a reason. */
+  runnerId?: string | null;
+}>();
 const emit = defineEmits<{ updated: [repository: Repository] }>();
 
 const api = useRepovioApi();
@@ -75,5 +79,9 @@ async function save(updatesEnabled: boolean): Promise<void> {
   }
 }
 
+watch(
+  /** Observes stored assignments. */ () => props.runnerId,
+  /** Updates the remaining reason. */ () => void loadStatus(),
+);
 onMounted(/** Starts the browser-side behavior. */ () => void loadStatus());
 </script>

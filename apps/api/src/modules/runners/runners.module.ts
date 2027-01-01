@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { CaslModule } from '../../casl/casl.module.js';
 import { UpdateRequestsModule } from '../update-requests/update-requests.module.js';
 import { WorkItemProgressModule } from '../work-item-workflow/work-item-progress.module.js';
+import { RepositoryRunnerController } from './repository-runner.controller.js';
 import { RunnerApiController } from './runner-api.controller.js';
 import { RunnerAuthGuard } from './runner-auth.guard.js';
 import { RunnerJobsController } from './runner-jobs.controller.js';
@@ -14,7 +15,13 @@ import { WorkItemTasksService } from './work-item-tasks.service.js';
 
 /** Registers the administration and the interface of external runners. */
 @Module({
-  controllers: [RunnersController, RunnerApiController, RunnerJobsController, WorkItemTasksController],
+  controllers: [
+    RunnersController,
+    RepositoryRunnerController,
+    RunnerApiController,
+    RunnerJobsController,
+    WorkItemTasksController,
+  ],
   imports: [CaslModule, UpdateRequestsModule, WorkItemProgressModule],
   providers: [RunnersService, RunnerJobsService, WorkItemTasksService, RunnerAuthGuard],
   exports: [RunnersService],

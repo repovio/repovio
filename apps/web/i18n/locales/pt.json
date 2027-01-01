@@ -1183,6 +1183,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Secções das definições do repositório",
     "automationTab": "Atualizações e automação",
+    "runner": {
+      "title": "Runner",
+      "description": "O runner que trabalha neste repositório. Um repositório pode ter, no máximo, um.",
+      "none": "Sem runner",
+      "revokes": "{name} perde o acesso a este repositório assim que guardar.",
+      "save": "Guardar runner",
+      "error": "Não foi possível atribuir o runner. Pode ter sido revogado.",
+      "empty": "Não existe nenhum runner ativo."
+    },
     "automation": {
       "title": "Automação",
       "description": "Um runner na sua rede executa estes passos. O próprio Repovio continua só de leitura.",
@@ -1415,7 +1424,6 @@
   "runners": {
     "createToken": "Criar token",
     "revoke": "Revogar",
-    "repositories": "Repositórios",
     "active": "Ativo",
     "revoked": "Revogado",
     "title": "Runners",
@@ -1425,16 +1433,14 @@
     "edit": "Editar",
     "save": "Guardar",
     "saveError": "Não foi possível guardar o runner.",
-    "conflict": "Outro runner já utiliza um dos repositórios.",
     "name": "Nome",
-    "repositoriesHelp": "Cada repositório pode pertencer a um runner.",
     "noRepositories": "Nenhum repositório atribuído",
     "empty": "Não existem runners.",
     "lastSeen": "Último contacto {date}",
     "neverSeen": "Ainda sem contacto",
     "createdAt": "Adicionado {date}",
     "revokeDescription": "Revogar o runner «{name}»? Todos os seus tokens deixam de funcionar e os seus repositórios voltam a ficar disponíveis.",
-    "createDescription": "Escolha um nome e os repositórios a que este runner pode aceder."
+    "createDescription": "Escolha um nome. O runner é atribuído nas definições de cada repositório."
   },
   "packageUpdates": {
     "title": "Atualizações de pacotes",
@@ -2190,7 +2196,7 @@
       "runners": {
         "create": {
           "title": "Adicionar um runner",
-          "description": "Um runner executa as atualizações aprovadas na sua rede. Escolha os repositórios de que é responsável."
+          "description": "Um runner executa as atualizações aprovadas na sua rede. Depois de o adicionar, atribua-o nas definições de cada repositório."
         },
         "list": {
           "title": "O runner está ativo?",

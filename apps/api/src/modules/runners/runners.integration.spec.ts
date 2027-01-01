@@ -81,6 +81,19 @@ describe(
       },
     );
 
+    it(
+      'registers a runner with only a name and keeps its assignments when it is renamed',
+      /** Verifies the requests of the web application. */ async () => {
+        const created = await fixture.call('POST /runners', session, { payload: { name: 'Builder' } });
+        expect(created.statusCode).toBe(201);
+        const { id, repositories } = created.json<Runner>();
+        expect(repositories).toEqual([]);
+        await fixture.call('PUT /repositories/:id/runner', session, { id: first, payload: { runnerId: id } });
+        const renamed = await fixture.call('PATCH /runners/:id', session, { id, payload: { name: 'New' } });
+        expect(renamed.json()).toMatchObject({ name: 'New', repositories: [{ id: first }] });
+      },
+    );
+
     it.each<UserRole>(['MANAGER', 'VIEWER'])(
       'refuses administration to the role %s',
       /** Verifies that only system administrators manage runners. */ async (role) => {
@@ -146,6 +159,104 @@ describe(
         expect(codes.toSorted()).toEqual([201, 409, 409, 409, 409, 409]);
         expect(await db.runner.count()).toBe(1);
         expect(await db.runnerRepository.count()).toBe(1);
+      },
+    );
+
+    describe(
+      'assignment from a repository',
+      /** Groups scenarios of the route for one repository. */ () => {
+        /** Assign a runner to a repository and return the status. */
+        async function assign(id: string, runnerId: string | null, caller = session): Promise<number> {
+          return (await fixture.call('PUT /repositories/:id/runner', caller, { id, payload: { runnerId } })).statusCode;
+        }
+
+        it(
+          'moves the access to the new runner and ends it without one',
+          /** Verifies each change with the next request of both runners. */ async () => {
+            const [before, after] = [await createRunner([first, second]), await createRunner([])];
+            const [old, current] = [
+              (await tokens.create(admin, tokenInput(before.id))).token,
+              (await tokens.create(admin, tokenInput(after.id))).token,
+            ];
+
+            /** Read the names of the repositories that both runners can access. */
+            async function access(): Promise<string[][]> {
+              return Promise.all(
+                [old, current].map(
+                  /** Reads the repositories of one runner. */ async (token) =>
+                    (await fixture.call('GET /runner/repositories', token))
+                      .json<Array<{ name: string }>>()
+                      .map(/** Projects the name. */ ({ name }) => name),
+                ),
+              );
+            }
+            expect(await access()).toEqual([['first', 'second'], []]);
+            expect(await assign(first, after.id)).toBe(204);
+            expect(await access()).toEqual([['second'], ['first']]);
+            expect(await assign(first, null)).toBe(204);
+            expect(await assign(first, null)).toBe(204);
+            expect(await access()).toEqual([['second'], []]);
+            expect(await assign(first, after.id)).toBe(204);
+            expect(await access()).toEqual([['second'], ['first']]);
+          },
+        );
+
+        it(
+          'keeps repair rules only for the same runner',
+          /** Verifies repetition and a change. */ async () => {
+            const [runner, other] = [await createRunner([first]), await createRunner([])];
+            await db.runnerRepository.updateMany({ data: { repairRules: ['format'] } });
+            const stored = await db.runnerRepository.findFirstOrThrow();
+            expect(await assign(first, runner.id)).toBe(204);
+            expect(await db.runnerRepository.findMany()).toEqual([stored]);
+            expect(await assign(first, other.id)).toBe(204);
+            expect(await db.runnerRepository.findMany()).toMatchObject([{ repairRules: [], runnerId: other.id }]);
+          },
+        );
+
+        it(
+          'refuses unknown targets, other roles, and API tokens',
+          /** Verifies that a refused request keeps the assignment. */ async () => {
+            const [runner, other, revoked] = [
+              await createRunner([first]),
+              await createRunner([]),
+              await createRunner([]),
+            ];
+            await fixture.call('DELETE /runners/:id', session, { id: revoked.id });
+            for (const runnerId of [revoked.id, crypto.randomUUID()]) expect(await assign(first, runnerId)).toBe(404);
+            for (const runnerId of [other.id, null]) expect(await assign(crypto.randomUUID(), runnerId)).toBe(404);
+            for (const payload of [{}, { runnerId: 'x' }, { runnerId: null, repositoryIds: [] }])
+              expect(
+                (await fixture.call('PUT /repositories/:id/runner', session, { id: first, payload })).statusCode,
+              ).toBe(400);
+            for (const role of ['MANAGER', 'VIEWER'] as const)
+              expect(await assign(first, null, await signIn(await fixture.createUser(role, role, [first])))).toBe(403);
+            expect(await assign(first, null, (await tokens.create(admin, tokenInput(runner.id))).token)).toBe(401);
+            expect(await db.runnerRepository.findMany()).toMatchObject([{ repositoryId: first, runnerId: runner.id }]);
+          },
+        );
+
+        it(
+          'keeps one active runner with parallel requests',
+          /** Verifies races between assignments and with a revocation. */ async () => {
+            const runners = await Promise.all(
+              Array.from({ length: 5 }, /** Registers one runner. */ (_, index) => createRunner([], `Runner ${index}`)),
+            );
+            const codes = await Promise.all(runners.map(/** Assigns one runner. */ ({ id }) => assign(first, id)));
+            expect(codes).toEqual([204, 204, 204, 204, 204]);
+            expect(await db.runnerRepository.count()).toBe(1);
+
+            await assign(first, null);
+            for (const { id } of runners) {
+              await Promise.all([
+                assign(second, id),
+                fixture.call('DELETE /runners/:id', session, { id }),
+                fixture.call('PATCH /runners/:id', session, { id, payload: { repositoryIds: [first] } }),
+              ]);
+              expect(await db.runnerRepository.count()).toBe(0);
+            }
+          },
+        );
       },
     );
 

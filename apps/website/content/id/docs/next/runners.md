@@ -14,9 +14,23 @@ setujui. Jenis tugas lain akan tersedia pada versi berikutnya.
 ## Menambahkan runner
 
 1. Sebagai administrator sistem, buka **Pengaturan** > **Runner** lalu pilih **Tambah runner**.
-2. Masukkan nama dan pilih repositori. Setiap repositori hanya dapat dimiliki satu runner.
+2. Masukkan nama. Pada awalnya, runner tidak memiliki repositori.
 3. Buat token dengan izin yang diperlukan dan salin ke penyimpanan rahasia runner. Anda dapat menambahkan token lain
    nanti dengan **Buat token**.
+
+<a id="assign-a-runner"></a>
+
+## Menetapkan runner ke repositori
+
+1. Sebagai administrator sistem, buka repositori lalu pilih **Pengaturan repositori** > **Pembaruan dan otomatisasi**.
+2. Pilih runner di bawah **Runner**, lalu **Simpan runner**. **Tanpa runner** menghapus penetapan.
+
+Sebuah repositori dapat memiliki paling banyak satu runner. Jika Anda mengubah atau menghapus penetapan, runner
+sebelumnya langsung kehilangan akses ke repositori ini. Pekerjaan yang sudah dimulai ditawarkan kepada runner baru
+setelah paling lama sepuluh menit.
+
+Jika token dibatasi pada repositori terpilih, token itu tidak mencakup repositori yang ditetapkan kemudian. Buat token
+baru untuk repositori tersebut.
 
 <a id="token-permissions"></a>
 

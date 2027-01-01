@@ -2,11 +2,15 @@ import { strict as assert } from 'node:assert';
 import { Buffer } from 'node:buffer';
 import { spawnSync } from 'node:child_process';
 import { createCipheriv, createDecipheriv, randomBytes, randomUUID } from 'node:crypto';
-import { dirname, resolve } from 'node:path';
+import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
 import { test } from 'node:test';
 import { setTimeout } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+
+import { appliedByPredecessor } from './predecessor-migrations.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const apiImage = process.env.REPOVIO_TEST_API_IMAGE ?? 'repovio-api:local';
@@ -53,8 +57,8 @@ async function ready(container) {
   assert.fail(`PostgreSQL fixture did not become ready: ${container}`);
 }
 
-/** Apply the application's actual Prisma migration history through its production image. */
-function migrate(network, container) {
+/** Apply the application's actual Prisma migration history, or the given one, through its production image. */
+function migrate(network, container, migrations) {
   docker([
     'run',
     '--rm',
@@ -64,6 +68,7 @@ function migrate(network, container) {
     `DATABASE_URL=postgresql://repovio:${password}@${container}:5432/${database}`,
     '--env',
     `SHADOW_DATABASE_URL=postgresql://repovio:${password}@${container}:5432/${database}_shadow`,
+    ...(migrations ? ['--mount', `type=bind,src=${migrations},dst=/app/prisma/migrations,readonly`] : []),
     '--entrypoint',
     'node',
     apiImage,
@@ -292,3 +297,87 @@ for (const sourceMajor of [17, 18]) {
     () => verifyUpgrade(sourceMajor),
   );
 }
+
+test(
+  'a database of the predecessor keeps its data when the missing migrations run',
+  { timeout: 300_000 },
+  /** Apply the predecessor's migrations, store data, and continue with the complete history. */
+  async () => {
+    const prefix = `repovio-upgrade-${randomUUID()}`;
+    const directory = join(root, 'apps/api/prisma/migrations');
+    const migrations = mkdtempSync(join(tmpdir(), 'repovio-predecessor-'));
+    let networkCreated = false;
+    let containerCreated = false;
+    try {
+      for (const name of appliedByPredecessor(readdirSync(directory))) {
+        cpSync(join(directory, name), join(migrations, name), { recursive: true });
+      }
+      docker(['network', 'create', '--label', 'repovio.fixture=postgres-upgrade', prefix]);
+      networkCreated = true;
+      docker([
+        'run',
+        '--detach',
+        '--name',
+        prefix,
+        '--network',
+        prefix,
+        '--label',
+        'repovio.fixture=postgres-upgrade',
+        '--env',
+        'POSTGRES_USER=repovio',
+        '--env',
+        `POSTGRES_PASSWORD=${password}`,
+        '--env',
+        `POSTGRES_DB=${database}`,
+        'postgres:19-alpine',
+      ]);
+      containerCreated = true;
+      await ready(prefix);
+      migrate(prefix, prefix, migrations);
+      const user = '00000000-0000-0000-0000-000000000001';
+      const account = '00000000-0000-0000-0000-000000000002';
+      const repository = '00000000-0000-0000-0000-000000000003';
+      const channel = '00000000-0000-0000-0000-000000000004';
+      const delivery = '00000000-0000-0000-0000-000000000005';
+      const subscription = '00000000-0000-0000-0000-000000000006';
+      sql(
+        prefix,
+        `
+        INSERT INTO users (id, "updatedAt", username, "passwordHash", role) VALUES
+          ('${user}', now(), 'upgrade-fixture', 'synthetic-fixture-hash', 'SYSTEM_ADMIN');
+        INSERT INTO provider_accounts (id, "updatedAt", "providerType", "displayName", "encryptedAccessToken") VALUES
+          ('${account}', now(), 'GITHUB', 'Upgrade fixture', 'synthetic-envelope');
+        INSERT INTO repositories (id, "updatedAt", "providerRepositoryId", owner, name, url, "providerAccountId") VALUES
+          ('${repository}', now(), 'fixture', 'example', 'fixture', 'https://example.invalid', '${account}');
+        INSERT INTO notification_channels (id, "updatedAt", name, type) VALUES
+          ('${channel}', now(), 'Upgrade fixture', 'BROWSER_PUSH');
+        INSERT INTO browser_push_subscriptions
+          (id, "updatedAt", "userId", "endpointHash", "encryptedEndpoint", "encryptedAuth", "encryptedP256dh") VALUES
+          ('${subscription}', now(), '${user}', repeat('f', 64), 'synthetic', 'synthetic', 'synthetic');
+        INSERT INTO notification_deliveries (id, "updatedAt", "notificationChannelId", "deduplicationKey", kind) VALUES
+          ('${delivery}', now(), '${channel}', 'upgrade-fixture', 'TEST');
+        INSERT INTO notification_delivery_attempts
+          (id, attempt, "notificationChannelId", "notificationDeliveryId", "browserPushSubscriptionId") VALUES
+          (gen_random_uuid(), 1, '${channel}', '${delivery}', '${subscription}');
+      `,
+      );
+      const before = snapshot(prefix);
+      migrate(prefix, prefix);
+      const after = snapshot(prefix);
+      const names = readdirSync(directory).filter(/** Keep migrations. */ (name) => /^\d{14}_/.test(name));
+      assert.equal(after._prisma_migrations.length, names.length);
+      delete before._prisma_migrations;
+      for (const [table, rows] of Object.entries(before)) {
+        assert.equal(after[table].length, rows.length, table);
+        for (const row of rows) {
+          const kept = after[table].find(/** Match by identifier. */ (candidate) => candidate.id === row.id);
+          assert.deepEqual({ ...kept, ...row }, kept, table);
+        }
+      }
+    } finally {
+      if (containerCreated) docker(['rm', '--force', '--volumes', prefix]);
+      if (networkCreated) docker(['network', 'rm', prefix]);
+      rmSync(migrations, { force: true, recursive: true });
+    }
+  },
+);

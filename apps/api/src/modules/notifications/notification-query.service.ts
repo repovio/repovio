@@ -5,6 +5,7 @@ import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
 import { CaslAction } from '../../casl/casl-action.js';
+import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
@@ -137,9 +138,7 @@ export class NotificationDeliveriesQueryService extends QueryService<
   ) {
     super(prisma.notificationDelivery, {
       subject: CaslSubject.NotificationDelivery,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.NotificationDelivery, CaslAction>({
-        action: CaslAction.Read,
-      }),
+      accessibleWhere: readableWhere,
     });
   }
 

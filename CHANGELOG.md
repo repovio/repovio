@@ -1,5 +1,62 @@
 # Changelog
 
+## 3.0.0
+
+### Major Changes
+
+- 9e609d1: Upgrade the bundled Compose database to PostgreSQL 19. Restore an existing PostgreSQL 17 or 18 dump into a separate
+  PostgreSQL 19 volume before starting the new application. The entrypoint refuses to initialize an empty cluster over
+  an older cluster volume.
+
+### Minor Changes
+
+- 0c6a2cc: Create API tokens that let other programs read selected data through the REST API. System administrators can register
+  runners and assign repositories to them; runners receive jobs only with later versions. Database conflicts now answer
+  with 409 instead of 500, and browsers can change data when the web app and the API use different origins.
+- 3bdd3cf: Group every list by its own fields, find issues, pull requests, and actions in the search, and learn each page with short guides. A setup guide leads administrators to the first webhook delivery. A missing database migration and parts of a page that cannot be loaded are reported once and clearly. Users without administrator rights can no longer read the delivery history of notifications.
+- 4e5102b: Collect notifications in hourly or daily digests, and choose the severity from which security alerts are still sent at once. Send notifications with Telegram, subscribe to package updates, updates, and inbox entries, select events by group, and see why a delivery failed.
+- 51b7142: Group Workflow Runs by status, Issues and Pull Requests by state, and Security Alerts by severity. Switch between
+  pagination and infinite scrolling in each table. Update Querry-Kit and patch a high-severity Effect dependency in Prisma.
+- 6b7b6e3: Add an inbox to read, approve, and reject issues and pull requests on a computer or a phone. An approval applies only to
+  the content that was shown and expires when it changes. Optionally, a runner shows the status as a label in GitHub
+  repositories. Descriptions and comments now support the HTML that GitHub allows, for example collapsed sections.
+- 83cd688: Keep the opened page and offer to try again while Repovio is temporarily unavailable, instead of opening the sign-in page.
+  Malformed identifiers in API requests are answered with status 400. When GitHub rejects one type of security alert, the
+  other types are still synchronized. Failed browser notifications show the status code of the push service. The switch for
+  OIDC sign-in has a name for screen readers.
+- 5ac7b10: Let a runner act on approvals in GitHub repositories. It can merge exactly the approved commit after all checks have
+  passed, and a coding agent can plan approved issues. Read the plan in the inbox, approve it, or request changes in the
+  same chat. The inbox shows why an approval is not possible yet and why a step failed. The prompts for agents can be
+  changed for all repositories or for one. Both automations are off by default.
+- 15eb0e1: Show outdated packages and approve updates. A runner in your own network reports newer versions, creates pull requests
+  with exactly the approved versions, and merges them after all checks have passed. Major updates and updates that an AI
+  changed wait for a second confirmation. Updates are off for each repository until a system administrator turns them on,
+  and Repovio itself never writes to a provider.
+- 2088eb0: Search tables with Ctrl+F or Command+F and switch between pagination and infinite scrolling directly in list footers.
+  Right-aligned controls sit above the results and share the breadcrumb row when space permits. Collapse list metrics
+  from the breadcrumb toolbar; dashboard metrics stay visible.
+
+### Patch Changes
+
+- 6c63092: Update Apprise in the API image to 2.2.0.
+- 6c63092: Update Querry Kit across the API and web app.
+- 6c63092: Update the PWA module and asset generator. Preserve explicit update acceptance and browser push with a dedicated worker entry.
+- 6c63092: Update the browser Web Push transport to web-push 4.
+- d99652f: Describe how to move an installation of the predecessor to Repovio, including its database, runners, and tokens.
+- 6c63092: Update the node-forge resolution used by the web app and website to address security advisories.
+- 6c63092: Update Nuxt and its transitive framework packages to patched versions in the web app and website.
+- d107cd6: Update the Vite 8.3 security override to 8.3.7 for the web and website builds.
+- 6c63092: Update compatible API dependencies and align Fastify Multipart with the Nest platform adapter.
+- 1b18051: Update to Node.js 26.15.1 and pnpm 12.31.0, refresh application dependencies and Apprise, and resolve all known dependency security advisories.
+- 6c63092: Update compatible frontend dependencies for the web app and website.
+- 6c63092: Update Playwright, Nx, and ESLint tooling across the workspace.
+- ad67e3f: Harden access checks for API list queries. Filters, sorts, selections, and cursors now use only data that the caller
+  can read, and only system administrators receive the delivery history. API clients can no longer query the repositories
+  of a provider account, provider account settings beyond ID, type, and name through a repository, or repository member
+  details beyond the displayed identity.
+- c3d2374: Update the native TypeScript compiler to 7.1.2 and typescript-eslint to 8.79.0.
+- 6c63092: Use Node.js 26.13.1 and pnpm 12.21.0 for local development, CI, and container builds.
+
 ## 2.3.4
 
 ### Patch Changes

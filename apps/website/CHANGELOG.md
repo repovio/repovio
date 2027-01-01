@@ -1,5 +1,27 @@
 # @repovio/website
 
+## 0.3.0
+
+### Minor Changes
+
+- 0c6a2cc: Explain API tokens and runners in all handbook languages.
+- 3bdd3cf: Explain table groups, the extended search, guides, and a missing database migration.
+- 6b7b6e3: Explain the inbox and status labels in all handbook languages.
+- 5ac7b10: Explain merges after an approval, agent plans, and prompts in all handbook languages.
+- 15eb0e1: Explain package updates in all handbook languages.
+- 83cd688: Explain what to do when Repovio is temporarily unavailable.
+- 4e5102b: Explain notification digests, Telegram, the new events, and reasons of failed deliveries.
+
+### Patch Changes
+
+- 6c63092: Update the node-forge resolution used by the web app and website to address security advisories.
+- 6c63092: Update Nuxt and its transitive framework packages to patched versions in the web app and website.
+- 1b18051: Update to Node.js 26.15.1 and pnpm 12.31.0, refresh application dependencies and Apprise, and resolve all known dependency security advisories.
+- 6c63092: Update compatible frontend dependencies for the web app and website.
+- 6c63092: Update Playwright, Nx, and ESLint tooling across the workspace.
+- c3d2374: Update the native TypeScript compiler to 7.1.2 and typescript-eslint to 8.79.0.
+- 6c63092: Use Node.js 26.13.1 and pnpm 12.21.0 for local development, CI, and container builds.
+
 ## 0.2.4
 
 ### Patch Changes

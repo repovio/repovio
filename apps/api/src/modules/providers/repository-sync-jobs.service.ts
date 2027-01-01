@@ -1,16 +1,26 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PageMeta } from '@querry-kit/nest/core';
 
+import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { providerTypeField, syncStatusField, type GroupFields } from '../../util/grouping/group-fields.js';
+import { queryGroups, type GroupResult } from '../../util/grouping/group-query.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { RepositoriesQueryService } from '../repositories/repositories-query.service.js';
 import {
   RepositorySyncJobDto,
+  type RepositorySyncJobGroupQueryDto,
   type RepositorySyncJobModel,
   type RepositorySyncJobQueryDto,
   type RepositorySyncJobSummaryDto,
 } from './dto/repository-sync-job.dto.js';
 import { ProviderSyncQueueService } from './sync-queue.service.js';
+
+const jobGroupFields: GroupFields<'jobs/repository-sync'> = {
+  providerAccountId: { kind: 'foreignKey', label: 'providerAccount' },
+  providerType: providerTypeField,
+  status: syncStatusField,
+};
 
 /** Provides permission-scoped repository synchronization job reads and starts. */
 @Injectable()
@@ -37,16 +47,7 @@ export class RepositorySyncJobsService {
    */
   async query(user: AuthenticatedUser, query: RepositorySyncJobQueryDto) {
     const ability = await this.repositories.getReadAbility(user);
-    const searchWhere = query.search
-      ? {
-          OR: [
-            { name: { contains: query.search, mode: 'insensitive' as const } },
-            { owner: { contains: query.search, mode: 'insensitive' as const } },
-            { providerAccount: { displayName: { contains: query.search, mode: 'insensitive' as const } } },
-          ],
-        }
-      : {};
-    const where = { AND: [this.repositories.visibleWhere(ability), { enabled: true }, searchWhere] };
+    const where = { AND: [this.repositories.visibleWhere(ability), this.toWhere(query)] };
     const [itemCount, repositories] = await Promise.all([
       this.prisma.repository.count({ where }),
       this.prisma.repository.findMany({
@@ -55,7 +56,11 @@ export class RepositorySyncJobsService {
           securityAlertSyncStates: { select: { availability: true, kind: true } },
           syncRequest: true,
         },
-        orderBy: [{ owner: 'asc' }, { name: 'asc' }, { id: 'asc' }],
+        orderBy: (query.orderBy ?? [
+          { owner: 'asc' },
+          { name: 'asc' },
+          { id: 'asc' },
+        ]) as Prisma.RepositoryOrderByWithRelationInput[],
         skip: (query.page - 1) * query.perPage,
         take: query.perPage,
         where,
@@ -65,6 +70,23 @@ export class RepositorySyncJobsService {
       items: (repositories as RepositorySyncJobModel[]).map(RepositorySyncJobDto.fromModel),
       meta: new PageMeta({ itemCount, pageOptions: query }),
     };
+  }
+
+  /**
+   * Count the synchronization jobs of visible repositories for every value of one field.
+   *
+   * @param user - Authenticated user whose identity and permissions apply to the operation.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  async queryGroups(user: AuthenticatedUser, query: RepositorySyncJobGroupQueryDto): Promise<GroupResult> {
+    return queryGroups(this.prisma, {
+      ability: await this.repositories.getReadAbility(user),
+      fields: jobGroupFields,
+      query,
+      service: this.repositories,
+      where: this.toWhere(query),
+    });
   }
 
   /**
@@ -109,5 +131,24 @@ export class RepositorySyncJobsService {
     });
     if (!repository) throw new NotFoundException('Repository synchronization job not found.');
     return (await this.queue.enqueueRepositorySyncIfAvailable(repositoryId)) ? 1 : 0;
+  }
+
+  /**
+   * Limit a request to enabled repositories and combine its filter with its search.
+   *
+   * @param query - Validated list or group request.
+   * @returns The condition for the requested jobs.
+   */
+  private toWhere(query: Pick<RepositorySyncJobQueryDto, 'search' | 'where'>): Prisma.RepositoryWhereInput {
+    const contains = { contains: query.search, mode: 'insensitive' as const };
+    return {
+      AND: [
+        { enabled: true },
+        (query.where ?? {}) as Prisma.RepositoryWhereInput,
+        query.search
+          ? { OR: [{ name: contains }, { owner: contains }, { providerAccount: { displayName: contains } }] }
+          : {},
+      ],
+    };
   }
 }

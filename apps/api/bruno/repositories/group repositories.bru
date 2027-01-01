@@ -1,0 +1,15 @@
+meta {
+  name: group repositories
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/api/v1/repositories/group-by?by[0]=providerAccountId&_count[_all]=true&orderBy[providerAccountId]=asc
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

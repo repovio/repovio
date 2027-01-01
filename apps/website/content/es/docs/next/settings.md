@@ -18,7 +18,8 @@ lugar de formularios de perfil/contraseña local, pero aún pueden editar su ava
 tokens de acceso personales de solo lectura.
 
 Todos los usuarios también pueden gestionar [Tokens de API](/docs/next/api-tokens). Los administradores del sistema ven
-además [Runners](/docs/next/runners).
+además [Runners](/docs/next/runners). En **Prompts** cambian los textos de los [planes de
+agentes](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 
@@ -34,5 +35,7 @@ configuración fallidas solo después de verificar la conectividad API.
 
 ## Configuración del repositorio
 
-La configuración del repositorio es independiente de los ajustes personales. Los administradores pueden alternar entre General, Webhook, Filtros de flujos, Miembros y Acceso de grupos. Para direcciones directas y duración de borradores, consulte
+La configuración del repositorio es independiente de los ajustes personales. Los administradores pueden alternar entre
+General, Webhook, Filtros de flujos, Actualizaciones y automatización, Miembros y Acceso de grupos. Para direcciones
+directas y duración de borradores, consulte
 [Secciones de configuración del repositorio](/docs/next/repositories#repository-settings-sections).

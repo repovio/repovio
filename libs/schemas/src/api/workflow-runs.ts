@@ -16,6 +16,8 @@ export const ApiWorkflowRunSchema = z.strictObject({
   workflowLifecycleCheckedAt: z.iso.datetime({ offset: true }).nullable().optional(),
   displayTitle: z.string(),
   url: z.string(),
+  /** Page of the pull or merge request that contains the run. */
+  reviewUrl: z.string().nullable().optional(),
   providerCreatedAt: z.iso.datetime({ offset: true }),
   startedAt: z.union([z.null(), z.iso.datetime({ offset: true })]),
   completedAt: z.union([z.null(), z.iso.datetime({ offset: true })]),

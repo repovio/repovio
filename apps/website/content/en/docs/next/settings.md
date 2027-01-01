@@ -16,7 +16,7 @@ General contains [Profile](/docs/next/profile), [Avatar](/docs/next/avatar), and
 forms, but can still edit their avatar. [MCP](/docs/next/mcp) manages personal read-only access tokens.
 
 Every user can also manage [API tokens](/docs/next/api-tokens). System administrators additionally see
-[Runners](/docs/next/runners).
+[Runners](/docs/next/runners). Under **Prompts**, they change the texts for [agent plans](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 
@@ -32,5 +32,6 @@ changing a URL does not grant authorization. Retry failed settings requests only
 ## Repository Settings
 
 Repository configuration is separate from personal Settings. System administrators open a Repository's Settings to
-switch between General, Webhook, Workflow filters, Members, and Group access. See
-[Repository Settings sections](/docs/next/repositories#repository-settings-sections) for direct addresses and draft lifetime.
+switch between General, Webhook, Workflow filters, Updates and automation, Members, and Group access. See
+[Repository Settings sections](/docs/next/repositories#repository-settings-sections) for direct addresses and draft
+lifetime.

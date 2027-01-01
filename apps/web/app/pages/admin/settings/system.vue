@@ -1,33 +1,17 @@
 <template>
   <div class="space-y-6">
-    <UAlert
-      v-if="settingsStore.error"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('settings.loadError')"
-    >
-      <template #actions>
-        <UButton
-          color="error"
-          size="xs"
-          variant="soft"
-          :label="$t('settings.retry')"
-          :loading="settingsStore.loading"
-          @click="loadSettings"
-        />
-      </template>
-    </UAlert>
-
     <UCard :ui="{ body: 'space-y-6' }">
       <template #header>
-        <div>
-          <h2 class="font-semibold">
-            {{ $t('settings.general') }}
-          </h2>
-          <p class="text-sm text-muted">
-            {{ $t('settings.generalDescription') }}
-          </p>
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="font-semibold">
+              {{ $t('settings.general') }}
+            </h2>
+            <p class="text-sm text-muted">
+              {{ $t('settings.generalDescription') }}
+            </p>
+          </div>
+          <CommonDocsLink area="systemSettings" />
         </div>
       </template>
 
@@ -58,6 +42,7 @@
         />
 
         <UFormField
+          data-guide="system-retention"
           name="workflowRunRetentionDays"
           :help="$t('settings.workflowRunRetentionHelp')"
           :label="$t('settings.workflowRunRetention')"
@@ -121,6 +106,7 @@
         </UFormField>
 
         <UFormField
+          data-guide="system-date-format"
           name="dateTimeFormat"
           :help="$t('settings.dateTimeFormatHelp')"
           :label="$t('settings.dateTimeFormat')"
@@ -143,11 +129,14 @@
           </p>
         </div>
 
+        <ModulesSettingsStatusLabelFields v-model="form.statusLabels" :disabled="saving" />
+
         <div class="flex justify-end border-t border-default pt-6">
           <UButton type="submit" :disabled="settingsStore.error" :label="$t('settings.save')" :loading="saving" />
         </div>
       </UForm>
     </UCard>
+    <ModulesGuidesSetupCard data-guide="setup-card" />
   </div>
 </template>
 
@@ -156,9 +145,15 @@ import type { FormSubmitEvent } from '@nuxt/ui';
 import { localizeFormSchema } from '@repovio/schemas';
 import { computed, onMounted, reactive, ref } from 'vue';
 
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useUnsavedChangesGuard } from '~/composables/use-unsaved-changes-guard';
 import { useSettingsStore } from '~/store/settings';
-import { applicationSettingsSchema, defaultDateTimeFormats, type ApplicationSettings } from '~/types/api/resources';
+import {
+  applicationSettingsSchema,
+  defaultDateTimeFormats,
+  type ApplicationSettings,
+  type UpdateApplicationSettings,
+} from '~/types/api/resources';
 import { formatDateTimeValue } from '~/utils/date-time';
 
 definePageMeta({ middleware: 'admin' });
@@ -166,7 +161,7 @@ definePageMeta({ middleware: 'admin' });
 const previewTimestamp = '2026-09-09T13:05:00.000Z';
 const { locale, t } = useI18n();
 const settingsStore = useSettingsStore();
-const form = reactive<ApplicationSettings>({ ...settingsStore.settings });
+const form = reactive<ApplicationSettings>(copySettings());
 const saveError = ref(false);
 const saved = ref(false);
 const saving = ref(false);
@@ -184,22 +179,27 @@ const dateTimePreview = computed(
     formatDateTimeValue(previewTimestamp, form.dateTimeFormat, locale.value, 'UTC'),
 );
 
+/** Copy the stored settings, so that the form never changes the label names in the store. */
+function copySettings(): ApplicationSettings {
+  return { ...settingsStore.settings, statusLabels: { ...settingsStore.settings.statusLabels } };
+}
+
 /** Load persisted settings and initialize the editable form snapshot. */
 async function loadSettings(): Promise<void> {
   await settingsStore.load(true);
   if (settingsStore.error) return;
-  Object.assign(form, settingsStore.settings);
+  Object.assign(form, copySettings());
   resetDirtyState();
 }
 
 /** Persist a validated full global-settings payload. */
-async function saveSettings(event: FormSubmitEvent<ApplicationSettings>): Promise<void> {
+async function saveSettings(event: FormSubmitEvent<UpdateApplicationSettings>): Promise<void> {
   saving.value = true;
   saveError.value = false;
   saved.value = false;
   try {
     await settingsStore.update(event.data);
-    Object.assign(form, settingsStore.settings);
+    Object.assign(form, copySettings());
     resetDirtyState();
     saved.value = true;
   } catch {
@@ -209,5 +209,12 @@ async function saveSettings(event: FormSubmitEvent<ApplicationSettings>): Promis
   }
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the settings. */ () => settingsStore.error,
+    label: /** Names the part. */ () => t('settings.general'),
+    retry: loadSettings,
+  },
+]);
 onMounted(/** Initializes component subscriptions and data after mounting. */ () => void loadSettings());
 </script>

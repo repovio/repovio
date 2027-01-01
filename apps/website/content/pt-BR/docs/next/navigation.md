@@ -57,3 +57,13 @@ de fluxo de trabalho, problemas, solicitações pull e alertas começam em 25 li
 usuários, canais e histórico de entrega começam em 10. Os controles de filtro podem ser desativados enquanto suas opções
 são carregadas. Limpe as predefinições do painel ou altere os filtros para retornar à sua própria consulta. Esses
 controles alteram a visão local, nunca os registros do provedor.
+
+<a id="group-table-rows"></a>
+
+## Agrupar as linhas de uma tabela
+
+1. Selecione **Agrupar por** acima de uma tabela e escolha um campo, como o status ou o repositório.
+2. Selecione **Adicionar agrupamento**. Um segundo campo cria grupos dentro dos grupos.
+3. Abra um grupo para carregar suas entradas.
+
+Cada grupo mostra o número de todas as entradas correspondentes, não apenas as da página atual. Os filtros e a busca também valem para os grupos. Entradas sem valor formam seu próprio grupo. Não é possível agrupar por campos com vários valores, como rótulos.

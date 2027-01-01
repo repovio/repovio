@@ -1,0 +1,15 @@
+meta {
+  name: group package updates
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/api/v1/package-updates/group-by?by[0]=updateType&_count[_all]=true&orderBy[updateType]=asc
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

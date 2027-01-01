@@ -1,6 +1,7 @@
 <template>
   <UModal
     v-model:open="open"
+    :content="createDialogTarget('provider-dialog')"
     :description="$t('providers.connectDescription')"
     :dismissible="!busy"
     :title="$t('providers.addDialogTitle')"
@@ -57,7 +58,8 @@
           </UFormField>
         </div>
 
-        <div class="flex justify-end border-t border-default pt-4">
+        <div class="flex items-center justify-between gap-2 border-t border-default pt-4">
+          <CommonDocsLink area="providerOauth" />
           <UButton
             type="submit"
             :disabled="busy"
@@ -80,6 +82,7 @@ import { defineEmits, defineModel } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useUnsavedChangesGuard } from '~/composables/use-unsaved-changes-guard';
 import { providerOAuthFormSchema, providerPatFormSchema, type ProviderType } from '~/types/api/resources';
+import { createDialogTarget } from '~/util/guide-targets';
 
 type AuthenticationMethod = 'OAUTH' | 'PAT';
 

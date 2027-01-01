@@ -13,7 +13,7 @@ description: '查找个人设置以及仅限管理员的身份验证和系统控
 [密码](/docs/next/password)。 OIDC 管理的用户会看到身份管理通知，而不是本地配置文件/密码表单，但仍可以编辑其头像。
 [MCP](/docs/next/mcp) 管理个人只读访问令牌。
 
-每个用户还可以管理 [API 令牌](/docs/next/api-tokens)。系统管理员还会看到 [运行器](/docs/next/runners)。
+每个用户还可以管理 [API 令牌](/docs/next/api-tokens)。系统管理员还会看到 [运行器](/docs/next/runners)。在**提示词**下，他们可以更改[代理计划](/docs/next/agent-plans)使用的文本。
 
 <a id="related-preferences"></a>
 
@@ -27,5 +27,5 @@ description: '查找个人设置以及仅限管理员的身份验证和系统控
 
 ## 仓库设置
 
-仓库配置与个人设置分开。系统管理员可切换常规、Webhook、工作流筛选器、成员和用户组访问。直接访问地址及草稿保留规则请参见
+仓库配置与个人设置分开。系统管理员可切换常规、Webhook、工作流筛选器、更新与自动化、成员和用户组访问。直接访问地址及草稿保留规则请参见
 [仓库设置分区](/docs/next/repositories#repository-settings-sections).

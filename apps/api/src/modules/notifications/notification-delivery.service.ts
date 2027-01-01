@@ -1,6 +1,7 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { Interval } from '@nestjs/schedule';
 
+import { ENV } from '../../config/env.js';
 import {
   NotificationChannelType,
   NotificationDeliveryKind,
@@ -9,9 +10,13 @@ import {
 } from '../../generated/prisma/client.js';
 import { JobRunnerService } from '../../jobs/job-runner.service.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { whereWorkItemView } from '../work-item-workflow/work-item-view.js';
+import { AppriseDeliveryError } from './apprise-delivery-error.js';
 import { AppriseNotificationAdapter } from './apprise-notification.adapter.js';
 import { BrowserPushService } from './browser-push.service.js';
-import type { NotificationPayload } from './notification-channel-adapter.js';
+import { groupBy } from './group-by.js';
+import type { NotificationContent, NotificationPayload } from './notification-channel-adapter.js';
+import { packageUpdateSubject, updateRequestSubject, workItemUrl } from './update-subject.js';
 
 const deliveryInclude = {
   attempts: { orderBy: { createdAt: 'desc' } },
@@ -21,16 +26,21 @@ const deliveryInclude = {
       recipients: { include: { user: { select: { id: true, username: true, firstName: true, lastName: true } } } },
     },
   },
+  packageUpdate: true,
   pullRequest: true,
   repository: { include: { providerAccount: true } },
   securityAlert: true,
+  updateRequest: { include: { items: true } },
+  workItem: { select: { id: true, state: true } },
   workflowRun: true,
 } as const;
 
 type NotificationDeliveryModel = Prisma.NotificationDeliveryGetPayload<{ include: typeof deliveryInclude }>;
+type DeliveryAttempt = NotificationDeliveryModel['attempts'][number];
 type DeliveryChannel = NotificationDeliveryModel['notificationChannel'];
 
 const maximumAttempts = 3;
+const channelFailed = 'The notification channel failed.';
 
 /**
  * Return the bounded exponential delay before a subsequent delivery attempt.
@@ -76,7 +86,7 @@ export class NotificationDeliveryService {
   }
 
   /**
-   * Attempt every requested pending delivery once, retaining an immutable attempt audit trail.
+   * Attempt every requested due delivery once, sending the deliveries of one digest as a single message.
    *
    * @param deliveryIds - Optional delivery identifiers restricting the pending work to execute.
    * @returns A promise that resolves when the operation completes.
@@ -86,127 +96,141 @@ export class NotificationDeliveryService {
     const now = new Date();
     const deliveries = await this.prisma.notificationDelivery.findMany({
       include: deliveryInclude,
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       where: {
         status: NotificationDeliveryStatus.PENDING,
         ...(deliveryIds ? { id: { in: deliveryIds } } : {}),
-        OR: [{ nextAttemptAt: null }, { nextAttemptAt: { lte: now } }],
+        AND: [
+          { OR: [{ dueAt: null }, { dueAt: { lte: now } }] },
+          { OR: [{ nextAttemptAt: null }, { nextAttemptAt: { lte: now } }] },
+        ],
       },
     });
-    for (const delivery of deliveries) await this.deliver(delivery);
+    const messages = groupBy(deliveries, /** Provides the callback of groupBy. */ ({ digestId, id }) => digestId ?? id);
+    for (const message of messages.values()) await this.deliver(message);
   }
 
   /**
-   * Attempt a pending delivery while preserving successful targets from earlier attempts.
+   * Attempt one message while preserving successful targets from earlier attempts.
    *
-   * @param delivery - Persisted delivery with its channel, source, and prior attempts.
+   * @param deliveries - Persisted deliveries of one digest, or a single immediate delivery.
    * @returns A promise that resolves when the operation completes.
    * @throws Error - When an event delivery lacks its repository, event type, or source work item.
    */
-  private async deliver(delivery: NotificationDeliveryModel): Promise<void> {
-    const channel = delivery.notificationChannel;
+  private async deliver(deliveries: NotificationDeliveryModel[]): Promise<void> {
+    const channel = deliveries[0]!.notificationChannel;
     if (!channel.enabled) {
-      await this.finish(delivery, false, 1, 'The notification channel is disabled.');
+      await this.finish(deliveries, false, 1, 'The notification channel is disabled.');
       return;
     }
 
-    const payload = this.createPayload(delivery);
-    const attemptNumber =
-      Math.max(
-        0,
-        ...delivery.attempts.map(/** Projects each entry using `attempt.attempt`. */ (attempt) => attempt.attempt),
-      ) + 1;
+    const attempts = deliveries.flatMap(/** Projects and flattens each entry. */ (delivery) => delivery.attempts);
+    const attemptNumber = Math.max(0, ...attempts.map(/** Projects each entry. */ (attempt) => attempt.attempt)) + 1;
     const deliveredSubscriptionIds = new Set(
-      delivery.attempts.flatMap(
-        /** Flattens entries produced by `attempt.deliveredAt && attempt.browserPushSubscriptionId ? [attempt.browserPushSubscriptionId] : []`. */ (
-          attempt,
-        ) => (attempt.deliveredAt && attempt.browserPushSubscriptionId ? [attempt.browserPushSubscriptionId] : []),
+      attempts.flatMap(
+        /** Projects and flattens each entry. */ (attempt) =>
+          attempt.deliveredAt && attempt.browserPushSubscriptionId ? [attempt.browserPushSubscriptionId] : [],
       ),
     );
-    const channelAlreadyDelivered = delivery.attempts.some(
-      /** Checks whether any entry satisfies `attempt.deliveredAt && !attempt.browserPushSubscriptionId`. */
-      (attempt) => attempt.deliveredAt && !attempt.browserPushSubscriptionId,
+    const channelAlreadyDelivered = attempts.some(
+      /** Checks one entry. */ (attempt) => attempt.deliveredAt && !attempt.browserPushSubscriptionId,
     );
-    const delivered =
+    const error =
       channel.type !== NotificationChannelType.BROWSER_PUSH && channelAlreadyDelivered
-        ? true
-        : await this.deliverChannel(delivery, channel, payload, attemptNumber, deliveredSubscriptionIds);
+        ? null
+        : await this.deliverChannel(
+            deliveries.map(/** Projects each entry. */ ({ id }) => id),
+            channel,
+            await this.createContent(deliveries),
+            attemptNumber,
+            deliveredSubscriptionIds,
+            attempts,
+          );
 
-    await this.finish(delivery, delivered, attemptNumber, delivered ? null : 'The notification channel failed.');
-    if (!delivered) this.logger.warn(`Notification delivery ${delivery.id} failed.`);
+    await this.finish(deliveries, error === null, attemptNumber, error);
+    if (error)
+      this.logger.warn(
+        `Notification delivery ${deliveries.map(/** Projects each entry. */ ({ id }) => id).join(', ')} failed: ${error}`,
+      );
   }
 
   /**
-   * Dispatch one delivery through its configured notification transport.
+   * Dispatch one message through its configured notification transport.
    *
-   * @param delivery - Persisted delivery with its channel, source, and prior attempts.
+   * @param deliveryIds - Local identifiers of the deliveries contained in the message.
    * @param channel - Persisted notification destination and required transport configuration.
    * @param payload - Notification content shared across delivery transports.
    * @param attempt - One-based delivery or synchronization attempt number.
    * @param deliveredSubscriptionIds - Device subscriptions already delivered successfully and excluded from retries.
-   * @returns Whether delivery succeeded for all remaining required targets.
+   * @param previousAttempts - Earlier attempts of the message with their recipients.
+   * @returns The sanitized failure, or null when delivery succeeded for all remaining required targets.
    */
   private async deliverChannel(
-    delivery: NotificationDeliveryModel,
+    deliveryIds: string[],
     channel: DeliveryChannel,
-    payload: NotificationPayload,
+    payload: NotificationContent,
     attempt: number,
     deliveredSubscriptionIds: Set<string>,
-  ): Promise<boolean> {
-    return channel.type === NotificationChannelType.BROWSER_PUSH
-      ? this.deliverBrowserPush(delivery, channel, payload, attempt, deliveredSubscriptionIds)
-      : this.deliverApprise(delivery, channel, payload, attempt);
+    previousAttempts: DeliveryAttempt[],
+  ): Promise<string | null> {
+    if (channel.type !== NotificationChannelType.BROWSER_PUSH)
+      return this.deliverApprise(deliveryIds, channel, payload, attempt);
+    return this.deliverBrowserPush(deliveryIds, channel, payload, attempt, deliveredSubscriptionIds, previousAttempts);
   }
 
   /**
    * Send an Apprise notification and persist the successful or failed attempt.
    *
-   * @param delivery - Persisted delivery with its channel, source, and prior attempts.
+   * @param deliveryIds - Local identifiers of the deliveries contained in the message.
    * @param channel - Persisted notification destination and required transport configuration.
    * @param payload - Notification content shared across delivery transports.
    * @param attempt - One-based delivery or synchronization attempt number.
-   * @returns Whether the Apprise send and successful attempt recording completed.
+   * @returns The sanitized failure, or null after the Apprise send and the attempt recording completed.
    */
   private async deliverApprise(
-    delivery: NotificationDeliveryModel,
+    deliveryIds: string[],
     channel: DeliveryChannel,
-    payload: NotificationPayload,
+    payload: NotificationContent,
     attempt: number,
-  ): Promise<boolean> {
+  ): Promise<string | null> {
     try {
       await this.apprise.send(channel, payload);
-      await this.createAttempt(delivery.id, channel.id, attempt, true);
-      return true;
+      await this.createAttempts(deliveryIds, channel.id, attempt, true);
+      return null;
     } catch (error) {
-      await this.createAttempt(delivery.id, channel.id, attempt, false, this.errorMessage(error));
-      return false;
+      const message = this.errorMessage(error);
+      await this.createAttempts(deliveryIds, channel.id, attempt, false, message);
+      return message;
     }
   }
 
   /**
    * Send browser push notifications to remaining recipients and record per-device outcomes.
    *
-   * @param delivery - Persisted delivery with its channel, source, and prior attempts.
+   * @param deliveryIds - Local identifiers of the deliveries contained in the message.
    * @param channel - Persisted notification destination and required transport configuration.
    * @param payload - Notification content shared across delivery transports.
    * @param attempt - One-based delivery or synchronization attempt number.
    * @param deliveredSubscriptionIds - Device subscriptions already delivered successfully and excluded from retries.
-   * @returns Whether all remaining browser targets were delivered without recipient failures.
+   * @param previousAttempts - Earlier attempts of the message with their recipients.
+   * @returns The sanitized failure, or null when no device or recipient failed.
    */
   private async deliverBrowserPush(
-    delivery: NotificationDeliveryModel,
+    deliveryIds: string[],
     channel: DeliveryChannel,
-    payload: NotificationPayload,
+    payload: NotificationContent,
     attempt: number,
     deliveredSubscriptionIds: Set<string>,
-  ): Promise<boolean> {
+    previousAttempts: DeliveryAttempt[],
+  ): Promise<string | null> {
     if (channel.recipients.length === 0) {
-      await this.createAttempt(delivery.id, channel.id, attempt, false, 'Browser push recipients are missing.');
-      return false;
+      await this.createAttempts(deliveryIds, channel.id, attempt, false, 'Browser push recipients are missing.');
+      return channelFailed;
     }
     let delivered = true;
     for (const { user } of channel.recipients) {
       try {
-        const recipientPreviouslyAccepted = delivery.attempts.some(
+        const recipientPreviouslyAccepted = previousAttempts.some(
           /** Use immutable recipient attribution, never a different User's or legacy device success. */ (
             priorAttempt,
           ) => priorAttempt.recipientUserId === user.id && Boolean(priorAttempt.deliveredAt),
@@ -220,8 +244,8 @@ export class NotificationDeliveryService {
         for (const result of results) {
           if (!result.delivered) delivered = false;
           if (!result.recordAttempt) continue;
-          await this.createAttempt(
-            delivery.id,
+          await this.createAttempts(
+            deliveryIds,
             channel.id,
             attempt,
             result.delivered,
@@ -233,27 +257,27 @@ export class NotificationDeliveryService {
               : `user:${user.id}`,
           );
         }
-      } catch {
+      } catch (error) {
         delivered = false;
-        await this.createAttempt(
-          delivery.id,
+        await this.createAttempts(
+          deliveryIds,
           channel.id,
           attempt,
           false,
-          'Browser push delivery failed.',
+          error instanceof ServiceUnavailableException ? error.message : 'Browser push delivery failed.',
           undefined,
           user.id,
           `user:${user.id}`,
         );
       }
     }
-    return delivered;
+    return delivered ? null : channelFailed;
   }
 
   /**
-   * Persist one immutable notification attempt with a sanitized outcome.
+   * Persist one immutable attempt for every delivery of a message with the same sanitized outcome.
    *
-   * @param deliveryId - Local identifier of the notification delivery.
+   * @param deliveryIds - Local identifiers of the deliveries contained in the message.
    * @param channelId - Local identifier of the notification channel.
    * @param attempt - One-based delivery or synchronization attempt number.
    * @param delivered - Whether the notification reached all required targets.
@@ -263,8 +287,8 @@ export class NotificationDeliveryService {
    * @param targetKey Immutable browser device or no-device recipient identity, independent of nullable foreign keys.
    * @returns A promise that resolves when the operation completes.
    */
-  private async createAttempt(
-    deliveryId: string,
+  private async createAttempts(
+    deliveryIds: string[],
     channelId: string,
     attempt: number,
     delivered: boolean,
@@ -273,38 +297,41 @@ export class NotificationDeliveryService {
     recipientUserId?: string,
     targetKey?: string,
   ): Promise<void> {
-    await this.prisma.notificationDeliveryAttempt.create({
-      data: {
-        attempt,
-        deliveredAt: delivered ? new Date() : null,
-        error,
-        notificationChannelId: channelId,
-        notificationDeliveryId: deliveryId,
-        ...(subscriptionId ? { browserPushSubscriptionId: subscriptionId } : {}),
-        ...(recipientUserId ? { recipientUserId } : {}),
-        ...(targetKey ? { targetKey } : {}),
-      },
+    const deliveredAt = delivered ? new Date() : null;
+    await this.prisma.notificationDeliveryAttempt.createMany({
+      data: deliveryIds.map(
+        /** Projects each entry. */ (notificationDeliveryId) => ({
+          attempt,
+          deliveredAt,
+          error,
+          notificationChannelId: channelId,
+          notificationDeliveryId,
+          ...(subscriptionId ? { browserPushSubscriptionId: subscriptionId } : {}),
+          ...(recipientUserId ? { recipientUserId } : {}),
+          ...(targetKey ? { targetKey } : {}),
+        }),
+      ),
     });
   }
 
   /**
-   * Mark a delivery complete, schedule its retry, or record terminal failure.
+   * Mark the deliveries of a message complete, schedule their retry, or record terminal failure.
    *
-   * @param delivery - Persisted delivery with its channel, source, and prior attempts.
+   * @param deliveries - Persisted deliveries of one digest, or a single immediate delivery.
    * @param delivered - Whether the notification reached all required targets.
    * @param attemptNumber - One-based attempt number used to determine retry exhaustion.
    * @param error - Sanitized final failure message, or null after successful delivery.
    * @returns A promise that resolves when the operation completes.
    */
   private async finish(
-    delivery: NotificationDeliveryModel,
+    deliveries: NotificationDeliveryModel[],
     delivered: boolean,
     attemptNumber: number,
     error: string | null,
   ): Promise<void> {
-    const terminalFailure = delivery.kind === NotificationDeliveryKind.TEST || attemptNumber >= maximumAttempts;
-    await this.prisma.notificationDelivery.update({
-      where: { id: delivery.id },
+    const terminalFailure = deliveries[0]!.kind === NotificationDeliveryKind.TEST || attemptNumber >= maximumAttempts;
+    await this.prisma.notificationDelivery.updateMany({
+      where: { id: { in: deliveries.map(/** Projects each entry. */ ({ id }) => id) } },
       data: delivered
         ? { finalError: null, nextAttemptAt: null, status: NotificationDeliveryStatus.DELIVERED }
         : terminalFailure
@@ -314,6 +341,45 @@ export class NotificationDeliveryService {
               nextAttemptAt: new Date(Date.now() + notificationRetryDelayMs(attemptNumber)),
               status: NotificationDeliveryStatus.PENDING,
             },
+    });
+  }
+
+  /**
+   * Build the content of one message from its deliveries.
+   *
+   * @param deliveries - Persisted deliveries of one digest, or a single immediate delivery.
+   * @returns A digest for deliveries that share a digest, otherwise the single event.
+   * @throws Error - When an event delivery lacks its repository, event type, or source work item.
+   */
+  private async createContent(deliveries: NotificationDeliveryModel[]): Promise<NotificationContent> {
+    const [first] = deliveries;
+    if (!first!.digestId) return this.createPayload(first!);
+    return {
+      events: deliveries.map(/** Projects each entry. */ (delivery) => this.createPayload(delivery)),
+      inboxUrl: new URL('/inbox', ENV.PUBLIC_URL).toString(),
+      openDecisions: await this.countOpenDecisions(first!.notificationChannelId),
+      overviewUrl: ENV.PUBLIC_URL,
+    };
+  }
+
+  /**
+   * Count the entries that wait for a decision in the repositories to which a channel is subscribed.
+   *
+   * @param notificationChannelId - Local identifier of the notification channel.
+   * @returns The number of entries. A subscription without a filter covers every repository.
+   */
+  private async countOpenDecisions(notificationChannelId: string): Promise<number> {
+    const subscriptions = await this.prisma.notificationEventSubscription.findMany({
+      select: { repositories: { select: { repositoryId: true } } },
+      where: { notificationChannelId },
+    });
+    const filtered = subscriptions.every(/** Checks one entry. */ ({ repositories }) => repositories.length > 0);
+    const repositoryIds = subscriptions.flatMap(
+      /** Projects and flattens each entry. */ ({ repositories }) =>
+        repositories.map(/** Projects each entry. */ (entry) => entry.repositoryId),
+    );
+    return this.prisma.workItem.count({
+      where: { ...whereWorkItemView('NEEDS_DECISION'), ...(filtered ? { repositoryId: { in: repositoryIds } } : {}) },
     });
   }
 
@@ -336,8 +402,14 @@ export class NotificationDeliveryService {
       };
     }
     if (!delivery.eventType || !delivery.repository) throw new Error('Notification event context is missing.');
-    const subject = delivery.workflowRun ?? delivery.pullRequest ?? delivery.issue ?? delivery.securityAlert;
+    const update = delivery.packageUpdate
+      ? packageUpdateSubject(delivery.packageUpdate)
+      : delivery.updateRequest
+        ? updateRequestSubject(delivery.updateRequest)
+        : undefined;
+    const subject = delivery.workflowRun ?? delivery.pullRequest ?? delivery.issue ?? delivery.securityAlert ?? update;
     if (!subject) throw new Error('Notification event subject is missing.');
+    const state = delivery.workItem ? ` (${delivery.workItem.state})` : '';
     return {
       eventType: delivery.eventType,
       occurredAt: delivery.workflowRun?.completedAt ?? delivery.createdAt,
@@ -345,15 +417,18 @@ export class NotificationDeliveryService {
       repository: `${delivery.repository.owner}/${delivery.repository.name}`,
       subject:
         delivery.workflowRun?.workflowName ??
-        (delivery.pullRequest ? `#${delivery.pullRequest.number} ${delivery.pullRequest.title}` : undefined) ??
-        (delivery.issue ? `#${delivery.issue.number} ${delivery.issue.title}` : undefined) ??
+        (delivery.pullRequest ? `#${delivery.pullRequest.number} ${delivery.pullRequest.title}${state}` : undefined) ??
+        (delivery.issue ? `#${delivery.issue.number} ${delivery.issue.title}${state}` : undefined) ??
         delivery.securityAlert?.title ??
+        update?.title ??
         'Notification event',
       subjectUrl:
+        (delivery.workItem ? workItemUrl(delivery.workItem) : undefined) ??
         delivery.workflowRun?.url ??
         delivery.pullRequest?.url ??
         delivery.issue?.url ??
         delivery.securityAlert?.providerUrl ??
+        update?.url ??
         '',
     };
   }
@@ -365,8 +440,6 @@ export class NotificationDeliveryService {
    * @returns A sanitized notification failure message.
    */
   private errorMessage(error: unknown): string {
-    return error instanceof Error && error.message === 'Apprise notification delivery failed.'
-      ? error.message
-      : 'Notification delivery failed.';
+    return error instanceof AppriseDeliveryError ? error.message : 'Notification delivery failed.';
   }
 }

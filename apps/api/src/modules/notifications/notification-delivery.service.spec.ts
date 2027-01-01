@@ -1,6 +1,9 @@
+import { ServiceUnavailableException } from '@nestjs/common';
+
 import { NotificationDeliveryStatus } from '../../generated/prisma/client.js';
 import type { JobRunnerService } from '../../jobs/job-runner.service.js';
 import type { PrismaService } from '../../prisma/prisma.service.js';
+import { AppriseDeliveryError } from './apprise-delivery-error.js';
 import type { AppriseNotificationAdapter } from './apprise-notification.adapter.js';
 import type { BrowserPushDeliveryResult, BrowserPushService } from './browser-push.service.js';
 import { NotificationDeliveryService, notificationRetryDelayMs } from './notification-delivery.service.js';
@@ -26,9 +29,9 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
             },
           },
         ]),
-        update: jest.fn().mockResolvedValue(undefined),
+        updateMany: jest.fn().mockResolvedValue(undefined),
       },
-      notificationDeliveryAttempt: { create: jest.fn().mockResolvedValue(undefined) },
+      notificationDeliveryAttempt: { createMany: jest.fn().mockResolvedValue(undefined) },
     };
     const browserPush = { sendToUser: jest.fn().mockResolvedValue(results) };
     const service = new NotificationDeliveryService(
@@ -54,19 +57,21 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
       ],
     );
     await service.deliverPending(['delivery-browser']);
-    expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({
-        recipientUserId: 'user-a',
-        deliveredAt: null,
-        error: 'Browser push subscription expired.',
-        targetKey: 'device:expired-a',
-      }),
+    expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledWith({
+      data: [
+        expect.objectContaining({
+          recipientUserId: 'user-a',
+          deliveredAt: null,
+          error: 'Browser push subscription expired.',
+          targetKey: 'device:expired-a',
+        }),
+      ],
     });
-    expect(prisma.notificationDeliveryAttempt.create.mock.calls[0][0].data).not.toHaveProperty(
+    expect(prisma.notificationDeliveryAttempt.createMany.mock.calls[0][0].data[0]).not.toHaveProperty(
       'browserPushSubscriptionId',
     );
-    expect(prisma.notificationDelivery.update).toHaveBeenCalledWith({
-      where: { id: 'delivery-browser' },
+    expect(prisma.notificationDelivery.updateMany).toHaveBeenCalledWith({
+      where: { id: { in: ['delivery-browser'] } },
       data: expect.objectContaining({ status: NotificationDeliveryStatus.FAILED, nextAttemptAt: null }),
     });
   });
@@ -92,10 +97,10 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
       ],
     );
     await service.deliverPending(['delivery-browser']);
-    expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledTimes(2);
+    expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledTimes(2);
     for (const targetKey of ['device:expired-a', 'device:expired-b']) {
-      expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledWith({
-        data: expect.objectContaining({ recipientUserId: 'user-a', targetKey, deliveredAt: null }),
+      expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledWith({
+        data: [expect.objectContaining({ recipientUserId: 'user-a', targetKey, deliveredAt: null })],
       });
     }
   });
@@ -104,15 +109,17 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
     const { service, prisma, browserPush } = browserFixture(['user-a', 'user-b']);
     browserPush.sendToUser.mockRejectedValue(new Error('private transport detail'));
     await service.deliverPending(['delivery-browser']);
-    expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledTimes(2);
+    expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledTimes(2);
     for (const recipientUserId of ['user-a', 'user-b']) {
-      expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledWith({
-        data: expect.objectContaining({
-          recipientUserId,
-          deliveredAt: null,
-          error: 'Browser push delivery failed.',
-          targetKey: `user:${recipientUserId}`,
-        }),
+      expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledWith({
+        data: [
+          expect.objectContaining({
+            recipientUserId,
+            deliveredAt: null,
+            error: 'Browser push delivery failed.',
+            targetKey: `user:${recipientUserId}`,
+          }),
+        ],
       });
     }
   });
@@ -143,8 +150,8 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
     await service.deliverPending(['delivery-browser']);
     expect(browserPush.sendToUser).toHaveBeenCalledWith('user-a', expect.any(Object), new Set(), true);
     expect(browserPush.sendToUser).toHaveBeenCalledWith('user-b', expect.any(Object), new Set(), false);
-    expect(prisma.notificationDelivery.update).toHaveBeenCalledWith({
-      where: { id: 'delivery-browser' },
+    expect(prisma.notificationDelivery.updateMany).toHaveBeenCalledWith({
+      where: { id: { in: ['delivery-browser'] } },
       data: expect.objectContaining({ status: NotificationDeliveryStatus.DELIVERED, nextAttemptAt: null }),
     });
   });
@@ -161,8 +168,8 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
     browserPush.sendToUser.mockRejectedValue(new Error('No subscriptions'));
     await service.deliverPending(['delivery-browser']);
     expect(browserPush.sendToUser).toHaveBeenCalledWith('user-a', expect.any(Object), new Set(), false);
-    expect(prisma.notificationDelivery.update).toHaveBeenCalledWith({
-      where: { id: 'delivery-browser' },
+    expect(prisma.notificationDelivery.updateMany).toHaveBeenCalledWith({
+      where: { id: { in: ['delivery-browser'] } },
       data: expect.objectContaining({ status: NotificationDeliveryStatus.FAILED }),
     });
   });
@@ -175,19 +182,21 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
       ])
       .mockRejectedValueOnce(new Error('missing device'));
     await service.deliverPending(['delivery-browser']);
-    expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledTimes(2);
-    expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({
-        recipientUserId: 'user-a',
-        deliveredAt: expect.any(Date),
-        browserPushSubscriptionId: 'device-a',
-      }),
+    expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledTimes(2);
+    expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledWith({
+      data: [
+        expect.objectContaining({
+          recipientUserId: 'user-a',
+          deliveredAt: expect.any(Date),
+          browserPushSubscriptionId: 'device-a',
+        }),
+      ],
     });
-    expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({ recipientUserId: 'user-b', deliveredAt: null }),
+    expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledWith({
+      data: [expect.objectContaining({ recipientUserId: 'user-b', deliveredAt: null })],
     });
-    expect(prisma.notificationDelivery.update).toHaveBeenCalledWith({
-      where: { id: 'delivery-browser' },
+    expect(prisma.notificationDelivery.updateMany).toHaveBeenCalledWith({
+      where: { id: { in: ['delivery-browser'] } },
       data: expect.objectContaining({ status: NotificationDeliveryStatus.FAILED }),
     });
   });
@@ -230,11 +239,11 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
             },
           },
         ]),
-        update: jest.fn().mockResolvedValue(undefined),
+        updateMany: jest.fn().mockResolvedValue(undefined),
       },
-      notificationDeliveryAttempt: { create: jest.fn().mockResolvedValue(undefined) },
+      notificationDeliveryAttempt: { createMany: jest.fn().mockResolvedValue(undefined) },
     };
-    const apprise = { send: jest.fn().mockRejectedValue(new Error('Apprise notification delivery failed.')) };
+    const apprise = { send: jest.fn().mockRejectedValue(new AppriseDeliveryError('CREDENTIALS_REJECTED', 401)) };
     const service = new NotificationDeliveryService(
       prisma as unknown as PrismaService,
       {} as JobRunnerService,
@@ -244,17 +253,19 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
 
     await service.deliverPending(['delivery-a']);
 
-    expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({
-        attempt: 1,
-        error: 'Apprise notification delivery failed.',
-        notificationChannelId: 'channel-a',
-        notificationDeliveryId: 'delivery-a',
-      }),
+    expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledWith({
+      data: [
+        expect.objectContaining({
+          attempt: 1,
+          error: 'The notification service rejected the credentials (401).',
+          notificationChannelId: 'channel-a',
+          notificationDeliveryId: 'delivery-a',
+        }),
+      ],
     });
-    expect(prisma.notificationDelivery.update).toHaveBeenCalledWith({
+    expect(prisma.notificationDelivery.updateMany).toHaveBeenCalledWith({
       data: expect.objectContaining({ status: NotificationDeliveryStatus.PENDING }),
-      where: { id: 'delivery-a' },
+      where: { id: { in: ['delivery-a'] } },
     });
   });
 
@@ -302,9 +313,9 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
             },
           },
         ]),
-        update: jest.fn().mockResolvedValue(undefined),
+        updateMany: jest.fn().mockResolvedValue(undefined),
       },
-      notificationDeliveryAttempt: { create: jest.fn().mockResolvedValue(undefined) },
+      notificationDeliveryAttempt: { createMany: jest.fn().mockResolvedValue(undefined) },
     };
     const browserPush = {
       sendToUser: jest.fn().mockResolvedValue([
@@ -332,17 +343,19 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
       new Set(['subscription-success']),
       false,
     );
-    expect(prisma.notificationDeliveryAttempt.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({
-        attempt: 2,
-        browserPushSubscriptionId: 'subscription-retry',
-        deliveredAt: expect.any(Date),
-        recipientUserId: 'user-a',
-      }),
+    expect(prisma.notificationDeliveryAttempt.createMany).toHaveBeenCalledWith({
+      data: [
+        expect.objectContaining({
+          attempt: 2,
+          browserPushSubscriptionId: 'subscription-retry',
+          deliveredAt: expect.any(Date),
+          recipientUserId: 'user-a',
+        }),
+      ],
     });
-    expect(prisma.notificationDelivery.update).toHaveBeenCalledWith({
+    expect(prisma.notificationDelivery.updateMany).toHaveBeenCalledWith({
       data: expect.objectContaining({ status: NotificationDeliveryStatus.DELIVERED }),
-      where: { id: 'delivery-push' },
+      where: { id: { in: ['delivery-push'] } },
     });
   });
 
@@ -374,9 +387,9 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
             workflowRun: null,
           },
         ]),
-        update: jest.fn().mockResolvedValue(undefined),
+        updateMany: jest.fn().mockResolvedValue(undefined),
       },
-      notificationDeliveryAttempt: { create: jest.fn().mockResolvedValue(undefined) },
+      notificationDeliveryAttempt: { createMany: jest.fn().mockResolvedValue(undefined) },
     };
     const apprise = { send: jest.fn().mockResolvedValue(undefined) };
     const service = new NotificationDeliveryService(
@@ -396,5 +409,94 @@ describe('NotificationDeliveryService', /** Groups scenarios for NotificationDel
         subjectUrl: 'https://github.test/alert/1',
       }),
     );
+  });
+
+  describe('browser push results', /** Groups scenarios for browser push results. */ () => {
+    const accepted = { delivered: true, error: null, recordAttempt: true, subscriptionId: 'accepted' };
+    const expired = {
+      delivered: false,
+      error: 'Browser push subscription expired.',
+      recordAttempt: true,
+      subscriptionId: null,
+      targetId: 'expired',
+    };
+    const rejected = {
+      delivered: false,
+      error: 'Browser push delivery failed with status 403.',
+      recordAttempt: true,
+      subscriptionId: 'rejected',
+    };
+    const channelError = 'The notification channel failed.';
+
+    /** Deliver one test message and return its stored result and the errors of the new attempts. */
+    async function deliver(results: object[] | Error, attempts: object[] = []) {
+      const createMany = jest.fn().mockResolvedValue(undefined);
+      const updateMany = jest.fn().mockResolvedValue(undefined);
+      const prisma = {
+        notificationDelivery: {
+          findMany: jest.fn().mockResolvedValue([
+            {
+              attempts,
+              id: 'delivery-push',
+              kind: 'TEST',
+              notificationChannel: {
+                enabled: true,
+                id: 'channel-push',
+                recipients: [{ user: { id: 'user-a', username: 'user' } }],
+                type: 'BROWSER_PUSH',
+              },
+            },
+          ]),
+          updateMany,
+        },
+        notificationDeliveryAttempt: { createMany },
+      };
+      const sendToUser =
+        results instanceof Error ? jest.fn().mockRejectedValue(results) : jest.fn().mockResolvedValue(results);
+      const service = new NotificationDeliveryService(
+        prisma as unknown as PrismaService,
+        {} as JobRunnerService,
+        {} as AppriseNotificationAdapter,
+        { sendToUser } as unknown as BrowserPushService,
+      );
+      await service.deliverPending(['delivery-push']);
+      return {
+        errors: createMany.mock.calls.map(/** Projects each entry. */ ([{ data }]) => data[0].error),
+        finalError: updateMany.mock.calls[0]![0].data.finalError,
+        status: updateMany.mock.calls[0]![0].data.status,
+      };
+    }
+
+    it.each([
+      ['an accepted device', [accepted], 'DELIVERED', [null], null],
+      ['an accepted and a rejected device', [accepted, rejected], 'FAILED', [null, rejected.error], channelError],
+      ['a rejected device', [rejected], 'FAILED', [rejected.error], channelError],
+      [
+        'an expired and a rejected device',
+        [expired, rejected],
+        'FAILED',
+        [expired.error, rejected.error],
+        channelError,
+      ],
+    ])(
+      'stores the result for %s',
+      /** Verifies that it stores the result for %s. */ async (_name, results, status, errors, finalError) => {
+        await expect(deliver(results)).resolves.toEqual({ errors, finalError, status });
+      },
+    );
+
+    it('names a missing registration, but hides unexpected errors', /** Verifies that it names a missing registration, but hides unexpected errors. */ async () => {
+      const missing = 'No browser push subscriptions are registered.';
+      await expect(deliver(new ServiceUnavailableException(missing))).resolves.toEqual({
+        errors: [missing],
+        finalError: channelError,
+        status: 'FAILED',
+      });
+      await expect(deliver(new Error('secret'))).resolves.toEqual({
+        errors: ['Browser push delivery failed.'],
+        finalError: channelError,
+        status: 'FAILED',
+      });
+    });
   });
 });

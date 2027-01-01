@@ -6,7 +6,8 @@ description: 'Register programs in your own network and assign repositories to t
 A runner is a program in your own network that works on assigned repositories. It opens every connection itself and
 never receives the credentials of your provider accounts.
 
-Runners receive no jobs yet. They can only list their repositories. Jobs follow in later versions.
+With the right permission, a runner reports packages and applies [package updates](/docs/next/package-updates) that you
+approve. Other kinds of jobs follow in later versions.
 
 <a id="add-a-runner"></a>
 
@@ -22,8 +23,10 @@ Runners receive no jobs yet. They can only list their repositories. Jobs follow 
 ## Token permissions
 
 Tokens of a runner offer the permissions **Report packages and apply approved updates**, **Set status labels**, **Merge
-approved pull requests**, and **Work on approved issues with an agent**. Each of them currently opens only the list of
-repositories. The token covers only repositories that are assigned to the runner.
+approved pull requests**, and **Work on approved issues with an agent**. The first permission also covers package data
+and update jobs. The second permission covers the label tasks of the [inbox](/docs/next/inbox). The last two permissions
+cover merges and [agent plans](/docs/next/agent-plans). The token covers only repositories that are assigned to the
+runner.
 
 A token depends on the account that created it. It stops working if this account is deleted or loses the administrator
 role.

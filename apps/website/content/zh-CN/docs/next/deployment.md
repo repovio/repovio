@@ -122,6 +122,34 @@ docker compose logs migrate
 
 ### 步骤 4：在考虑更新完成之前验证运行状况端点和代理服务的仪表板。
 
+<a id="database-update-missing"></a>
+
+## 缺少数据库更新
+
+更新后，Repovio 会将 API 镜像中的迁移与数据库进行比较。如果有迁移缺失或失败，每个页面都会显示 **缺少数据库更新**，并且不加载数据。API 以状态 503 和代码 `DATABASE_SCHEMA_OUTDATED` 响应请求，后台作业会暂停。提供商的 Webhook 也会收到此状态，因此您可以从提供商处重新发送。
+
+1. 检查状态。`"schema":"outdated"` 可确认此问题：
+
+   ```bash
+   curl http://127.0.0.1:3001/api/health
+   ```
+
+2. 查看 `migrate` 服务的输出。API 日志会列出缺失的迁移：
+
+   ```bash
+   docker compose logs migrate
+   docker compose logs api
+   ```
+
+3. 创建[数据库备份](#database-backup)，然后应用待处理的迁移：
+
+   ```bash
+   docker compose pull migrate
+   docker compose run --rm migrate
+   ```
+
+Repovio 会在 15 秒内再次检查数据库，无需重启即可继续运行。打开的页面会自动重新加载。
+
 <a id="database-backup"></a>
 
 ## 数据库备份

@@ -1,4 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Req } from '@nestjs/common';
+import { ApiOperation } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
 import {
   ApiCreateProviderAccountSchema,
@@ -8,12 +9,14 @@ import {
   ApiRepositorySchema,
   ApiStartExistingProviderOAuthSchema,
   ApiUpdateProviderAccountSchema,
+  GroupResultSchema,
   ProviderAuthenticationOptionsSchema,
   ProviderOAuthAuthorizationSchema,
 } from '@repovio/schemas';
 import { createZodDto } from '../../util/schema-dto.js';
 
 import { z } from 'zod';
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import {
   ApiErrorResponses,
   ApiPaginatedResponse,
@@ -27,7 +30,7 @@ import type { ProviderAccount } from '../../generated/prisma/client.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { ProviderAccountDto, RepositoryDto } from '../repositories/dto/resource.dto.js';
-import { ProviderAccountQueryDto } from './dto/provider-account-query.dto.js';
+import { ProviderAccountGroupQueryDto, ProviderAccountQueryDto } from './dto/provider-account-query.dto.js';
 import { StartProviderOAuthDto, type ProviderOAuthAuthorizationDto } from './dto/provider-oauth.dto.js';
 import { ProviderRepositoryDto } from './dto/provider-repository.dto.js';
 import { ProviderAccountsQueryService } from './provider-accounts-query.service.js';
@@ -80,6 +83,24 @@ export class ProviderAccountsController {
       service: this.accountQueries,
     });
   }
+
+  /**
+   * Count the visible provider accounts for every value of one field.
+   *
+   * @param req - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('group-by')
+  @ApiOperation({ summary: 'Count visible provider accounts by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupBy(
+    @Req() req: { user: AuthenticatedUser },
+    @Query() query: ProviderAccountGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.accountQueries.queryGroups(query, this.accountQueries.getReadAbility(req.user));
+  }
   /**
    * Returns providers for which this installation has a configured OAuth client.
    *
@@ -113,7 +134,7 @@ export class ProviderAccountsController {
   @Get(':id/repositories')
   async listRepositories(
     @Req() req: { user: AuthenticatedUser },
-    @Param('id') providerAccountId: string,
+    @Param('id', ParseUUIDPipe) providerAccountId: string,
   ): Promise<ProviderRepositoryDto[]> {
     return (await this.accounts.listAvailableRepositories(req.user, providerAccountId)).map(
       /** Projects each entry using `ProviderRepositoryDto.fromProvider(repository, repository.tracked)`. */ (
@@ -161,7 +182,7 @@ export class ProviderAccountsController {
   @Post(':id/repositories')
   async addRepository(
     @Req() req: { user: AuthenticatedUser },
-    @Param('id') providerAccountId: string,
+    @Param('id', ParseUUIDPipe) providerAccountId: string,
     @Body() body: CreateTrackedRepositoryDto,
   ): Promise<RepositoryDto> {
     return RepositoryDto.fromModel(
@@ -221,7 +242,7 @@ export class ProviderAccountsController {
   @Patch(':id')
   async update(
     @Req() req: { user: AuthenticatedUser },
-    @Param('id') id: string,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() body: UpdateProviderAccountDto,
   ): Promise<ProviderAccountDto> {
     return ProviderAccountDto.fromModel(await this.accounts.update(req.user, id, body));
@@ -237,7 +258,7 @@ export class ProviderAccountsController {
    */
   @Delete(':id') @HttpCode(204) async remove(
     @Req() req: { user: AuthenticatedUser },
-    @Param('id') id: string,
+    @Param('id', ParseUUIDPipe) id: string,
   ): Promise<void> {
     await this.accounts.remove(req.user, id);
   }

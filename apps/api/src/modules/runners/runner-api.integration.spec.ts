@@ -61,8 +61,24 @@ describe('Runner interface', /** Shares one application with isolated records pe
   it('returns assigned repositories without credentials and stores the contact', /** Verifies the contract. */ async () => {
     const response = await fixture.call(route, await issue(['runner:packages']));
     expect(response.json()).toEqual([
-      { baseUrl: null, id: first, name: 'first', owner: 'fixture', providerType: 'GITHUB' },
-      { baseUrl: null, id: second, name: 'second', owner: 'fixture', providerType: 'GITHUB' },
+      {
+        baseUrl: null,
+        codingAgent: 'OPENCODE',
+        codingProjectKey: null,
+        id: first,
+        name: 'first',
+        owner: 'fixture',
+        providerType: 'GITHUB',
+      },
+      {
+        baseUrl: null,
+        codingAgent: 'OPENCODE',
+        codingProjectKey: null,
+        id: second,
+        name: 'second',
+        owner: 'fixture',
+        providerType: 'GITHUB',
+      },
     ]);
     const { lastSeenAt } = await db.runner.findUniqueOrThrow({ where: { id: runnerId } });
     expect(Math.abs(Date.now() - Number(lastSeenAt))).toBeLessThan(10_000);

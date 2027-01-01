@@ -1,0 +1,19 @@
+meta {
+  name: list entries
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/api/v1/work-items?view=NEEDS_DECISION&perPage=50
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+script:post-response {
+  bru.setEnvVar('workItemId', res.body.items[0]?.id);
+}

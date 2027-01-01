@@ -18,6 +18,7 @@ import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import { AuthResultSchema, AuthenticatedUserSchema, SetupStatusSchema } from '@repovio/schemas';
 import { SchemaResponse } from '../../util/resource-contract.js';
 
+import { AllowOutdatedSchema } from '../health/schema-state.guard.js';
 import { AuthService } from './auth.service.js';
 import { Authenticated } from './authenticated.decorator.js';
 import { AvatarService } from './avatar.service.js';
@@ -50,6 +51,7 @@ export class AuthController {
    * @throws UnauthorizedException - Invalid credentials.
    */
   @SchemaResponse(AuthResultSchema)
+  @AllowOutdatedSchema()
   @Post('signin')
   @HttpCode(200)
   signIn(@Body() body: SignInDto) {
@@ -62,6 +64,7 @@ export class AuthController {
    * @returns Whether first-user setup has already completed.
    */
   @SchemaResponse(SetupStatusSchema)
+  @AllowOutdatedSchema()
   @Get('setup-status')
   setupStatus(): Promise<{ initialized: boolean }> {
     return this.auth.getSetupStatus();
@@ -88,6 +91,7 @@ export class AuthController {
    * @returns The safe identity of the authenticated user.
    */
   @SchemaResponse(AuthenticatedUserSchema)
+  @AllowOutdatedSchema()
   @Get('me')
   @Authenticated()
   me(@Req() request: { user: AuthenticatedUser }) {
@@ -175,6 +179,7 @@ export class AuthController {
    *
    * @returns No return value.
    */
+  @AllowOutdatedSchema()
   @Post('signout')
   @HttpCode(204)
   @Authenticated()

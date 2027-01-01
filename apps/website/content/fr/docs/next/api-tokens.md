@@ -20,12 +20,13 @@ plus de droits que vous. Les clients MCP ont besoin d’un [jeton MCP](/docs/nex
 
 ## Autorisations
 
-| Autorisation                              | Chemins                                           |
-| ----------------------------------------- | ------------------------------------------------- |
-| **Lire les dépôts**                       | `GET /api/v1/repositories`                        |
-| **Lire les tickets et les pull requests** | `GET /api/v1/issues`, `GET /api/v1/pull-requests` |
-| **Lire les exécutions de flux**           | `GET /api/v1/workflow-runs`                       |
-| **Lire les alertes de sécurité**          | `GET /api/v1/security-alerts`                     |
+| Autorisation                              | Chemins                                                      |
+| ----------------------------------------- | ------------------------------------------------------------ |
+| **Lire les dépôts**                       | `GET /api/v1/repositories`                                   |
+| **Lire les tickets et les pull requests** | `GET /api/v1/issues`, `GET /api/v1/pull-requests`            |
+| **Lire les exécutions de flux**           | `GET /api/v1/workflow-runs`                                  |
+| **Lire les mises à jour de paquets**      | `GET /api/v1/package-updates`, `GET /api/v1/update-requests` |
+| **Lire les alertes de sécurité**          | `GET /api/v1/security-alerts`                                |
 
 Repovio vérifie vos droits actuels à chaque requête. Si vous perdez l’accès à un dépôt, vos jetons le perdent aussi.
 Seuls les gestionnaires et les administrateurs peuvent donner accès aux alertes de sécurité, et uniquement pour les

@@ -1,9 +1,9 @@
-import { Controller, Get, Param, Query, Req } from '@nestjs/common';
+import { Controller, Get, Param, ParseUUIDPipe, Query, Req } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
-import { tableGroups } from '@repovio/schemas';
+import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
-import type { z } from 'zod';
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import {
   ApiErrorResponses,
   ApiPaginatedResponse,
@@ -11,9 +11,7 @@ import {
   resourceFields,
   SchemaResponse,
 } from '../../util/resource-contract.js';
-import { createZodDto } from '../../util/schema-dto.js';
 
-import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
@@ -23,19 +21,10 @@ import {
   type PullRequestResourceModel,
   PullRequestSummaryDto,
   WorkItemFilterOptionsDto,
+  workItemInclude,
 } from '../work-items/dto.js';
-import { PullRequestQueryDto } from './dto/pull-request-query.dto.js';
+import { PullRequestGroupQueryDto, PullRequestQueryDto } from './dto/pull-request-query.dto.js';
 import { PullRequestsQueryService } from './pull-requests-query.service.js';
-
-const pullRequestInclude = {
-  assignees: { include: { actor: true } },
-  author: true,
-  labels: { include: { label: true } },
-  repository: { select: { name: true, owner: true, providerAccount: { select: { providerType: true } } } },
-} satisfies Prisma.PullRequestInclude;
-
-/** Validated single-field grouping request for pull-requests. */
-class PullRequestGroupQueryDto extends createZodDto(tableGroups.PullRequest.query) {}
 
 /** Provides permission-aware pull-request overview, detail, summary, and filter data. */
 @ApiTags('pull-requests')
@@ -70,7 +59,7 @@ export class PullRequestsController {
     const ability = await this.pullRequests.getReadAbility(request.user);
     return ResourceQuery.query({
       ability,
-      include: pullRequestInclude,
+      include: workItemInclude,
       /** Maps map. */
       map: (pullRequest: PullRequestResourceModel) => PullRequestDto.fromModel(pullRequest, false, ability),
       query: this.pullRequests.toQueryOptions(query),
@@ -80,21 +69,21 @@ export class PullRequestsController {
   }
 
   /**
-   * Count matching pull-requests by state within the caller's repository scope.
-   * @param request - Authenticated caller.
-   * @param query - Validated group dimension, filtering, ordering, and batch limits.
-   * @returns Authorized group keys and record counts.
+   * Count the visible pull requests for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
    */
   @Get('group-by')
-  @ApiOperation({ summary: 'Count visible pull-requests by state' })
-  @SchemaResponse(tableGroups.PullRequest.result)
+  @ApiOperation({ summary: 'Count visible pull requests by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
   @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
   async groupBy(
     @Req() request: { user: AuthenticatedUser },
     @Query() query: PullRequestGroupQueryDto,
-  ): Promise<z.infer<typeof tableGroups.PullRequest.result>> {
-    const ability = await this.pullRequests.getReadAbility(request.user);
-    return this.pullRequests.groupBy(query, ability);
+  ): Promise<GroupResult> {
+    return this.pullRequests.queryGroups(query, await this.pullRequests.getReadAbility(request.user));
   }
 
   /**
@@ -173,10 +162,13 @@ export class PullRequestsController {
   @Get(':id')
   @AcceptsApiToken('work-items:read')
   @ApiOkResponse({ type: PullRequestDto })
-  async findById(@Req() request: { user: AuthenticatedUser }, @Param('id') id: string): Promise<PullRequestDto> {
+  async findById(
+    @Req() request: { user: AuthenticatedUser },
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<PullRequestDto> {
     const ability = await this.pullRequests.getReadAbility(request.user);
     return PullRequestDto.fromModel(
-      await this.pullRequests.findById<PullRequestResourceModel>(id, { include: pullRequestInclude }, ability),
+      await this.pullRequests.findById<PullRequestResourceModel>(id, { include: workItemInclude }, ability),
       true,
       ability,
     );

@@ -32,14 +32,14 @@
     "signOut": "Sign out",
     "username": "Username",
     "usernamePlaceholder": "Enter your username",
-    "validationError": "Enter your username and password to continue."
+    "validationError": "Enter your username and password to continue.",
+    "signInUnavailable": "Signing in is not possible at the moment. Try again shortly."
   },
   "awaitingApproval": {
     "approveInProvider": "Approve in provider",
     "count": "{count} workflows awaiting approval",
     "description": "Review workflows that require a manual approval before they can continue.",
     "empty": "No workflows are currently awaiting approval.",
-    "loadError": "Workflows awaiting approval could not be loaded.",
     "openReview": "Open pull request",
     "providerApprovalDescription": "Repovio keeps provider connections read-only. Use the provider action to approve the workflow, or open its pull request for more context.",
     "providerApprovalTitle": "Approval remains with the provider",
@@ -62,7 +62,14 @@
     "open": "Open search",
     "search": "Search commands and resources",
     "searchPlaceholder": "Search or type a command",
-    "title": "Search"
+    "title": "Search",
+    "groupFailed": "Could not load: {group}.",
+    "addChannel": "Add notification channel",
+    "addChannelDescription": "Send messages by email, chat, or browser.",
+    "changeTheme": "Change color mode",
+    "changeLanguage": "Change language",
+    "showShortcuts": "Show keyboard shortcuts",
+    "showHelpDescription": "See and play all guides."
   },
   "common": {
     "save": "Save"
@@ -89,8 +96,6 @@
     "last7Days": "Last 7 days",
     "last90Days": "Last 90 days",
     "latestRuns": "Latest runs",
-    "loadError": "Dashboard data could not be loaded. Try again shortly.",
-    "loadErrorTitle": "Some dashboard data is unavailable",
     "medianDuration": "Median duration",
     "needsAttention": "Needs attention",
     "needsAttentionDescription": "Workflows whose latest completed run failed.",
@@ -100,7 +105,6 @@
     "noStatusData": "No completed runs are available for the status distribution.",
     "noTrendData": "No completed runs are available for this period.",
     "openProvider": "Open in provider",
-    "partialLoadError": "Available sections remain visible. Refresh to retry the missing data.",
     "period": "Dashboard period",
     "refresh": "Refresh",
     "repositoryHealth": "Repository health",
@@ -161,7 +165,6 @@
     "description": "Description",
     "empty": "No matching work items.",
     "labels": "Labels",
-    "loadError": "Work items could not be loaded.",
     "milestone": "Milestone",
     "noDescription": "No description was provided.",
     "openProvider": "Open in provider",
@@ -209,7 +212,6 @@
       "rateLimit": "The provider rate limit was reached. Synchronization will resume automatically.",
       "unknown": "Repository synchronization failed."
     },
-    "loadError": "Repository synchronization jobs could not be loaded.",
     "phases": {
       "FETCHING_WORKFLOWS": "Fetching workflows",
       "LOADING_REPOSITORY": "Loading repository metadata",
@@ -281,7 +283,6 @@
     "searchLoading": "Searching Repovio.",
     "searchNavigation": "Navigation",
     "searchNoResults": "No matching pages, providers, repositories, or workflow runs found.",
-    "searchPartialError": "Some result groups could not be loaded.",
     "searchPlaceholder": "Search Repovio",
     "searchProviders": "Provider accounts",
     "searchRepositories": "Repositories",
@@ -321,7 +322,6 @@
     "namePlaceholder": "e.g. VS Code on laptop",
     "neverExpires": "Never expires",
     "neverUsed": "Never used",
-    "retry": "Retry",
     "revoke": "Revoke",
     "revokeConfirm": "Revoke the MCP token ‘{name}’? This cannot be undone.",
     "secretDescription": "Copy this token now. It will not be shown again.",
@@ -337,7 +337,6 @@
   "needsAttention": {
     "description": "Browse actionable workflow contexts whose latest completed run failed. Closed and successfully merged changes are cleared automatically.",
     "empty": "No workflows currently need attention.",
-    "loadError": "Workflow runs that need attention could not be loaded.",
     "title": "Needs attention"
   },
   "settings": {
@@ -383,7 +382,6 @@
     "generalDescription": "These settings apply to every user and repository without an override.",
     "issueRetention": "Closed issue retention",
     "issueRetentionHelp": "Closed issues are deleted after this many days unless a repository has its own retention period.",
-    "loadError": "Global settings could not be loaded.",
     "lastName": "Last name",
     "oidcManagedDescription": "Your name, username, role, and password are managed by the identity provider. Your local profile picture remains editable.",
     "oidcManagedTitle": "Identity managed by single sign-on",
@@ -410,7 +408,6 @@
       "httpWarning": "HTTP can expose authorization codes, credentials, and claims. Use this only in an isolated lab network.",
       "issuer": "Issuer URL",
       "issuerHelp": "The value must exactly match the issuer in the discovery document.",
-      "loadError": "OIDC settings could not be loaded.",
       "managerGroups": "Manager groups, one per line",
       "observedGroups": "Groups observed during successful sign-ins",
       "providerName": "Provider display name",
@@ -441,7 +438,6 @@
     "pullRequestRetentionHelp": "Closed or merged pull requests are deleted after this many days unless a repository has its own retention period.",
     "retention": "Workflow run retention",
     "retentionHelp": "Completed workflow runs are deleted after this many days unless a repository has its own retention period.",
-    "retry": "Retry",
     "save": "Save settings",
     "saveError": "Global settings could not be saved.",
     "saved": "Global settings saved.",
@@ -451,14 +447,25 @@
       "mcp": "MCP access",
       "system": "System",
       "apiTokens": "API tokens",
-      "runners": "Runners"
+      "runners": "Runners",
+      "prompts": "Prompts"
     },
     "username": "Username",
     "usernameConflict": "This username is already in use.",
     "usernameHelp": "Changing your login username requires your current password.",
     "workflowRunRetention": "Workflow run retention",
     "workflowRunRetentionHelp": "Completed workflow runs are deleted after this many days unless a repository has its own retention period.",
-    "title": "Settings"
+    "title": "Settings",
+    "statusLabels": {
+      "title": "Status labels",
+      "description": "A runner sets the label of the current status in repositories with this automation. Leave a name empty to set no label. The runner accepts only names with its configured prefix, repovio- by default.",
+      "none": "No label",
+      "problems": {
+        "comma": "A label name can’t contain a comma.",
+        "duplicate": "Another status already uses this name.",
+        "length": "Use at most 50 characters."
+      }
+    }
   },
   "roles": {
     "MANAGER": "Repository manager",
@@ -496,7 +503,6 @@
     "empty": "No provider accounts are configured.",
     "enabled": "Enabled",
     "enable": "Enable",
-    "loadError": "Provider accounts could not be loaded.",
     "filterPlaceholder": "Filter provider accounts",
     "name": "Name",
     "namePlaceholder": "e.g. Production GitHub",
@@ -689,7 +695,6 @@
     "delete": "Delete",
     "description": "System user administration.",
     "empty": "No system users are configured.",
-    "loadError": "System users could not be loaded.",
     "title": "Users"
   },
   "workflowStatus": {
@@ -721,9 +726,7 @@
       "provider": "Provider",
       "repository": "Repository"
     },
-    "loadError": "Workflow runs could not be loaded.",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "Repository filter options could not be loaded.",
     "search": "Search workflow runs",
     "searchPlaceholder": "Search workflows or repositories",
     "title": "Workflow runs",
@@ -741,7 +744,8 @@
       "DISCORD": "Discord",
       "EMAIL": "Email",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "Add channel",
@@ -780,7 +784,9 @@
       "target": "Target",
       "type": "Type",
       "updatedAt": "Updated",
-      "workflow": "Workflow"
+      "workflow": "Workflow",
+      "deliveryMode": "Delivery",
+      "digest": "Digest"
     },
     "deliveryKinds": {
       "EVENT": "Event",
@@ -817,7 +823,15 @@
       "username": "Username",
       "webhookUrl": "Webhook URL",
       "workflowPattern": "Workflow pattern",
-      "workflowPatterns": "Workflow patterns"
+      "workflowPatterns": "Workflow patterns",
+      "botToken": "Bot token",
+      "botTokenHelp": "Create a bot with {'@'}BotFather in Telegram to get a token.",
+      "chatId": "Chat ID",
+      "chatIdHelp": "Numeric ID of a chat with the bot, or the {'@'}name of a public channel.",
+      "deliveryMode": "Delivery",
+      "deliveryModeHelp": "Digests are sent at the full hour or daily at 8:00 AM server time.",
+      "urgentSeverity": "Send immediately from severity",
+      "urgentSeverityHelp": "Security alerts of at least this severity skip the digest. Exposed secrets without a severity count as high."
     },
     "events": {
       "CODE_ALERT_OPENED": "Code scanning alert opened",
@@ -835,7 +849,12 @@
       "SECRET_ALERT_RESOLVED": "Secret scanning alert resolved",
       "WORKFLOW_RUN_FAILED": "Workflow failed",
       "WORKFLOW_RUN_RECOVERED": "Workflow recovered after failure",
-      "WORKFLOW_RUN_SUCCEEDED": "Workflow succeeded"
+      "WORKFLOW_RUN_SUCCEEDED": "Workflow succeeded",
+      "PACKAGE_UPDATE_AVAILABLE": "New package version available",
+      "UPDATE_ACTION_REQUIRED": "Update needs your decision",
+      "UPDATE_COMPLETED": "Update completed",
+      "WORK_ITEM_ACTION_REQUIRED": "Issue or pull request needs your decision",
+      "WORK_ITEM_STATUS_CHANGED": "Status of an issue or pull request changed automatically"
     },
     "historyView": {
       "attemptNumber": "Attempt {count}",
@@ -948,6 +967,43 @@
       "checking": "Checking Browser push availability…",
       "unconfigured": "Configure Web Push (VAPID) on the server before selecting this type.",
       "failed": "Could not check Browser push availability."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "The channel is disabled. Enable it first.",
+      "credentialsRejected": "The service rejected the credentials. Check the token or password.",
+      "invalidConfiguration": "The destination of the channel is invalid. Replace its configuration.",
+      "notAllowed": "The service does not allow this message. Check the permissions of the token or bot.",
+      "rateLimited": "The service received too many messages. Try again later.",
+      "recipientNotFound": "The service did not find the recipient. Check the chat ID, topic, or address.",
+      "rejected": "The service rejected the message.",
+      "serviceError": "The service reported an internal error. Try again later.",
+      "timeout": "The service did not respond in time.",
+      "unknown": "The delivery failed for an unknown reason.",
+      "unreachable": "The service is not reachable. Check the address and the network connection.",
+      "noDevices": "No browser is registered for this recipient. Enable browser notifications on a device first.",
+      "pushFailed": "The push service did not accept the message. Try again later.",
+      "pushNotConfigured": "Browser notifications are not set up on the server.",
+      "subscriptionExpired": "The registration of this browser has expired. Enable browser notifications on it again."
+    },
+    "deliveryModes": {
+      "DAILY": "Daily digest",
+      "HOURLY": "Hourly digest",
+      "IMMEDIATE": "Immediately"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "Critical",
+      "HIGH": "High or above",
+      "MEDIUM": "Medium or above",
+      "LOW": "Low or above",
+      "NONE": "Never"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "Workflow runs",
+      "PULL_REQUESTS": "Pull requests",
+      "ISSUES": "Issues",
+      "SECURITY_ALERTS": "Security alerts",
+      "PACKAGE_UPDATES": "Package updates",
+      "INBOX": "Inbox"
     }
   },
   "notificationDeliveryStatus": {
@@ -986,7 +1042,6 @@
     "empty": "No repositories are tracked.",
     "enabled": "Enabled",
     "enable": "Enable",
-    "loadError": "Repositories could not be loaded.",
     "neverSynced": "Never",
     "next": "Next",
     "noAvailableRepositories": "No repositories from this provider are available to add.",
@@ -1023,7 +1078,6 @@
         "GITLAB": "Create a webhook for this project with Pipeline events and paste its exact signing token below."
       },
       "lastDelivery": "Last accepted delivery",
-      "loadError": "Webhook configuration could not be loaded.",
       "neverDelivered": "Never",
       "notConfigured": "Not configured",
       "providerSetup": "Provider setup",
@@ -1044,7 +1098,8 @@
       "showSecret": "Show secret",
       "status": "Configuration status",
       "title": "Repository webhook",
-      "unavailable": "Unavailable"
+      "unavailable": "Unavailable",
+      "openProvider": "Open webhooks at the provider"
     }
   },
   "repositoryDetails": {
@@ -1055,7 +1110,6 @@
       "workflowRuns": "Workflow runs"
     },
     "activityEmpty": "No {resource} found for this repository.",
-    "activityLoadError": "{resource} could not be loaded.",
     "settings": "Repository settings",
     "syncStatus": {
       "activeJob": "Active synchronization: {scopes}",
@@ -1090,7 +1144,6 @@
     "filterPlaceholder": "e.g. build-*",
     "generalDescription": "Configure retention and access for this tracked repository.",
     "issueRetention": "Closed issue retention (days)",
-    "loadError": "Repository settings could not be loaded.",
     "memberPlaceholder": "Select a user",
     "members": "Members",
     "membersDescription": "Grant users read-only or repository-management access.",
@@ -1124,7 +1177,21 @@
     "navigation": "Repository navigation",
     "general": "General",
     "webhook": "Webhook",
-    "settingsNavigation": "Repository settings sections"
+    "settingsNavigation": "Repository settings sections",
+    "automationTab": "Updates and automation",
+    "automation": {
+      "title": "Automation",
+      "description": "A runner in your network performs these steps. Repovio itself stays read-only.",
+      "merges": "Merge approved pull requests",
+      "mergesDescription": "Applies to approvals from now on. The runner merges only the approved commit after all checks have passed.",
+      "agent": "Let an agent plan approved issues",
+      "agentDescription": "Applies to approvals from now on. The agent runs in an isolated environment, and the runner publishes the plan on its own branch and as a comment on the issue.",
+      "agentProject": "Enter the project under “Coding agent” first. Until then, issues cannot be approved.",
+      "agentTimeLimit": "Time limit per task in minutes",
+      "agentSave": "Save time limit",
+      "labels": "Show the status as a label",
+      "labelsDescription": "Applies to status changes from now on. The runner needs a token with the permission to update labels."
+    }
   },
   "securityAlerts": {
     "code": "Code scanning",
@@ -1151,7 +1218,6 @@
       "DEPENDENCY": "Dependency alerts",
       "SECRET": "Secret scanning alerts"
     },
-    "loadError": "Security alerts could not be loaded.",
     "open": "Open alerts",
     "openSummary": "Open security alerts",
     "search": "Search alerts",
@@ -1293,7 +1359,6 @@
     "name": "Token name",
     "neverExpires": "Never expires",
     "neverUsed": "Never used",
-    "retry": "Retry",
     "revoke": "Revoke",
     "secretDescription": "Copy this token now. It will not be shown again.",
     "secretTitle": "Token created",
@@ -1308,7 +1373,6 @@
     "createTitle": "Create API token",
     "createDescription": "Choose what the token may read.",
     "createError": "The token could not be created. Check the expiration date and your access to the repositories.",
-    "loadError": "API tokens could not be loaded.",
     "empty": "You have no API tokens.",
     "namePlaceholder": "e.g. status script",
     "permissions": "Permissions",
@@ -1339,7 +1403,6 @@
   },
   "runners": {
     "createToken": "Create token",
-    "retry": "Retry",
     "revoke": "Revoke",
     "repositories": "Repositories",
     "active": "Active",
@@ -1360,7 +1423,869 @@
     "neverSeen": "No contact yet",
     "createdAt": "Added {date}",
     "revokeDescription": "Revoke the runner ‘{name}’? All its tokens stop working and its repositories become available again.",
-    "loadError": "Runners could not be loaded.",
     "createDescription": "Choose a name and the repositories this runner may access."
+  },
+  "packageUpdates": {
+    "title": "Package updates",
+    "search": "Search packages",
+    "loadError": "The package updates could not be loaded.",
+    "summary": "Available updates",
+    "available": "Available",
+    "major": "Major",
+    "security": "Security updates",
+    "securityOnly": "Security updates only",
+    "securityBadge": "Security",
+    "securityHint": "This update fixes an open vulnerability.",
+    "repositories": "Repositories checked",
+    "empty": "No package updates match.",
+    "noInventoryTitle": "No package data yet",
+    "noInventoryDescription": "A runner has not reported packages for any of your repositories.",
+    "outdatedTitle": "Outdated data",
+    "outdatedDescription": "The last check is more than 48 hours old: {repositories}.",
+    "clearRepository": "Show all repositories",
+    "columns": {
+      "currentVersion": "Current version",
+      "manager": "Package manager",
+      "manifest": "File",
+      "newVersion": "New version",
+      "package": "Package",
+      "repository": "Repository",
+      "found": "Found",
+      "updateType": "Type"
+    },
+    "types": {
+      "MAJOR": "Major",
+      "MINOR": "Minor",
+      "PATCH": "Patch"
+    }
+  },
+  "updateRequests": {
+    "approve": "Approve",
+    "approveBundle": "Approve patch and minor updates",
+    "bundleTitle": "Approve patch and minor updates",
+    "bundleDescription": "All selected updates go into one pull request. It is merged when all checks pass.",
+    "planTitle": "Approve updates",
+    "planDescription": "The runner creates one pull request per entry. It is merged when all checks pass.",
+    "planMajor": "Major update: after the checks pass, you confirm the merge again.",
+    "plannedPullRequests": "Planned pull requests",
+    "planError": "These updates could not be approved. They may already be in progress or no longer be available.",
+    "selection": "Selection",
+    "selected": "{count} selected",
+    "clearSelection": "Clear selection",
+    "approveSelection": "Approve selection",
+    "selectUpdate": "Select {package} {version}",
+    "selectShown": "Select all shown updates",
+    "approved": "Approved updates: {count}",
+    "selectAll": "Select all",
+    "noBundle": "No patch or minor updates are available for this repository.",
+    "confirm": "Approve {count} updates",
+    "approveError": "The update could not be approved. It may already be in progress or no longer be available.",
+    "unavailableTitle": "Approval is not available everywhere",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "Updates are supported only for GitHub repositories.",
+      "NOT_ENABLED": "Updates are not turned on in the repository settings.",
+      "NO_RUNNER": "No runner is assigned.",
+      "NO_CHECKS": "No pull request with checks was found."
+    },
+    "listTitle": "Approved updates",
+    "listDescription": "Progress and results of the latest approvals.",
+    "bundleName": "{count} package updates",
+    "back": "Package updates",
+    "state": "Status",
+    "states": {
+      "QUEUED": "Waiting for the runner",
+      "CHECKING": "Checks running",
+      "REPAIRING": "Repairing",
+      "NEEDS_HELP": "Needs help",
+      "AI_REPAIRING": "AI repair running",
+      "AWAITING_MERGE": "Waiting for confirmation",
+      "MERGING": "Merging",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Canceled"
+    },
+    "descriptions": {
+      "QUEUED": "The runner fetches the task on its next contact.",
+      "CHECKING": "Repovio waits until all checks of the current commit pass.",
+      "REPAIRING": "A check failed. The runner applies a repair rule and the checks run again.",
+      "NEEDS_HELP": "The update could not be finished automatically. Fix the pull request and push a commit, or cancel the update.",
+      "AI_REPAIRING": "An AI attempt works on the pull request.",
+      "AWAITING_MERGE": "All checks passed. Confirm the merge to finish this update.",
+      "MERGING": "The runner merges the pull request. Repovio then waits for the next synchronization.",
+      "COMPLETED": "The pull request was merged.",
+      "CANCELLED": "No further steps will run."
+    },
+    "cancelReasons": {
+      "USER": "Canceled by a user. An existing pull request stays open.",
+      "ACCESS_LOST": "The approving user no longer manages this repository.",
+      "PULL_REQUEST_CLOSED": "The pull request was closed.",
+      "VERSION_MISMATCH": "The approved versions no longer match the repository."
+    },
+    "runnerLastSeen": "Last runner contact: {date}",
+    "runnerNeverSeen": "The runner has not contacted Repovio yet.",
+    "pullRequest": "Open pull request {number}",
+    "failedCheck": "Open failed check",
+    "confirmMerge": "Confirm merge",
+    "confirmMergeTitle": "Merge this update?",
+    "confirmMergeDescription": "The runner merges exactly this commit. If the pull request changes, you are asked again.",
+    "commit": "Commit",
+    "cancel": "Cancel update",
+    "cancelConfirm": "Cancel this update? An existing pull request stays open.",
+    "close": "Close",
+    "actionError": "The action failed. The update may have changed in the meantime.",
+    "changes": "Changes",
+    "history": "History",
+    "decisions": {
+      "APPLY": "Approved",
+      "MERGE": "Merge confirmed",
+      "AI_REPAIR": "AI repair approved",
+      "CANCEL": "Canceled"
+    },
+    "jobs": {
+      "APPLY": "Create pull request",
+      "REPAIR": "Repair: {rule}",
+      "AI_REPAIR": "AI repair",
+      "MERGE": "Merge pull request"
+    },
+    "jobStatus": {
+      "AVAILABLE": "Waiting",
+      "LEASED": "Running",
+      "SUCCEEDED": "Done",
+      "NO_CHANGE": "No change",
+      "FAILED": "Failed",
+      "CANCELLED": "Canceled"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "The versions no longer match.",
+      "HEAD_CHANGED": "The pull request changed.",
+      "CHECKS_NOT_PASSED": "Required checks have not passed.",
+      "RULE_FAILED": "The repair failed.",
+      "TIME_LIMIT": "The time limit was reached.",
+      "NOT_ALLOWED": "The runner does not allow this repository.",
+      "INTERNAL": "The runner reported an internal error."
+    },
+    "settingsTitle": "Package updates",
+    "settingsDescription": "Managers may approve updates. A separate runner creates the pull request, and Repovio itself stays read-only.",
+    "settingsLabel": "Allow updates for this repository",
+    "settingsError": "The setting could not be saved.",
+    "allowAiRepair": "Allow AI repair",
+    "aiRepairTitle": "Allow one AI repair?",
+    "aiRepairDescription": "A coding session gets the failed checks and the files of this commit and may change the pull request for up to {minutes} minutes. Only one attempt is possible. You confirm the merge afterward.",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "The AI attempt for this update was already used.",
+      "NO_PULL_REQUEST": "An AI repair needs a pull request.",
+      "NO_CODING_PROJECT": "An AI repair is not available, because no coding project is linked in the repository settings.",
+      "AGENT_NOT_SUPPORTED": "An AI repair is not available, because it supports only OpenCode. The repository uses another agent."
+    },
+    "aiSettingsTitle": "AI repair",
+    "aiSettingsDescription": "If the repair rules fail, a manager can allow one attempt in the linked coding project.",
+    "aiTimeLimit": "Time limit in minutes",
+    "saveSettings": "Save AI settings"
+  },
+  "codingAgent": {
+    "title": "Coding agent",
+    "description": "The runner uses this agent and project for AI repairs and agent tasks.",
+    "agent": "Agent",
+    "agents": {
+      "CUSTOM": "Custom script",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "OpenChamber project",
+        "help": "The name of the project in OpenChamber and in the runner configuration."
+      },
+      "CLAUDE": {
+        "label": "Claude Code project",
+        "help": "The name of the folder in which Claude Code runs, not its path."
+      },
+      "CODEX": {
+        "label": "Codex project",
+        "help": "The name of the folder in which Codex runs, not its path."
+      },
+      "CUSTOM": {
+        "label": "Project reference",
+        "help": "A name that your own script on the runner accepts."
+      }
+    },
+    "invalid": "Use letters, digits, periods, hyphens, and underscores.",
+    "save": "Save agent",
+    "error": "The agent could not be saved."
+  },
+  "inbox": {
+    "title": "Inbox",
+    "kinds": {
+      "ISSUE": "Issue",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "Needs decision",
+      "IN_PROGRESS": "In progress",
+      "FINISHED": "Finished"
+    },
+    "filters": {
+      "type": "Type",
+      "allTypes": "All types",
+      "allRepositories": "All repositories"
+    },
+    "states": {
+      "NEW": "New",
+      "APPROVED": "Approved",
+      "PLANNED": "Planned",
+      "IN_PROGRESS": "In progress",
+      "IN_REVIEW": "In review",
+      "DONE": "Done",
+      "REJECTED": "Rejected",
+      "FAILED": "Failed"
+    },
+    "packageUpdate": "Package update",
+    "empty": {
+      "NEEDS_DECISION": "Nothing is waiting for your decision.",
+      "IN_PROGRESS": "Nothing is in progress.",
+      "FINISHED": "Nothing is finished yet."
+    },
+    "emptyFiltered": "No entries match these filters.",
+    "clearFilters": "Clear filters",
+    "loadMore": "Load more",
+    "select": "Select {title}",
+    "selected": "{count} selected",
+    "clearSelection": "Clear selection",
+    "actions": {
+      "REJECT": "Reject",
+      "APPROVE": "Approve",
+      "WITHDRAW": "Withdraw approval",
+      "RECONSIDER": "Reconsider",
+      "APPROVE_AND_MERGE": "Approve and merge",
+      "APPROVE_AND_PLAN": "Approve and create plan",
+      "APPROVE_PLAN": "Approve plan",
+      "REQUEST_CHANGES": "Request changes",
+      "RETRY": "Start again"
+    },
+    "rejected": "Rejected: {count}",
+    "rejectSkipped": "Not rejected because they changed: {count}",
+    "decisionError": "The decision could not be saved.",
+    "decisions": {
+      "APPROVE": "Approved",
+      "REJECT": "Rejected",
+      "WITHDRAW": "Approval withdrawn",
+      "RECONSIDER": "Reopened for a decision",
+      "APPROVE_PLAN": "Plan approved",
+      "REQUEST_CHANGES": "Changes requested",
+      "RETRY": "Started again"
+    },
+    "reasons": {
+      "FOUND": "Found",
+      "CONTENT_CHANGED": "Approval expired because the content changed",
+      "ACCESS_LOST": "Approval expired because the user lost access",
+      "CLOSED": "Closed at the provider",
+      "MERGED": "Merged",
+      "REOPENED": "Opened again at the provider",
+      "CHECKS_FAILED": "A check failed",
+      "CHECKS_MISSING": "No check appeared within an hour",
+      "HEAD_CHANGED": "The branch has a new commit",
+      "TARGET_CHANGED": "The target branch changed",
+      "CONFLICT": "The pull request has conflicts with the target branch",
+      "CHECKS_NOT_PASSED": "Not all checks have passed, or a required review is missing",
+      "NO_CHANGE": "The agent delivered no result",
+      "NOT_ALLOWED": "The runner does not allow this step",
+      "SESSION_FAILED": "The chat with the agent failed",
+      "TIME_LIMIT": "The time limit was reached",
+      "INTERNAL": "The runner reported an error"
+    },
+    "details": {
+      "select": "Select an entry to read it.",
+      "by": "by {name}",
+      "deletedUser": "Deleted user",
+      "assignees": "Assignees",
+      "changes": "Changes",
+      "branches": "{source} into {target}",
+      "approveNote": "Your approval applies to this version only. It expires when the content changes. Without automation, it has no further effect.",
+      "packageUpdate": "This pull request belongs to a package update. Decide on it there.",
+      "openPackageUpdate": "Open package update",
+      "changedTitle": "This entry has changed",
+      "changedDescription": "Your decision was not saved. Check the current content and decide again.",
+      "history": "History",
+      "openInInbox": "Open in the inbox",
+      "mergeNote": "Your approval applies to this version only. The runner merges it as soon as all checks have passed.",
+      "mergeFailed": "The pull request was not merged",
+      "failed": "The last step failed",
+      "approvalUnavailable": "Approval is not possible yet",
+      "planNote": "Your approval applies to this version only. An agent creates a plan, and you decide about it afterward. Nothing is implemented yet.",
+      "approvePlanNote": "Your approval applies to this plan only. The agent does not implement it automatically yet.",
+      "agentWaiting": "The plan is waiting for the runner.",
+      "agentWorking": "The agent is working on the plan. If you withdraw the approval, it stops."
+    },
+    "comments": {
+      "title": "Comments",
+      "empty": "There are no comments yet.",
+      "truncated": "Not all comments are shown. Read the others at the provider.",
+      "UNSUPPORTED": "Comments of this provider are not supported yet. Read them at the provider.",
+      "RATE_LIMITED": "The provider limits requests at the moment. Try again later.",
+      "UNAVAILABLE": "The comments could not be loaded."
+    },
+    "undo": "Undo",
+    "undoError": "This can no longer be undone.",
+    "blockers": {
+      "DRAFT": "The pull request is a draft. Mark it as ready for review at the provider first.",
+      "NO_CHECKS": "No checks are known for this commit yet. Only pull requests with passed checks are merged.",
+      "NO_PROJECT": "No project of a coding agent is set for this repository. A system administrator can add it in the settings of the repository."
+    },
+    "changeRequest": {
+      "description": "The agent revises the plan in the same chat.",
+      "label": "What should change?",
+      "submit": "Send to agent"
+    },
+    "plan": {
+      "title": "Plan",
+      "revision": "Revision {revision}",
+      "select": "Choose a revision",
+      "comment": "Comment on the issue",
+      "outdated": "This is an older revision. Your decision applies to the newest one.",
+      "earlier": "This plan belongs to an earlier approval."
+    },
+    "session": {
+      "title": "Chat with the agent",
+      "description": "You can open the chat only in your local network, in the program of the agent.",
+      "chat": "Chat ID",
+      "copy": "Copy chat ID",
+      "lastUsed": "Last used",
+      "branch": "Branch"
+    }
+  },
+  "prompts": {
+    "title": "Prompts for agents",
+    "globalDescription": "These texts apply to new tasks in all repositories without their own prompt.",
+    "repositoryDescription": "A changed text applies only to new tasks in this repository.",
+    "kind": "Task",
+    "kinds": {
+      "PLAN": "Create a plan",
+      "IMPLEMENT": "Implement the plan",
+      "REQUEST_CHANGES": "Request changes"
+    },
+    "body": "Prompt",
+    "sources": {
+      "BUILT_IN": "Default text of Repovio",
+      "GLOBAL": "Text for all repositories",
+      "REPOSITORY": "Own text of this repository"
+    },
+    "updated": "Changed by {user} on {date}",
+    "insert": "Insert a placeholder",
+    "unknown": "Unknown placeholders: {names}",
+    "missing": "The text must contain {names}.",
+    "preview": "Preview",
+    "previewTitle": "Preview with an example issue",
+    "previewError": "The preview could not be created.",
+    "save": "Save prompt",
+    "saved": "The prompt was saved.",
+    "saveError": "The prompt could not be saved.",
+    "reset": "Reset",
+    "resetTitle": "Remove your changed text?",
+    "resetDescription": "The inherited text applies again."
+  },
+  "pageErrors": {
+    "title": "Could not load: {parts}",
+    "retry": "Try again",
+    "unavailable": "Not available",
+    "parts": {
+      "filterOptions": "Filter options",
+      "repositoryFilter": "Repository filter",
+      "summary": "Summary",
+      "webhooks": "Webhook status",
+      "channelOptions": "Recipients and repositories",
+      "entry": "Selected entry",
+      "groups": "Groups"
+    }
+  },
+  "databaseUpdate": {
+    "title": "Database update missing",
+    "description": "Repovio cannot load data until its database is updated. Please contact an administrator.",
+    "administratorDescription": "Repovio was updated, but its database was not. Data cannot be loaded until the pending update is applied.",
+    "retry": "Check again",
+    "documentation": "How to fix this"
+  },
+  "unavailable": {
+    "title": "Repovio is temporarily unavailable",
+    "description": "Repovio does not answer at the moment. This page stays open, so you can try again shortly.",
+    "retry": "Try again"
+  },
+  "tableGroups": {
+    "none": "No value",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "docs": {
+    "open": "Open documentation for {area} (new tab)",
+    "areas": {
+      "aiRepair": "AI repair",
+      "apiTokens": "API tokens",
+      "automation": "automation",
+      "avatar": "avatar",
+      "browserPush": "browser notifications",
+      "codingAgent": "the coding agent",
+      "githubApp": "the GitHub App",
+      "guides": "help and guides",
+      "mcpAdministration": "MCP administration",
+      "mcpTokens": "MCP access",
+      "members": "repository members",
+      "notificationChannels": "notification channels",
+      "packageUpdates": "package updates",
+      "password": "password",
+      "profile": "profile",
+      "prompts": "prompts",
+      "providerAccounts": "provider accounts",
+      "providerOauth": "provider OAuth",
+      "repository": "repository settings",
+      "runners": "runners",
+      "singleSignOn": "single sign-on",
+      "statusLabels": "status labels",
+      "systemSettings": "system settings",
+      "userGroups": "user groups",
+      "users": "users and roles",
+      "webhook": "webhook",
+      "workflowFilters": "workflow filters"
+    }
+  },
+  "guides": {
+    "steps": {
+      "dashboard": {
+        "navigation": {
+          "title": "Navigation",
+          "description": "Reach every area here. Numbers show where something is waiting for you."
+        },
+        "search": {
+          "title": "Search",
+          "description": "Find pages, actions, repositories, issues, and pull requests in one place. Ctrl+K opens the search anywhere."
+        },
+        "summary": {
+          "title": "The essentials first",
+          "description": "These cards show the current state of your workflows. Many of them open the matching list."
+        },
+        "period": {
+          "title": "Period",
+          "description": "Choose the period for key figures and charts."
+        },
+        "help": {
+          "title": "Help and settings",
+          "description": "The user menu contains your settings and, under “Help”, all guides to play again."
+        }
+      },
+      "table": {
+        "tools": {
+          "title": "Adjust the table",
+          "description": "Sort, filter, and group the rows, and choose the columns. Repovio remembers your selection in this browser."
+        }
+      },
+      "repositories": {
+        "list": {
+          "title": "Your repositories",
+          "description": "This list contains every repository that you can access, with its status and last sync."
+        },
+        "add": {
+          "title": "Add a repository",
+          "description": "Choose a provider account and the repositories that Repovio should track. Repovio changes nothing at the provider."
+        },
+        "row": {
+          "title": "Open the details",
+          "description": "Select a row to open the repository with its activity and settings."
+        }
+      },
+      "settings": {
+        "tabs": {
+          "title": "Settings areas",
+          "description": "Switch between your profile, your access tokens, and further areas that are available for your role."
+        },
+        "profile": {
+          "title": "Your profile",
+          "description": "Change the name that others see in Repovio, and the username that you sign in with."
+        },
+        "password": {
+          "title": "Password",
+          "description": "After you change the password, every other session ends."
+        }
+      },
+      "repositoryDetails": {
+        "sync": {
+          "title": "Freshness of the data",
+          "description": "See when Repovio last synchronized the data, and whether a sync is running."
+        },
+        "activity": {
+          "title": "Latest activity",
+          "description": "The latest workflows, issues, and pull requests are side by side. The link at the top of each card opens the filtered list."
+        },
+        "settings": {
+          "title": "Repository settings",
+          "description": "Set up the webhook, package updates, automations, and members of this repository here."
+        }
+      },
+      "setup": {
+        "welcome": {
+          "title": "Welcome to Repovio",
+          "description": "Set up your first repository in a few steps. You can skip at any time and continue later from the help."
+        },
+        "provider": {
+          "title": "Add a provider account",
+          "description": "Repovio uses this account to read your repositories at GitHub, GitLab, Forgejo, or Gitea."
+        },
+        "providerDialog": {
+          "title": "Enter the access",
+          "description": "Choose the provider, enter a name and the access, and save. Read access is sufficient. Repovio stores the access encrypted."
+        },
+        "repository": {
+          "title": "Add a repository",
+          "description": "The account is connected. Now choose which repositories Repovio should track."
+        },
+        "repositoryDialog": {
+          "title": "Choose a repository",
+          "description": "First choose the provider account, then at least one repository, and save."
+        },
+        "secret": {
+          "title": "Save a webhook secret",
+          "description": "Generate a secret and save it. For GitLab, generate the token there and paste it here. The provider must be able to reach the public address of Repovio."
+        },
+        "webhook": {
+          "title": "Create the webhook at the provider",
+          "description": "Open the webhooks at the provider in a new tab. Copy the address and the secret from here, and select the named event."
+        },
+        "delivery": {
+          "title": "First delivery",
+          "description": "Send a test delivery at the provider, or start a workflow. Repovio detects the delivery by itself."
+        },
+        "finished": {
+          "title": "All set",
+          "description": "Repovio now tracks your repository, and this page shows its state at a glance. Next, give others access or set up notifications."
+        }
+      },
+      "inbox": {
+        "views": {
+          "title": "Three views",
+          "description": "Switch between items that wait for you and items that are already decided or in progress."
+        },
+        "filters": {
+          "title": "Narrow the list",
+          "description": "Show only issues or pull requests, or only one repository."
+        },
+        "row": {
+          "title": "Open an item",
+          "description": "Select an item to see all its details. The arrow keys move through the list."
+        },
+        "details": {
+          "title": "Everything for the decision",
+          "description": "This area shows the description, changes, and comments. If you can decide, it also contains the buttons for that."
+        }
+      },
+      "workflowRuns": {
+        "list": {
+          "title": "All runs in one place",
+          "description": "The list contains the workflow runs of every repository that you can access."
+        },
+        "row": {
+          "title": "A run in detail",
+          "description": "Each row shows the status, repository, and times. The end of the row opens the run at the provider."
+        }
+      },
+      "awaitingApproval": {
+        "notice": {
+          "title": "Approval at the provider",
+          "description": "Repovio shows you what is waiting. You approve at the provider itself, because Repovio changes nothing there."
+        },
+        "row": {
+          "title": "Review and approve",
+          "description": "The links at the end of the row open the matching page at the provider in a new tab."
+        }
+      },
+      "needsAttention": {
+        "list": {
+          "title": "What is failing now",
+          "description": "This list contains only what failed last. As soon as a new run succeeds, the entry disappears by itself."
+        }
+      },
+      "workItems": {
+        "summary": {
+          "title": "Issues at a glance",
+          "description": "These cards count open, assigned, and long unchanged issues."
+        },
+        "search": {
+          "title": "Find quickly",
+          "description": "Search by title or number. Next to it, narrow the list by labels and date."
+        },
+        "row": {
+          "title": "Open the details",
+          "description": "The title opens the details in Repovio. The end of the row leads to the provider."
+        }
+      },
+      "pullRequests": {
+        "summary": {
+          "title": "Pull requests at a glance",
+          "description": "These cards show how many pull requests are open, and where something waits for you."
+        }
+      },
+      "packageUpdates": {
+        "summary": {
+          "title": "Updates at a glance",
+          "description": "These cards show how many updates are available and how important they are."
+        },
+        "list": {
+          "title": "Available versions",
+          "description": "Each row compares the used version with the new one. Security updates are at the top."
+        },
+        "approve": {
+          "title": "Approve several updates",
+          "description": "Approve several updates of one repository at once. A runner in your network performs them."
+        },
+        "requests": {
+          "title": "Current requests",
+          "description": "Follow approved updates here. Select a request to see its history."
+        }
+      },
+      "updateRequest": {
+        "status": {
+          "title": "State of the update",
+          "description": "See what is happening now, and whether someone needs to act."
+        },
+        "items": {
+          "title": "Included packages",
+          "description": "The update changes these packages, each with its old and new version."
+        },
+        "history": {
+          "title": "History",
+          "description": "The history records who approved the update and what the runner did."
+        }
+      },
+      "jobs": {
+        "summary": {
+          "title": "State of the synchronization",
+          "description": "These numbers show how many repositories are waiting, synchronizing, or have problems."
+        },
+        "start": {
+          "title": "Synchronize now",
+          "description": "Repovio synchronizes the data by itself. This button starts all syncs at once."
+        },
+        "list": {
+          "title": "Jobs per repository",
+          "description": "Each row shows the progress, the next run, and the last error of a repository."
+        }
+      },
+      "alerts": {
+        "summary": {
+          "title": "Open alerts",
+          "description": "These cards count the open alerts by their severity."
+        },
+        "search": {
+          "title": "Search",
+          "description": "Search for a term. Next to it, narrow the list by the date of the last change."
+        },
+        "row": {
+          "title": "See the details",
+          "description": "The title opens the details. Repovio never shows secret values."
+        }
+      },
+      "notifications": {
+        "push": {
+          "title": "On this device",
+          "description": "The bell shows your latest notifications. There you also turn on notifications for this browser, separately on each device."
+        },
+        "add": {
+          "title": "Set up a channel",
+          "description": "A channel defines where Repovio reports which events, for example to a chat."
+        },
+        "list": {
+          "title": "Manage channels",
+          "description": "This list shows all channels with their destination and events. You can test or change the channels that you manage at the end of the row."
+        }
+      },
+      "notificationHistory": {
+        "list": {
+          "title": "All deliveries",
+          "description": "Check here whether a notification arrived, or why it failed."
+        },
+        "row": {
+          "title": "See the attempts",
+          "description": "The eye at the end of the row shows every delivery attempt."
+        }
+      },
+      "providers": {
+        "add": {
+          "title": "Connect an account",
+          "description": "Connect GitHub, GitLab, Forgejo, or Gitea. After that, you can add repositories of this account."
+        },
+        "list": {
+          "title": "Connected accounts",
+          "description": "Repovio only reads data through these accounts and changes nothing at the provider."
+        },
+        "row": {
+          "title": "Pause or remove",
+          "description": "At the end of the row, pause the synchronization of an account or delete it."
+        }
+      },
+      "users": {
+        "list": {
+          "title": "Who has access",
+          "description": "See all accounts with their role and sign-in method. You grant access to a repository in its settings."
+        },
+        "row": {
+          "title": "Manage an account",
+          "description": "At the end of the row, manage the tokens of an account or delete it."
+        }
+      },
+      "userGroups": {
+        "create": {
+          "title": "Create a group",
+          "description": "A group gives several people the same access to repositories. After you create it, add its members."
+        },
+        "list": {
+          "title": "Your groups",
+          "description": "This list contains all groups. You assign a group to a repository in the settings of that repository."
+        },
+        "row": {
+          "title": "Manage a group",
+          "description": "At the end of the row, change the members, rename the group, or delete it."
+        }
+      },
+      "apiTokens": {
+        "create": {
+          "title": "Create a token",
+          "description": "Create a separate token for each program. You see it only once, so copy it right away."
+        },
+        "list": {
+          "title": "Your tokens",
+          "description": "This card lists your tokens. Revoke a token as soon as you no longer need it."
+        }
+      },
+      "mcp": {
+        "create": {
+          "title": "Connect an AI assistant",
+          "description": "With a token, an AI assistant can read what you see in Repovio. It can’t change anything."
+        },
+        "list": {
+          "title": "Check the access",
+          "description": "See when a token was last used, and revoke it if needed."
+        }
+      },
+      "authentication": {
+        "enable": {
+          "title": "Sign in centrally",
+          "description": "Turn on the sign-in through your identity provider here. Local accounts continue to work."
+        },
+        "callback": {
+          "title": "Register the address",
+          "description": "Copy this address and register it at your identity provider."
+        },
+        "groups": {
+          "title": "Assign roles",
+          "description": "Define which groups of your identity provider get which role in Repovio."
+        }
+      },
+      "runners": {
+        "create": {
+          "title": "Add a runner",
+          "description": "A runner performs approved updates in your network. Choose the repositories that it is responsible for."
+        },
+        "list": {
+          "title": "Is the runner active?",
+          "description": "The last contact shows whether a runner still works. You also create new tokens for it here."
+        }
+      },
+      "system": {
+        "retention": {
+          "title": "Keep data",
+          "description": "Define how many days Repovio keeps workflow runs. Issues and pull requests follow below."
+        },
+        "dateFormat": {
+          "title": "Date and time",
+          "description": "Choose how Repovio shows the date and time to everyone."
+        },
+        "statusLabels": {
+          "title": "Status labels",
+          "description": "An automation sets these names as labels at the provider, so that the state is also visible there."
+        },
+        "setup": {
+          "title": "Continue the setup",
+          "description": "See what the first repository still needs, and start the setup guide again."
+        }
+      },
+      "prompts": {
+        "kind": {
+          "title": "Choose a task",
+          "description": "Each kind of task has its own prompt. Your change applies to new tasks in all repositories without their own prompt."
+        },
+        "placeholders": {
+          "title": "Insert placeholders",
+          "description": "Repovio replaces them with the data of the approved issue. The preview shows the result for an example."
+        }
+      }
+    },
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "finish": "Finish",
+    "progress": "{current} of {total}",
+    "selectTarget": "Select the highlighted element to continue.",
+    "turnOff": "Do not show guides automatically",
+    "saveError": "The setting could not be saved.",
+    "waitsForCompletion": "The guide continues by itself as soon as you are done.",
+    "help": {
+      "title": "Help",
+      "description": "Select a guide. Repovio opens its page and shows you the most important functions.",
+      "list": "Guides",
+      "status": {
+        "new": "New",
+        "finished": "Finished",
+        "skipped": "Skipped",
+        "updated": "Updated"
+      },
+      "needsEntry": {
+        "repository-details": "Available as soon as you can access a repository.",
+        "update-request": "Available as soon as there is an update request that you can access."
+      },
+      "entryError": "The page for this guide could not be found. Open the help again.",
+      "autoStart": "Show guides automatically",
+      "autoStartDescription": "The matching guide starts by itself on the first visit of a page.",
+      "reset": "Show all guides again",
+      "resetDone": "All guides are new again."
+    },
+    "pages": {
+      "repositoryDetails": {
+        "title": "Repository details",
+        "description": "Activity, sync, and settings of one repository."
+      },
+      "inbox": {
+        "description": "Issues and pull requests that wait for a decision."
+      },
+      "packageUpdates": {
+        "description": "New versions of the packages your repositories use. Security updates are listed first."
+      },
+      "updateRequest": {
+        "title": "Update request",
+        "description": "State, changes, and history of an approved update."
+      },
+      "notificationHistory": {
+        "description": "What Repovio sent, when, and whether it arrived."
+      }
+    },
+    "setup": {
+      "title": "Set up the first repository",
+      "description": "Connect a provider, add a repository, and set up its webhook.",
+      "begin": "Start",
+      "start": "Start the setup",
+      "continue": "Continue the setup",
+      "progress": "{finished} of {total} steps done",
+      "steps": "Setup steps",
+      "done": "done",
+      "open": "open",
+      "conditions": {
+        "providerAccount": "Provider account connected",
+        "repository": "Repository added",
+        "webhookConfigured": "Webhook secret saved",
+        "webhookReceived": "First delivery received"
+      },
+      "withoutWebhook": "Continue without webhook",
+      "webhookCreated": "Webhook is created",
+      "withoutWaiting": "Continue without waiting",
+      "waiting": "Waiting for the first delivery…",
+      "problems": "No delivery yet? Check that the provider can reach your public address, that the secret matches exactly, and that the right event is selected. The provider shows the response to each delivery.",
+      "addMembers": "Manage users",
+      "addNotifications": "Set up notifications"
+    }
   }
 }

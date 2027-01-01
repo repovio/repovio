@@ -32,6 +32,11 @@ export class CaslAbilityFactory {
     if (permissions.includes('work-items:read')) {
       can(CaslAction.Read, CaslSubject.Issue, scope);
       can(CaslAction.Read, CaslSubject.PullRequest, scope);
+      can(CaslAction.Read, CaslSubject.WorkItem, scope);
+    }
+    if (permissions.includes('packages:read')) {
+      can(CaslAction.Read, CaslSubject.PackageUpdate, scope);
+      can(CaslAction.Read, CaslSubject.UpdateRequest, scope);
     }
     if (permissions.includes('security-alerts:read'))
       can(CaslAction.Read, CaslSubject.SecurityAlert, { repositoryId: { in: managedRepositoryIds } });
@@ -69,6 +74,9 @@ export class CaslAbilityFactory {
       can(CaslAction.Read, CaslSubject.Issue, { repositoryId: { in: [] } });
       can(CaslAction.Read, CaslSubject.PullRequest, { repositoryId: { in: [] } });
       can(CaslAction.Read, CaslSubject.SecurityAlert, { repositoryId: { in: [] } });
+      can(CaslAction.Read, CaslSubject.PackageUpdate, { repositoryId: { in: [] } });
+      can(CaslAction.Read, CaslSubject.UpdateRequest, { repositoryId: { in: [] } });
+      can(CaslAction.Read, CaslSubject.WorkItem, { repositoryId: { in: [] } });
       return build();
     }
 
@@ -76,6 +84,9 @@ export class CaslAbilityFactory {
     can(CaslAction.Read, CaslSubject.WorkflowRun, { repositoryId: { in: repositoryIds } });
     can(CaslAction.Read, CaslSubject.Issue, { repositoryId: { in: repositoryIds } });
     can(CaslAction.Read, CaslSubject.PullRequest, { repositoryId: { in: repositoryIds } });
+    can(CaslAction.Read, CaslSubject.PackageUpdate, { repositoryId: { in: repositoryIds } });
+    can(CaslAction.Read, CaslSubject.UpdateRequest, { repositoryId: { in: repositoryIds } });
+    can(CaslAction.Read, CaslSubject.WorkItem, { repositoryId: { in: repositoryIds } });
 
     if (user.role === 'MANAGER') {
       const managedRepositoryIds = memberships
@@ -85,6 +96,8 @@ export class CaslAbilityFactory {
       if (managedRepositoryIds.length > 0) {
         can(CaslAction.Update, CaslSubject.Repository, { id: { in: managedRepositoryIds } });
         can(CaslAction.Read, CaslSubject.SecurityAlert, { repositoryId: { in: managedRepositoryIds } });
+        can(CaslAction.Update, CaslSubject.UpdateRequest, { repositoryId: { in: managedRepositoryIds } });
+        can(CaslAction.Update, CaslSubject.WorkItem, { repositoryId: { in: managedRepositoryIds } });
       }
     }
 

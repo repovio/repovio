@@ -26,13 +26,6 @@
       />
     </template>
     <USkeleton v-if="loading" class="h-80 w-full" />
-    <UAlert
-      v-else-if="error"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('workItems.loadError')"
-    />
     <template v-else-if="item">
       <UCard>
         <div class="flex flex-wrap items-center gap-2">
@@ -49,6 +42,12 @@
           >
             {{ $t('pullRequests.approvalRequired') }}
           </UBadge>
+          <template v-if="item.workItem">
+            <ModulesInboxStateBadge :state="item.workItem.state" />
+            <ULink class="text-sm text-primary" :to="`/inbox/${item.workItem.id}`">
+              {{ $t('inbox.details.openInInbox') }}
+            </ULink>
+          </template>
         </div>
         <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
           <div>
@@ -122,6 +121,7 @@
 <script setup lang="ts">
 import { defineProps } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import type { Issue, PullRequest } from '~/types/api/resources';
 
@@ -139,15 +139,19 @@ const listTitle = computed(
     t(props.kind === 'issue' ? 'issues.title' : 'pullRequests.title'),
 );
 
-onMounted(
-  /** Initializes component subscriptions and data after mounting. */ async () => {
-    try {
-      item.value = (await (props.kind === 'issue' ? api.issues.get(props.id) : api.pullRequests.get(props.id))).data;
-    } catch {
-      error.value = true;
-    } finally {
-      loading.value = false;
-    }
-  },
-);
+/** Load the entry shown on this page. */
+async function load(): Promise<void> {
+  loading.value = true;
+  try {
+    item.value = (await (props.kind === 'issue' ? api.issues.get(props.id) : api.pullRequests.get(props.id))).data;
+    error.value = false;
+  } catch {
+    error.value = true;
+  } finally {
+    loading.value = false;
+  }
+}
+
+usePageErrors([{ failed: error, label: listTitle, retry: load }]);
+onMounted(/** Loads the entry after mounting. */ () => void load());
 </script>

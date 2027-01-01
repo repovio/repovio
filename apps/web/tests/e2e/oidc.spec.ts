@@ -146,6 +146,13 @@ test('configures OIDC through the administrator-only authentication page', /** V
   await expect(page.getByRole('textbox', { name: 'Client secret' })).toHaveValue('');
   await expect(page.getByText('Leave blank to retain the stored secret.')).toBeVisible();
   await expect(page.getByText('repovio-admins', { exact: true })).toBeVisible();
+  const enable = page.getByRole('switch', { name: 'Enable OIDC sign-in', exact: true });
+  await expect(enable).toBeChecked();
+  await expect(enable).toHaveAccessibleDescription('Local sign-in remains available as the recovery path.');
+  await page.getByText('Enable OIDC sign-in', { exact: true }).click();
+  await expect(enable).not.toBeChecked();
+  await enable.click();
+  await expect(enable).toBeChecked();
   await page.getByRole('button', { name: 'Check connection' }).click();
   await expect(page.getByText('OIDC discovery succeeded')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('oidc-administration.png'), fullPage: true });

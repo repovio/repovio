@@ -44,6 +44,10 @@
       <slot name="navigation" />
     </UDashboardToolbar>
 
+    <div v-if="!padded" class="shrink-0 border-b border-default p-4 empty:hidden sm:px-6" data-page-alerts>
+      <LayoutPageErrors />
+    </div>
+
     <LayoutPageSummary
       v-if="$slots.summary && !padded"
       :id="summaryId"
@@ -70,6 +74,8 @@
       <h1 class="sr-only">
         {{ title }}
       </h1>
+
+      <LayoutPageErrors v-if="padded" />
 
       <LayoutPageSummary v-if="$slots.summary && padded" :id="summaryId" :expanded="expanded">
         <slot name="summary" />

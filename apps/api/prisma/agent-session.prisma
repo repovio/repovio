@@ -1,0 +1,16 @@
+/// Current chat of an agent about one issue. Planning and implementation continue the same chat.
+model AgentSession {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  /// Identifier of the chat in the program of the agent.
+  externalId String      @db.VarChar(128)
+  agent      CodingAgent
+  lastUsedAt DateTime
+
+  workItemId String   @unique @db.Uuid
+  workItem   WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+
+  @@map("agent_sessions")
+}

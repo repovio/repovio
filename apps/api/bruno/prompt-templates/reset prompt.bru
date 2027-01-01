@@ -1,0 +1,15 @@
+meta {
+  name: reset prompt
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{host}}/api/v1/prompt-templates/PLAN
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

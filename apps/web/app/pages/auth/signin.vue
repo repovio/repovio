@@ -72,9 +72,11 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui';
 import { localizeFormSchema } from '@repovio/schemas';
+import { isAxiosError } from 'axios';
 import { computed, onMounted, reactive, ref } from 'vue';
 
 import { useApi } from '~/composables/api/api';
+import { isDatabaseOutdated } from '~/composables/app/database-schema';
 import { useUnsavedChangesGuard } from '~/composables/use-unsaved-changes-guard';
 import { useAuthStore } from '~/store/auth';
 import { signInRequestSchema, type OidcStatus, type SignInRequest } from '~/types/api/auth';
@@ -128,8 +130,10 @@ async function signIn(event: FormSubmitEvent<SignInRequest>): Promise<void> {
     Object.assign(credentials, { password: '', username: '' });
     reset();
     await navigateTo('/');
-  } catch {
-    errorMessage.value = t('auth.invalidCredentials');
+  } catch (error) {
+    // Only a refused sign-in says something about the credentials. The banner explains an outdated database.
+    if (isAxiosError(error) && error.response?.status === 401) errorMessage.value = t('auth.invalidCredentials');
+    else if (!isDatabaseOutdated.value) errorMessage.value = t('auth.signInUnavailable');
   } finally {
     isSubmitting.value = false;
   }

@@ -37,15 +37,18 @@ repositorios deshabilitados conservan los datos almacenados pero dejan de partic
 
 ## Secciones de configuración del repositorio
 
-La configuración del repositorio ofrece cinco pestañas secundarias. Cada sección utiliza todo el ancho disponible y los campos se apilan en pantallas estrechas. Los enlaces se pueden compartir y restaurar al recargar o usar Atrás/Adelante. General es la selección predeterminada.
+La configuración del repositorio ofrece seis pestañas secundarias. Cada sección utiliza todo el ancho disponible y los
+campos se apilan en pantallas estrechas. Los enlaces se pueden compartir y restaurar al recargar o usar Atrás/Adelante.
+General es la selección predeterminada.
 
-| Sección          | Finalidad                                 | Dirección                    |
-| ---------------- | ----------------------------------------- | ---------------------------- |
-| General          | Plazos de retención                       | `/repositories/:id/settings` |
-| Webhook          | Configuración del webhook del repositorio | `?tab=webhook`               |
-| Filtros de flujo | Patrones de permiso y exclusión           | `?tab=workflow-filters`      |
-| Miembros         | Acceso directo de usuarios y roles        | `?tab=members`               |
-| Acceso de grupos | Acceso adicional de grupos locales        | `?tab=groups`                |
+| Sección                          | Finalidad                                 | Dirección                    |
+| -------------------------------- | ----------------------------------------- | ---------------------------- |
+| General                          | Plazos de retención                       | `/repositories/:id/settings` |
+| Webhook                          | Configuración del webhook del repositorio | `?tab=webhook`               |
+| Filtros de flujo                 | Patrones de permiso y exclusión           | `?tab=workflow-filters`      |
+| Actualizaciones y automatización | Lo que puede hacer el runner asignado     | `?tab=automation`            |
+| Miembros                         | Acceso directo de usuarios y roles        | `?tab=members`               |
+| Acceso de grupos                 | Acceso adicional de grupos locales        | `?tab=groups`                |
 
 Los datos sin guardar y las solicitudes pendientes se conservan al cambiar de pestaña durante la misma visita. Al salir de la configuración o cambiar de repositorio se descartan los borradores, incluidos los secretos de webhook generados. Use la acción de guardar o asignar de cada sección para conservar los cambios.
 

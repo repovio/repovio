@@ -60,6 +60,14 @@
               <span v-else>{{ delivery.subjectTitle ?? '—' }}</span>
             </dd>
           </div>
+          <div v-if="delivery.dueAt">
+            <dt class="text-muted">
+              {{ $t('notifications.columns.digest') }}
+            </dt>
+            <dd>
+              {{ formatDateTime(delivery.dueAt) }}
+            </dd>
+          </div>
           <div v-if="delivery.requestedBy || delivery.requestedByUsername">
             <dt class="text-muted">
               {{ $t('notifications.historyView.requestedBy') }}
@@ -70,7 +78,12 @@
             </dd>
           </div>
         </dl>
-        <UAlert v-if="delivery.finalError" color="error" variant="subtle" :description="delivery.finalError" />
+        <UAlert
+          v-if="delivery.finalError"
+          color="error"
+          variant="subtle"
+          :description="formatNotificationError(delivery.finalError)"
+        />
         <div>
           <h3 class="mb-2 font-semibold">
             {{ $t('notifications.historyView.attempts') }}
@@ -89,7 +102,7 @@
                   {{ attempt.deviceLabel }}
                 </p>
                 <p v-if="attempt.error" class="text-xs text-error">
-                  {{ attempt.error }}
+                  {{ formatNotificationError(attempt.error) }}
                 </p>
               </div>
               <div class="shrink-0 text-right text-xs text-muted">
@@ -110,10 +123,12 @@
 
 <script setup lang="ts">
 import { defineModel, defineProps } from 'vue';
+import { useNotificationError } from '~/composables/app/notification-error';
 import { useDateTime } from '~/composables/use-date-time';
 import type { NotificationDelivery } from '~/types/api/resources';
 import { getUserIdentityLabel } from '~/utils/user-identity';
 defineProps<{ delivery: NotificationDelivery | null }>();
 const open = defineModel<boolean>('open', { required: true });
 const { formatDateTime } = useDateTime();
+const { formatNotificationError } = useNotificationError();
 </script>

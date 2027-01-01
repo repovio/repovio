@@ -1,18 +1,26 @@
 import { accessibleBy } from '@casl/prisma';
 import { Injectable } from '@nestjs/common';
-import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
 import { type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
 import { CaslAction } from '../../casl/casl-action.js';
+import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import { ReadableCursorQueryService } from '../../casl/readable-cursor-query.service.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import {
+  nullableField,
+  repositoryField,
+  repositoryProviderTypeField,
+  scalarField,
+  type GroupFields,
+} from '../../util/grouping/group-fields.js';
+import { queryGroups, type GroupResult } from '../../util/grouping/group-query.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import type { IssueQueryDto } from './dto/issue-query.dto.js';
+import type { IssueGroupQueryDto, IssueQueryDto } from './dto/issue-query.dto.js';
 
 /** Defines the issue type map contract shared by its consumers. */ export interface IssueTypeMap extends BaseDelegateTypeMap {
   select: Prisma.IssueSelect;
@@ -29,6 +37,14 @@ import type { IssueQueryDto } from './dto/issue-query.dto.js';
   uncheckedUpdateInput: Prisma.IssueUncheckedUpdateInput;
   aggregateInputType: Prisma.IssueAggregateArgs;
 }
+
+const groupFields: GroupFields<'issues'> = {
+  authorId: { kind: 'foreignKey', label: 'providerActor' },
+  milestone: nullableField,
+  providerType: repositoryProviderTypeField,
+  repositoryId: repositoryField,
+  state: scalarField,
+};
 
 /** Query Kit issue service that always applies repository-scoped CASL access. */
 @Injectable()
@@ -48,10 +64,9 @@ export class IssuesQueryService extends ReadableCursorQueryService<
     private readonly abilityFactory: CaslAbilityFactory,
   ) {
     super(prisma.issue, {
+      preserveJsonWhereTypes: true,
       subject: CaslSubject.Issue,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.Issue, CaslAction>({
-        action: CaslAction.Read,
-      }),
+      accessibleWhere: readableWhere,
     });
   }
 
@@ -73,7 +88,21 @@ export class IssuesQueryService extends ReadableCursorQueryService<
    * @returns Query Kit options with explicit relation loading and stable default sorting.
    */
   toQueryOptions(query: IssueQueryDto): QueryOptionsMap<IssueTypeMap>['query'] {
-    const { labels, search, where, ...options } = query;
+    return {
+      ...query,
+      orderBy: query.orderBy ?? [{ providerUpdatedAt: 'desc' }, { id: 'desc' }],
+      where: this.toWhere(query),
+    } as QueryOptionsMap<IssueTypeMap>['query'];
+  }
+
+  /**
+   * Combine the filter of a list request with its search.
+   *
+   * @param query - Validated list or group request.
+   * @returns The condition for the requested records.
+   */
+  private toWhere(query: Pick<IssueQueryDto, 'labels' | 'search' | 'where'>): Prisma.IssueWhereInput {
+    const { labels, search, where } = query;
     const constraints: Prisma.IssueWhereInput[] = [where ?? {}];
     if (search)
       constraints.push({
@@ -81,11 +110,18 @@ export class IssuesQueryService extends ReadableCursorQueryService<
       });
     for (const label of labels ?? [])
       constraints.push({ labels: { some: { label: { normalizedName: label.trim().toLocaleLowerCase('en-US') } } } });
-    return {
-      ...options,
-      orderBy: query.orderBy ?? [{ providerUpdatedAt: 'desc' }, { id: 'desc' }],
-      where: { AND: constraints },
-    } as QueryOptionsMap<IssueTypeMap>['query'];
+    return { AND: constraints };
+  }
+
+  /**
+   * Count the readable issues for every value of one field.
+   *
+   * @param query - Validated grouping field, filters, order, and range.
+   * @param ability - CASL ability that restricts the counted records.
+   * @returns One page of groups with the names of related records.
+   */
+  async queryGroups(query: IssueGroupQueryDto, ability: AppAbility): Promise<GroupResult> {
+    return queryGroups(this.prisma, { ability, fields: groupFields, query, service: this, where: this.toWhere(query) });
   }
 
   /**

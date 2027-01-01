@@ -1,18 +1,26 @@
 import { accessibleBy } from '@casl/prisma';
 import { ForbiddenException, Injectable } from '@nestjs/common';
-import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
 import { type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
 import { CaslAction } from '../../casl/casl-action.js';
+import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import { ReadableCursorQueryService } from '../../casl/readable-cursor-query.service.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import {
+  nullableField,
+  repositoryField,
+  repositoryProviderTypeField,
+  scalarField,
+  type GroupFields,
+} from '../../util/grouping/group-fields.js';
+import { queryGroups, type GroupResult } from '../../util/grouping/group-query.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import type { SecurityAlertQueryDto } from './dto/security-alert-query.dto.js';
+import type { SecurityAlertGroupQueryDto, SecurityAlertQueryDto } from './dto/security-alert-query.dto.js';
 
 /** Defines the security alert type map contract shared by its consumers. */ export interface SecurityAlertTypeMap extends BaseDelegateTypeMap {
   select: Prisma.SecurityAlertSelect;
@@ -29,6 +37,18 @@ import type { SecurityAlertQueryDto } from './dto/security-alert-query.dto.js';
   uncheckedUpdateInput: Prisma.SecurityAlertUncheckedUpdateInput;
   aggregateInputType: Prisma.SecurityAlertAggregateArgs;
 }
+
+const groupFields: GroupFields<'security-alerts'> = {
+  ecosystem: nullableField,
+  packageName: nullableField,
+  providerType: repositoryProviderTypeField,
+  repositoryId: repositoryField,
+  ruleId: nullableField,
+  secretType: nullableField,
+  severity: scalarField,
+  state: scalarField,
+  tool: nullableField,
+};
 
 /** Query Kit security-alert service with manager-only repository restrictions. */
 @Injectable()
@@ -48,10 +68,9 @@ export class SecurityAlertsQueryService extends ReadableCursorQueryService<
     private readonly abilityFactory: CaslAbilityFactory,
   ) {
     super(prisma.securityAlert, {
+      preserveJsonWhereTypes: true,
       subject: CaslSubject.SecurityAlert,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.SecurityAlert, CaslAction>({
-        action: CaslAction.Read,
-      }),
+      accessibleWhere: readableWhere,
     });
   }
 
@@ -91,7 +110,21 @@ export class SecurityAlertsQueryService extends ReadableCursorQueryService<
    * @returns Query Kit options with stable ordering and optional search.
    */
   toQueryOptions(query: SecurityAlertQueryDto): QueryOptionsMap<SecurityAlertTypeMap>['query'] {
-    const { search, where, ...options } = query;
+    return {
+      ...query,
+      orderBy: query.orderBy ?? [{ providerUpdatedAt: 'desc' }, { id: 'desc' }],
+      where: this.toWhere(query),
+    } as QueryOptionsMap<SecurityAlertTypeMap>['query'];
+  }
+
+  /**
+   * Combine the filter of a list request with its search.
+   *
+   * @param query - Validated list or group request.
+   * @returns The condition for the requested records.
+   */
+  private toWhere(query: Pick<SecurityAlertQueryDto, 'search' | 'where'>): Prisma.SecurityAlertWhereInput | undefined {
+    const { search, where } = query;
     const searchWhere: Prisma.SecurityAlertWhereInput | undefined = search
       ? {
           OR: [
@@ -102,11 +135,18 @@ export class SecurityAlertsQueryService extends ReadableCursorQueryService<
           ],
         }
       : undefined;
-    return {
-      ...options,
-      orderBy: query.orderBy ?? [{ providerUpdatedAt: 'desc' }, { id: 'desc' }],
-      where: searchWhere ? { AND: [where ?? {}, searchWhere] } : where,
-    } as QueryOptionsMap<SecurityAlertTypeMap>['query'];
+    return searchWhere ? { AND: [where ?? {}, searchWhere] } : (where as Prisma.SecurityAlertWhereInput | undefined);
+  }
+
+  /**
+   * Count the readable alerts for every value of one field.
+   *
+   * @param query - Validated grouping field, filters, order, and range.
+   * @param ability - CASL ability that restricts the counted records.
+   * @returns One page of groups with the names of related records.
+   */
+  async queryGroups(query: SecurityAlertGroupQueryDto, ability: AppAbility): Promise<GroupResult> {
+    return queryGroups(this.prisma, { ability, fields: groupFields, query, service: this, where: this.toWhere(query) });
   }
 
   /**

@@ -86,7 +86,10 @@ describe('WebhookController', /** Groups scenarios for WebhookController. */ () 
     await app.listen(0, '127.0.0.1');
     try {
       const baseUrl = await app.getUrl();
-      for (const path of ['/api/webhooks/github/repository-id', '/api/v1/webhooks/github/repository-id']) {
+      for (const path of [
+        '/api/webhooks/github/0199c9f0-0000-7000-8000-000000000001',
+        '/api/v1/webhooks/github/0199c9f0-0000-7000-8000-000000000001',
+      ]) {
         const response = await fetch(`${baseUrl}${path}`, {
           body: '{"repository":{"id":42}}',
           headers: { 'content-type': 'application/json', 'x-github-delivery': 'delivery-id' },

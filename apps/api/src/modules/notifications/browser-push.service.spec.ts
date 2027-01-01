@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import { jest } from '@jest/globals';
-import { ForbiddenException, ServiceUnavailableException } from '@nestjs/common';
+import { ForbiddenException, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { WebPushError } from 'web-push';
 
 import type { PrismaService } from '../../prisma/prisma.service.js';
@@ -75,6 +75,27 @@ describe('BrowserPushService', /** Groups scenarios for BrowserPushService. */ (
     expect(sendNotification).not.toHaveBeenCalled();
   });
 
+  it('names the number of events and up to five repositories of a digest', /** Verifies that it names the number of events and up to five repositories of a digest. */ async () => {
+    const { service, prisma } = createService();
+    prisma.browserPushSubscription.findMany.mockResolvedValue([device]);
+    const events = [1, 1, 2, 3, 4, 5, 6].map(
+      /** Creates an event of one repository. */ (number) => ({ ...payload, repository: `example/${number}` }),
+    );
+    const digest = {
+      events,
+      inboxUrl: 'https://example.com/inbox',
+      openDecisions: 0,
+      overviewUrl: 'https://example.com',
+    };
+    await service.sendToUser('user-a', digest, new Set());
+    const message = JSON.parse((sendNotification.mock.calls as unknown as string[][])[0]![1]!) as object;
+    expect(message).toEqual({
+      body: 'example/1\nexample/2\nexample/3\nexample/4\nexample/5',
+      title: 'Repovio digest: 7 events',
+      url: 'https://example.com',
+    });
+  });
+
   it.each([404, 410])(
     'records expired target %s as failed after safe retirement',
     /** Verifies expired subscriptions are neither successful nor referenced after removal. */ async (statusCode) => {
@@ -133,6 +154,24 @@ describe('BrowserPushService', /** Groups scenarios for BrowserPushService. */ (
     ]);
     expect(prisma.browserPushSubscription.deleteMany).not.toHaveBeenCalled();
   });
+
+  it.each([
+    [new WebPushError('secret answer', 403, {}, 'secret body', device.encryptedEndpoint), ' (403)', 'status 403'],
+    [Object.assign(new Error('secret host'), { code: 'ECONNREFUSED' }), '', 'code ECONNREFUSED'],
+    [Object.assign(new Error('secret host'), { code: 'https://secret.test' }), '', 'an unexpected error'],
+  ])(
+    'reports and logs only the status or code of a failure (%#)',
+    /** Verifies that the log helps without exposing the endpoint or the answer. */ async (failure, suffix, reason) => {
+      const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(/** Hides the log. */ () => undefined);
+      const { service, prisma } = createService();
+      prisma.browserPushSubscription.findMany.mockResolvedValue([device]);
+      sendNotification.mockRejectedValue(failure);
+      const [result] = await service.sendToUser('user-a', payload, new Set());
+      expect(result!.error).toBe(`Browser push delivery failed${suffix}.`);
+      expect(warn.mock.calls).toEqual([[`Browser push for subscription ${device.id} failed with ${reason}.`]]);
+      warn.mockRestore();
+    },
+  );
 
   /** Creates service. */
   function createService(existingUserId?: string) {

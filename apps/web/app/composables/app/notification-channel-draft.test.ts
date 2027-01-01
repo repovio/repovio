@@ -284,3 +284,39 @@ it('allows a failed write to retry without treating it as persisted', /** Write 
   expect(api.notificationChannels.create).toHaveBeenCalledTimes(2);
   expect(open.value).toBe(false);
 });
+
+it('sends the schedule and never restores Telegram credentials', /** Checks the digest defaults and the transport of Telegram. */ async () => {
+  const { draft, open, api, props } = fixture();
+  open.value = true;
+  await nextTick();
+  Object.assign(draft.form.value, { deliveryMode: 'HOURLY', name: 'Phone', type: 'TELEGRAM' });
+  await nextTick();
+  draft.step.value = 1;
+  expect(draft.nextStep()).toBe(false);
+  Object.assign(draft.form.value, { chatId: ' -100 ', token: ' secret ' });
+  expect(draft.nextStep()).toBe(true);
+  draft.eventStates.value.ISSUE_OPENED.selected = true;
+  draft.step.value = 3;
+  await draft.submit({ data: draft.form.value } as never);
+  expect(api.notificationChannels.create).toHaveBeenCalledWith(
+    expect.objectContaining({
+      configuration: { botToken: 'secret', chatId: '-100' },
+      deliveryMode: 'HOURLY',
+      urgentSeverity: 'HIGH',
+    }),
+  );
+  await nextTick();
+  expect(draft.form.value).toMatchObject({ chatId: '', token: '' });
+  props.channel = {
+    browserRecipients: [],
+    deliveryMode: 'DAILY',
+    enabled: true,
+    eventSubscriptions: [],
+    name: 'Phone',
+    type: 'TELEGRAM',
+    urgentSeverity: null,
+  } as never;
+  open.value = true;
+  await nextTick();
+  expect(draft.form.value).toMatchObject({ chatId: '', deliveryMode: 'DAILY', token: '', urgentSeverity: 'NONE' });
+});

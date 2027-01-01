@@ -17,7 +17,7 @@ formulir profil/kata sandi lokal, namun masih dapat mengedit avatar mereka. [MCP
 baca-saja pribadi.
 
 Setiap pengguna juga dapat mengelola [Token API](/docs/next/api-tokens). Administrator sistem juga melihat
-[Runner](/docs/next/runners).
+[Runner](/docs/next/runners). Di **Prompt**, mereka mengubah teks untuk [rencana agen](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 
@@ -33,5 +33,6 @@ API.
 
 ## Pengaturan repositori
 
-Konfigurasi repositori terpisah dari pengaturan pribadi. Administrator dapat beralih antara Umum, Webhook, Filter alur kerja, Anggota, dan Akses grup. Untuk alamat langsung dan masa berlaku draf, lihat
+Konfigurasi repositori terpisah dari pengaturan pribadi. Administrator dapat beralih antara Umum, Webhook, Filter alur
+kerja, Pembaruan dan otomatisasi, Anggota, dan Akses grup. Untuk alamat langsung dan masa berlaku draf, lihat
 [Bagian pengaturan repositori](/docs/next/repositories#repository-settings-sections).

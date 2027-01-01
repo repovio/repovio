@@ -1,0 +1,18 @@
+{
+  "owner/repository": {
+    "mergeMethod": "squash",
+    "repairRules": ["regenerate-lockfile", "format", "add-changeset"],
+    "repairImage": "node:24-bookworm",
+    "changesetPackages": ["package-name"],
+    "codingProjects": {
+      "project": {
+        "directory": "/srv/projects/repository",
+        "url": "http://127.0.0.1:4096",
+        "model": {
+          "providerID": "provider",
+          "id": "model"
+        }
+      }
+    }
+  }
+}

@@ -6,8 +6,9 @@ description: 'Registre programas de su propia red y asígneles repositorios.'
 Un runner es un programa de su propia red que trabaja en los repositorios asignados. Inicia él mismo cada conexión y
 nunca recibe las credenciales de sus cuentas de proveedor.
 
-Los runners todavía no reciben trabajos. Solo pueden listar sus repositorios. Los trabajos llegarán en versiones
-posteriores.
+Con el permiso adecuado, un runner informa de los paquetes y aplica las
+[actualizaciones de paquetes](/docs/next/package-updates) que usted aprueba. Otros tipos de trabajos llegarán en
+versiones posteriores.
 
 <a id="add-a-runner"></a>
 
@@ -23,8 +24,10 @@ posteriores.
 ## Permisos del token
 
 Los tokens de un runner ofrecen los permisos **Informar de paquetes y aplicar actualizaciones aprobadas**, **Establecer
-etiquetas de estado**, **Fusionar pull requests aprobadas** y **Trabajar en incidencias aprobadas con un agente**. Por
-ahora, cada uno abre solo la lista de repositorios. El token abarca solo los repositorios asignados al runner.
+etiquetas de estado**, **Fusionar pull requests aprobadas** y **Trabajar en incidencias aprobadas con un agente**. El
+primer permiso incluye también los datos de paquetes y los trabajos de actualización. El segundo permiso incluye las
+tareas de etiquetas de la [bandeja de entrada](/docs/next/inbox). Los dos últimos permisos incluyen las fusiones y los
+[planes de agentes](/docs/next/agent-plans). El token abarca solo los repositorios asignados al runner.
 
 Un token depende de la cuenta que lo creó. Deja de funcionar si esa cuenta se elimina o pierde el rol de administrador.
 

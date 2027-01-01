@@ -2,7 +2,7 @@ import type { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
-import { queryEnums, queryFields } from '@repovio/schemas';
+import { groupFields, queryEnums, queryFields } from '@repovio/schemas';
 import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 import { randomUUID } from 'node:crypto';
 
@@ -12,10 +12,12 @@ import { AuthModule } from '../modules/auth/auth.module.js';
 import type { AuthenticatedUser } from '../modules/auth/types.js';
 import { IssuesModule } from '../modules/issues/issues.module.js';
 import { NotificationsModule } from '../modules/notifications/notifications.module.js';
+import { PackageUpdatesModule } from '../modules/package-updates/package-updates.module.js';
 import { ProvidersModule } from '../modules/providers/providers.module.js';
 import { PullRequestsModule } from '../modules/pull-requests/pull-requests.module.js';
 import { RepositoriesModule } from '../modules/repositories/repositories.module.js';
 import { SecurityAlertsModule } from '../modules/security-alerts/security-alerts.module.js';
+import { UpdateRequestsModule } from '../modules/update-requests/update-requests.module.js';
 import { UserGroupsModule } from '../modules/user-groups/user-groups.module.js';
 import { WorkflowRunsModule } from '../modules/workflow-runs/workflow-runs.module.js';
 import { configureApiRoutes } from '../openapi/document.js';
@@ -60,22 +62,21 @@ const lists = {
   issues: 'Issue',
   'jobs/repository-sync': 'Repository',
   'notification-channels/query': 'NotificationChannel',
+  'package-updates': 'PackageUpdate',
   'pull-requests': 'PullRequest',
   repositories: 'Repository',
   'security-alerts': 'SecurityAlert',
+  'update-requests': 'UpdateRequest',
   'workflow-runs': 'WorkflowRun',
+  'workflow-runs/awaiting-approval': 'WorkflowRun',
   'workflow-runs/needs-attention': 'WorkflowRun',
 } as const;
-/** Group routes with their model and only supported dimension. */
-const groups = {
-  'issues/group-by': ['Issue', 'state'],
-  'pull-requests/group-by': ['PullRequest', 'state'],
-  'security-alerts/group-by': ['SecurityAlert', 'severity'],
-  'workflow-runs/group-by': ['WorkflowRun', 'status'],
-  'workflow-runs/needs-attention/group-by': ['WorkflowRun', 'status'],
-} as const;
+/** Lists with a group route. */
+const groupedLists = (Object.keys(lists) as (keyof typeof lists)[]).filter(
+  /** Keeps lists that support groups. */ (list) => list in groupFields,
+);
 /** Routes whose resources only system administrators may query. */
-const adminRoutes = ['notification-deliveries/query', 'provider-accounts', 'user-groups', 'users'];
+const adminRoutes = ['provider-accounts', 'user-groups', 'users'];
 
 /** Relation filters sent by the tables of the web application, with the number of matching readable records. */
 const tableFilters: [string, Query, number][] = [
@@ -183,6 +184,20 @@ describe('resource query isolation', /** Groups scenarios for resource query iso
     const workflow = await prisma.workflow.create({
       data: { lastSeenAt: date, name, providerWorkflowId: name, repositoryId },
     });
+    const update = { repositoryId, updateType: 'MINOR' as const };
+    await prisma.packageUpdate.create({
+      data: {
+        ...update,
+        currentVersion: '1.0.0',
+        engineBranch: name,
+        fixesSecurityAlert: true,
+        manager: 'npm',
+        manifest: name,
+        newVersion: '1.1.0',
+        packageName: name,
+      },
+    });
+    await prisma.updateRequest.create({ data: update });
     return {
       'security-alerts': (
         await prisma.securityAlert.create({
@@ -242,12 +257,6 @@ describe('resource query isolation', /** Groups scenarios for resource query iso
     return { body: response.json(), status: response.statusCode };
   }
 
-  /** Request one group route with its required grouping options. */
-  function getGroups(role: Role, route: keyof typeof groups, where: Query) {
-    const field = groups[route][1];
-    return get(role, route, { _count: { _all: true }, by: [field], orderBy: { [field]: 'asc' }, where });
-  }
-
   /** Change every seeded value that viewers and managers cannot read, without touching what they can read. */
   async function changeUnreadableData(): Promise<void> {
     await prisma.repository.delete({ where: { id: ids[3].repositories } });
@@ -271,6 +280,12 @@ describe('resource query isolation', /** Groups scenarios for resource query iso
     await prisma.providerAccount.updateMany({ data: secretAccount, where: { displayName: 'a' } });
     await prisma.providerActor.updateMany({ data: { providerActorId: '2' } });
     await prisma.securityAlertSyncState.deleteMany();
+  }
+
+  /** Move every seeded run to the approval queue, which excludes runs that need attention. */
+  async function prepareList(list: string): Promise<void> {
+    if (list === 'workflow-runs/awaiting-approval')
+      await prisma.workflowRun.updateMany({ data: { awaitingApproval: true, changeRequestState: 'OPEN' } });
   }
 
   /** Return the probes whose response differs after a change of unreadable data, and the unfiltered response. */
@@ -297,10 +312,12 @@ describe('resource query isolation', /** Groups scenarios for resource query iso
           AuthModule,
           IssuesModule,
           NotificationsModule,
+          PackageUpdatesModule,
           ProvidersModule,
           PullRequestsModule,
           RepositoriesModule,
           SecurityAlertsModule,
+          UpdateRequestsModule,
           UserGroupsModule,
           WorkflowRunsModule,
         ],
@@ -401,11 +418,15 @@ describe('resource query isolation', /** Groups scenarios for resource query iso
       it.each(Object.entries(lists))(
         'keeps every filter and sort of %s independent of unreadable data',
         /** Compares all public query paths before and after unreadable data changes. */ async (route, model) => {
+          await prepareList(route);
           const probes = [
             {},
-            { search: 'secret' },
+            ...(['package-updates', 'update-requests'].includes(route) ? [] : [{ search: 'secret' }]),
             ...filtersFor(model, changedSince).map(/** Uses the probe as filter. */ (where) => ({ where })),
-            ...sortsFor(model).map(/** Uses the probe as sort. */ (orderBy) => ({ orderBy: [orderBy, { id: 'asc' }] })),
+            ...sortsFor(model)
+              // The API refuses this order because it would disclose alerts.
+              .filter(/** Keeps supported sorts. */ (orderBy) => !('fixesSecurityAlert' in orderBy))
+              .map(/** Uses the probe as sort. */ (orderBy) => ({ orderBy: [orderBy, { id: 'asc' }] })),
           ];
           const { leaks, unfiltered } = await findLeaks(
             probes,
@@ -418,16 +439,31 @@ describe('resource query isolation', /** Groups scenarios for resource query iso
         30_000,
       );
 
-      it.each(Object.keys(groups) as (keyof typeof groups)[])(
-        'keeps every filter of %s independent of unreadable data',
-        /** Compares all public group filters before and after unreadable data changes. */ async (route) => {
-          const probes = [{}, ...filtersFor(groups[route][0], changedSince)];
+      it.each(groupedLists)(
+        'keeps every filter and group of %s independent of unreadable data',
+        /** Compares all public group queries before and after unreadable data changes. */ async (list) => {
+          await prepareList(list);
+          const fields: readonly string[] = groupFields[list as keyof typeof groupFields];
+          const probes = [
+            ...fields
+              // Viewers cannot read alerts, so the API refuses this group for them.
+              .filter(/** Keeps supported groups. */ (by) => role === 'MANAGER' || by !== 'fixesSecurityAlert')
+              .flatMap(
+                /** Requests the groups in both orders. */ (by) => [
+                  { by: [by], orderBy: { [by]: 'asc' } },
+                  { by: [by], orderBy: { _count: { _all: 'desc' } } },
+                ],
+              ),
+            ...filtersFor(lists[list], changedSince).map(
+              /** Uses the probe as filter. */ (where) => ({ by: [fields[0]], where }),
+            ),
+          ];
           const { leaks, unfiltered } = await findLeaks(
             probes,
-            /** Requests the group counts. */ (probe) => getGroups(role, route, probe),
+            /** Requests the group counts. */ (probe) => get(role, `${list}/group-by`, probe),
           );
-          if (route === 'security-alerts/group-by' && role === 'VIEWER') expect(unfiltered.status).toBe(403);
-          else expect(unfiltered.body[0]._count._all).toBe(2);
+          if (list === 'security-alerts' && role === 'VIEWER') expect(unfiltered.status).toBe(403);
+          else expect(unfiltered.body.items[0]._count._all).toBeGreaterThan(0);
           expect(leaks).toEqual([]);
         },
         30_000,
@@ -462,6 +498,16 @@ describe('resource query isolation', /** Groups scenarios for resource query iso
           expect((await get(role, route, query)).status).toBe(400);
         },
       );
+
+      it('returns no notification deliveries', /** Verifies that only administrators read the delivery history. */ async () => {
+        for (const query of [{}, { search: 'secret' }, { where: { kind: 'EVENT' } }]) {
+          const { body, status } = await get(role, 'notification-deliveries/query', query);
+          expect(status).toBe(200);
+          expect(body).toMatchObject({ items: [], meta: { itemCount: 0 } });
+        }
+        const groups = await get(role, 'notification-deliveries/query/group-by', { by: ['repositoryId'] });
+        expect(groups).toEqual({ body: { items: [], labels: {} }, status: 200 });
+      });
 
       it.each(adminRoutes)(
         'denies %s',

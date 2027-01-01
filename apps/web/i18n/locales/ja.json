@@ -32,14 +32,14 @@
     "signOut": "サインアウト",
     "username": "ユーザー名",
     "usernamePlaceholder": "ユーザー名を入力",
-    "validationError": "ユーザー名とパスワードを入力して続行してください。"
+    "validationError": "ユーザー名とパスワードを入力して続行してください。",
+    "signInUnavailable": "現在サインインできません。しばらくしてからもう一度お試しください。"
   },
   "awaitingApproval": {
     "approveInProvider": "プロバイダーで承認",
     "count": "{count} 件のワークフローが承認待ち",
     "description": "続行するために手動承認が必要なワークフローを確認します。",
     "empty": "現在、承認待ちのワークフローはありません。",
-    "loadError": "承認待ちのワークフローを読み込めませんでした。",
     "openReview": "プルリクエストを開く",
     "providerApprovalDescription": "Repovio のプロバイダー接続は読み取り専用です。プロバイダー側でワークフローを承認するか、プルリクエストを開いて詳細を確認してください。",
     "providerApprovalTitle": "承認はプロバイダー側で行います",
@@ -62,7 +62,14 @@
     "open": "検索を開く",
     "search": "コマンドとリソースを検索",
     "searchPlaceholder": "検索するかコマンドを入力",
-    "title": "検索"
+    "title": "検索",
+    "groupFailed": "読み込めませんでした: {group}。",
+    "addChannel": "通知チャネルを追加",
+    "addChannelDescription": "メール、チャット、ブラウザーでメッセージを送信します。",
+    "changeTheme": "カラーモードを変更",
+    "changeLanguage": "言語を変更",
+    "showShortcuts": "キーボードショートカットを表示",
+    "showHelpDescription": "すべてのガイドを表示して再生します。"
   },
   "common": {
     "save": "保存"
@@ -89,8 +96,6 @@
     "last7Days": "過去 7 日間",
     "last90Days": "過去 90 日間",
     "latestRuns": "最近の実行",
-    "loadError": "ダッシュボードのデータを読み込めませんでした。しばらくしてから再試行してください。",
-    "loadErrorTitle": "一部のダッシュボードデータを利用できません",
     "medianDuration": "所要時間の中央値",
     "needsAttention": "要対応",
     "needsAttentionDescription": "直近の完了した実行が失敗したワークフロー。",
@@ -100,7 +105,6 @@
     "noStatusData": "状態分布の集計に使用できる完了済みの実行はありません。",
     "noTrendData": "この期間に完了した実行はありません。",
     "openProvider": "プロバイダーで開く",
-    "partialLoadError": "利用可能なセクションは引き続き表示されます。更新して不足しているデータを再取得してください。",
     "period": "ダッシュボードの期間",
     "refresh": "更新",
     "repositoryHealth": "リポジトリの健全性",
@@ -161,7 +165,6 @@
     "description": "説明",
     "empty": "一致する作業項目はありません。",
     "labels": "ラベル",
-    "loadError": "作業項目を読み込めませんでした。",
     "milestone": "マイルストーン",
     "noDescription": "説明はありません。",
     "openProvider": "プロバイダーで開く",
@@ -209,7 +212,6 @@
       "rateLimit": "プロバイダーのレート制限に達しました。同期は自動的に再開します。",
       "unknown": "リポジトリの同期に失敗しました。"
     },
-    "loadError": "リポジトリ同期ジョブを読み込めませんでした。",
     "phases": {
       "FETCHING_WORKFLOWS": "ワークフローを取得中",
       "LOADING_REPOSITORY": "リポジトリのメタデータを読み込み中",
@@ -281,7 +283,6 @@
     "searchLoading": "Repovio を検索中です。",
     "searchNavigation": "ナビゲーション",
     "searchNoResults": "一致するページ、プロバイダー、リポジトリ、ワークフロー実行が見つかりません。",
-    "searchPartialError": "一部の結果グループを読み込めませんでした。",
     "searchPlaceholder": "Repovio を検索",
     "searchProviders": "プロバイダーアカウント",
     "searchRepositories": "リポジトリ",
@@ -321,7 +322,6 @@
     "namePlaceholder": "例：ノート PC の VS Code",
     "neverExpires": "無期限",
     "neverUsed": "未使用",
-    "retry": "再試行",
     "revoke": "失効",
     "revokeConfirm": "MCP トークン「{name}」を失効させますか？この操作は取り消せません。",
     "secretDescription": "今すぐこのトークンをコピーしてください。再表示はできません。",
@@ -337,7 +337,6 @@
   "needsAttention": {
     "description": "直近の完了した実行が失敗し、対応が必要なワークフローのコンテキストを確認します。クローズ済みの変更と正常にマージされた変更は自動的に除外されます。",
     "empty": "現在、対応が必要なワークフローはありません。",
-    "loadError": "対応が必要なワークフロー実行を読み込めませんでした。",
     "title": "要対応"
   },
   "settings": {
@@ -383,7 +382,6 @@
     "generalDescription": "個別の設定がないすべてのユーザーとリポジトリに適用されます。",
     "issueRetention": "クローズ済み Issue の保持期間",
     "issueRetentionHelp": "リポジトリに独自の保持期間がない場合、クローズ済み Issue は指定した日数後に削除されます。",
-    "loadError": "グローバル設定を読み込めませんでした。",
     "lastName": "姓",
     "oidcManagedDescription": "名前、ユーザー名、ロール、パスワードは ID プロバイダーが管理しています。ローカルのプロフィール画像は引き続き編集できます。",
     "oidcManagedTitle": "シングルサインオンによる ID 管理",
@@ -410,7 +408,6 @@
       "httpWarning": "HTTP は認可コード、認証情報、クレームを漏えいさせる可能性があります。隔離された実験用ネットワークでのみ使用してください。",
       "issuer": "発行者 URL",
       "issuerHelp": "ディスカバリードキュメントの発行者と完全に一致する必要があります。",
-      "loadError": "OIDC 設定を読み込めませんでした。",
       "managerGroups": "管理者グループ（1 行に 1 つ）",
       "observedGroups": "サインイン成功時に確認されたグループ",
       "providerName": "プロバイダーの表示名",
@@ -441,7 +438,6 @@
     "pullRequestRetentionHelp": "リポジトリに独自の保持期間がない場合、クローズ済みまたはマージ済みのプルリクエストは指定した日数後に削除されます。",
     "retention": "ワークフロー実行の保持期間",
     "retentionHelp": "リポジトリに独自の保持期間がない場合、完了したワークフロー実行は指定した日数後に削除されます。",
-    "retry": "再試行",
     "save": "設定を保存",
     "saveError": "グローバル設定を保存できませんでした。",
     "saved": "グローバル設定を保存しました。",
@@ -451,14 +447,25 @@
       "mcp": "MCP アクセス",
       "system": "システム",
       "apiTokens": "API トークン",
-      "runners": "ランナー"
+      "runners": "ランナー",
+      "prompts": "プロンプト"
     },
     "username": "ユーザー名",
     "usernameConflict": "このユーザー名は既に使用されています。",
     "usernameHelp": "ログインユーザー名の変更には現在のパスワードが必要です。",
     "workflowRunRetention": "ワークフロー実行の保持期間",
     "workflowRunRetentionHelp": "リポジトリに独自の保持期間がない場合、完了したワークフロー実行は指定した日数後に削除されます。",
-    "title": "設定"
+    "title": "設定",
+    "statusLabels": {
+      "title": "ステータスラベル",
+      "description": "この自動化が有効なリポジトリで、ランナー が現在のステータスのラベルを設定します。ラベルを設定しない場合は名前を空にします。ランナー は設定されたプレフィックス（既定は repovio-）を持つ名前だけを受け付けます。",
+      "none": "ラベルなし",
+      "problems": {
+        "comma": "ラベル名にカンマは使えません。",
+        "duplicate": "この名前は別のステータスですでに使われています。",
+        "length": "50 文字以内で入力してください。"
+      }
+    }
   },
   "roles": {
     "MANAGER": "リポジトリ管理者",
@@ -496,7 +503,6 @@
     "empty": "プロバイダーアカウントが設定されていません。",
     "enabled": "有効",
     "enable": "有効にする",
-    "loadError": "プロバイダーアカウントを読み込めませんでした。",
     "filterPlaceholder": "プロバイダーアカウントを絞り込み",
     "name": "名前",
     "namePlaceholder": "例：本番環境の GitHub",
@@ -689,7 +695,6 @@
     "delete": "削除",
     "description": "システムユーザーの管理。",
     "empty": "システムユーザーが設定されていません。",
-    "loadError": "システムユーザーを読み込めませんでした。",
     "title": "ユーザー"
   },
   "workflowStatus": {
@@ -721,9 +726,7 @@
       "provider": "プロバイダー",
       "repository": "リポジトリ"
     },
-    "loadError": "ワークフロー実行を読み込めませんでした。",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "リポジトリのフィルターオプションを読み込めませんでした。",
     "search": "ワークフロー実行を検索",
     "searchPlaceholder": "ワークフローまたはリポジトリを検索",
     "title": "ワークフロー実行",
@@ -741,7 +744,8 @@
       "DISCORD": "Discord",
       "EMAIL": "メール",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "チャンネルを追加",
@@ -780,7 +784,9 @@
       "target": "宛先",
       "type": "種類",
       "updatedAt": "更新日時",
-      "workflow": "ワークフロー"
+      "workflow": "ワークフロー",
+      "deliveryMode": "配信",
+      "digest": "まとめ通知"
     },
     "deliveryKinds": {
       "EVENT": "イベント",
@@ -817,7 +823,15 @@
       "username": "ユーザー名",
       "webhookUrl": "Webhook URL",
       "workflowPattern": "ワークフローのパターン",
-      "workflowPatterns": "ワークフローのパターン"
+      "workflowPatterns": "ワークフローのパターン",
+      "botToken": "ボットトークン",
+      "botTokenHelp": "Telegram の {'@'}BotFather でボットを作成し、トークンを取得してください。",
+      "chatId": "チャット ID",
+      "chatIdHelp": "ボットとのチャットの数値 ID、または公開チャンネルの {'@'}名前。",
+      "deliveryMode": "配信",
+      "deliveryModeHelp": "まとめ通知は毎正時、または毎日サーバー時刻の 8:00 に送信されます。",
+      "urgentSeverity": "すぐに送信する重大度",
+      "urgentSeverityHelp": "この重大度以上のセキュリティアラートは、まとめ通知を待たずに送信されます。重大度のない漏えいシークレットは「高」として扱われます。"
     },
     "events": {
       "CODE_ALERT_OPENED": "コードスキャンアラートの発生",
@@ -835,7 +849,12 @@
       "SECRET_ALERT_RESOLVED": "シークレットスキャンアラートの解決",
       "WORKFLOW_RUN_FAILED": "ワークフローの失敗",
       "WORKFLOW_RUN_RECOVERED": "ワークフローの失敗からの復旧",
-      "WORKFLOW_RUN_SUCCEEDED": "ワークフローの成功"
+      "WORKFLOW_RUN_SUCCEEDED": "ワークフローの成功",
+      "PACKAGE_UPDATE_AVAILABLE": "パッケージの新しいバージョンが利用可能",
+      "UPDATE_ACTION_REQUIRED": "更新にあなたの判断が必要です",
+      "UPDATE_COMPLETED": "更新が完了しました",
+      "WORK_ITEM_ACTION_REQUIRED": "Issue またはプルリクエストにあなたの判断が必要です",
+      "WORK_ITEM_STATUS_CHANGED": "Issue またはプルリクエストのステータスが自動的に変更されました"
     },
     "historyView": {
       "attemptNumber": "{count} 回目の試行",
@@ -948,6 +967,43 @@
       "checking": "ブラウザープッシュの利用可否を確認中…",
       "unconfigured": "この種類を選択する前に、サーバーで Web Push（VAPID）を設定してください。",
       "failed": "ブラウザープッシュの利用可否を確認できませんでした。"
+    },
+    "deliveryErrors": {
+      "channelDisabled": "チャンネルが無効です。先に有効にしてください。",
+      "credentialsRejected": "サービスが認証情報を拒否しました。トークンまたはパスワードを確認してください。",
+      "invalidConfiguration": "チャンネルの送信先が無効です。設定を置き換えてください。",
+      "notAllowed": "サービスがこのメッセージを許可していません。トークンまたはボットの権限を確認してください。",
+      "rateLimited": "サービスが受け取ったメッセージが多すぎます。後でもう一度お試しください。",
+      "recipientNotFound": "サービスが受信者を見つけられませんでした。チャット ID、トピック、またはアドレスを確認してください。",
+      "rejected": "サービスがメッセージを拒否しました。",
+      "serviceError": "サービスが内部エラーを報告しました。後でもう一度お試しください。",
+      "timeout": "サービスが時間内に応答しませんでした。",
+      "unknown": "不明な理由で配信に失敗しました。",
+      "unreachable": "サービスに接続できません。アドレスとネットワーク接続を確認してください。",
+      "noDevices": "この受信者のブラウザーは登録されていません。先にデバイスでブラウザー通知を有効にしてください。",
+      "pushFailed": "プッシュサービスがメッセージを受け付けませんでした。後でもう一度お試しください。",
+      "pushNotConfigured": "サーバーでブラウザー通知が設定されていません。",
+      "subscriptionExpired": "このブラウザーの登録は期限切れです。そのブラウザーでブラウザー通知をもう一度有効にしてください。"
+    },
+    "deliveryModes": {
+      "DAILY": "毎日のまとめ",
+      "HOURLY": "毎時のまとめ",
+      "IMMEDIATE": "即時"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "緊急",
+      "HIGH": "高以上",
+      "MEDIUM": "中以上",
+      "LOW": "低以上",
+      "NONE": "しない"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "ワークフロー実行",
+      "PULL_REQUESTS": "プルリクエスト",
+      "ISSUES": "Issue",
+      "SECURITY_ALERTS": "セキュリティアラート",
+      "PACKAGE_UPDATES": "パッケージの更新",
+      "INBOX": "受信トレイ"
     }
   },
   "notificationDeliveryStatus": {
@@ -986,7 +1042,6 @@
     "empty": "追跡中のリポジトリはありません。",
     "enabled": "有効",
     "enable": "有効にする",
-    "loadError": "リポジトリを読み込めませんでした。",
     "neverSynced": "未実施",
     "next": "次へ",
     "noAvailableRepositories": "このプロバイダーには追加可能なリポジトリがありません。",
@@ -1023,7 +1078,6 @@
         "GITLAB": "このプロジェクト用に Pipeline イベントの Webhook を作成し、署名トークンをそのまま下に貼り付けてください。"
       },
       "lastDelivery": "最後に受け付けた配信",
-      "loadError": "Webhook 設定を読み込めませんでした。",
       "neverDelivered": "未配信",
       "notConfigured": "未設定",
       "providerSetup": "プロバイダー側の設定",
@@ -1044,7 +1098,8 @@
       "showSecret": "シークレットを表示",
       "status": "設定状態",
       "title": "リポジトリの Webhook",
-      "unavailable": "利用不可"
+      "unavailable": "利用不可",
+      "openProvider": "プロバイダーの Webhook を開く"
     }
   },
   "repositoryDetails": {
@@ -1055,7 +1110,6 @@
       "workflowRuns": "ワークフロー実行"
     },
     "activityEmpty": "このリポジトリの{resource}は見つかりませんでした。",
-    "activityLoadError": "{resource}を読み込めませんでした。",
     "settings": "リポジトリ設定",
     "syncStatus": {
       "activeJob": "同期中：{scopes}",
@@ -1090,7 +1144,6 @@
     "filterPlaceholder": "例：build-*",
     "generalDescription": "追跡中のリポジトリの保持期間とアクセス権を設定します。",
     "issueRetention": "クローズ済み Issue の保持期間（日）",
-    "loadError": "リポジトリ設定を読み込めませんでした。",
     "memberPlaceholder": "ユーザーを選択",
     "members": "メンバー",
     "membersDescription": "ユーザーに読み取り専用またはリポジトリ管理のアクセス権を付与します。",
@@ -1124,7 +1177,21 @@
     "navigation": "リポジトリナビゲーション",
     "general": "一般",
     "webhook": "Webhook",
-    "settingsNavigation": "リポジトリ設定のセクション"
+    "settingsNavigation": "リポジトリ設定のセクション",
+    "automationTab": "更新と自動化",
+    "automation": {
+      "title": "自動化",
+      "description": "お使いのネットワーク内のランナーがこれらの手順を実行します。Repovio 自体は読み取り専用のままです。",
+      "merges": "承認済みのプルリクエストをマージ",
+      "mergesDescription": "今後の承認に適用されます。すべてのチェックに合格した後、ランナーは承認されたコミットだけをマージします。",
+      "agent": "承認済みの Issue の計画をエージェントに任せる",
+      "agentDescription": "今後の承認に適用されます。エージェントは隔離された環境で動作し、ランナーは計画を専用のブランチと Issue のコメントとして公開します。",
+      "agentProject": "先に「コーディングエージェント」でプロジェクトを入力してください。それまで Issue は承認できません。",
+      "agentTimeLimit": "タスクごとの制限時間（分）",
+      "agentSave": "制限時間を保存",
+      "labels": "ステータスをラベルで表示",
+      "labelsDescription": "今後のステータス変更に適用されます。ランナーにはラベルを変更できるトークンが必要です。"
+    }
   },
   "securityAlerts": {
     "code": "コードスキャン",
@@ -1151,7 +1218,6 @@
       "DEPENDENCY": "依存関係アラート",
       "SECRET": "シークレットスキャンアラート"
     },
-    "loadError": "セキュリティアラートを読み込めませんでした。",
     "open": "未解決のアラート",
     "openSummary": "未解決のセキュリティアラート",
     "search": "アラートを検索",
@@ -1293,7 +1359,6 @@
     "name": "トークン名",
     "neverExpires": "無期限",
     "neverUsed": "未使用",
-    "retry": "再試行",
     "revoke": "失効",
     "secretDescription": "今すぐこのトークンをコピーしてください。再表示はできません。",
     "secretTitle": "トークンを作成しました",
@@ -1308,7 +1373,6 @@
     "createTitle": "API トークンを作成",
     "createDescription": "トークンで読み取れるデータを選択してください。",
     "createError": "トークンを作成できませんでした。有効期限とリポジトリへのアクセス権を確認してください。",
-    "loadError": "API トークンを読み込めませんでした。",
     "empty": "API トークンはありません。",
     "namePlaceholder": "例: ステータス用スクリプト",
     "permissions": "権限",
@@ -1339,7 +1403,6 @@
   },
   "runners": {
     "createToken": "トークンを作成",
-    "retry": "再試行",
     "revoke": "失効",
     "repositories": "リポジトリ",
     "active": "有効",
@@ -1360,7 +1423,869 @@
     "neverSeen": "まだ接続がありません",
     "createdAt": "追加日 {date}",
     "revokeDescription": "ランナー「{name}」を失効させますか？すべてのトークンが使用できなくなり、リポジトリは再び割り当て可能になります。",
-    "loadError": "ランナーを読み込めませんでした。",
     "createDescription": "名前と、このランナーがアクセスできるリポジトリを選択してください。"
+  },
+  "packageUpdates": {
+    "title": "パッケージの更新",
+    "search": "パッケージを検索",
+    "loadError": "パッケージの更新を読み込めませんでした。",
+    "summary": "利用可能な更新",
+    "available": "利用可能",
+    "major": "Major",
+    "security": "セキュリティ更新",
+    "securityOnly": "セキュリティ更新のみ",
+    "securityBadge": "セキュリティ",
+    "securityHint": "この更新は未解決の脆弱性を修正します。",
+    "repositories": "確認済みリポジトリ",
+    "empty": "一致するパッケージの更新はありません。",
+    "noInventoryTitle": "パッケージデータはまだありません",
+    "noInventoryDescription": "リポジトリのパッケージを報告したランナーはまだありません。",
+    "outdatedTitle": "データが古くなっています",
+    "outdatedDescription": "最後の確認から 48 時間以上経過しています: {repositories}。",
+    "clearRepository": "すべてのリポジトリを表示",
+    "columns": {
+      "currentVersion": "現在のバージョン",
+      "manager": "パッケージマネージャー",
+      "manifest": "ファイル",
+      "newVersion": "新しいバージョン",
+      "package": "パッケージ",
+      "repository": "リポジトリ",
+      "found": "検出日時",
+      "updateType": "種類"
+    },
+    "types": {
+      "MAJOR": "Major",
+      "MINOR": "Minor",
+      "PATCH": "Patch"
+    }
+  },
+  "updateRequests": {
+    "approve": "承認",
+    "approveBundle": "パッチとマイナーの更新を承認",
+    "bundleTitle": "パッチとマイナーの更新を承認",
+    "bundleDescription": "選択した更新はすべて 1 つのプルリクエストにまとめられます。すべてのチェックに合格するとマージされます。",
+    "planTitle": "更新を承認",
+    "planDescription": "ランナーは項目ごとに 1 つのプルリクエストを作成します。すべてのチェックに合格するとマージされます。",
+    "planMajor": "メジャー更新: チェックに合格した後、マージをもう一度確認します。",
+    "plannedPullRequests": "予定されているプルリクエスト",
+    "planError": "これらの更新を承認できませんでした。すでに処理中か、利用できなくなった可能性があります。",
+    "selection": "選択",
+    "selected": "{count} 件を選択中",
+    "clearSelection": "選択を解除",
+    "approveSelection": "選択した更新を承認",
+    "selectUpdate": "{package} {version} を選択",
+    "selectShown": "表示中の更新をすべて選択",
+    "approved": "承認した更新: {count}",
+    "selectAll": "すべて選択",
+    "noBundle": "このリポジトリにはパッチまたはマイナーの更新がありません。",
+    "confirm": "{count} 件の更新を承認",
+    "approveError": "更新を承認できませんでした。すでに処理中か、利用できなくなった可能性があります。",
+    "unavailableTitle": "一部のリポジトリでは承認できません",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "更新は GitHub のリポジトリでのみサポートされています。",
+      "NOT_ENABLED": "リポジトリの設定で更新が有効になっていません。",
+      "NO_RUNNER": "ランナーが割り当てられていません。",
+      "NO_CHECKS": "チェックのあるプルリクエストが見つかりませんでした。"
+    },
+    "listTitle": "承認済みの更新",
+    "listDescription": "最近の承認の進行状況と結果。",
+    "bundleName": "{count} 件のパッケージ更新",
+    "back": "パッケージの更新",
+    "state": "ステータス",
+    "states": {
+      "QUEUED": "ランナーを待機中",
+      "CHECKING": "チェック実行中",
+      "REPAIRING": "修復中",
+      "NEEDS_HELP": "対応が必要",
+      "AI_REPAIRING": "AI 修復を実行中",
+      "AWAITING_MERGE": "確認待ち",
+      "MERGING": "マージ中",
+      "COMPLETED": "完了",
+      "CANCELLED": "キャンセル済み"
+    },
+    "descriptions": {
+      "QUEUED": "ランナーが次回の接続時にタスクを取得します。",
+      "CHECKING": "Repovio は現在のコミットのすべてのチェックが合格するまで待ちます。",
+      "REPAIRING": "チェックが失敗しました。ランナーが修復ルールを適用し、チェックが再実行されます。",
+      "NEEDS_HELP": "更新を自動で完了できませんでした。プルリクエストを修正してコミットをプッシュするか、更新をキャンセルしてください。",
+      "AI_REPAIRING": "AI がプルリクエストを処理しています。",
+      "AWAITING_MERGE": "すべてのチェックに合格しました。マージを確認してこの更新を完了してください。",
+      "MERGING": "ランナーがプルリクエストをマージします。その後 Repovio は次の同期を待ちます。",
+      "COMPLETED": "プルリクエストはマージされました。",
+      "CANCELLED": "これ以上の処理は行われません。"
+    },
+    "cancelReasons": {
+      "USER": "ユーザーがキャンセルしました。既存のプルリクエストは開いたままです。",
+      "ACCESS_LOST": "承認したユーザーはこのリポジトリを管理しなくなりました。",
+      "PULL_REQUEST_CLOSED": "プルリクエストは閉じられました。",
+      "VERSION_MISMATCH": "承認したバージョンがリポジトリと一致しなくなりました。"
+    },
+    "runnerLastSeen": "ランナーの最終接続: {date}",
+    "runnerNeverSeen": "ランナーはまだ Repovio に接続していません。",
+    "pullRequest": "プルリクエスト {number} を開く",
+    "failedCheck": "失敗したチェックを開く",
+    "confirmMerge": "マージを確認",
+    "confirmMergeTitle": "この更新をマージしますか？",
+    "confirmMergeDescription": "ランナーはこのコミットだけをマージします。プルリクエストが変更された場合は、もう一度確認します。",
+    "commit": "コミット",
+    "cancel": "更新をキャンセル",
+    "cancelConfirm": "この更新をキャンセルしますか？ 既存のプルリクエストは開いたままです。",
+    "close": "閉じる",
+    "actionError": "操作に失敗しました。その間に更新が変わった可能性があります。",
+    "changes": "変更内容",
+    "history": "履歴",
+    "decisions": {
+      "APPLY": "承認済み",
+      "MERGE": "マージを確認済み",
+      "AI_REPAIR": "AI 修復を承認済み",
+      "CANCEL": "キャンセル済み"
+    },
+    "jobs": {
+      "APPLY": "プルリクエストを作成",
+      "REPAIR": "修復: {rule}",
+      "AI_REPAIR": "AI 修復",
+      "MERGE": "プルリクエストをマージ"
+    },
+    "jobStatus": {
+      "AVAILABLE": "待機中",
+      "LEASED": "実行中",
+      "SUCCEEDED": "完了",
+      "NO_CHANGE": "変更なし",
+      "FAILED": "失敗",
+      "CANCELLED": "キャンセル済み"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "バージョンが一致しなくなりました。",
+      "HEAD_CHANGED": "プルリクエストが変更されました。",
+      "CHECKS_NOT_PASSED": "必須のチェックに合格していません。",
+      "RULE_FAILED": "修復に失敗しました。",
+      "TIME_LIMIT": "制限時間に達しました。",
+      "NOT_ALLOWED": "ランナーはこのリポジトリを許可していません。",
+      "INTERNAL": "ランナーが内部エラーを報告しました。"
+    },
+    "settingsTitle": "パッケージの更新",
+    "settingsDescription": "リポジトリ管理者は更新を承認できます。プルリクエストは別のランナーが作成し、Repovio 自体は読み取り専用のままです。",
+    "settingsLabel": "このリポジトリの更新を許可",
+    "settingsError": "設定を保存できませんでした。",
+    "allowAiRepair": "AI 修復を許可",
+    "aiRepairTitle": "AI 修復を 1 回許可しますか？",
+    "aiRepairDescription": "コーディングセッションは失敗したチェックとこのコミットのファイルを受け取り、最大 {minutes} 分間プルリクエストを変更できます。試行は 1 回だけです。その後、マージを確認します。",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "この更新の AI 試行はすでに使用されました。",
+      "NO_PULL_REQUEST": "AI 修復にはプルリクエストが必要です。",
+      "NO_CODING_PROJECT": "リポジトリの設定にコーディングプロジェクトが関連付けられていないため、AI 修復は利用できません。",
+      "AGENT_NOT_SUPPORTED": "AI 修復は OpenCode のみをサポートするため利用できません。このリポジトリは別のエージェントを使用しています。"
+    },
+    "aiSettingsTitle": "AI 修復",
+    "aiSettingsDescription": "修復ルールで解決しない場合、リポジトリ管理者は関連付けられたコーディングプロジェクトでの試行を 1 回許可できます。",
+    "aiTimeLimit": "制限時間（分）",
+    "saveSettings": "AI 設定を保存"
+  },
+  "codingAgent": {
+    "title": "コーディングエージェント",
+    "description": "ランナーは AI 修復とエージェントのタスクにこのエージェントとプロジェクトを使用します。",
+    "agent": "エージェント",
+    "agents": {
+      "CUSTOM": "カスタムスクリプト",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "OpenChamber プロジェクト",
+        "help": "OpenChamber とランナーの設定にあるプロジェクトの名前。"
+      },
+      "CLAUDE": {
+        "label": "Claude Code プロジェクト",
+        "help": "Claude Code を実行するフォルダーの名前。パスではありません。"
+      },
+      "CODEX": {
+        "label": "Codex プロジェクト",
+        "help": "Codex を実行するフォルダーの名前。パスではありません。"
+      },
+      "CUSTOM": {
+        "label": "プロジェクトの参照",
+        "help": "ランナー上の独自スクリプトが受け付ける名前。"
+      }
+    },
+    "invalid": "英数字、ピリオド、ハイフン、アンダースコアを使用してください。",
+    "save": "エージェントを保存",
+    "error": "エージェントを保存できませんでした。"
+  },
+  "inbox": {
+    "title": "受信トレイ",
+    "kinds": {
+      "ISSUE": "Issue",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "判断待ち",
+      "IN_PROGRESS": "進行中",
+      "FINISHED": "完了済み"
+    },
+    "filters": {
+      "type": "種類",
+      "allTypes": "すべての種類",
+      "allRepositories": "すべてのリポジトリ"
+    },
+    "states": {
+      "NEW": "新規",
+      "APPROVED": "承認済み",
+      "PLANNED": "計画済み",
+      "IN_PROGRESS": "進行中",
+      "IN_REVIEW": "レビュー中",
+      "DONE": "完了",
+      "REJECTED": "却下",
+      "FAILED": "失敗"
+    },
+    "packageUpdate": "パッケージ更新",
+    "empty": {
+      "NEEDS_DECISION": "判断待ちの項目はありません。",
+      "IN_PROGRESS": "進行中の項目はありません。",
+      "FINISHED": "完了した項目はまだありません。"
+    },
+    "emptyFiltered": "これらのフィルターに一致する項目はありません。",
+    "clearFilters": "フィルターをクリア",
+    "loadMore": "さらに読み込む",
+    "select": "{title} を選択",
+    "selected": "{count} 件を選択中",
+    "clearSelection": "選択を解除",
+    "actions": {
+      "REJECT": "却下",
+      "APPROVE": "承認",
+      "WITHDRAW": "承認を取り消す",
+      "RECONSIDER": "再検討",
+      "APPROVE_AND_MERGE": "承認してマージ",
+      "APPROVE_AND_PLAN": "承認して計画を作成",
+      "APPROVE_PLAN": "計画を承認",
+      "REQUEST_CHANGES": "変更を依頼",
+      "RETRY": "やり直す"
+    },
+    "rejected": "却下: {count} 件",
+    "rejectSkipped": "変更されたため却下しなかった項目: {count} 件",
+    "decisionError": "判断を保存できませんでした。",
+    "decisions": {
+      "APPROVE": "承認済み",
+      "REJECT": "却下",
+      "WITHDRAW": "承認を取り消しました",
+      "RECONSIDER": "再び判断待ちになりました",
+      "APPROVE_PLAN": "計画を承認しました",
+      "REQUEST_CHANGES": "変更を依頼しました",
+      "RETRY": "再開しました"
+    },
+    "reasons": {
+      "FOUND": "検出",
+      "CONTENT_CHANGED": "内容が変更されたため承認が失効しました",
+      "ACCESS_LOST": "ユーザーがアクセス権を失ったため承認が失効しました",
+      "CLOSED": "プロバイダーでクローズされました",
+      "MERGED": "マージ済み",
+      "REOPENED": "プロバイダーで再オープンされました",
+      "CHECKS_FAILED": "チェックが失敗しました",
+      "CHECKS_MISSING": "1 時間以内にチェックが開始されませんでした",
+      "HEAD_CHANGED": "ブランチに新しいコミットがあります",
+      "TARGET_CHANGED": "ターゲットブランチが変わりました",
+      "CONFLICT": "プルリクエストがターゲットブランチと競合しています",
+      "CHECKS_NOT_PASSED": "合格していないチェックがあるか、必要なレビューがありません",
+      "NO_CHANGE": "エージェントから結果が得られませんでした",
+      "NOT_ALLOWED": "ランナーがこの手順を許可していません",
+      "SESSION_FAILED": "エージェントとのチャットに失敗しました",
+      "TIME_LIMIT": "制限時間に達しました",
+      "INTERNAL": "ランナーがエラーを報告しました"
+    },
+    "details": {
+      "select": "項目を選択すると内容が表示されます。",
+      "by": "作成者: {name}",
+      "deletedUser": "削除されたユーザー",
+      "assignees": "担当者",
+      "changes": "変更",
+      "branches": "{source} から {target} へ",
+      "approveNote": "承認はこのバージョンにのみ適用されます。内容が変わると失効します。自動化がない場合、それ以上の効果はありません。",
+      "packageUpdate": "このプルリクエストはパッケージ更新の一部です。そちらで判断してください。",
+      "openPackageUpdate": "パッケージ更新を開く",
+      "changedTitle": "この項目は変更されました",
+      "changedDescription": "判断は保存されませんでした。現在の内容を確認して、もう一度判断してください。",
+      "history": "履歴",
+      "openInInbox": "受信トレイで開く",
+      "mergeNote": "承認はこのバージョンにのみ適用されます。すべてのチェックに合格すると、ランナーがマージします。",
+      "mergeFailed": "プルリクエストはマージされませんでした",
+      "failed": "最後の手順が失敗しました",
+      "approvalUnavailable": "まだ承認できません",
+      "planNote": "承認はこのバージョンにのみ適用されます。エージェントが計画を作成し、その後あなたが判断します。まだ何も実装されません。",
+      "approvePlanNote": "承認はこの計画にのみ適用されます。エージェントはまだ自動的には実装しません。",
+      "agentWaiting": "計画はランナーを待っています。",
+      "agentWorking": "エージェントが計画を作成しています。承認を取り消すと停止します。"
+    },
+    "comments": {
+      "title": "コメント",
+      "empty": "コメントはまだありません。",
+      "truncated": "一部のコメントのみ表示しています。残りはプロバイダーで確認してください。",
+      "UNSUPPORTED": "このプロバイダーのコメントはまだサポートされていません。プロバイダーで確認してください。",
+      "RATE_LIMITED": "プロバイダーが現在リクエストを制限しています。後でもう一度お試しください。",
+      "UNAVAILABLE": "コメントを読み込めませんでした。"
+    },
+    "undo": "元に戻す",
+    "undoError": "これはもう元に戻せません。",
+    "blockers": {
+      "DRAFT": "プルリクエストは下書きです。先にプロバイダーでレビュー可能にしてください。",
+      "NO_CHECKS": "このコミットのチェックはまだ確認されていません。チェックに合格したプルリクエストだけがマージされます。",
+      "NO_PROJECT": "このリポジトリにはコーディングエージェントのプロジェクトが設定されていません。システム管理者がリポジトリ設定で追加できます。"
+    },
+    "changeRequest": {
+      "description": "エージェントが同じチャットで計画を修正します。",
+      "label": "何を変更しますか？",
+      "submit": "エージェントに送信"
+    },
+    "plan": {
+      "title": "計画",
+      "revision": "リビジョン {revision}",
+      "select": "リビジョンを選択",
+      "comment": "Issue のコメント",
+      "outdated": "これは古いリビジョンです。判断は最新のものに適用されます。",
+      "earlier": "この計画は以前の承認のものです。"
+    },
+    "session": {
+      "title": "エージェントとのチャット",
+      "description": "チャットは、ローカルネットワーク内のエージェントのプログラムでのみ開けます。",
+      "chat": "チャット ID",
+      "copy": "チャット ID をコピー",
+      "lastUsed": "最終使用",
+      "branch": "ブランチ"
+    }
+  },
+  "prompts": {
+    "title": "エージェント用プロンプト",
+    "globalDescription": "これらのテキストは、独自のプロンプトがないすべてのリポジトリの新しいタスクに適用されます。",
+    "repositoryDescription": "変更したテキストは、このリポジトリの新しいタスクにのみ適用されます。",
+    "kind": "タスク",
+    "kinds": {
+      "PLAN": "計画の作成",
+      "IMPLEMENT": "計画の実装",
+      "REQUEST_CHANGES": "変更の依頼"
+    },
+    "body": "プロンプト",
+    "sources": {
+      "BUILT_IN": "Repovio の既定のテキスト",
+      "GLOBAL": "すべてのリポジトリ用のテキスト",
+      "REPOSITORY": "このリポジトリ独自のテキスト"
+    },
+    "updated": "{user} が {date} に変更",
+    "insert": "プレースホルダーを挿入",
+    "unknown": "不明なプレースホルダー: {names}",
+    "missing": "テキストには {names} が必要です。",
+    "preview": "プレビュー",
+    "previewTitle": "Issue の例を使ったプレビュー",
+    "previewError": "プレビューを作成できませんでした。",
+    "save": "プロンプトを保存",
+    "saved": "プロンプトを保存しました。",
+    "saveError": "プロンプトを保存できませんでした。",
+    "reset": "リセット",
+    "resetTitle": "変更したテキストを削除しますか？",
+    "resetDescription": "継承されたテキストが再び適用されます。"
+  },
+  "pageErrors": {
+    "title": "読み込めませんでした: {parts}",
+    "retry": "再試行",
+    "unavailable": "利用できません",
+    "parts": {
+      "filterOptions": "フィルターの選択肢",
+      "repositoryFilter": "リポジトリフィルター",
+      "summary": "概要",
+      "webhooks": "Webhook の状態",
+      "channelOptions": "受信者とリポジトリ",
+      "entry": "選択中の項目",
+      "groups": "グループ"
+    }
+  },
+  "databaseUpdate": {
+    "title": "データベースの更新が未適用です",
+    "description": "データベースが更新されるまで、Repovio はデータを読み込めません。管理者に連絡してください。",
+    "administratorDescription": "Repovio は更新されましたが、データベースは更新されていません。保留中の更新が適用されるまでデータを読み込めません。",
+    "retry": "再確認",
+    "documentation": "解決方法"
+  },
+  "unavailable": {
+    "title": "Repovio は一時的に利用できません",
+    "description": "現在 Repovio が応答していません。このページは開いたままなので、しばらくしてからもう一度お試しください。",
+    "retry": "再試行"
+  },
+  "tableGroups": {
+    "none": "値なし",
+    "yes": "はい",
+    "no": "いいえ"
+  },
+  "docs": {
+    "open": "「{area}」のドキュメントを開く（新しいタブ）",
+    "areas": {
+      "aiRepair": "AI による修復",
+      "apiTokens": "API トークン",
+      "automation": "自動化",
+      "avatar": "アバター",
+      "browserPush": "ブラウザー通知",
+      "codingAgent": "コーディングエージェント",
+      "githubApp": "GitHub App",
+      "guides": "ヘルプとガイド",
+      "mcpAdministration": "MCP の管理",
+      "mcpTokens": "MCP アクセス",
+      "members": "リポジトリのメンバー",
+      "notificationChannels": "通知チャネル",
+      "packageUpdates": "パッケージの更新",
+      "password": "パスワード",
+      "profile": "プロフィール",
+      "prompts": "プロンプト",
+      "providerAccounts": "プロバイダーアカウント",
+      "providerOauth": "プロバイダーの OAuth",
+      "repository": "リポジトリの設定",
+      "runners": "ランナー",
+      "singleSignOn": "シングルサインオン",
+      "statusLabels": "ステータスラベル",
+      "systemSettings": "システム設定",
+      "userGroups": "ユーザーグループ",
+      "users": "ユーザーとロール",
+      "webhook": "Webhook",
+      "workflowFilters": "ワークフローフィルター"
+    }
+  },
+  "guides": {
+    "steps": {
+      "dashboard": {
+        "navigation": {
+          "title": "ナビゲーション",
+          "description": "ここからすべての画面に移動できます。数字は、対応を待っているものがある場所を示します。"
+        },
+        "search": {
+          "title": "検索",
+          "description": "ページ、操作、リポジトリ、Issue、プルリクエストを 1 か所で探せます。Ctrl+K でどこからでも検索を開けます。"
+        },
+        "summary": {
+          "title": "まず要点から",
+          "description": "これらのカードはワークフローの現在の状態を示します。多くのカードから対応する一覧を開けます。"
+        },
+        "period": {
+          "title": "期間",
+          "description": "主要な数値とグラフの期間を選択します。"
+        },
+        "help": {
+          "title": "ヘルプと設定",
+          "description": "ユーザーメニューには設定があり、「ヘルプ」からすべてのガイドをもう一度再生できます。"
+        }
+      },
+      "table": {
+        "tools": {
+          "title": "表の調整",
+          "description": "行を並べ替え、絞り込み、グループ化し、列を選択します。Repovio はこのブラウザーで選択内容を記憶します。"
+        }
+      },
+      "repositories": {
+        "list": {
+          "title": "あなたのリポジトリ",
+          "description": "この一覧には、アクセスできるすべてのリポジトリとその状態、最後の同期が表示されます。"
+        },
+        "add": {
+          "title": "リポジトリの追加",
+          "description": "プロバイダーアカウントと、Repovio で追跡するリポジトリを選択します。Repovio はプロバイダー側を何も変更しません。"
+        },
+        "row": {
+          "title": "詳細を開く",
+          "description": "行を選択すると、そのリポジトリのアクティビティと設定が開きます。"
+        }
+      },
+      "settings": {
+        "tabs": {
+          "title": "設定の区分",
+          "description": "プロフィール、アクセストークン、ロールに応じて使えるその他の区分を切り替えます。"
+        },
+        "profile": {
+          "title": "あなたのプロフィール",
+          "description": "Repovio でほかの人に表示される名前と、サインインに使うユーザー名を変更します。"
+        },
+        "password": {
+          "title": "パスワード",
+          "description": "パスワードを変更すると、ほかのすべてのセッションが終了します。"
+        }
+      },
+      "repositoryDetails": {
+        "sync": {
+          "title": "データの新しさ",
+          "description": "Repovio が最後にデータを同期した時刻と、同期が実行中かどうかを確認できます。"
+        },
+        "activity": {
+          "title": "最近のアクティビティ",
+          "description": "最新のワークフロー、Issue、プルリクエストが並んで表示されます。各カードの上部のリンクから、絞り込まれた一覧を開けます。"
+        },
+        "settings": {
+          "title": "リポジトリの設定",
+          "description": "ここで、このリポジトリの Webhook、パッケージの更新、自動化、メンバーを設定します。"
+        }
+      },
+      "setup": {
+        "welcome": {
+          "title": "Repovio へようこそ",
+          "description": "数ステップで最初のリポジトリを設定できます。いつでもスキップして、あとでヘルプから続けられます。"
+        },
+        "provider": {
+          "title": "プロバイダーアカウントの追加",
+          "description": "Repovio はこのアカウントを使って、GitHub、GitLab、Forgejo、Gitea のリポジトリを読み取ります。"
+        },
+        "providerDialog": {
+          "title": "アクセス情報の入力",
+          "description": "プロバイダーを選び、名前とアクセス情報を入力して保存します。読み取りアクセスで十分です。Repovio はアクセス情報を暗号化して保存します。"
+        },
+        "repository": {
+          "title": "リポジトリの追加",
+          "description": "アカウントが接続されました。次に、Repovio で追跡するリポジトリを選択します。"
+        },
+        "repositoryDialog": {
+          "title": "リポジトリの選択",
+          "description": "まずプロバイダーアカウント、次に 1 つ以上のリポジトリを選択して保存します。"
+        },
+        "secret": {
+          "title": "Webhook シークレットの保存",
+          "description": "シークレットを生成して保存します。GitLab の場合は、GitLab でトークンを生成してここに貼り付けます。プロバイダーから Repovio の公開アドレスに接続できる必要があります。"
+        },
+        "webhook": {
+          "title": "プロバイダーでの Webhook の作成",
+          "description": "プロバイダーの Webhook ページを新しいタブで開きます。ここからアドレスとシークレットをコピーし、記載されているイベントを選択します。"
+        },
+        "delivery": {
+          "title": "最初の配信",
+          "description": "プロバイダーでテスト配信を送信するか、ワークフローを開始します。Repovio が配信を自動で検出します。"
+        },
+        "finished": {
+          "title": "準備完了",
+          "description": "Repovio がリポジトリを追跡するようになり、このページで状態をひと目で確認できます。次は、ほかの人にアクセスを付与するか、通知を設定しましょう。"
+        }
+      },
+      "inbox": {
+        "views": {
+          "title": "3 つの表示",
+          "description": "あなたの対応を待つ項目と、すでに決定済みまたは作業中の項目を切り替えます。"
+        },
+        "filters": {
+          "title": "一覧の絞り込み",
+          "description": "Issue だけ、プルリクエストだけ、または 1 つのリポジトリだけを表示します。"
+        },
+        "row": {
+          "title": "項目を開く",
+          "description": "項目を選択すると、すべての詳細が表示されます。矢印キーで一覧内を移動できます。"
+        },
+        "details": {
+          "title": "判断に必要なすべて",
+          "description": "ここには説明、変更内容、コメントが表示されます。判断する権限がある場合は、そのためのボタンもあります。"
+        }
+      },
+      "workflowRuns": {
+        "list": {
+          "title": "すべての実行を 1 か所に",
+          "description": "この一覧には、アクセスできるすべてのリポジトリのワークフロー実行が含まれます。"
+        },
+        "row": {
+          "title": "実行の詳細",
+          "description": "各行には状態、リポジトリ、時刻が表示されます。行の末尾からプロバイダーで実行を開けます。"
+        }
+      },
+      "awaitingApproval": {
+        "notice": {
+          "title": "プロバイダーでの承認",
+          "description": "Repovio は待機中のものを表示します。Repovio はプロバイダー側を何も変更しないため、承認はプロバイダーで行います。"
+        },
+        "row": {
+          "title": "確認と承認",
+          "description": "行の末尾のリンクから、プロバイダーの該当ページを新しいタブで開けます。"
+        }
+      },
+      "needsAttention": {
+        "list": {
+          "title": "現在失敗しているもの",
+          "description": "この一覧には、最後の実行が失敗したものだけが含まれます。新しい実行が成功すると、項目は自動で消えます。"
+        }
+      },
+      "workItems": {
+        "summary": {
+          "title": "Issue の概要",
+          "description": "これらのカードは、未完了、割り当て済み、長期間変更のない Issue を数えます。"
+        },
+        "search": {
+          "title": "すばやく探す",
+          "description": "タイトルまたは番号で検索します。その横で、ラベルと日付により一覧を絞り込めます。"
+        },
+        "row": {
+          "title": "詳細を開く",
+          "description": "タイトルから Repovio の詳細を開けます。行の末尾からはプロバイダーに移動します。"
+        }
+      },
+      "pullRequests": {
+        "summary": {
+          "title": "プルリクエストの概要",
+          "description": "これらのカードは、開いているプルリクエストの数と、対応を待っている場所を示します。"
+        }
+      },
+      "packageUpdates": {
+        "summary": {
+          "title": "更新の概要",
+          "description": "これらのカードは、利用できる更新の数とその重要度を示します。"
+        },
+        "list": {
+          "title": "利用できるバージョン",
+          "description": "各行で、使用中のバージョンと新しいバージョンを比較します。セキュリティ更新は一番上に表示されます。"
+        },
+        "approve": {
+          "title": "複数の更新の承認",
+          "description": "1 つのリポジトリの複数の更新を一度に承認します。ネットワーク内のランナーが実行します。"
+        },
+        "requests": {
+          "title": "進行中のリクエスト",
+          "description": "承認した更新をここで追跡します。リクエストを選択すると履歴が表示されます。"
+        }
+      },
+      "updateRequest": {
+        "status": {
+          "title": "更新の状態",
+          "description": "現在の状況と、誰かの対応が必要かどうかを確認できます。"
+        },
+        "items": {
+          "title": "含まれるパッケージ",
+          "description": "この更新で変更されるパッケージと、それぞれの旧バージョンと新バージョンです。"
+        },
+        "history": {
+          "title": "履歴",
+          "description": "誰が更新を承認し、ランナーが何を行ったかが記録されます。"
+        }
+      },
+      "jobs": {
+        "summary": {
+          "title": "同期の状態",
+          "description": "これらの数字は、待機中、同期中、問題のあるリポジトリの数を示します。"
+        },
+        "start": {
+          "title": "今すぐ同期",
+          "description": "Repovio はデータを自動で同期します。このボタンはすべての同期を一度に開始します。"
+        },
+        "list": {
+          "title": "リポジトリごとのジョブ",
+          "description": "各行には、リポジトリの進行状況、次の実行、最後のエラーが表示されます。"
+        }
+      },
+      "alerts": {
+        "summary": {
+          "title": "未対応のアラート",
+          "description": "これらのカードは、未対応のアラートを重大度別に数えます。"
+        },
+        "search": {
+          "title": "検索",
+          "description": "語句で検索します。その横で、最終変更日により一覧を絞り込めます。"
+        },
+        "row": {
+          "title": "詳細を見る",
+          "description": "タイトルから詳細を開けます。Repovio がシークレットの値を表示することはありません。"
+        }
+      },
+      "notifications": {
+        "push": {
+          "title": "このデバイスで",
+          "description": "ベルには最新の通知が表示されます。このブラウザーの通知もそこで有効にします。設定はデバイスごとです。"
+        },
+        "add": {
+          "title": "チャネルの設定",
+          "description": "チャネルは、Repovio がどのイベントをどこに知らせるかを定めます。たとえばチャットに送れます。"
+        },
+        "list": {
+          "title": "チャネルの管理",
+          "description": "この一覧には、すべてのチャネルと送信先、イベントが表示されます。管理しているチャネルは、行の末尾でテストまたは変更できます。"
+        }
+      },
+      "notificationHistory": {
+        "list": {
+          "title": "すべての配信",
+          "description": "通知が届いたか、または失敗した理由をここで確認できます。"
+        },
+        "row": {
+          "title": "試行を見る",
+          "description": "行の末尾の目のアイコンで、すべての配信試行を表示します。"
+        }
+      },
+      "providers": {
+        "add": {
+          "title": "アカウントの接続",
+          "description": "GitHub、GitLab、Forgejo、Gitea を接続します。その後、このアカウントのリポジトリを追加できます。"
+        },
+        "list": {
+          "title": "接続済みのアカウント",
+          "description": "Repovio はこれらのアカウントを通じてデータを読み取るだけで、プロバイダー側を何も変更しません。"
+        },
+        "row": {
+          "title": "一時停止または削除",
+          "description": "行の末尾で、アカウントの同期を一時停止するか、アカウントを削除します。"
+        }
+      },
+      "users": {
+        "list": {
+          "title": "アクセスできる人",
+          "description": "すべてのアカウントとそのロール、サインイン方法を確認できます。リポジトリへのアクセスは、そのリポジトリの設定で付与します。"
+        },
+        "row": {
+          "title": "アカウントの管理",
+          "description": "行の末尾で、アカウントのトークンを管理するか、アカウントを削除します。"
+        }
+      },
+      "userGroups": {
+        "create": {
+          "title": "グループの作成",
+          "description": "グループを使うと、複数の人に同じリポジトリへのアクセスを付与できます。作成後にメンバーを追加してください。"
+        },
+        "list": {
+          "title": "あなたのグループ",
+          "description": "すべてのグループがここに表示されます。リポジトリへの割り当ては、そのリポジトリの設定で行います。"
+        },
+        "row": {
+          "title": "グループの管理",
+          "description": "行の末尾で、メンバーの変更、グループ名の変更、グループの削除ができます。"
+        }
+      },
+      "apiTokens": {
+        "create": {
+          "title": "トークンの作成",
+          "description": "プログラムごとに別のトークンを作成します。表示されるのは一度だけなので、すぐにコピーしてください。"
+        },
+        "list": {
+          "title": "あなたのトークン",
+          "description": "このカードにはトークンの一覧が表示されます。不要になったトークンはすぐに取り消してください。"
+        }
+      },
+      "mcp": {
+        "create": {
+          "title": "AI アシスタントの接続",
+          "description": "トークンを使うと、AI アシスタントは Repovio であなたに見える内容を読み取れます。変更は一切できません。"
+        },
+        "list": {
+          "title": "アクセスの確認",
+          "description": "トークンが最後に使われた時刻を確認し、必要に応じて取り消します。"
+        }
+      },
+      "authentication": {
+        "enable": {
+          "title": "一元的なサインイン",
+          "description": "ID プロバイダーによるサインインをここで有効にします。ローカルアカウントも引き続き使えます。"
+        },
+        "callback": {
+          "title": "アドレスの登録",
+          "description": "このアドレスをコピーして、ID プロバイダーに登録します。"
+        },
+        "groups": {
+          "title": "ロールの割り当て",
+          "description": "ID プロバイダーのどのグループに、Repovio のどのロールを付与するかを定めます。"
+        }
+      },
+      "runners": {
+        "create": {
+          "title": "ランナーの追加",
+          "description": "ランナーは、承認された更新をネットワーク内で実行します。担当するリポジトリを選択します。"
+        },
+        "list": {
+          "title": "ランナーは動いていますか？",
+          "description": "最後の接続から、ランナーがまだ動作しているかがわかります。新しいトークンもここで作成します。"
+        }
+      },
+      "system": {
+        "retention": {
+          "title": "データの保持",
+          "description": "Repovio がワークフロー実行を保持する日数を定めます。Issue とプルリクエストの設定はその下にあります。"
+        },
+        "dateFormat": {
+          "title": "日付と時刻",
+          "description": "Repovio が全員に日付と時刻をどう表示するかを選択します。"
+        },
+        "statusLabels": {
+          "title": "ステータスラベル",
+          "description": "自動化がこれらの名前をプロバイダーのラベルとして設定するので、状態がプロバイダー側でも見えます。"
+        },
+        "setup": {
+          "title": "設定の続行",
+          "description": "最初のリポジトリに何が足りないかを確認し、設定ガイドをもう一度開始できます。"
+        }
+      },
+      "prompts": {
+        "kind": {
+          "title": "タスクの選択",
+          "description": "タスクの種類ごとに専用のプロンプトがあります。変更は、独自のプロンプトがないすべてのリポジトリの新しいタスクに適用されます。"
+        },
+        "placeholders": {
+          "title": "プレースホルダーの挿入",
+          "description": "Repovio はこれらを承認された Issue のデータに置き換えます。プレビューで例を使った結果を確認できます。"
+        }
+      }
+    },
+    "back": "戻る",
+    "next": "次へ",
+    "skip": "スキップ",
+    "finish": "完了",
+    "progress": "{current} / {total}",
+    "selectTarget": "続けるには、強調表示された要素を選択してください。",
+    "turnOff": "ガイドを自動で表示しない",
+    "saveError": "設定を保存できませんでした。",
+    "waitsForCompletion": "完了すると、ガイドは自動で次に進みます。",
+    "help": {
+      "title": "ヘルプ",
+      "description": "ガイドを選択してください。Repovio がそのページを開き、重要な機能を案内します。",
+      "list": "ガイド",
+      "status": {
+        "new": "新規",
+        "finished": "完了",
+        "skipped": "スキップ済み",
+        "updated": "更新あり"
+      },
+      "needsEntry": {
+        "repository-details": "リポジトリにアクセスできるようになると利用できます。",
+        "update-request": "アクセスできる更新リクエストがあると利用できます。"
+      },
+      "entryError": "このガイドのページが見つかりませんでした。ヘルプをもう一度開いてください。",
+      "autoStart": "ガイドを自動で表示",
+      "autoStartDescription": "ページを初めて開いたときに、対応するガイドが自動で始まります。",
+      "reset": "すべてのガイドを再表示",
+      "resetDone": "すべてのガイドが新規に戻りました。"
+    },
+    "pages": {
+      "repositoryDetails": {
+        "title": "リポジトリの詳細",
+        "description": "1 つのリポジトリのアクティビティ、同期、設定。"
+      },
+      "inbox": {
+        "description": "判断を待っている Issue とプルリクエスト。"
+      },
+      "packageUpdates": {
+        "description": "リポジトリ内のパッケージの新しいバージョン。セキュリティ更新が先に表示されます。"
+      },
+      "updateRequest": {
+        "title": "更新リクエスト",
+        "description": "承認された更新の状態、変更内容、履歴。"
+      },
+      "notificationHistory": {
+        "description": "Repovio が何をいつ送信し、届いたかどうか。"
+      }
+    },
+    "setup": {
+      "title": "最初のリポジトリの設定",
+      "description": "プロバイダーを接続し、リポジトリを追加して、Webhook を設定します。",
+      "begin": "開始",
+      "start": "設定を開始",
+      "continue": "設定を続ける",
+      "progress": "{total} ステップ中 {finished} ステップ完了",
+      "steps": "設定のステップ",
+      "done": "完了",
+      "open": "未完了",
+      "conditions": {
+        "providerAccount": "プロバイダーアカウントを接続済み",
+        "repository": "リポジトリを追加済み",
+        "webhookConfigured": "Webhook シークレットを保存済み",
+        "webhookReceived": "最初の配信を受信済み"
+      },
+      "withoutWebhook": "Webhook なしで続ける",
+      "webhookCreated": "Webhook を作成しました",
+      "withoutWaiting": "待たずに続ける",
+      "waiting": "最初の配信を待っています…",
+      "problems": "まだ配信がありませんか？プロバイダーから公開アドレスに接続できること、シークレットが完全に一致していること、正しいイベントが選択されていることを確認してください。プロバイダーでは各配信への応答を確認できます。",
+      "addMembers": "ユーザーを管理",
+      "addNotifications": "通知を設定"
+    }
   }
 }

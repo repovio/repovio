@@ -13,6 +13,8 @@ for (const file of new Set(files)) {
   if (!existsSync(file)) continue;
   // Historical v1.0 setup keys must match the original tagged application.
   if (/^apps\/website\/content\/[^/]+\/docs\/v1\.0\/(?:language|localization|mcp)\.md$/.test(file)) continue;
+  // Databases of the predecessor contain this migration, so its content must stay unchanged.
+  if (file === 'apps/api/prisma/migrations/20261229120000_add_work_items/migration.sql') continue;
   const buffer = readFileSync(file);
   if (buffer.includes(0)) continue;
   if (formerName.test(file) || formerName.test(buffer.toString('utf8'))) failures.push(file);

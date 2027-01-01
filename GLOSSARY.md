@@ -121,6 +121,39 @@ _Avoid_: Runner for the provider-side machines that execute Workflow Runs.
 A temporary, exclusive reservation of one piece of approved work for a Runner. It expires without a heartbeat, after
 which the work can be offered again.
 
+**Package Inventory**:
+The complete list of newer package versions that a Runner found in one commit of a Repository. A newer inventory replaces
+the previous one.
+
+**Package Update**:
+One newer version of one package in one file of a Repository, as reported by the latest Package Inventory.
+
+**Update Request**:
+The Approval of one major Package Update, or of a bundle of patch and minor Package Updates of one Repository, together
+with its progress until the pull request is merged or the request is canceled.
+
+**Update Job**:
+One step of an Update Request that a Runner performs: apply, repair, AI repair, or merge.
+
+**Repair Rule**:
+A fixed, named procedure that the Runner may use when a check of an Update Request fails. Repovio only knows its name.
+
+**Inbox Entry**:
+One Issue or Pull Request with its Repovio status, decisions, and history.
+Its status is independent of the state at the Provider, and starts new again when approved content changes.
+
+**Coding Agent**:
+A program that works on the code of a Repository with a language model, on the host of a Runner.
+Repovio knows only its kind and the name of a project, never a path or a command.
+
+**Agent Plan**:
+One revision of the plan that a Coding Agent wrote for an approved Issue. A Manager approves it or requests changes, which
+continue the same chat and result in a new revision.
+
+**Agent Prompt**:
+The text from which Repovio creates a task for a Coding Agent. The text of a Repository takes precedence over the global
+one, and the global one over the built-in one.
+
 ## Notifications
 
 **Notification Channel**:
@@ -138,6 +171,17 @@ It is distinct from a provider-side work-item assignee.
 **Notification Delivery**:
 One logical notification for a channel, representing an event or a requested test notification.
 It can have multiple Delivery Attempts without becoming multiple logical notifications.
+
+**Digest**:
+Several Notification Deliveries of one channel that are sent together in one message, hourly or daily.
+Each delivery keeps its own status and attempts. An immediate delivery belongs to no digest.
+
+**Urgent Severity**:
+The lowest severity from which an opened Security Alert bypasses the Digest of a channel.
+
+**Announcement**:
+The step that creates Notification Deliveries for a new package version, a changed Update Request, or an automatic change
+of a Work Item. Decisions of users and the first inventory of a Repository are not announced.
 
 **Delivery Attempt**:
 One recorded attempt to send a Notification Delivery, including its success or failure.

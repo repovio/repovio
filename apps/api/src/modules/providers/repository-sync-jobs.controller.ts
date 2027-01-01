@@ -1,12 +1,15 @@
-import { Controller, ForbiddenException, Get, HttpCode, Param, Post, Query, Req } from '@nestjs/common';
+import { Controller, ForbiddenException, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, Req } from '@nestjs/common';
 import { ApiAcceptedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
-import { ApiErrorResponses, ApiPaginatedResponse } from '../../util/resource-contract.js';
+import { ApiErrorResponses, ApiPaginatedResponse, SchemaResponse } from '../../util/resource-contract.js';
 
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import {
   RepositorySyncJobDto,
+  RepositorySyncJobGroupQueryDto,
   RepositorySyncJobQueryDto,
   RepositorySyncJobStartDto,
   RepositorySyncJobSummaryDto,
@@ -38,6 +41,24 @@ export class RepositorySyncJobsController {
   @ApiErrorResponses({ badRequestDescription: 'Invalid repository synchronization job query.' })
   query(@Req() request: { user: AuthenticatedUser }, @Query() query: RepositorySyncJobQueryDto) {
     return this.jobs.query(request.user, query);
+  }
+
+  /**
+   * Count the visible synchronization jobs for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('group-by')
+  @ApiOperation({ summary: 'Count visible repository synchronization jobs by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  groupBy(
+    @Req() request: { user: AuthenticatedUser },
+    @Query() query: RepositorySyncJobGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.jobs.queryGroups(request.user, query);
   }
 
   /**
@@ -84,7 +105,7 @@ export class RepositorySyncJobsController {
   @ApiAcceptedResponse({ type: RepositorySyncJobStartDto })
   async run(
     @Req() request: { user: AuthenticatedUser },
-    @Param('repositoryId') repositoryId: string,
+    @Param('repositoryId', ParseUUIDPipe) repositoryId: string,
   ): Promise<RepositorySyncJobStartDto> {
     this.assertAdministrator(request.user);
     return { queuedCount: await this.jobs.start(repositoryId) };

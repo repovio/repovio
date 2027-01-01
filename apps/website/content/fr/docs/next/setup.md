@@ -26,6 +26,8 @@ laissent le formulaire disponible pour correction. Si un autre opérateur a term
 
 ## Continuer la configuration
 
+Le guide de configuration accompagne les administrateurs système pour le premier compte fournisseur, le premier dépôt et son webhook. Voir [Configurer le premier dépôt](/docs/next/help#first-repository).
+
 Connectez un [compte fournisseur](/docs/next/provider-accounts), sélectionnez [référentiels](/docs/next/repositories) et
 inspectez le [tâches de synchronisation](/docs/next/guide-jobs). Les utilisateurs locaux peuvent être créés via l'API
 protégée ; la page Utilisateurs répertorie les comptes et gère la suppression et l'accès MCP. Vous pouvez également

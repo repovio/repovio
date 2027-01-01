@@ -91,6 +91,14 @@ describe('RepositoriesController', /** Groups scenarios for RepositoriesControll
       pullRequestRetentionDays: null,
       updatedAt: new Date('2026-09-09T08:00:00.000Z'),
       url: 'https://github.com/repovio/repovio',
+      updatesEnabled: false,
+      labelsEnabledAt: null,
+      agentTasksEnabledAt: null,
+      agentTimeLimitMinutes: 120,
+      mergesEnabledAt: null,
+      codingAgent: 'OPENCODE',
+      codingProjectKey: null,
+      aiTimeLimitMinutes: 30,
       retainedRunDurationMs: 0n,
       workflowRunRetentionDays: 30,
     } satisfies RepositoryResourceModel;
@@ -149,7 +157,15 @@ describe('RepositoriesController', /** Groups scenarios for RepositoriesControll
   it('loads a repository detail through the permission-aware query service', /** Verifies loads a repository detail through the permission-aware query service. */ async () => {
     const ability = undefined;
     const repository = {
+      aiTimeLimitMinutes: 30,
+      agentTasksEnabledAt: null,
+      agentTimeLimitMinutes: 120,
+      mergesEnabledAt: null,
+      codingAgent: 'OPENCODE',
+      codingProjectKey: null,
       enabled: true,
+      updatesEnabled: false,
+      labelsEnabledAt: null,
       issueRetentionDays: null,
       pullRequestRetentionDays: null,
       id: 'repository-1',

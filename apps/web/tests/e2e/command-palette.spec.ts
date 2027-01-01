@@ -48,6 +48,10 @@ async function mockCommandPaletteShell(page: Page, role: 'SYSTEM_ADMIN' | 'VIEWE
       window.localStorage.setItem('repovio.access-token', 'playwright-access-token'),
   );
   await page.route(
+    /\/api\/v1\/(?:issues|pull-requests)\?/,
+    /** Finds no issues or pull requests. */ (route) => route.fulfill({ json: emptyPage }),
+  );
+  await page.route(
     '**/api/v1/auth/me',
     /** Supplies the mocked response for `/api/v1/auth/me`. */ (route) =>
       route.fulfill({ json: { id: `playwright-${role.toLowerCase()}`, role, username: 'playwright' } }),
@@ -185,6 +189,7 @@ test('opens globally, restores focus, supports keyboard navigation, and opens re
   await expect(palette).toBeVisible();
   await expect(paletteSearch).toBeFocused();
   await expect(palette.getByRole('option', { name: 'Dashboard', exact: true })).toHaveAttribute('data-highlighted');
+  await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   await expect
     .poll(
@@ -463,7 +468,7 @@ test('closing cancels active requests and reopening starts with an empty search'
   await mockCommandPaletteShell(page, 'SYSTEM_ADMIN');
   const pending: Array<() => Promise<void>> = [];
   await page.route(
-    /\/api\/v1\/(?:provider-accounts|repositories|workflow-runs)\?/,
+    /\/api\/v1\/(?:issues|provider-accounts|pull-requests|repositories|workflow-runs)\?/,
     /** Supplies the mocked response for the intercepted request. */ async (route) => {
       if (new URL(route.request().url()).searchParams.get('search') !== 'obsolete') {
         return route.fulfill({ json: emptyPage });
@@ -500,12 +505,12 @@ test('closing cancels active requests and reopening starts with an empty search'
   await input.fill('obsolete');
   await expect
     .poll(/** Evaluates `pending.length` when expect.poll invokes this callback. */ () => pending.length)
-    .toBe(3);
+    .toBe(5);
   await page.keyboard.press('Escape');
   await expect(palette).not.toBeVisible();
   await expect
     .poll(/** Evaluates `failedRequests.length` when expect.poll invokes this callback. */ () => failedRequests.length)
-    .toBe(3);
+    .toBe(5);
   await expect(trigger).toBeFocused();
   await trigger.click();
   await expect(input).toHaveValue('');

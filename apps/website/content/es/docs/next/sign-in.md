@@ -30,6 +30,16 @@ El inicio de sesión OIDC es independiente de las conexiones del proveedor OAuth
 conecta los repositorios GitHub, GitLab, Forgejo o Gitea. Los nombres y contraseñas administrados por identidad se deben
 cambiar en el proveedor de identidad.
 
+<a id="temporarily-unavailable"></a>
+
+## Repovio no está disponible temporalmente
+
+Si Repovio no ha podido comprobar su sesión, muestra este mensaje en lugar de la página. Su sesión no se ha cerrado. Espere un momento y seleccione **Reintentar** para abrir la página.
+
+Si el mensaje no desaparece, la API no está en ejecución, no es accesible a través del proxy inverso o no puede acceder a su base de datos. Los administradores comprueban el punto de conexión `/api/health` y el registro de la API como se describe en [Despliegue](/docs/next/deployment).
+
+El mensaje también aparece tras demasiadas solicitudes. Cada punto de conexión acepta 120 solicitudes por minuto desde la misma dirección y después responde con el estado `429`. Detrás de un proxy inverso, todos los usuarios pueden compartir este límite.
+
 <a id="sign-out"></a>
 
 ## Cerrar sesión

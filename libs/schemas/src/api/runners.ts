@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 import { providerTypes } from '../contracts.js';
 
+import { codingAgents } from './repositories.js';
+
 const nameSchema = z.string().trim().min(1).max(100);
 const repositoryIdsSchema = z
   .array(z.uuid())
@@ -35,6 +37,8 @@ export const ApiRunnerRepositorySchema = z.strictObject({
   baseUrl: z.string().nullable(),
   owner: z.string(),
   name: z.string(),
+  codingAgent: z.enum(codingAgents),
+  codingProjectKey: z.string().nullable(),
 });
 
 /** Validated input for a new runner. */

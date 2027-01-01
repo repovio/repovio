@@ -9,7 +9,9 @@
     :title="$t('providers.title')"
   >
     <template #table-actions>
+      <CommonDocsLink area="providerAccounts" />
       <CommonTableSearch v-model="search" />
+      <CommonTableGrouping :groups="groups" />
       <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
         <template #trigger="{ active, open, toggle }">
           <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -40,100 +42,96 @@
       >
         <span class="hidden sm:inline">{{ $t('githubApp.title') }}</span>
       </UButton>
-      <UButton icon="i-lucide-plus" :aria-label="$t('providers.add')" @click="openAddDialog">
+      <UButton data-guide="provider-add" icon="i-lucide-plus" :aria-label="$t('providers.add')" @click="openAddDialog">
         <span class="hidden sm:inline">{{ $t('providers.add') }}</span>
       </UButton>
     </template>
 
     <template v-if="hasNotice" #before-table>
-      <UAlert
-        v-if="oauthStatus === 'connected' && !oauthActionError"
-        class="mx-4 mt-4"
-        color="success"
-        :title="$t('providers.oauthConnected')"
-      />
-      <UAlert
-        v-else-if="oauthStatus === 'failed' || oauthActionError"
-        role="alert"
-        class="mx-4 mt-4"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('providers.oauthError')"
-      />
-
-      <UAlert
-        v-if="oauthStatus === 'cancelled' && !oauthActionError"
-        class="mx-4 mt-4"
-        color="neutral"
-        :title="$t('providers.oauthCancelled')"
-      />
-
-      <UAlert
-        v-if="tableError"
-        class="m-4"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('providers.loadError')"
-      />
+      <div class="p-4 sm:px-6">
+        <UAlert
+          v-if="oauthStatus === 'connected' && !oauthActionError"
+          color="success"
+          variant="subtle"
+          :title="$t('providers.oauthConnected')"
+        />
+        <UAlert
+          v-else-if="oauthStatus === 'cancelled' && !oauthActionError"
+          color="neutral"
+          variant="subtle"
+          :title="$t('providers.oauthCancelled')"
+        />
+        <UAlert
+          v-else
+          color="error"
+          icon="i-lucide-circle-alert"
+          role="alert"
+          variant="subtle"
+          :title="$t('providers.oauthError')"
+        />
+      </div>
     </template>
-    <UTable
-      sticky
-      v-model:column-pinning="columnPinning"
-      class="min-h-0 flex-1"
-      :columns="columns"
-      :data="items"
-      :empty="$t('providers.empty')"
-      :loading="loading"
-      :ui="{
-        th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20',
-        td: 'first:pl-8',
-      }"
-    >
-      <template #providerType-cell="{ row }">
-        <EnumsProviderTypeBadge variant="subtle" :value="row.original.providerType" />
-      </template>
-      <template #authenticationMethod-cell="{ row }">
-        <ModulesProvidersAuthenticationStatus :provider="row.original" />
-      </template>
-      <template #baseUrl-cell="{ row }">
-        <span class="break-all text-sm text-muted">{{ row.original.baseUrl ?? $t('providers.defaultUrl') }}</span>
-      </template>
-      <template #enabled-cell="{ row }">
-        <UBadge variant="subtle" :color="row.original.enabled ? 'success' : 'neutral'">
-          {{ row.original.enabled ? $t('providers.enabled') : $t('providers.disabled') }}
-        </UBadge>
-      </template>
-      <template #lastSyncAt-cell="{ row }">
-        <span class="whitespace-nowrap text-sm text-muted">{{ formatLastSync(row.original.lastSyncAt) }}</span>
-      </template>
-      <template #actions-header="{ column }">
-        <span class="flex justify-end">{{ column.columnDef.header }}</span>
-      </template>
-      <template #actions-cell="{ row }">
-        <ModulesProvidersAccountActions
-          :provider="row.original"
-          :pending="isProviderPending(row.original.id)"
-          :oauth-available="gitlabOAuthAvailable"
-          :oauth-pending="isPending(providerActionKey('oauth', row.original.id))"
-          :toggle-pending="isPending(providerActionKey('toggle', row.original.id))"
-          :delete-pending="isPending(providerActionKey('delete', row.original.id))"
-          @oauth="startOAuth(row.original)"
-          @organization-webhooks="openOrganizationWebhooks(row.original)"
-          @toggle="toggle(row.original)"
-          @delete="remove(row.original.id)"
-        />
-      </template>
-      <template #body-bottom>
-        <CommonTableLoadSentinel
-          v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
-          :key="items.length"
-          @load-more="loadMore"
-        />
-      </template>
-    </UTable>
+    <CommonTableGroups :groups="groups">
+      <UTable
+        sticky
+        v-model:column-pinning="columnPinning"
+        class="min-h-0 flex-1"
+        data-guide="table"
+        :aria-busy="loading"
+        :columns="columns"
+        :data="items"
+        :empty="$t(tableError ? 'pageErrors.unavailable' : 'providers.empty')"
+        :loading="loading"
+        :ui="{
+          th: 'first:pl-8 bg-neutral-100 dark:bg-neutral-950/20',
+          td: 'first:pl-8',
+        }"
+      >
+        <template #providerType-cell="{ row }">
+          <EnumsProviderTypeBadge variant="subtle" :value="row.original.providerType" />
+        </template>
+        <template #authenticationMethod-cell="{ row }">
+          <ModulesProvidersAuthenticationStatus :provider="row.original" />
+        </template>
+        <template #baseUrl-cell="{ row }">
+          <span class="break-all text-sm text-muted">{{ row.original.baseUrl ?? $t('providers.defaultUrl') }}</span>
+        </template>
+        <template #enabled-cell="{ row }">
+          <UBadge variant="subtle" :color="row.original.enabled ? 'success' : 'neutral'">
+            {{ row.original.enabled ? $t('providers.enabled') : $t('providers.disabled') }}
+          </UBadge>
+        </template>
+        <template #lastSyncAt-cell="{ row }">
+          <span class="whitespace-nowrap text-sm text-muted">{{ formatLastSync(row.original.lastSyncAt) }}</span>
+        </template>
+        <template #actions-header="{ column }">
+          <span class="flex justify-end">{{ column.columnDef.header }}</span>
+        </template>
+        <template #actions-cell="{ row }">
+          <ModulesProvidersAccountActions
+            :provider="row.original"
+            :pending="isProviderPending(row.original.id)"
+            :oauth-available="gitlabOAuthAvailable"
+            :oauth-pending="isPending(providerActionKey('oauth', row.original.id))"
+            :toggle-pending="isPending(providerActionKey('toggle', row.original.id))"
+            :delete-pending="isPending(providerActionKey('delete', row.original.id))"
+            @oauth="startOAuth(row.original)"
+            @organization-webhooks="openOrganizationWebhooks(row.original)"
+            @toggle="toggle(row.original)"
+            @delete="remove(row.original.id)"
+          />
+        </template>
+        <template #body-bottom>
+          <CommonTableLoadSentinel
+            v-if="loadingMode === 'infinite' && hasMore && !loading && !tableError"
+            :key="items.length"
+            @load-more="loadMore"
+          />
+        </template>
+      </UTable>
+    </CommonTableGroups>
     <CommonTablePagination
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:page="page"
       v-model:loading-mode="loadingMode"
@@ -163,7 +161,8 @@ import { useDestructiveAction } from '~/composables/app/destructive-action';
 
 import { FilterFieldType, type FilterField, type SortingField } from '@querry-kit/nuxt-ui/types';
 import { useRepovioApi } from '~/composables/api/repovio-api';
-import { useTable } from '~/composables/api/table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useProviderType } from '~/composables/enums/provider-type';
 import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
@@ -242,7 +241,7 @@ const filterFields = computed<FilterField[]>(
     { label: t('providers.columns.status'), type: FilterFieldType.Boolean, value: 'enabled' },
   ],
 );
-const providerTable = useTable({
+const providerTable = useGroupedTable({
   searchMode: 'parameter',
   columnDefinition,
   defaultItemsPerPage: 10,
@@ -266,14 +265,11 @@ const {
   page,
   sorting,
   totalItems,
+  groups,
 } = providerTable;
 const hasNotice = computed(
   /** Keep provider feedback above the table controls while visible. */ () =>
-    Boolean(
-      tableError.value ||
-      oauthActionError.value ||
-      ['connected', 'failed', 'cancelled'].includes(String(oauthStatus.value)),
-    ),
+    Boolean(oauthActionError.value || ['connected', 'failed', 'cancelled'].includes(String(oauthStatus.value))),
 );
 const columnPinning = computed({
   /** Reads the column pinning binding. */
@@ -368,6 +364,13 @@ async function startOAuth(provider: ProviderAccount): Promise<void> {
   }
 }
 
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('providers.title'),
+    retry: providerTable.refresh,
+  },
+]);
 onMounted(
   /** Initialize table state and OAuth availability without making either depend on the other. */ async () => {
     await Promise.all([

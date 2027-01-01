@@ -5,6 +5,7 @@ import type {
   Issue,
   NotificationChannel,
   NotificationDelivery,
+  PackageUpdate,
   ProviderAccount,
   PullRequest,
   Repository,
@@ -21,6 +22,7 @@ export const apiEndpoints = {
   githubApp: '/github-app',
   auth: {
     currentUser: '/auth/me',
+    guides: '/auth/me/guides',
     password: '/auth/password',
     setup: '/auth/setup',
     setupStatus: '/auth/setup-status',
@@ -57,6 +59,7 @@ export const apiEndpoints = {
   repositories: '/repositories',
   repositorySyncJobs: '/jobs/repository-sync',
   settings: { base: '/settings' },
+  setupProgress: '/setup-progress',
   users: '/users',
   userGroups: '/user-groups',
   version: '/version/latest',
@@ -64,6 +67,10 @@ export const apiEndpoints = {
   issues: 'issues',
   pullRequests: 'pull-requests',
   securityAlerts: 'security-alerts',
+  packageUpdates: '/package-updates',
+  promptTemplates: '/prompt-templates',
+  updateRequests: '/update-requests',
+  workItems: '/work-items',
 } as const;
 
 /** Resource endpoints that use the shared Query Kit pagination contract. */
@@ -96,12 +103,18 @@ export interface Endpoints {
     dto: WorkflowRun;
     update: never;
   };
+  'workflow-runs/awaiting-approval': {
+    create: never;
+    dto: WorkflowRun;
+    update: never;
+  };
   'workflow-runs/needs-attention': {
     create: never;
     dto: WorkflowRun;
     update: never;
   };
   issues: { create: never; dto: Issue; update: never };
+  'package-updates': { create: never; dto: PackageUpdate; update: never };
   'pull-requests': { create: never; dto: PullRequest; update: never };
   'security-alerts': { create: never; dto: SecurityAlert; update: never };
 }

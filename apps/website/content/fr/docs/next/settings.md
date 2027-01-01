@@ -17,7 +17,8 @@ formulaires de profil/mot de passe locaux, mais peuvent toujours modifier leur a
 jetons d'accès personnels en lecture seule.
 
 Chaque utilisateur peut aussi gérer les [Jetons d’API](/docs/next/api-tokens). Les administrateurs système voient en
-plus les [Runners](/docs/next/runners).
+plus les [Runners](/docs/next/runners). Sous **Prompts**, ils modifient les textes des [plans
+d’agents](/docs/next/agent-plans).
 
 <a id="related-preferences"></a>
 
@@ -33,5 +34,6 @@ application/utilisateur. Les administrateurs configurent [Authentification OIDC]
 
 ## Paramètres du dépôt
 
-La configuration du dépôt est distincte des paramètres personnels. Les administrateurs y trouvent Général, Webhook, Filtres de flux, Membres et Accès des groupes. Pour les adresses directes et la durée des brouillons, consultez
-[Sections des paramètres du dépôt](/docs/next/repositories#repository-settings-sections).
+La configuration du dépôt est distincte des paramètres personnels. Les administrateurs y trouvent Général, Webhook,
+Filtres de flux, Mises à jour et automatisation, Membres et Accès des groupes. Pour les adresses directes et la durée
+des brouillons, consultez [Sections des paramètres du dépôt](/docs/next/repositories#repository-settings-sections).

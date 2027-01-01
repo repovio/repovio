@@ -13,7 +13,13 @@ import {
   Query,
   Req,
 } from '@nestjs/common';
-import { ApiConflictResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse } from '@nestjs/swagger';
+import {
+  ApiConflictResponse,
+  ApiNoContentResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+} from '@nestjs/swagger';
 import {
   ApiCreateWorkflowFilterSchema,
   ApiRepositoryMembershipSchema,
@@ -22,9 +28,11 @@ import {
   ApiUpdateRepositorySchema,
   ApiUpsertRepositoryMembershipSchema,
   ApiWorkflowFilterSchema,
+  GroupResultSchema,
 } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
 import { z } from 'zod';
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import { SchemaResponse } from '../../util/resource-contract.js';
 import { createZodDto } from '../../util/schema-dto.js';
 
@@ -37,7 +45,7 @@ import { PrismaService } from '../../prisma/prisma.service.js';
 import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import { RepositoryQueryDto } from './dto/repository-query.dto.js';
+import { RepositoryGroupQueryDto, RepositoryQueryDto } from './dto/repository-query.dto.js';
 import { RepositoryWebhookConfigurationDto } from './dto/repository-webhook-configuration.dto.js';
 import {
   RepositoryDetailDto,
@@ -60,6 +68,11 @@ class UpsertRepositoryMembershipDto extends createZodDto(ApiUpsertRepositoryMemb
 class SetRepositoryWebhookSecretDto extends createZodDto(ApiSetRepositoryWebhookSecretSchema) {}
 
 const repositoryFieldSchema = {
+  aiTimeLimitMinutes: true,
+  agentTasksEnabledAt: true,
+  agentTimeLimitMinutes: true,
+  codingAgent: true,
+  codingProjectKey: true,
   enabled: true,
   id: true,
   issueRetentionDays: true,
@@ -70,10 +83,25 @@ const repositoryFieldSchema = {
   providerAccountId: true,
   providerRepositoryId: true,
   pullRequestRetentionDays: true,
+  updatesEnabled: true,
+  labelsEnabledAt: true,
+  mergesEnabledAt: true,
   url: true,
   workflowRunCount: true,
   workflowRunRetentionDays: true,
 } as const;
+
+/**
+ * Decide how a switch changes the activation time of an automation.
+ *
+ * @param enabledAt - Current start of the automation, or null while it is disabled.
+ * @param enabled - Requested state, if the request contains one.
+ * @returns The new value, or undefined when the automation already has the requested state.
+ */
+function resolveActivation(enabledAt: Date | null, enabled?: boolean): Date | null | undefined {
+  if (enabled === undefined || enabled === Boolean(enabledAt)) return undefined;
+  return enabled ? new Date() : null;
+}
 
 /** Members of a repository, which only sessions may read. */
 const memberInclude = {
@@ -161,6 +189,24 @@ export class RepositoriesController {
   }
 
   /**
+   * Count the visible repositories for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('group-by')
+  @ApiOperation({ summary: 'Count visible repositories by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupBy(
+    @Req() request: { user: AuthenticatedUser },
+    @Query() query: RepositoryGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.repositories.queryGroups(query, await this.repositories.getReadAbility(request.user));
+  }
+
+  /**
    * Return safe webhook setup metadata for all tracked repositories.
    *
    * @param request - HTTP request carrying the authenticated application user.
@@ -188,7 +234,10 @@ export class RepositoriesController {
   @Get(':id')
   @AcceptsApiToken('repositories:read')
   @ApiOkResponse({ type: RepositoryDetailDto })
-  async findById(@Req() request: { user: AuthenticatedUser }, @Param('id') id: string): Promise<RepositoryDetailDto> {
+  async findById(
+    @Req() request: { user: AuthenticatedUser },
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<RepositoryDetailDto> {
     const ability = await this.repositories.getReadAbility(request.user);
     return RepositoryDetailDto.fromDetailModel(
       await this.repositories.findById<RepositoryResourceModel>(
@@ -221,7 +270,7 @@ export class RepositoriesController {
   @Get(':id/workflow-filters')
   async listWorkflowFilters(
     @Req() request: { user: AuthenticatedUser },
-    @Param('id') repositoryId: string,
+    @Param('id', ParseUUIDPipe) repositoryId: string,
   ): Promise<WorkflowFilterDto[]> {
     return (await this.configuration.listWorkflowFilters(request.user, repositoryId)).map(
       /** Projects each entry using `WorkflowFilterDto.fromModel(filter)`. */ (filter) =>
@@ -244,7 +293,7 @@ export class RepositoriesController {
   @Post(':id/workflow-filters')
   async createWorkflowFilter(
     @Req() request: { user: AuthenticatedUser },
-    @Param('id') repositoryId: string,
+    @Param('id', ParseUUIDPipe) repositoryId: string,
     @Body() body: CreateWorkflowFilterDto,
   ): Promise<WorkflowFilterDto> {
     return WorkflowFilterDto.fromModel(await this.configuration.createWorkflowFilter(request.user, repositoryId, body));
@@ -264,8 +313,8 @@ export class RepositoriesController {
   @HttpCode(204)
   async deleteWorkflowFilter(
     @Req() request: { user: AuthenticatedUser },
-    @Param('id') repositoryId: string,
-    @Param('filterId') filterId: string,
+    @Param('id', ParseUUIDPipe) repositoryId: string,
+    @Param('filterId', ParseUUIDPipe) filterId: string,
   ): Promise<void> {
     await this.configuration.deleteWorkflowFilter(request.user, repositoryId, filterId);
   }
@@ -283,7 +332,7 @@ export class RepositoriesController {
   @Get(':id/memberships')
   async listMemberships(
     @Req() request: { user: AuthenticatedUser },
-    @Param('id') repositoryId: string,
+    @Param('id', ParseUUIDPipe) repositoryId: string,
   ): Promise<RepositoryMembershipDto[]> {
     return (await this.configuration.listMemberships(request.user, repositoryId)).map(
       /** Projects each entry using `RepositoryMembershipDto.fromModel(membership)`. */ (membership) =>
@@ -306,8 +355,8 @@ export class RepositoriesController {
   @Put(':id/memberships/:userId')
   async upsertMembership(
     @Req() request: { user: AuthenticatedUser },
-    @Param('id') repositoryId: string,
-    @Param('userId') userId: string,
+    @Param('id', ParseUUIDPipe) repositoryId: string,
+    @Param('userId', ParseUUIDPipe) userId: string,
     @Body() body: UpsertRepositoryMembershipDto,
   ): Promise<RepositoryMembershipDto> {
     return RepositoryMembershipDto.fromModel(
@@ -329,8 +378,8 @@ export class RepositoriesController {
   @HttpCode(204)
   async deleteMembership(
     @Req() request: { user: AuthenticatedUser },
-    @Param('id') repositoryId: string,
-    @Param('userId') userId: string,
+    @Param('id', ParseUUIDPipe) repositoryId: string,
+    @Param('userId', ParseUUIDPipe) userId: string,
   ): Promise<void> {
     await this.configuration.deleteMembership(request.user, repositoryId, userId);
   }
@@ -350,7 +399,7 @@ export class RepositoriesController {
   @ApiOkResponse({ type: RepositoryWebhookConfigurationDto })
   async setWebhookSecret(
     @Req() request: { user: AuthenticatedUser },
-    @Param('id') repositoryId: string,
+    @Param('id', ParseUUIDPipe) repositoryId: string,
     @Body() body: SetRepositoryWebhookSecretDto,
   ): Promise<RepositoryWebhookConfigurationDto> {
     return this.configuration.setWebhookSecret(request.user, repositoryId, body.webhookSecret);
@@ -370,7 +419,7 @@ export class RepositoriesController {
   @ApiNoContentResponse()
   async clearWebhookSecret(
     @Req() request: { user: AuthenticatedUser },
-    @Param('id') repositoryId: string,
+    @Param('id', ParseUUIDPipe) repositoryId: string,
   ): Promise<void> {
     await this.configuration.clearWebhookSecret(request.user, repositoryId);
   }
@@ -388,11 +437,26 @@ export class RepositoriesController {
   @Patch(':id')
   async update(
     @Req() request: { user: AuthenticatedUser },
-    @Param('id') id: string,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() body: UpdateRepositoryDto,
   ): Promise<RepositoryDto> {
     this.assertAdmin(request.user);
-    return RepositoryDto.fromModel(await this.prisma.repository.update({ where: { id }, data: body }));
+    const { agentTasksEnabled, labelsEnabled, mergesEnabled, ...settings } = body;
+    const repository = await this.prisma.repository.update({ where: { id }, data: settings });
+    // Repeating the current choice keeps the time since which an automation is active.
+    const activation = {
+      agentTasksEnabledAt: resolveActivation(repository.agentTasksEnabledAt, agentTasksEnabled),
+      labelsEnabledAt: resolveActivation(repository.labelsEnabledAt, labelsEnabled),
+      mergesEnabledAt: resolveActivation(repository.mergesEnabledAt, mergesEnabled),
+    };
+    if (Object.values(activation).every(/** Checks one automation. */ (value) => value === undefined))
+      return RepositoryDto.fromModel(repository);
+    return RepositoryDto.fromModel(
+      await this.prisma.repository.update({
+        data: activation,
+        where: { id },
+      }),
+    );
   }
   /**
    * Require the system administrator role before applying an administrative operation.

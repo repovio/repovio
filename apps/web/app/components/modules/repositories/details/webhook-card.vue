@@ -1,24 +1,23 @@
 <template>
   <UCard :ui="{ body: 'space-y-5' }">
     <template #header>
-      <div>
-        <h2 class="font-semibold">
-          {{ $t('repositories.webhook.title') }}
-        </h2>
-        <p class="text-sm text-muted">
-          {{ $t('repositories.webhook.description') }}
-        </p>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">
+            {{ $t('repositories.webhook.title') }}
+          </h2>
+          <p class="text-sm text-muted">
+            {{ $t('repositories.webhook.description') }}
+          </p>
+        </div>
+        <CommonDocsLink area="webhook" />
       </div>
     </template>
 
     <USkeleton v-if="loading" class="h-48 w-full" />
-    <UAlert
-      v-else-if="loadError || !configuration"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('repositories.webhook.loadError')"
-    />
+    <p v-else-if="!configuration" class="text-sm text-muted">
+      {{ $t('pageErrors.unavailable') }}
+    </p>
     <div v-else class="space-y-5">
       <UAlert
         v-if="!publicCallbackUrl"
@@ -96,6 +95,7 @@
         color="neutral"
         icon="i-lucide-book-open"
         variant="subtle"
+        :actions="providerActions"
         :description="$t(`repositories.webhook.instructions.${configuration.providerType}`)"
         :title="$t('repositories.webhook.providerSetup')"
       />
@@ -194,7 +194,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FormSubmitEvent } from '@nuxt/ui';
+import type { ButtonProps, FormSubmitEvent } from '@nuxt/ui';
 import { ApiSetRepositoryWebhookSecretSchema, localizeFormSchema } from '@repovio/schemas';
 import { computed, reactive, ref, watch } from 'vue';
 import { z } from 'zod';
@@ -204,13 +204,15 @@ import { defineEmits, defineProps } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
 import { useDateTime } from '~/composables/use-date-time';
 import type { RepositoryWebhookConfiguration } from '~/types/api/resources';
+import { getWebhookSettingsUrl } from '~/util/webhook-settings';
 
 const { confirmDestructiveAction } = useDestructiveAction();
 const props = defineProps<{
   configuration?: RepositoryWebhookConfiguration;
-  loadError: boolean;
   loading: boolean;
   repositoryId: string;
+  /** Address of the repository at the provider. */
+  repositoryUrl: string;
 }>();
 const emit = defineEmits<{ updated: [configuration: RepositoryWebhookConfiguration] }>();
 
@@ -255,6 +257,22 @@ const lastDelivery = computed(
     props.configuration?.lastDeliveryAt
       ? formatDateTime(props.configuration.lastDeliveryAt)
       : t('repositories.webhook.neverDelivered'),
+);
+const providerActions = computed<ButtonProps[]>(
+  /** Links to the page of the provider that manages the webhooks. */ () =>
+    props.configuration
+      ? [
+          {
+            color: 'neutral',
+            label: t('repositories.webhook.openProvider'),
+            rel: 'noreferrer',
+            target: '_blank',
+            to: getWebhookSettingsUrl(props.repositoryUrl, props.configuration.providerType),
+            trailingIcon: 'i-tabler-external-link',
+            variant: 'soft',
+          },
+        ]
+      : [],
 );
 const publicCallbackUrl = computed(
   /** Derives public callback url from the current reactive dependencies. */ () => {

@@ -20,13 +20,6 @@
       />
     </template>
     <USkeleton v-if="loading" class="h-80 w-full" />
-    <UAlert
-      v-else-if="error"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('securityAlerts.loadError')"
-    />
     <div v-else-if="alert" class="space-y-6">
       <UCard>
         <div class="flex flex-wrap gap-2">
@@ -108,10 +101,12 @@
 <script setup lang="ts">
 import { defineProps } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDateTime } from '~/composables/use-date-time';
 import type { SecurityAlert } from '~/types/api/resources';
 
 const props = defineProps<{ id: string }>();
+const { t } = useI18n();
 const api = useRepovioApi();
 const { formatDateTime } = useDateTime();
 const alert = ref<SecurityAlert | null>(null);
@@ -127,15 +122,19 @@ const locationPath = computed(
   /** Derives location path from the current reactive dependencies. */ () =>
     typeof alert.value?.location?.path === 'string' ? alert.value.location.path : null,
 );
-onMounted(
-  /** Initializes component subscriptions and data after mounting. */ async () => {
-    try {
-      alert.value = (await api.securityAlerts.get(props.id)).data;
-    } catch {
-      error.value = true;
-    } finally {
-      loading.value = false;
-    }
-  },
-);
+/** Load the entry shown on this page. */
+async function load(): Promise<void> {
+  loading.value = true;
+  try {
+    alert.value = (await api.securityAlerts.get(props.id)).data;
+    error.value = false;
+  } catch {
+    error.value = true;
+  } finally {
+    loading.value = false;
+  }
+}
+
+usePageErrors([{ failed: error, label: /** Names the part. */ () => t('securityAlerts.title'), retry: load }]);
+onMounted(/** Loads the entry after mounting. */ () => void load());
 </script>

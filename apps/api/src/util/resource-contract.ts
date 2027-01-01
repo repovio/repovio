@@ -94,6 +94,24 @@ export function ApiErrorResponses(options: { badRequestDescription?: string } = 
   );
 }
 
+/**
+ * Read a filter in JSON notation without changing the types of its values.
+ *
+ * Query Kit converts text that looks like a number or a boolean. A branch or milestone with such a name needs its text.
+ *
+ * @param value - Raw filter of the request.
+ * @returns The filter, or undefined for other notations and invalid JSON.
+ */
+function parseJsonFilter(value: unknown): object | undefined {
+  if (typeof value !== 'string') return undefined;
+  try {
+    const filter: unknown = JSON.parse(value);
+    return filter && typeof filter === 'object' ? filter : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Normalize structured query values before the global Zod validation pipe executes. */
 @Injectable()
 export class PublicQueryPipe implements PipeTransform {
@@ -108,15 +126,20 @@ export class PublicQueryPipe implements PipeTransform {
     if (metadata.type !== 'query' || !value || typeof value !== 'object') return value;
     const scalar: Record<string, unknown> = {};
     const structured: Record<string, unknown> = {};
+    const filters: Record<string, unknown> = {};
     for (const [key, item] of Object.entries(value)) {
+      const filter = key === 'where' ? parseJsonFilter(item) : undefined;
+      if (filter) {
+        filters.where = filter;
+        continue;
+      }
       // Fastify exposes Querry-Kit's indexed array and deep-object keys as literal strings.
       if (key === 'by[0]') {
         structured.by = [item];
         continue;
       }
-      const groupOption = /^(orderBy)\[(state|status|severity)\]$|^(_count)\[(_all)\]$/.exec(key);
-      if (groupOption) {
-        structured[`${groupOption[1] ?? groupOption[3]}.${groupOption[2] ?? groupOption[4]}`] = item;
+      if (/^(orderBy|_count)(\[\w+\])+$/.test(key)) {
+        structured[key.replaceAll(/\[(\w+)\]/g, '.$1')] = item;
         continue;
       }
       const root = key.split(/[.[\]]/)[0];
@@ -124,7 +147,7 @@ export class PublicQueryPipe implements PipeTransform {
         structured[key] = item;
       else scalar[key] = item;
     }
-    return { ...scalar, ...parseQueryObject(structured) };
+    return { ...scalar, ...parseQueryObject(structured), ...filters };
   }
 }
 

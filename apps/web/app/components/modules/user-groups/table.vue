@@ -8,6 +8,7 @@
     :title="$t('userGroups.title')"
   >
     <template #actions>
+      <CommonDocsLink area="userGroups" />
       <CommonTableSearch
         v-model="search"
         :label="$t('querrykit.table.search.placeholder')"
@@ -18,12 +19,27 @@
           <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
         </template>
       </QTableSorting>
-      <UButton icon="i-lucide-plus" :label="$t('userGroups.create')" @click="edit(null)" />
+      <UButton
+        data-guide="user-group-create"
+        icon="i-lucide-plus"
+        :label="$t('userGroups.create')"
+        @click="edit(null)"
+      />
     </template>
-    <template v-if="error || actionError" #before-table>
-      <UAlert class="m-4" color="error" :title="$t(actionError ? 'userGroups.saveError' : 'userGroups.loadError')" />
+    <template v-if="actionError" #before-table>
+      <div class="p-4 sm:px-6">
+        <UAlert color="error" icon="i-lucide-circle-alert" variant="subtle" :title="$t('userGroups.saveError')" />
+      </div>
     </template>
-    <UTable class="min-h-0 flex-1" :columns="columns" :data="items" :loading="loading" :empty="$t('userGroups.empty')">
+    <UTable
+      class="min-h-0 flex-1"
+      data-guide="table"
+      :aria-busy="loading"
+      :columns="columns"
+      :data="items"
+      :loading="loading"
+      :empty="$t(error ? 'pageErrors.unavailable' : 'userGroups.empty')"
+    >
       <template #createdAt-cell="{ row }">
         {{ formatDateTime(row.original.createdAt) }}
       </template>
@@ -85,6 +101,7 @@
 import { type SortingField } from '@querry-kit/nuxt-ui/types';
 import { computed, onMounted, ref } from 'vue';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useTable } from '~/composables/api/table';
 import { useDestructiveAction } from '~/composables/app/destructive-action';
 import { useDateTime } from '~/composables/use-date-time';
@@ -126,6 +143,13 @@ const editOpen = ref(false);
 const membersOpen = ref(false);
 const pending = ref('');
 const actionError = ref(false);
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(error.value),
+    label: /** Names the part. */ () => t('userGroups.title'),
+    retry: table.refresh,
+  },
+]);
 onMounted(/** Initializes persisted Query Kit state and the first group page. */ () => void table.initialize());
 
 /** Opens a new-group or rename dialog. */

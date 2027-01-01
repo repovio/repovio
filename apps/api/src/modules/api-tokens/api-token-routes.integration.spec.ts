@@ -11,6 +11,8 @@ const openRoutes: Record<string, readonly ApiTokenPermission[]> = {
   'GET /issues/:id': ['work-items:read'],
   'GET /issues/filter-options': ['work-items:read'],
   'GET /issues/summary': ['work-items:read'],
+  'GET /package-updates': ['packages:read'],
+  'GET /package-updates/overview': ['packages:read'],
   'GET /pull-requests': ['work-items:read'],
   'GET /pull-requests/:id': ['work-items:read'],
   'GET /pull-requests/filter-options': ['work-items:read'],
@@ -22,8 +24,33 @@ const openRoutes: Record<string, readonly ApiTokenPermission[]> = {
   'GET /security-alerts/:id': ['security-alerts:read'],
   'GET /security-alerts/filter-options': ['security-alerts:read'],
   'GET /security-alerts/summary': ['security-alerts:read'],
+  'GET /update-requests': ['packages:read'],
+  'GET /update-requests/:id': ['packages:read'],
   'GET /workflow-runs': ['workflow-runs:read'],
+  'GET /workflow-runs/awaiting-approval': ['workflow-runs:read'],
   'GET /workflow-runs/needs-attention': ['workflow-runs:read'],
+  'GET /work-items': ['work-items:read'],
+  'GET /work-items/:id': ['work-items:read'],
+  'GET /work-items/:id/comments': ['work-items:read'],
+  'GET /work-items/summary': ['work-items:read'],
+  'POST /runner/jobs/:id/heartbeat': ['runner:packages'],
+  'POST /runner/jobs/:id/result': ['runner:packages'],
+  'POST /runner/jobs/claim': ['runner:packages'],
+  'POST /runner/work-item-tasks/:id/heartbeat': ['runner:labels', 'runner:merge', 'runner:agent'],
+  'POST /runner/work-item-tasks/:id/result': ['runner:labels', 'runner:merge', 'runner:agent'],
+  'POST /runner/work-item-tasks/claim': ['runner:labels', 'runner:merge', 'runner:agent'],
+  'PUT /runner/repositories/:id/inventory': ['runner:packages'],
+};
+
+/** Answers of permitted writes to an empty body. Reads answer 200, or 404 for an unknown record. */
+const writeStatus: Record<string, number> = {
+  'POST /runner/jobs/:id/heartbeat': 400,
+  'POST /runner/jobs/:id/result': 400,
+  'POST /runner/jobs/claim': 204,
+  'POST /runner/work-item-tasks/:id/heartbeat': 400,
+  'POST /runner/work-item-tasks/:id/result': 400,
+  'POST /runner/work-item-tasks/claim': 400,
+  'PUT /runner/repositories/:id/inventory': 400,
 };
 
 /** Routes without authentication or with their own. They ignore API tokens. */
@@ -88,7 +115,7 @@ describe('routes for API tokens', /** Shares one application with isolated recor
     expect(accepted.sort()).toEqual(Object.keys(openRoutes).sort());
   });
 
-  it('answers each open route only with its permission', /** Verifies 200 or 404 with and 403 without the permission. */ async () => {
+  it('answers each open route only with its permission', /** Verifies the answer with and 403 without the permission. */ async () => {
     for (const [route, permissions] of Object.entries(openRoutes)) {
       const others = apiTokenPermissions.filter(
         /** Keeps permissions of other routes. */ (permission) => !permissions.includes(permission),
@@ -96,7 +123,7 @@ describe('routes for API tokens', /** Shares one application with isolated recor
       expect([route, (await fixture.call(route, await issue(others))).statusCode]).toEqual([route, 403]);
       for (const permission of permissions) {
         const { statusCode } = await fixture.call(route, await issue([permission]));
-        expect([route, statusCode]).toEqual([route, route.includes(':id') ? 404 : 200]);
+        expect([route, statusCode]).toEqual([route, writeStatus[route] ?? (route.includes(':id') ? 404 : 200)]);
       }
     }
   });

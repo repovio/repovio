@@ -11,6 +11,8 @@ description: '检查通知结果和每次尝试的安全交付详细信息。'
 
 打开其主题、请求者（存在时）、通道、状态和每次尝试时间戳、设备标签和错误的交付。秘密、原始传输目的地和提供商凭证永远不会返回。浏览器推送交付可以包含对单独订阅设备的尝试。
 
+如果事件属于某个[摘要](/docs/next/notifications#choose-immediate-messages-or-digests)，**摘要** 会显示其预定发送时间。
+
 <a id="interpret-outcomes"></a>
 
 ## 解释结果

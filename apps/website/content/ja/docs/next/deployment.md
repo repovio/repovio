@@ -124,6 +124,34 @@ docker compose logs migrate
 
 ### ステップ 4: 更新が完了したと判断する前に、正常性エンドポイントとプロキシが提供するダッシュボードを確認します。
 
+<a id="database-update-missing"></a>
+
+## データベースの更新が未適用です
+
+更新後、Repovio は API イメージのマイグレーションをデータベースと比較します。未適用または失敗したものがあると、すべてのページに **データベースの更新が未適用です** と表示され、データは読み込まれません。API はステータス 503 とコード `DATABASE_SCHEMA_OUTDATED` を返し、バックグラウンドジョブは一時停止します。プロバイダーの Webhook にも同じステータスが返るため、プロバイダー側から再送できます。
+
+1. 状態を確認します。`"schema":"outdated"` であれば、この問題が起きています。
+
+   ```bash
+   curl http://127.0.0.1:3001/api/health
+   ```
+
+2. `migrate` サービスの出力を確認します。不足しているマイグレーションは API のログに表示されます。
+
+   ```bash
+   docker compose logs migrate
+   docker compose logs api
+   ```
+
+3. [データベースのバックアップ](#database-backup)を作成してから、保留中のマイグレーションを適用します。
+
+   ```bash
+   docker compose pull migrate
+   docker compose run --rm migrate
+   ```
+
+Repovio は 15 秒以内にデータベースを再確認し、再起動せずに動作を再開します。開いているページは自動的に再読み込みされます。
+
 <a id="database-backup"></a>
 
 ## データベースのバックアップ

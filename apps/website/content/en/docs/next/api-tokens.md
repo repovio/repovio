@@ -19,12 +19,13 @@ than you. MCP clients need an [MCP token](/docs/next/mcp) instead.
 
 ## Permissions
 
-| Permission                        | Paths                                             |
-| --------------------------------- | ------------------------------------------------- |
-| **Read repositories**             | `GET /api/v1/repositories`                        |
-| **Read issues and pull requests** | `GET /api/v1/issues`, `GET /api/v1/pull-requests` |
-| **Read workflow runs**            | `GET /api/v1/workflow-runs`                       |
-| **Read security alerts**          | `GET /api/v1/security-alerts`                     |
+| Permission                        | Paths                                                        |
+| --------------------------------- | ------------------------------------------------------------ |
+| **Read repositories**             | `GET /api/v1/repositories`                                   |
+| **Read issues and pull requests** | `GET /api/v1/issues`, `GET /api/v1/pull-requests`            |
+| **Read workflow runs**            | `GET /api/v1/workflow-runs`                                  |
+| **Read package updates**          | `GET /api/v1/package-updates`, `GET /api/v1/update-requests` |
+| **Read security alerts**          | `GET /api/v1/security-alerts`                                |
 
 Repovio checks your current rights with every request. If you lose access to a repository, your tokens lose it too. Only
 managers and administrators can grant access to security alerts, and only for repositories that they manage.

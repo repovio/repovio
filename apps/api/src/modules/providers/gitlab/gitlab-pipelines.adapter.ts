@@ -787,6 +787,7 @@ export class GitLabPipelinesAdapter implements ProviderAdapter {
       body: pullRequest.description ?? null,
       closedAt: pullRequest.closed_at ? new Date(pullRequest.closed_at) : null,
       draft: pullRequest.draft ?? pullRequest.work_in_progress ?? false,
+      headSha: null,
       labels: (pullRequest.labels ?? []).map(
         /** Projects each entry using the labels mapping. */ (name) => ({
           color: labels.get(name.toLocaleLowerCase('en-US'))?.color.replace(/^#/, '') ?? null,

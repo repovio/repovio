@@ -1,8 +1,16 @@
 import type { Form, FormSubmitEvent } from '@nuxt/ui';
-import { ApiCreateNotificationChannelSchema, ApiUpdateNotificationChannelSchema } from '@repovio/schemas';
+import {
+  ApiCreateNotificationChannelSchema,
+  ApiNotificationDeliveryModeSchema,
+  ApiUpdateNotificationChannelSchema,
+  notificationChannelTypes,
+  notificationDeliveryModes,
+  urgentSeverities,
+} from '@repovio/schemas';
 import { isAxiosError } from 'axios';
 import { computed, ref, watch, type Ref } from 'vue';
 import { z } from 'zod';
+import { notificationEventTypes, type NotificationEventState } from '../../util/notification-event-groups';
 import { getUserIdentityLabel, type UserIdentity } from '../../utils/user-identity';
 
 import type { BrowserPushAvailability } from './browser-push-state';
@@ -12,9 +20,11 @@ import type {
   NotificationChannel,
   NotificationChannelConfiguration,
   NotificationChannelType,
+  NotificationDeliveryMode,
   NotificationEventSubscription,
   NotificationEventType,
   NotificationRulePreview,
+  UrgentSeverity,
 } from '~/types/api/resources';
 
 /** Reactive input for a channel draft; stored credentials are never read back. */
@@ -52,24 +62,7 @@ export function useNotificationChannelDraft(
   const preview = ref<NotificationRulePreview | null>(null);
   const previewStatus = ref<NotificationRulePreview['status'] | 'INSUFFICIENT_PERMISSION' | 'ERROR' | null>(null);
   const previewing = ref(false);
-  const eventTypes: NotificationEventType[] = [
-    'WORKFLOW_RUN_SUCCEEDED',
-    'WORKFLOW_RUN_FAILED',
-    'WORKFLOW_RUN_RECOVERED',
-    'PULL_REQUEST_OPENED',
-    'PULL_REQUEST_CLOSED',
-    'PULL_REQUEST_REOPENED',
-    'PULL_REQUEST_MERGED',
-    'ISSUE_OPENED',
-    'ISSUE_CLOSED',
-    'ISSUE_REOPENED',
-    'DEPENDENCY_ALERT_OPENED',
-    'DEPENDENCY_ALERT_RESOLVED',
-    'CODE_ALERT_OPENED',
-    'CODE_ALERT_RESOLVED',
-    'SECRET_ALERT_OPENED',
-    'SECRET_ALERT_RESOLVED',
-  ];
+  const eventTypes = notificationEventTypes;
   const eventStates = ref(
     Object.fromEntries(
       eventTypes.map(
@@ -77,11 +70,13 @@ export function useNotificationChannelDraft(
           eventType,
         ) => [eventType, { repositoryIds: [] as string[], selected: false, workflowPatterns: '' }],
       ),
-    ) as Record<NotificationEventType, { repositoryIds: string[]; selected: boolean; workflowPatterns: string }>,
+    ) as Record<NotificationEventType, NotificationEventState>,
   );
   const form = ref({
     appriseUrl: '',
     browserRecipientUserIds: [] as string[],
+    chatId: '',
+    deliveryMode: 'IMMEDIATE' as NotificationDeliveryMode,
     enabled: true,
     eventStates: eventStates.value,
     replaceConfiguration: false,
@@ -98,6 +93,7 @@ export function useNotificationChannelDraft(
     token: '',
     topic: '',
     type: 'EMAIL' as NotificationChannelType,
+    urgentSeverity: 'HIGH' as NonNullable<UrgentSeverity> | 'NONE',
     username: '',
     webhookUrl: '',
   });
@@ -105,6 +101,8 @@ export function useNotificationChannelDraft(
   const channelFormBaseSchema = ApiCreateNotificationChannelSchema.pick({ name: true, enabled: true }).extend({
     appriseUrl: z.string(),
     browserRecipientUserIds: z.array(z.string()),
+    chatId: z.string(),
+    deliveryMode: ApiNotificationDeliveryModeSchema,
     enabled: z.boolean(),
     eventStates: z.record(
       z.string(),
@@ -130,6 +128,7 @@ export function useNotificationChannelDraft(
     token: z.string(),
     topic: z.string(),
     type: ApiCreateNotificationChannelSchema.shape.type.unwrap(),
+    urgentSeverity: z.enum([...urgentSeverities, 'NONE']),
     username: z.string(),
     webhookUrl: z.string(),
   });
@@ -144,6 +143,7 @@ export function useNotificationChannelDraft(
           const input = {
             browserRecipientUserIds: data.type === 'BROWSER_PUSH' ? data.browserRecipientUserIds : [],
             configuration: configuration(data),
+            ...schedule(data),
             enabled: data.enabled,
             eventSubscriptions: eventSubscriptions(data.eventStates),
             name: data.name.trim(),
@@ -159,7 +159,8 @@ export function useNotificationChannelDraft(
                 const field = issue.path[2];
                 fail(subscription && field ? `eventStates.${subscription.eventType}.${String(field)}` : 'eventStates');
               } else if (root === 'configuration') {
-                fail(String(issue.path[1] ?? 'type'));
+                const field = String(issue.path[1] ?? 'type');
+                fail(field === 'botToken' ? 'token' : field);
               } else fail(root);
             }
           }
@@ -190,6 +191,9 @@ export function useNotificationChannelDraft(
           } else if (data.type === 'NTFY') {
             if (data.serverUrl.trim() && !httpUrl(data.serverUrl)) fail('serverUrl');
             if (!data.topic.trim()) fail('topic');
+          } else if (data.type === 'TELEGRAM') {
+            if (!data.token.trim()) fail('token');
+            if (!data.chatId.trim()) fail('chatId');
           } else if (data.type === 'DISCORD') {
             if (!httpUrl(data.webhookUrl)) fail('webhookUrl');
             else {
@@ -234,7 +238,7 @@ export function useNotificationChannelDraft(
   );
   const typeOptions = computed(
     /** Derives type options from the current reactive dependencies. */ () =>
-      (['EMAIL', 'GOTIFY', 'NTFY', 'DISCORD', 'BROWSER_PUSH', 'CUSTOM_APPRISE'] as NotificationChannelType[]).map(
+      notificationChannelTypes.map(
         /** Projects each entry using `({ disabled: value === 'BROWSER_PUSH' && !props.browserPushAvailable, label: t(`notifications.channelTypes.${value}`), value, })`. */
         (value) => ({
           disabled: value === 'BROWSER_PUSH' && !props.browserPushAvailable,
@@ -250,6 +254,18 @@ export function useNotificationChannelDraft(
           label: t(`notifications.security.${value}`),
           value,
         }),
+      ),
+  );
+  const deliveryModeOptions = computed(
+    /** Derives the delivery modes with localized labels. */ () =>
+      notificationDeliveryModes.map(
+        /** Labels a delivery mode. */ (value) => ({ label: t(`notifications.deliveryModes.${value}`), value }),
+      ),
+  );
+  const urgentSeverityOptions = computed(
+    /** Derives the lowest severities that bypass a digest, ending with none. */ () =>
+      [...urgentSeverities, 'NONE' as const].map(
+        /** Labels a severity. */ (value) => ({ label: t(`notifications.urgentSeverities.${value}`), value }),
       ),
   );
   const gotifyPriorityOptions = ['low', 'moderate', 'normal', 'high'];
@@ -292,6 +308,8 @@ export function useNotificationChannelDraft(
         appriseUrl: '',
         browserRecipientUserIds:
           props.channel?.browserRecipients.map(/** Projects each entry using `id`. */ ({ id }) => id) ?? [],
+        chatId: '',
+        deliveryMode: props.channel?.deliveryMode ?? 'IMMEDIATE',
         enabled: props.channel?.enabled ?? true,
         from: '',
         name: props.channel?.name ?? '',
@@ -306,6 +324,7 @@ export function useNotificationChannelDraft(
         token: '',
         topic: '',
         type: props.channel?.type ?? 'EMAIL',
+        urgentSeverity: props.channel ? (props.channel.urgentSeverity ?? 'NONE') : 'HIGH',
         username: '',
         webhookUrl: '',
       });
@@ -412,9 +431,21 @@ export function useNotificationChannelDraft(
         username: data.username.trim() || undefined,
       };
     }
+    if (data.type === 'TELEGRAM') return { botToken: data.token.trim(), chatId: data.chatId.trim() };
     if (data.type === 'DISCORD') return { webhookUrl: data.webhookUrl.trim() };
     if (data.type === 'CUSTOM_APPRISE') return { url: data.appriseUrl.trim() };
     return undefined;
+  }
+
+  /** Reads the delivery mode and the lowest severity that bypasses its digest. */
+  function schedule(data: ChannelForm): {
+    deliveryMode: NotificationDeliveryMode;
+    urgentSeverity: UrgentSeverity | null;
+  } {
+    return {
+      deliveryMode: data.deliveryMode,
+      urgentSeverity: data.urgentSeverity === 'NONE' ? null : data.urgentSeverity,
+    };
   }
 
   /** Saves channel dialog. */
@@ -428,6 +459,7 @@ export function useNotificationChannelDraft(
         await api.notificationChannels.update(props.channel.id, {
           browserRecipientUserIds: data.type === 'BROWSER_PUSH' ? data.browserRecipientUserIds : [],
           configuration: configuration(data),
+          ...schedule(data),
           enabled: data.enabled,
           eventSubscriptions: subscriptions,
           name: data.name.trim(),
@@ -436,6 +468,7 @@ export function useNotificationChannelDraft(
         await api.notificationChannels.create({
           browserRecipientUserIds: data.type === 'BROWSER_PUSH' ? data.browserRecipientUserIds : [],
           configuration: configuration(data),
+          ...schedule(data),
           enabled: data.enabled,
           eventSubscriptions: subscriptions,
           name: data.name.trim(),
@@ -456,6 +489,7 @@ export function useNotificationChannelDraft(
   function clearSecrets(): void {
     Object.assign(form.value, {
       appriseUrl: '',
+      chatId: '',
       port: 587,
       security: 'STARTTLS',
       priority: 'normal',
@@ -487,7 +521,7 @@ export function useNotificationChannelDraft(
   function nextStep(): boolean {
     if (!open.value || submitting.value || persisted.value || previewing.value || step.value >= 3) return false;
     const result = channelFormSchema.value.safeParse(form.value);
-    const identity = ['name', 'type', 'enabled'];
+    const identity = ['name', 'type', 'enabled', 'deliveryMode', 'urgentSeverity'];
     const errors = result.success
       ? []
       : result.error.issues
@@ -562,6 +596,8 @@ export function useNotificationChannelDraft(
     repositoryOptions,
     userOptions,
     securityOptions,
+    deliveryModeOptions,
+    urgentSeverityOptions,
     gotifyPriorityOptions,
     ntfyPriorityOptions,
     showConfiguration,

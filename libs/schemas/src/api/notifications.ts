@@ -2,6 +2,12 @@ import { z } from 'zod';
 
 import { resourceQuerySchema, resourceQuerySchemas } from '../queries.js';
 
+import {
+  ApiNotificationChannelTypeSchema,
+  ApiNotificationDeliveryModeSchema,
+  ApiNotificationEventTypeSchema,
+  ApiUrgentSeveritySchema,
+} from './notification-values.js';
 import { httpsUrlSchema, optionalInput } from './validation.js';
 
 /** Shared BrowserPushStatus boundary schema. */
@@ -24,24 +30,7 @@ export const ApiRemoveBrowserPushSubscriptionSchema = z.strictObject({
 
 /** Shared NotificationEventSubscriptionInput boundary schema. */
 export const ApiNotificationEventSubscriptionInputSchema = z.strictObject({
-  eventType: z.union([
-    z.literal('WORKFLOW_RUN_SUCCEEDED'),
-    z.literal('WORKFLOW_RUN_FAILED'),
-    z.literal('WORKFLOW_RUN_RECOVERED'),
-    z.literal('PULL_REQUEST_OPENED'),
-    z.literal('PULL_REQUEST_CLOSED'),
-    z.literal('PULL_REQUEST_REOPENED'),
-    z.literal('PULL_REQUEST_MERGED'),
-    z.literal('ISSUE_OPENED'),
-    z.literal('ISSUE_CLOSED'),
-    z.literal('ISSUE_REOPENED'),
-    z.literal('DEPENDENCY_ALERT_OPENED'),
-    z.literal('DEPENDENCY_ALERT_RESOLVED'),
-    z.literal('CODE_ALERT_OPENED'),
-    z.literal('CODE_ALERT_RESOLVED'),
-    z.literal('SECRET_ALERT_OPENED'),
-    z.literal('SECRET_ALERT_RESOLVED'),
-  ]),
+  eventType: ApiNotificationEventTypeSchema,
   repositoryIds: optionalInput(
     z
       .array(z.uuid())
@@ -69,24 +58,7 @@ export const ApiNotificationRulePreviewInputSchema = z.strictObject({
 
 /** Shared NotificationRulePreviewMatch boundary schema. */
 export const ApiNotificationRulePreviewMatchSchema = z.strictObject({
-  eventType: z.union([
-    z.literal('WORKFLOW_RUN_SUCCEEDED'),
-    z.literal('WORKFLOW_RUN_FAILED'),
-    z.literal('WORKFLOW_RUN_RECOVERED'),
-    z.literal('PULL_REQUEST_OPENED'),
-    z.literal('PULL_REQUEST_CLOSED'),
-    z.literal('PULL_REQUEST_REOPENED'),
-    z.literal('PULL_REQUEST_MERGED'),
-    z.literal('ISSUE_OPENED'),
-    z.literal('ISSUE_CLOSED'),
-    z.literal('ISSUE_REOPENED'),
-    z.literal('DEPENDENCY_ALERT_OPENED'),
-    z.literal('DEPENDENCY_ALERT_RESOLVED'),
-    z.literal('CODE_ALERT_OPENED'),
-    z.literal('CODE_ALERT_RESOLVED'),
-    z.literal('SECRET_ALERT_OPENED'),
-    z.literal('SECRET_ALERT_RESOLVED'),
-  ]),
+  eventType: ApiNotificationEventTypeSchema,
   id: z.string(),
   repositoryName: z.string(),
   repositoryOwner: z.string(),
@@ -96,33 +68,7 @@ export const ApiNotificationRulePreviewMatchSchema = z.strictObject({
 
 /** Shared NotificationRulePreview boundary schema. */
 export const ApiNotificationRulePreviewSchema = z.strictObject({
-  matches: z.array(
-    z.strictObject({
-      eventType: z.union([
-        z.literal('WORKFLOW_RUN_SUCCEEDED'),
-        z.literal('WORKFLOW_RUN_FAILED'),
-        z.literal('WORKFLOW_RUN_RECOVERED'),
-        z.literal('PULL_REQUEST_OPENED'),
-        z.literal('PULL_REQUEST_CLOSED'),
-        z.literal('PULL_REQUEST_REOPENED'),
-        z.literal('PULL_REQUEST_MERGED'),
-        z.literal('ISSUE_OPENED'),
-        z.literal('ISSUE_CLOSED'),
-        z.literal('ISSUE_REOPENED'),
-        z.literal('DEPENDENCY_ALERT_OPENED'),
-        z.literal('DEPENDENCY_ALERT_RESOLVED'),
-        z.literal('CODE_ALERT_OPENED'),
-        z.literal('CODE_ALERT_RESOLVED'),
-        z.literal('SECRET_ALERT_OPENED'),
-        z.literal('SECRET_ALERT_RESOLVED'),
-      ]),
-      id: z.string(),
-      repositoryName: z.string(),
-      repositoryOwner: z.string(),
-      url: z.string(),
-      workflowName: z.string(),
-    }),
-  ),
+  matches: z.array(ApiNotificationRulePreviewMatchSchema),
   status: z.union([
     z.literal('MATCHES'),
     z.literal('NO_RESULTS'),
@@ -136,36 +82,12 @@ export const ApiNotificationRulePreviewSchema = z.strictObject({
 export const ApiNotificationChannelSchema = z.strictObject({
   id: z.string(),
   name: z.string(),
-  type: z.union([
-    z.literal('EMAIL'),
-    z.literal('GOTIFY'),
-    z.literal('NTFY'),
-    z.literal('DISCORD'),
-    z.literal('CUSTOM_APPRISE'),
-    z.literal('BROWSER_PUSH'),
-  ]),
+  type: ApiNotificationChannelTypeSchema,
   enabled: z.boolean(),
   urlScheme: z.union([z.null(), z.string()]),
   eventSubscriptions: z.array(
     z.strictObject({
-      eventType: z.union([
-        z.literal('WORKFLOW_RUN_SUCCEEDED'),
-        z.literal('WORKFLOW_RUN_FAILED'),
-        z.literal('WORKFLOW_RUN_RECOVERED'),
-        z.literal('PULL_REQUEST_OPENED'),
-        z.literal('PULL_REQUEST_CLOSED'),
-        z.literal('PULL_REQUEST_REOPENED'),
-        z.literal('PULL_REQUEST_MERGED'),
-        z.literal('ISSUE_OPENED'),
-        z.literal('ISSUE_CLOSED'),
-        z.literal('ISSUE_REOPENED'),
-        z.literal('DEPENDENCY_ALERT_OPENED'),
-        z.literal('DEPENDENCY_ALERT_RESOLVED'),
-        z.literal('CODE_ALERT_OPENED'),
-        z.literal('CODE_ALERT_RESOLVED'),
-        z.literal('SECRET_ALERT_OPENED'),
-        z.literal('SECRET_ALERT_RESOLVED'),
-      ]),
+      eventType: ApiNotificationEventTypeSchema,
       repositoryIds: z.array(z.string()),
       workflowPatterns: z.array(z.string()),
     }),
@@ -180,23 +102,47 @@ export const ApiNotificationChannelSchema = z.strictObject({
   ),
   canManage: z.boolean(),
   requiresReconfiguration: z.boolean(),
+  deliveryMode: ApiNotificationDeliveryModeSchema,
+  urgentSeverity: ApiUrgentSeveritySchema,
   createdAt: z.iso.datetime({ offset: true }),
   updatedAt: z.iso.datetime({ offset: true }),
 });
 
+/** Write-only destination of a channel, which depends on its type. */
+export const ApiNotificationChannelConfigurationSchema = z.union([
+  z.strictObject({
+    from: z.string(),
+    password: z.string().optional(),
+    port: z.number().optional(),
+    recipients: z.array(z.string()),
+    security: z.union([z.literal('NONE'), z.literal('STARTTLS'), z.literal('TLS')]),
+    smtpHost: z.string(),
+    username: z.string().optional(),
+  }),
+  z.strictObject({
+    priority: z.union([z.literal('low'), z.literal('moderate'), z.literal('normal'), z.literal('high')]).optional(),
+    serverUrl: z.string(),
+    token: z.string(),
+  }),
+  z.strictObject({
+    password: z.string().optional(),
+    priority: z
+      .union([z.literal('default'), z.literal('low'), z.literal('high'), z.literal('min'), z.literal('max')])
+      .optional(),
+    serverUrl: z.string().optional(),
+    token: z.string().optional(),
+    topic: z.string(),
+    username: z.string().optional(),
+  }),
+  z.strictObject({ webhookUrl: z.string() }),
+  z.strictObject({ botToken: z.string(), chatId: z.string() }),
+  z.strictObject({ url: z.string() }),
+]);
+
 /** Shared CreateNotificationChannel boundary schema. */
 export const ApiCreateNotificationChannelSchema = z.strictObject({
   name: z.string().max(255),
-  type: optionalInput(
-    z.union([
-      z.literal('EMAIL'),
-      z.literal('GOTIFY'),
-      z.literal('NTFY'),
-      z.literal('DISCORD'),
-      z.literal('CUSTOM_APPRISE'),
-      z.literal('BROWSER_PUSH'),
-    ]),
-  ),
+  type: optionalInput(ApiNotificationChannelTypeSchema),
   eventSubscriptions: z.array(ApiNotificationEventSubscriptionInputSchema).min(1),
   browserRecipientUserIds: optionalInput(
     z
@@ -207,38 +153,11 @@ export const ApiCreateNotificationChannelSchema = z.strictObject({
         { message: 'Duplicate values are not allowed.' },
       ),
   ),
-  configuration: optionalInput(
-    z.union([
-      z.strictObject({
-        from: z.string(),
-        password: z.string().optional(),
-        port: z.number().optional(),
-        recipients: z.array(z.string()),
-        security: z.union([z.literal('NONE'), z.literal('STARTTLS'), z.literal('TLS')]),
-        smtpHost: z.string(),
-        username: z.string().optional(),
-      }),
-      z.strictObject({
-        priority: z.union([z.literal('low'), z.literal('moderate'), z.literal('normal'), z.literal('high')]).optional(),
-        serverUrl: z.string(),
-        token: z.string(),
-      }),
-      z.strictObject({
-        password: z.string().optional(),
-        priority: z
-          .union([z.literal('default'), z.literal('low'), z.literal('high'), z.literal('min'), z.literal('max')])
-          .optional(),
-        serverUrl: z.string().optional(),
-        token: z.string().optional(),
-        topic: z.string(),
-        username: z.string().optional(),
-      }),
-      z.strictObject({ webhookUrl: z.string() }),
-      z.strictObject({ url: z.string() }),
-    ]),
-  ),
+  configuration: optionalInput(ApiNotificationChannelConfigurationSchema),
   url: optionalInput(z.string().max(4096)),
   enabled: optionalInput(z.boolean()),
+  deliveryMode: ApiNotificationDeliveryModeSchema.optional(),
+  urgentSeverity: ApiUrgentSeveritySchema.optional(),
 });
 
 /** Shared UpdateNotificationChannel boundary schema. */
@@ -254,38 +173,11 @@ export const ApiUpdateNotificationChannelSchema = z.strictObject({
         { message: 'Duplicate values are not allowed.' },
       ),
   ),
-  configuration: optionalInput(
-    z.union([
-      z.strictObject({
-        from: z.string(),
-        password: z.string().optional(),
-        port: z.number().optional(),
-        recipients: z.array(z.string()),
-        security: z.union([z.literal('NONE'), z.literal('STARTTLS'), z.literal('TLS')]),
-        smtpHost: z.string(),
-        username: z.string().optional(),
-      }),
-      z.strictObject({
-        priority: z.union([z.literal('low'), z.literal('moderate'), z.literal('normal'), z.literal('high')]).optional(),
-        serverUrl: z.string(),
-        token: z.string(),
-      }),
-      z.strictObject({
-        password: z.string().optional(),
-        priority: z
-          .union([z.literal('default'), z.literal('low'), z.literal('high'), z.literal('min'), z.literal('max')])
-          .optional(),
-        serverUrl: z.string().optional(),
-        token: z.string().optional(),
-        topic: z.string(),
-        username: z.string().optional(),
-      }),
-      z.strictObject({ webhookUrl: z.string() }),
-      z.strictObject({ url: z.string() }),
-    ]),
-  ),
+  configuration: optionalInput(ApiNotificationChannelConfigurationSchema),
   url: optionalInput(z.string().max(4096)),
   enabled: optionalInput(z.boolean()),
+  deliveryMode: ApiNotificationDeliveryModeSchema.optional(),
+  urgentSeverity: ApiUrgentSeveritySchema.optional(),
 });
 
 /** Shared NotificationDeliveryAttempt boundary schema. */
@@ -293,14 +185,7 @@ export const ApiNotificationDeliveryAttemptSchema = z.strictObject({
   id: z.string(),
   notificationChannelId: z.string(),
   notificationChannelName: z.string(),
-  notificationChannelType: z.union([
-    z.literal('EMAIL'),
-    z.literal('GOTIFY'),
-    z.literal('NTFY'),
-    z.literal('DISCORD'),
-    z.literal('CUSTOM_APPRISE'),
-    z.literal('BROWSER_PUSH'),
-  ]),
+  notificationChannelType: ApiNotificationChannelTypeSchema,
   browserPushSubscriptionId: z.union([z.null(), z.string()]),
   deviceLabel: z.union([z.null(), z.string()]),
   attempt: z.number(),
@@ -313,35 +198,10 @@ export const ApiNotificationDeliveryAttemptSchema = z.strictObject({
 export const ApiNotificationDeliverySchema = z.strictObject({
   id: z.string(),
   kind: z.union([z.literal('EVENT'), z.literal('TEST')]),
-  eventType: z.union([
-    z.null(),
-    z.literal('WORKFLOW_RUN_SUCCEEDED'),
-    z.literal('WORKFLOW_RUN_FAILED'),
-    z.literal('WORKFLOW_RUN_RECOVERED'),
-    z.literal('PULL_REQUEST_OPENED'),
-    z.literal('PULL_REQUEST_CLOSED'),
-    z.literal('PULL_REQUEST_REOPENED'),
-    z.literal('PULL_REQUEST_MERGED'),
-    z.literal('ISSUE_OPENED'),
-    z.literal('ISSUE_CLOSED'),
-    z.literal('ISSUE_REOPENED'),
-    z.literal('DEPENDENCY_ALERT_OPENED'),
-    z.literal('DEPENDENCY_ALERT_RESOLVED'),
-    z.literal('CODE_ALERT_OPENED'),
-    z.literal('CODE_ALERT_RESOLVED'),
-    z.literal('SECRET_ALERT_OPENED'),
-    z.literal('SECRET_ALERT_RESOLVED'),
-  ]),
+  eventType: ApiNotificationEventTypeSchema.nullable(),
   notificationChannelId: z.string(),
   notificationChannelName: z.string(),
-  notificationChannelType: z.union([
-    z.literal('EMAIL'),
-    z.literal('GOTIFY'),
-    z.literal('NTFY'),
-    z.literal('DISCORD'),
-    z.literal('CUSTOM_APPRISE'),
-    z.literal('BROWSER_PUSH'),
-  ]),
+  notificationChannelType: ApiNotificationChannelTypeSchema,
   repositoryId: z.union([z.null(), z.string()]),
   repositoryOwner: z.union([z.null(), z.string()]),
   repositoryName: z.union([z.null(), z.string()]),
@@ -351,6 +211,8 @@ export const ApiNotificationDeliverySchema = z.strictObject({
     z.literal('PULL_REQUEST'),
     z.literal('ISSUE'),
     z.literal('SECURITY_ALERT'),
+    z.literal('PACKAGE_UPDATE'),
+    z.literal('UPDATE_REQUEST'),
   ]),
   subjectTitle: z.union([z.null(), z.string()]),
   subjectUrl: z.union([z.null(), z.string()]),
@@ -366,30 +228,11 @@ export const ApiNotificationDeliverySchema = z.strictObject({
   requestedByUsername: z.union([z.null(), z.string()]),
   status: z.union([z.literal('PENDING'), z.literal('FAILED'), z.literal('DELIVERED')]),
   finalError: z.union([z.null(), z.string()]),
+  dueAt: z.iso.datetime({ offset: true }).nullable(),
   nextAttemptAt: z.union([z.null(), z.iso.datetime({ offset: true })]),
   createdAt: z.iso.datetime({ offset: true }),
   updatedAt: z.iso.datetime({ offset: true }),
-  attempts: z.array(
-    z.strictObject({
-      id: z.string(),
-      notificationChannelId: z.string(),
-      notificationChannelName: z.string(),
-      notificationChannelType: z.union([
-        z.literal('EMAIL'),
-        z.literal('GOTIFY'),
-        z.literal('NTFY'),
-        z.literal('DISCORD'),
-        z.literal('CUSTOM_APPRISE'),
-        z.literal('BROWSER_PUSH'),
-      ]),
-      browserPushSubscriptionId: z.union([z.null(), z.string()]),
-      deviceLabel: z.union([z.null(), z.string()]),
-      attempt: z.number(),
-      deliveredAt: z.union([z.null(), z.iso.datetime({ offset: true })]),
-      error: z.union([z.null(), z.string()]),
-      createdAt: z.iso.datetime({ offset: true }),
-    }),
-  ),
+  attempts: z.array(ApiNotificationDeliveryAttemptSchema),
 });
 
 /** Shared NotificationSearchQuery boundary schema. */

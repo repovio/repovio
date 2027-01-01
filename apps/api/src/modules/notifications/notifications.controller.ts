@@ -1,8 +1,15 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, Req } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Req } from '@nestjs/common';
 import { ApiNoContentResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
+import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
-import { ApiPaginatedResponse, ApiResourceQuery } from '../../util/resource-contract.js';
+import type { GroupResult } from '../../util/grouping/group-query.js';
+import {
+  ApiErrorResponses,
+  ApiPaginatedResponse,
+  ApiResourceQuery,
+  SchemaResponse,
+} from '../../util/resource-contract.js';
 
 import { CaslAction } from '../../casl/casl-action.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
@@ -17,7 +24,7 @@ import {
   UpdateNotificationChannelDto,
 } from './dto/notification-channel.dto.js';
 import { NotificationDeliveryDto } from './dto/notification-delivery.dto.js';
-import { NotificationChannelQueryDto } from './dto/notification-query.dto.js';
+import { NotificationChannelGroupQueryDto, NotificationChannelQueryDto } from './dto/notification-query.dto.js';
 import { NotificationChannelsQueryService } from './notification-query.service.js';
 import { NotificationsService } from './notifications.service.js';
 
@@ -112,6 +119,7 @@ export class NotificationsController {
         browserRecipients: true,
         canManage: true,
         createdAt: true,
+        deliveryMode: true,
         enabled: true,
         id: true,
         name: true,
@@ -119,10 +127,29 @@ export class NotificationsController {
         requiresReconfiguration: true,
         type: true,
         updatedAt: true,
+        urgentSeverity: true,
         urlScheme: true,
       },
       service: this.channelQueries,
     });
+  }
+
+  /**
+   * Count the visible notification channels for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('query/group-by')
+  @ApiOperation({ summary: 'Count visible notification channels by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupBy(
+    @Req() request: { user: AuthenticatedUser },
+    @Query() query: NotificationChannelGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.channelQueries.queryGroups(query, await this.channelQueries.getReadAbility(request.user));
   }
 
   /**
@@ -162,7 +189,7 @@ export class NotificationsController {
     @Req() request: AuthenticatedRequest,
     @Body() input: CreateNotificationChannelDto,
   ): Promise<NotificationChannelDto> {
-    return NotificationChannelDto.fromModel(await this.notifications.createChannel(request.user, input));
+    return NotificationChannelDto.fromModel(await this.notifications.createChannel(request.user, input), true);
   }
 
   /**
@@ -179,7 +206,10 @@ export class NotificationsController {
   @Post(':id/test')
   @ApiOperation({ summary: 'Test one notification channel' })
   @ApiOkResponse({ type: NotificationDeliveryDto })
-  async test(@Req() request: AuthenticatedRequest, @Param('id') id: string): Promise<NotificationDeliveryDto> {
+  async test(
+    @Req() request: AuthenticatedRequest,
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<NotificationDeliveryDto> {
     return NotificationDeliveryDto.fromModel(await this.notifications.testChannel(request.user, id));
   }
 
@@ -202,10 +232,10 @@ export class NotificationsController {
   @ApiOkResponse({ type: NotificationChannelDto })
   async update(
     @Req() request: AuthenticatedRequest,
-    @Param('id') id: string,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() input: UpdateNotificationChannelDto,
   ): Promise<NotificationChannelDto> {
-    return NotificationChannelDto.fromModel(await this.notifications.updateChannel(request.user, id, input));
+    return NotificationChannelDto.fromModel(await this.notifications.updateChannel(request.user, id, input), true);
   }
 
   /**
@@ -221,7 +251,7 @@ export class NotificationsController {
   @HttpCode(204)
   @ApiOperation({ summary: 'Delete a notification channel' })
   @ApiNoContentResponse()
-  async remove(@Req() request: AuthenticatedRequest, @Param('id') id: string): Promise<void> {
+  async remove(@Req() request: AuthenticatedRequest, @Param('id', ParseUUIDPipe) id: string): Promise<void> {
     await this.notifications.deleteChannel(request.user, id);
   }
 }

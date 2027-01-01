@@ -1,6 +1,12 @@
 import { createHash } from 'node:crypto';
 
-import { BadRequestException, ForbiddenException, Injectable, ServiceUnavailableException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  Logger,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import * as webPush from 'web-push';
 
 import { ENV } from '../../config/env.js';
@@ -8,7 +14,7 @@ import type { BrowserPushSubscription } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CredentialEncryptionService } from '../../security/credential-encryption.service.js';
 import type { RegisterBrowserPushSubscriptionDto } from './dto/browser-push.dto.js';
-import type { NotificationPayload } from './notification-channel-adapter.js';
+import { formatNotificationTitle, type NotificationContent } from './notification-channel-adapter.js';
 
 /** Defines the browser push delivery result contract shared by its consumers. */ export interface BrowserPushDeliveryResult {
   delivered: boolean;
@@ -21,6 +27,7 @@ import type { NotificationPayload } from './notification-channel-adapter.js';
 /** Manages current-user browser subscriptions and native Web Push delivery. */
 @Injectable()
 export class BrowserPushService {
+  private readonly logger = new Logger(BrowserPushService.name);
   readonly available = Boolean(
     ENV.WEB_PUSH_VAPID_PUBLIC_KEY && ENV.WEB_PUSH_VAPID_PRIVATE_KEY && ENV.WEB_PUSH_VAPID_SUBJECT,
   );
@@ -131,7 +138,7 @@ export class BrowserPushService {
    */
   async sendToUser(
     userId: string,
-    payload: NotificationPayload,
+    payload: NotificationContent,
     deliveredSubscriptionIds: Set<string>,
     recipientPreviouslyAccepted = false,
   ): Promise<BrowserPushDeliveryResult[]> {
@@ -156,13 +163,15 @@ export class BrowserPushService {
   /**
    * Send one browser notification and retire subscriptions rejected as expired by the push provider.
    *
+   * Only the status or error code of a failure is logged and returned, because other details can contain the endpoint.
+   *
    * @param subscription - Persisted browser subscription with encrypted endpoint and keys.
    * @param payload - Notification content shared across delivery transports.
    * @returns The per-subscription delivery outcome and whether an attempt should be recorded.
    */
   private async send(
     subscription: BrowserPushSubscription,
-    payload: NotificationPayload,
+    payload: NotificationContent,
   ): Promise<BrowserPushDeliveryResult> {
     try {
       await webPush.sendNotification(
@@ -173,11 +182,21 @@ export class BrowserPushService {
             p256dh: this.credentials.decrypt(subscription.encryptedP256dh),
           },
         },
-        JSON.stringify({
-          body: `${payload.repository}\n${payload.subject}`,
-          title: payload.eventType,
-          url: payload.subjectUrl,
-        }),
+        JSON.stringify(
+          'events' in payload
+            ? {
+                body: [
+                  ...new Set(
+                    payload.events.map(/** Names the repository of an event. */ ({ repository }) => repository),
+                  ),
+                ]
+                  .slice(0, 5)
+                  .join('\n'),
+                title: formatNotificationTitle(payload),
+                url: payload.overviewUrl,
+              }
+            : { body: `${payload.repository}\n${payload.subject}`, title: payload.eventType, url: payload.subjectUrl },
+        ),
         {
           TTL: 60 * 60,
           vapidDetails: {
@@ -195,7 +214,10 @@ export class BrowserPushService {
         targetId: subscription.id,
       };
     } catch (error) {
-      if (error instanceof webPush.WebPushError && [404, 410].includes(error.statusCode)) {
+      const status = error instanceof webPush.WebPushError ? error.statusCode : null;
+      const reason = status === null ? this.describeError(error) : `status ${status}`;
+      this.logger.warn(`Browser push for subscription ${subscription.id} failed with ${reason}.`);
+      if (status === 404 || status === 410) {
         await this.prisma.browserPushSubscription.deleteMany({ where: { id: subscription.id } });
         return {
           delivered: false,
@@ -207,12 +229,23 @@ export class BrowserPushService {
       }
       return {
         delivered: false,
-        error: 'Browser push delivery failed.',
+        error: status === null ? 'Browser push delivery failed.' : `Browser push delivery failed (${status}).`,
         recordAttempt: true,
         subscriptionId: subscription.id,
         targetId: subscription.id,
       };
     }
+  }
+
+  /**
+   * Name a failure without an answer of the push service by its code, such as ECONNREFUSED.
+   *
+   * @param error - Failure raised before the push service answered.
+   * @returns The error code, or a general description without details of the failure.
+   */
+  private describeError(error: unknown): string {
+    const code = error instanceof Error && 'code' in error ? error.code : null;
+    return typeof code === 'string' && /^[A-Z0-9_]+$/.test(code) ? `code ${code}` : 'an unexpected error';
   }
 
   /**

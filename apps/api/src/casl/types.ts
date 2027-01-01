@@ -29,6 +29,21 @@ export interface SecurityAlertAbilitySubject extends ForcedSubject<CaslSubject.S
   repositoryId: string;
 }
 
+/** Package-update properties used by repository-scoped ability conditions. */
+export interface PackageUpdateAbilitySubject extends ForcedSubject<CaslSubject.PackageUpdate> {
+  repositoryId: string;
+}
+
+/** Work-item properties used by repository-scoped ability conditions. */
+export interface WorkItemAbilitySubject extends ForcedSubject<CaslSubject.WorkItem> {
+  repositoryId: string;
+}
+
+/** Update-request properties used by repository-scoped ability conditions. */
+export interface UpdateRequestAbilitySubject extends ForcedSubject<CaslSubject.UpdateRequest> {
+  repositoryId: string;
+}
+
 /** Global notification channel protected by system-level permissions. */
 export type NotificationChannelAbilitySubject = ForcedSubject<CaslSubject.NotificationChannel>;
 
@@ -46,6 +61,9 @@ export type AppAbility = Ability<
       | IssueAbilitySubject
       | PullRequestAbilitySubject
       | SecurityAlertAbilitySubject
+      | PackageUpdateAbilitySubject
+      | UpdateRequestAbilitySubject
+      | WorkItemAbilitySubject
       | NotificationChannelAbilitySubject
       | NotificationDeliveryAbilitySubject
     ),

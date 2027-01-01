@@ -1,9 +1,9 @@
-import { Controller, Get, Param, Query, Req } from '@nestjs/common';
+import { Controller, Get, Param, ParseUUIDPipe, Query, Req } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
-import { tableGroups } from '@repovio/schemas';
+import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
-import type { z } from 'zod';
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import {
   ApiErrorResponses,
   ApiPaginatedResponse,
@@ -11,26 +11,20 @@ import {
   resourceFields,
   SchemaResponse,
 } from '../../util/resource-contract.js';
-import { createZodDto } from '../../util/schema-dto.js';
 
-import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { AcceptsApiToken } from '../api-tokens/accepts-api-token.decorator.js';
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import { IssueDto, type IssueResourceModel, IssueSummaryDto, WorkItemFilterOptionsDto } from '../work-items/dto.js';
-import { IssueQueryDto } from './dto/issue-query.dto.js';
+import {
+  IssueDto,
+  type IssueResourceModel,
+  IssueSummaryDto,
+  WorkItemFilterOptionsDto,
+  workItemInclude,
+} from '../work-items/dto.js';
+import { IssueGroupQueryDto, IssueQueryDto } from './dto/issue-query.dto.js';
 import { IssuesQueryService } from './issues-query.service.js';
-
-const issueInclude = {
-  assignees: { include: { actor: true } },
-  author: true,
-  labels: { include: { label: true } },
-  repository: { select: { name: true, owner: true, providerAccount: { select: { providerType: true } } } },
-} satisfies Prisma.IssueInclude;
-
-/** Validated single-field grouping request for issues. */
-class IssueGroupQueryDto extends createZodDto(tableGroups.Issue.query) {}
 
 /** Provides permission-aware issue overview, detail, summary, and filter data. */
 @ApiTags('issues')
@@ -65,7 +59,7 @@ export class IssuesController {
     const ability = await this.issues.getReadAbility(request.user);
     return ResourceQuery.query({
       ability,
-      include: issueInclude,
+      include: workItemInclude,
       /** Maps map. */
       map: (issue: IssueResourceModel) => IssueDto.fromModel(issue, false, ability),
       query: this.issues.toQueryOptions(query),
@@ -75,21 +69,18 @@ export class IssuesController {
   }
 
   /**
-   * Count matching issues by state within the caller's repository scope.
-   * @param request - Authenticated caller.
-   * @param query - Validated group dimension, filtering, ordering, and batch limits.
-   * @returns Authorized group keys and record counts.
+   * Count the visible issues for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
    */
   @Get('group-by')
-  @ApiOperation({ summary: 'Count visible issues by state' })
-  @SchemaResponse(tableGroups.Issue.result)
+  @ApiOperation({ summary: 'Count visible issues by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
   @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
-  async groupBy(
-    @Req() request: { user: AuthenticatedUser },
-    @Query() query: IssueGroupQueryDto,
-  ): Promise<z.infer<typeof tableGroups.Issue.result>> {
-    const ability = await this.issues.getReadAbility(request.user);
-    return this.issues.groupBy(query, ability);
+  async groupBy(@Req() request: { user: AuthenticatedUser }, @Query() query: IssueGroupQueryDto): Promise<GroupResult> {
+    return this.issues.queryGroups(query, await this.issues.getReadAbility(request.user));
   }
 
   /**
@@ -157,10 +148,13 @@ export class IssuesController {
   @Get(':id')
   @AcceptsApiToken('work-items:read')
   @ApiOkResponse({ type: IssueDto })
-  async findById(@Req() request: { user: AuthenticatedUser }, @Param('id') id: string): Promise<IssueDto> {
+  async findById(
+    @Req() request: { user: AuthenticatedUser },
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<IssueDto> {
     const ability = await this.issues.getReadAbility(request.user);
     return IssueDto.fromModel(
-      await this.issues.findById<IssueResourceModel>(id, { include: issueInclude }, ability),
+      await this.issues.findById<IssueResourceModel>(id, { include: workItemInclude }, ability),
       true,
       ability,
     );

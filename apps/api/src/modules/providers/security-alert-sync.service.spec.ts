@@ -1,5 +1,6 @@
 import type { PrismaService } from '../../prisma/prisma.service.js';
 import type { NotificationsService } from '../notifications/notifications.service.js';
+import type { SecurityUpdateService } from '../package-updates/security-update.service.js';
 import type { ProviderAdapter, ProviderSecurityAlert } from './provider-adapter.js';
 import { SecurityAlertSyncService } from './security-alert-sync.service.js';
 
@@ -54,6 +55,7 @@ describe('SecurityAlertSyncService', /** Groups scenarios for SecurityAlertSyncS
     const service = new SecurityAlertSyncService(
       prisma as unknown as PrismaService,
       notifications as unknown as NotificationsService,
+      { refresh: jest.fn() } as unknown as SecurityUpdateService,
     );
 
     await expect(service.synchronize(context, repository, adapter)).resolves.toEqual([]);
@@ -113,6 +115,7 @@ describe('SecurityAlertSyncService', /** Groups scenarios for SecurityAlertSyncS
     const service = new SecurityAlertSyncService(
       prisma as unknown as PrismaService,
       { emitSecurityAlertEvent: jest.fn() } as unknown as NotificationsService,
+      { refresh: jest.fn() } as unknown as SecurityUpdateService,
     );
 
     await expect(service.synchronize(context, repository, {} as ProviderAdapter)).resolves.toEqual([]);

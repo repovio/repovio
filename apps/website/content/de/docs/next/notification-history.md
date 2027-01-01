@@ -17,6 +17,9 @@ Zeitstempel pro Versuch, die Gerätebezeichnung und den Fehler. Geheimnisse, Roh
 Anbieteranmeldeinformationen werden niemals zurückgegeben. Browser-Push-Übermittlungen können Versuche für separate
 abonnierte Geräte enthalten.
 
+Gehört ein Ereignis zu einer [Sammelmeldung](/docs/next/notifications#choose-immediate-messages-or-digests), zeigt
+**Sammelmeldung**, wann sie fällig ist.
+
 <a id="interpret-outcomes"></a>
 
 ## Ergebnisse interpretieren

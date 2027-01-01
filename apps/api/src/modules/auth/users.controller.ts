@@ -16,12 +16,13 @@ import {
   Res,
   StreamableFile,
 } from '@nestjs/common';
-import { ApiNoContentResponse, ApiNotFoundResponse } from '@nestjs/swagger';
+import { ApiNoContentResponse, ApiNotFoundResponse, ApiOperation } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
-import { ApiCreateUserSchema, ApiResetUserPasswordSchema, ApiUserSchema } from '@repovio/schemas';
+import { ApiCreateUserSchema, ApiResetUserPasswordSchema, ApiUserSchema, GroupResultSchema } from '@repovio/schemas';
 import bcrypt from 'bcrypt';
 import { createZodDto } from '../../util/schema-dto.js';
 
+import type { GroupResult } from '../../util/grouping/group-query.js';
 import {
   ApiErrorResponses,
   ApiPaginatedResponse,
@@ -35,7 +36,7 @@ import type { FastifyReply } from 'fastify';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { Authenticated } from './authenticated.decorator.js';
 import { AvatarService } from './avatar.service.js';
-import { UserQueryDto } from './dto/user-query.dto.js';
+import { UserGroupQueryDto, UserQueryDto } from './dto/user-query.dto.js';
 import { UserDto, type UserWithAvatar } from './dto/user.dto.js';
 import type { AuthenticatedUser } from './types.js';
 import { UsersQueryService } from './users-query.service.js';
@@ -87,6 +88,21 @@ export class UsersController {
       service: this.users,
     });
   }
+
+  /**
+   * Count the visible users for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('group-by')
+  @ApiOperation({ summary: 'Count visible users by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupBy(@Req() request: { user: AuthenticatedUser }, @Query() query: UserGroupQueryDto): Promise<GroupResult> {
+    return this.users.queryGroups(query, this.users.getReadAbility(request.user));
+  }
   /**
    * Return one normalized avatar to authenticated users without exposing its database record.
    *
@@ -96,7 +112,10 @@ export class UsersController {
    * @throws NotFoundException - Avatar not found.
    */
   @Get(':id/avatar')
-  async avatar(@Param('id') id: string, @Res({ passthrough: true }) response: FastifyReply): Promise<StreamableFile> {
+  async avatar(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Res({ passthrough: true }) response: FastifyReply,
+  ): Promise<StreamableFile> {
     const avatar = await this.avatars.get(id);
     response.headers({ 'Cache-Control': 'private, max-age=3600', ETag: `"${avatar.etag}"` });
     return new StreamableFile(Buffer.from(avatar.data), { type: 'image/webp' });
@@ -173,7 +192,10 @@ export class UsersController {
    * @returns A promise that resolves when the operation completes.
    * @throws ForbiddenException - System administrators cannot delete their own account.
    */
-  @Delete(':id') async remove(@Req() request: { user: AuthenticatedUser }, @Param('id') id: string): Promise<void> {
+  @Delete(':id') async remove(
+    @Req() request: { user: AuthenticatedUser },
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<void> {
     this.assertAdmin(request.user);
     if (id === request.user.id) throw new ForbiddenException('System administrators cannot delete their own account.');
     await this.prisma.user.delete({ where: { id } });

@@ -17,6 +17,9 @@ l'étiquette de l'appareil et l'erreur. Les secrets, les destinations de transpo
 d'identification du fournisseur ne sont jamais renvoyés. Les diffusions push du navigateur peuvent contenir des
 tentatives pour des appareils abonnés distincts.
 
+Si un événement appartient à un [résumé](/docs/next/notifications#choose-immediate-messages-or-digests), **Résumé**
+indique quand il doit partir.
+
 <a id="interpret-outcomes"></a>
 
 ## Interpréter les résultats

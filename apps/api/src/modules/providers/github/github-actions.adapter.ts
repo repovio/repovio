@@ -9,6 +9,8 @@ import type {
   ProviderActor,
   ProviderAdapter,
   ProviderChangeRequestState,
+  ProviderComment,
+  ProviderCommentResult,
   ProviderIssue,
   ProviderPullRequest,
   ProviderRepository,
@@ -87,10 +89,17 @@ interface GitHubIssueResponse {
   updated_at: string;
   user?: GitHubActorResponse | null;
 }
+interface GitHubCommentResponse {
+  body?: string | null;
+  created_at: string;
+  html_url: string;
+  id: number;
+  user?: GitHubActorResponse | null;
+}
 interface GitHubPullResponse extends GitHubIssueResponse {
   base: { ref: string };
   draft?: boolean;
-  head: { ref: string };
+  head: { ref: string; sha?: string };
   merged_at?: string | null;
 }
 interface GitHubDependabotAlert {
@@ -139,6 +148,10 @@ interface GitHubSecretScanningAlert {
   updated_at: string;
 }
 
+/** Limits the requests for long discussions, which stay readable at GitHub. */
+const maximumCommentPages = 3;
+/** Client errors that concern the whole account or are worth a retry, so they must fail the synchronization. */
+const accountOrRetryableClientErrors = [401, 408, 425];
 const dependabotWorkflowPath = 'dynamic/dependabot/dependabot-updates';
 
 /** GitHub Actions adapter that only reads repositories, runs, and webhook metadata. */
@@ -391,6 +404,42 @@ export class GitHubActionsAdapter implements ProviderAdapter {
   }
 
   /**
+   * Read the oldest comments of one issue or pull request without review comments on code lines.
+   *
+   * @param context - Provider account credentials and instance configuration for this request.
+   * @param repository - Repository identity and metadata required by the operation.
+   * @param number - Provider-local issue or pull request number.
+   * @returns At most 300 normalized comments, oldest first.
+   * @throws ProviderRequestError - When a provider read fails, including rate limiting; status and retry metadata are
+   * preserved.
+   * @throws TypeError - When the provider request fails at the network layer.
+   */
+  async listComments(
+    context: ProviderAccountContext,
+    repository: ProviderRepositoryReference,
+    number: string,
+  ): Promise<ProviderCommentResult> {
+    const path = `/repos/${repository.owner}/${repository.name}/issues/${number}/comments`;
+    const comments: ProviderComment[] = [];
+    for (let page = 1; page <= maximumCommentPages; page += 1) {
+      const result = await this.request<GitHubCommentResponse[]>(context, `${path}?page=${page}&per_page=100`);
+      comments.push(
+        ...result.map(
+          /** Normalizes one comment. */ (comment) => ({
+            author: this.toActor(comment.user),
+            body: comment.body ?? '',
+            createdAt: new Date(comment.created_at),
+            providerCommentId: String(comment.id),
+            url: comment.html_url,
+          }),
+        ),
+      );
+      if (result.length < 100) return { comments, truncated: false };
+    }
+    return { comments, truncated: true };
+  }
+
+  /**
    * Read recently updated pull requests and optionally all open requests, merging duplicate IDs.
    *
    * @param context - Provider account credentials and instance configuration for this request.
@@ -626,15 +675,31 @@ export class GitHubActionsAdapter implements ProviderAdapter {
     try {
       return { alerts: await read(), availability: 'AVAILABLE', kind, reason: null };
     } catch (error) {
-      if (error instanceof ProviderRequestError && !error.rateLimited && [403, 404].includes(error.status))
-        return {
-          alerts: [],
-          availability: 'UNAVAILABLE',
-          kind,
-          reason: 'Provider permissions, features, or licensing do not allow this alert type.',
-        };
-      throw error;
+      if (!(error instanceof ProviderRequestError) || !this.isPermanentRejection(error)) throw error;
+      return {
+        alerts: [],
+        availability: 'UNAVAILABLE',
+        kind,
+        reason: [403, 404].includes(error.status)
+          ? 'Provider permissions, features, or licensing do not allow this alert type.'
+          : 'The provider rejected the request for this alert type.',
+      };
     }
+  }
+
+  /**
+   * Decide whether a failed request stays rejected on a retry and only concerns the requested resource.
+   *
+   * @param error - Provider failure to classify.
+   * @returns Whether the failure is a permanent client error unrelated to credentials and rate limits.
+   */
+  private isPermanentRejection(error: ProviderRequestError): boolean {
+    return (
+      !error.rateLimited &&
+      error.status >= 400 &&
+      error.status < 500 &&
+      !accountOrRetryableClientErrors.includes(error.status)
+    );
   }
 
   /**
@@ -875,6 +940,7 @@ export class GitHubActionsAdapter implements ProviderAdapter {
       body: pullRequest.body ?? null,
       closedAt: pullRequest.closed_at ? new Date(pullRequest.closed_at) : null,
       draft: pullRequest.draft ?? false,
+      headSha: pullRequest.head.sha ?? null,
       labels: (pullRequest.labels ?? []).map(
         /** Projects each entry using `this.toLabel(label)`. */ (label) => this.toLabel(label),
       ),

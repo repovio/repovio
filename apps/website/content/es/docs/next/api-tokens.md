@@ -19,12 +19,13 @@ derechos que usted. Los clientes MCP necesitan en su lugar un [token MCP](/docs/
 
 ## Permisos
 
-| Permiso                              | Rutas                                             |
-| ------------------------------------ | ------------------------------------------------- |
-| **Leer repositorios**                | `GET /api/v1/repositories`                        |
-| **Leer incidencias y pull requests** | `GET /api/v1/issues`, `GET /api/v1/pull-requests` |
-| **Leer ejecuciones de flujo**        | `GET /api/v1/workflow-runs`                       |
-| **Leer alertas de seguridad**        | `GET /api/v1/security-alerts`                     |
+| Permiso                              | Rutas                                                        |
+| ------------------------------------ | ------------------------------------------------------------ |
+| **Leer repositorios**                | `GET /api/v1/repositories`                                   |
+| **Leer incidencias y pull requests** | `GET /api/v1/issues`, `GET /api/v1/pull-requests`            |
+| **Leer ejecuciones de flujo**        | `GET /api/v1/workflow-runs`                                  |
+| **Leer actualizaciones de paquetes** | `GET /api/v1/package-updates`, `GET /api/v1/update-requests` |
+| **Leer alertas de seguridad**        | `GET /api/v1/security-alerts`                                |
 
 Repovio comprueba sus derechos actuales en cada solicitud. Si pierde el acceso a un repositorio, sus tokens también lo
 pierden. Solo los gestores y administradores pueden conceder acceso a las alertas de seguridad, y solo para los

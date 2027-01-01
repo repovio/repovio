@@ -80,6 +80,7 @@ API accepts the following variables:
 | `TOKEN_ENCRYPTION_KEY`            | Yes      | —                       | Canonical Base64 value decoding to exactly 32 bytes; encrypts provider and repository webhook secrets. |
 | `SCHEDULER_ENABLED`               | No       | `true`                  | Enables scheduled polling and retention jobs. Set `false` for one-off commands.                        |
 | `SCHEDULER_SYNC_INTERVAL_SECONDS` | No       | `1800`                  | Positive integer fallback polling interval in seconds.                                                 |
+| `TZ`                              | No       | System time zone        | Time zone of daily notification digests at 08:00, for example `Europe/Berlin`. Docker images use UTC.  |
 
 `REPOVIO_ENV_FILE` is an optional local loader setting. When set, the API
 loads that file after the root `.env` file, allowing a local override without

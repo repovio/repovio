@@ -220,6 +220,25 @@ import {
   ApiRecentNotificationsSchema,
 } from './api-contracts.js';
 
+describe('notification digests and Telegram', /** Groups delivery-mode and transport contract cases. */ () => {
+  const channel = { name: 'Alerts', eventSubscriptions: [{ eventType: 'WORK_ITEM_ACTION_REQUIRED' }] };
+  it('accepts delivery modes and a severity that can be disabled', /** Checks the selectable values. */ () => {
+    for (const deliveryMode of ['IMMEDIATE', 'HOURLY', 'DAILY'])
+      assert.equal(ApiCreateNotificationChannelSchema.safeParse({ ...channel, deliveryMode }).success, true);
+    for (const urgentSeverity of ['LOW', null])
+      assert.equal(ApiCreateNotificationChannelSchema.safeParse({ ...channel, urgentSeverity }).success, true);
+    for (const invalid of [{ deliveryMode: 'WEEKLY' }, { deliveryMode: null }, { urgentSeverity: 'UNKNOWN' }])
+      assert.equal(ApiCreateNotificationChannelSchema.safeParse({ ...channel, ...invalid }).success, false);
+  });
+  it('requires the bot token and the chat of a Telegram channel', /** Checks strict destination fields. */ () => {
+    const configuration = { botToken: 'token', chatId: '42' };
+    const input = { ...channel, type: 'TELEGRAM', configuration };
+    assert.equal(ApiCreateNotificationChannelSchema.safeParse(input).success, true);
+    for (const invalid of [{ botToken: 'token' }, { ...configuration, topic: 'topic' }])
+      assert.equal(ApiCreateNotificationChannelSchema.safeParse({ ...input, configuration: invalid }).success, false);
+  });
+});
+
 describe('notification personal boundaries', /** Groups private notification contract cases. */ () => {
   it('bounds lookup endpoints and hides all ownership details', /** Checks strict enrollment contracts. */ () => {
     assert.equal(ApiBrowserPushLookupSchema.safeParse({ endpoint: 'http://push.example.test' }).success, false);

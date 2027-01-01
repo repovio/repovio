@@ -2,13 +2,13 @@ model NotificationDeliveryAttempt {
   id        String   @id @default(uuid()) @db.Uuid
   createdAt DateTime @default(now())
 
-  targetKey String? @db.VarChar(128)
+  targetKey       String? @db.VarChar(128)
   recipientUserId String? @db.Uuid
-  recipientUser User? @relation("NotificationAttemptRecipient", fields: [recipientUserId], references: [id], onDelete: SetNull)
+  recipientUser   User?   @relation("NotificationAttemptRecipient", fields: [recipientUserId], references: [id], onDelete: SetNull)
 
-  attempt       Int
-  deliveredAt   DateTime?
-  error         String? @db.Text
+  attempt     Int
+  deliveredAt DateTime?
+  error       String?   @db.Text
 
   notificationDeliveryId String               @db.Uuid
   notificationDelivery   NotificationDelivery @relation(fields: [notificationDeliveryId], references: [id], onDelete: Cascade)

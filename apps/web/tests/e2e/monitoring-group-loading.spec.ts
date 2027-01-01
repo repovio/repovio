@@ -17,7 +17,7 @@ for (const [path, resource, field, value] of [
         const query = new URL(route.request().url()).searchParams;
         expect(JSON.parse(query.get('by')!)).toEqual([field]);
         if (resource === 'security-alerts') expect(query.get('where')).toContain('DEPENDENCY');
-        return route.fulfill({ json: [{ [field]: value, _count: { _all: 3 } }] });
+        return route.fulfill({ json: { items: [{ [field]: value, _count: { _all: 3 } }] } });
       },
     );
     await page.goto(path);

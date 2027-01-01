@@ -1,5 +1,5 @@
 <template>
-  <div v-if="repository" class="flex min-h-0 min-w-0 flex-1 flex-col">
+  <div v-if="repository" class="flex min-w-0 flex-[1_0_auto] flex-col">
     <nav
       class="shrink-0 overflow-x-auto border-b border-default px-4"
       :aria-label="$t('repositoryDetails.settingsNavigation')"
@@ -33,6 +33,17 @@
       >
         <ModulesRepositoriesDetailsWorkflowFiltersCard :repository-id="repository.id" />
       </div>
+      <div
+        v-if="visited.has('automation')"
+        v-show="section === 'automation'"
+        class="space-y-4"
+        data-settings-section="automation"
+      >
+        <ModulesRepositoriesDetailsCodingAgentCard :repository="repository" @updated="handleRepositoryUpdated" />
+        <ModulesRepositoriesDetailsAutomationCard :repository="repository" @updated="handleRepositoryUpdated" />
+        <ModulesRepositoriesDetailsUpdatesCard :repository="repository" @updated="handleRepositoryUpdated" />
+        <ModulesPromptsCard :repository-id="repository.id" />
+      </div>
       <div v-if="visited.has('members')" v-show="section === 'members'" data-settings-section="members">
         <ModulesRepositoriesDetailsMembersCard :repository-id="repository.id" />
       </div>
@@ -48,8 +59,8 @@ import { computed, ref, watch } from 'vue';
 import { useRepositoryDetail } from '~/composables/api/repository-detail';
 
 /** Settings destinations retain their cards only for the current route visit. */
-type SettingsSection = 'general' | 'webhook' | 'workflow-filters' | 'members' | 'groups';
-const sections: SettingsSection[] = ['general', 'webhook', 'workflow-filters', 'members', 'groups'];
+type SettingsSection = 'general' | 'webhook' | 'workflow-filters' | 'automation' | 'members' | 'groups';
+const sections: SettingsSection[] = ['general', 'webhook', 'workflow-filters', 'automation', 'members', 'groups'];
 const { repository, handleRepositoryUpdated } = useRepositoryDetail();
 const route = useRoute();
 const router = useRouter();
@@ -67,6 +78,7 @@ const navigation = computed(
       general: t('repositoryDetails.general'),
       webhook: t('repositoryDetails.webhook'),
       'workflow-filters': t('repositoryDetails.workflowFilters'),
+      automation: t('repositoryDetails.automationTab'),
       members: t('repositoryDetails.members'),
       groups: t('userGroups.repositoryTitle'),
     };

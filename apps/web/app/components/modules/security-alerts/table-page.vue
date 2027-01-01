@@ -13,15 +13,13 @@
     <template #actions>
       <CommonTableSearch
         v-model="search"
+        data-guide="alert-search"
         :label="$t('securityAlerts.search')"
         :placeholder="$t('securityAlerts.search')"
       />
       <div class="flex flex-wrap items-center justify-end gap-2">
         <CommonRefreshButton :loading="refreshLoading" @refresh="refreshView" />
-        <QTableGrouping
-          v-model:grouping="grouping"
-          :fields="[{ value: 'severity', label: $t('securityAlerts.columns.severity') }]"
-        />
+        <CommonTableGrouping :groups="groups" />
         <QTableSorting v-model:sorting="sorting" :fields="sortableFields" shortcuts>
           <template #trigger="{ active, open, toggle }">
             <CommonTablePopoverTrigger kind="sorting" :active="active" :open="open" :toggle="toggle" />
@@ -70,13 +68,14 @@
     <template v-if="!repositoryId" #summary>
       <div class="p-4 sm:p-6">
         <ModulesWorkItemsSummaryCards
+          data-guide="alert-summary"
           :loading="supportingLoading"
           :metrics="summaryMetrics"
           :title="$t('securityAlerts.openSummary')"
         />
       </div>
     </template>
-    <template v-if="unavailableCount > 0 || unknownAvailability || tableError || supportingError" #before-table>
+    <template v-if="unavailableCount > 0 || unknownAvailability" #before-table>
       <div v-if="unavailableCount > 0 || unknownAvailability" class="space-y-4 p-4 sm:p-6">
         <UAlert
           v-if="unavailableCount > 0"
@@ -93,31 +92,15 @@
           :title="$t('securityAlerts.unknownAvailability')"
         />
       </div>
-
-      <UAlert
-        v-if="tableError || supportingError"
-        class="mx-4 mb-4 sm:mx-6"
-        color="error"
-        icon="i-lucide-circle-alert"
-        variant="subtle"
-        :title="$t('securityAlerts.loadError')"
-      />
     </template>
-    <CommonTableGroups
-      label-prefix="securityAlerts.severities"
-      :failed="groupsFailed"
-      :grouped="grouped"
-      :groups="groups"
-      :loading="groupsLoading"
-      :selected="selected"
-      @retry="refreshGroups"
-      @toggle="toggleGroup"
-    >
+    <CommonTableGroups :groups="groups">
       <UTable
         v-if="!repositoryId || !tableError || (loadingMode === 'infinite' && items.length > 0)"
         sticky
         v-model:column-pinning="columnPinning"
         class="min-h-0 flex-1 overflow-x-auto"
+        data-guide="table"
+        :aria-busy="loading"
         :columns="columns"
         :data="items"
         :empty="scopedEmpty"
@@ -178,7 +161,7 @@
       </UTable>
     </CommonTableGroups>
     <CommonTablePagination
-      v-if="!grouped || selected"
+      v-if="groups.showsRecords"
       v-model:items-per-page="itemsPerPage"
       v-model:loading-mode="loadingMode"
       v-model:page="page"
@@ -199,8 +182,9 @@ import { refDebounced } from '@vueuse/core';
 import { useTableRowNavigation } from '~/composables/app/table-row-navigation';
 
 import { defineProps, onScopeDispose } from 'vue';
-import { useMonitoringTable } from '~/composables/api/monitoring-table';
+import { useGroupedTable } from '~/composables/api/grouped-table';
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useAutoRefresh } from '~/composables/app/auto-refresh';
 import { useProviderType } from '~/composables/enums/provider-type';
 import { useDateTime } from '~/composables/use-date-time';
@@ -245,7 +229,8 @@ const filterOptions = ref<SecurityAlertFilterOptions>({
   secretTypes: [],
 });
 const supportingLoading = ref(true);
-const supportingError = ref(false);
+const summaryError = ref(false);
+const filterOptionsError = ref(false);
 const pageTitle = computed(
   /** Derives page title from the current reactive dependencies. */ () => t(`securityAlerts.kindTitles.${props.kind}`),
 );
@@ -271,7 +256,7 @@ const unknownAvailability = computed(
   /** Missing metadata must not be interpreted as successful zero findings. */ () =>
     !!props.repositoryId &&
     !supportingLoading.value &&
-    !supportingError.value &&
+    !filterOptionsError.value &&
     !filterOptions.value.availability.some(
       /** Match availability to this Repository/category pair. */ (item) =>
         item.repositoryId === props.repositoryId &&
@@ -282,8 +267,8 @@ const unknownAvailability = computed(
 const scopedEmpty = computed(
   /** Do not label unsupported or unknown security coverage as no findings. */ () =>
     t(
-      props.repositoryId && supportingError.value
-        ? 'securityAlerts.loadError'
+      tableError.value || (props.repositoryId && filterOptionsError.value)
+        ? 'pageErrors.unavailable'
         : props.repositoryId && unavailableCount.value > 0
           ? 'securityAlerts.unavailable'
           : unknownAvailability.value
@@ -473,7 +458,13 @@ const staticFilter = computed(
     ],
   }),
 );
-const table = useMonitoringTable({
+const groupFields = {
+  CODE: ['severity', 'state', 'tool', 'ruleId', 'repositoryId', 'providerType'],
+  DEPENDENCY: ['severity', 'state', 'packageName', 'ecosystem', 'repositoryId', 'providerType'],
+  SECRET: ['severity', 'state', 'secretType', 'repositoryId', 'providerType'],
+};
+const table = useGroupedTable({
+  groupFields: groupFields[props.kind],
   serializeReads: true,
   columnDefinition,
   defaultItemsPerPage: 25,
@@ -490,14 +481,7 @@ const {
   columnVisibility,
   columns,
   error: tableError,
-  grouping,
-  grouped,
   groups,
-  groupsFailed,
-  groupsLoading,
-  selected,
-  refreshGroups,
-  toggleGroup,
   filtering,
   initialize,
   items,
@@ -552,7 +536,8 @@ async function loadSupportingData(): Promise<void> {
   if (generation !== supportingGeneration) return;
   if (summaryResult.status === 'fulfilled') summary.value = summaryResult.value.data;
   if (optionsResult.status === 'fulfilled') filterOptions.value = optionsResult.value.data;
-  supportingError.value = summaryResult.status === 'rejected' || optionsResult.status === 'rejected';
+  summaryError.value = summaryResult.status === 'rejected';
+  filterOptionsError.value = optionsResult.status === 'rejected';
   supportingLoading.value = false;
 }
 /** Refreshes all. */
@@ -566,6 +551,23 @@ function severityColor(severity: SecurityAlertSeverity): 'error' | 'warning' | '
   if (severity === 'LOW' || severity === 'INFO') return 'info';
   return 'neutral';
 }
+usePageErrors([
+  {
+    failed: /** Checks the table. */ () => Boolean(tableError.value),
+    label: /** Names the part. */ () => t('securityAlerts.title'),
+    retry: refresh,
+  },
+  {
+    failed: summaryError,
+    label: /** Names the part. */ () => t('pageErrors.parts.summary'),
+    retry: loadSupportingData,
+  },
+  {
+    failed: filterOptionsError,
+    label: /** Names the part. */ () => t('pageErrors.parts.filterOptions'),
+    retry: loadSupportingData,
+  },
+]);
 onMounted(
   /** Initializes component subscriptions and data after mounting. */ () => {
     void initialize();

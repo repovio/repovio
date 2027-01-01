@@ -32,14 +32,14 @@
     "signOut": "Uitloggen",
     "username": "Gebruikersnaam",
     "usernamePlaceholder": "Voer je gebruikersnaam in",
-    "validationError": "Voer je gebruikersnaam en wachtwoord in om door te gaan."
+    "validationError": "Voer je gebruikersnaam en wachtwoord in om door te gaan.",
+    "signInUnavailable": "Inloggen is op dit moment niet mogelijk. Probeer het zo opnieuw."
   },
   "awaitingApproval": {
     "approveInProvider": "Goedkeuren bij provider",
     "count": "{count} workflows wachten op goedkeuring",
     "description": "Bekijk workflows die handmatige goedkeuring nodig hebben voordat ze verdergaan.",
     "empty": "Er wachten momenteel geen workflows op goedkeuring.",
-    "loadError": "Workflows die op goedkeuring wachten konden niet worden geladen.",
     "openReview": "Pull request openen",
     "providerApprovalDescription": "Repovio houdt providerverbindingen alleen-lezen. Gebruik de provideractie om de workflow goed te keuren of open de pull request voor meer context.",
     "providerApprovalTitle": "Goedkeuring blijft bij de provider",
@@ -62,7 +62,14 @@
     "open": "Zoeken openen",
     "search": "Opdrachten en bronnen zoeken",
     "searchPlaceholder": "Zoeken of een opdracht typen",
-    "title": "Zoeken"
+    "title": "Zoeken",
+    "groupFailed": "Kon niet laden: {group}.",
+    "addChannel": "Meldingskanaal toevoegen",
+    "addChannelDescription": "Verstuur berichten via e-mail, chat of browser.",
+    "changeTheme": "Kleurmodus wijzigen",
+    "changeLanguage": "Taal wijzigen",
+    "showShortcuts": "Sneltoetsen tonen",
+    "showHelpDescription": "Alle rondleidingen bekijken en afspelen."
   },
   "common": {
     "save": "Opslaan"
@@ -88,8 +95,6 @@
     "last7Days": "Afgelopen 7 dagen",
     "last90Days": "Afgelopen 90 dagen",
     "latestRuns": "Laatste uitvoeringen",
-    "loadError": "De dashboardgegevens konden niet worden geladen. Probeer het binnenkort opnieuw.",
-    "loadErrorTitle": "Sommige dashboardgegevens zijn niet beschikbaar",
     "medianDuration": "Mediane duur",
     "needsAttention": "Vereist aandacht",
     "needsAttentionDescription": "Workflows waarvan de laatste voltooide uitvoering mislukte.",
@@ -99,7 +104,6 @@
     "noStatusData": "Er zijn geen voltooide uitvoeringen voor de statusverdeling.",
     "noTrendData": "Er zijn geen voltooide uitvoeringen beschikbaar voor deze periode.",
     "openProvider": "Openen in provider",
-    "partialLoadError": "Beschikbare onderdelen blijven zichtbaar. Vernieuw om ontbrekende gegevens opnieuw te laden.",
     "period": "Dashboardperiode",
     "refresh": "Vernieuwen",
     "repositoryHealth": "Repositorygezondheid",
@@ -161,7 +165,6 @@
     "description": "Beschrijving",
     "empty": "Geen overeenkomende werkitems.",
     "labels": "Labels",
-    "loadError": "Werkitems konden niet worden geladen.",
     "milestone": "Mijlpaal",
     "noDescription": "Geen beschrijving opgegeven.",
     "openProvider": "Openen bij provider",
@@ -209,7 +212,6 @@
       "rateLimit": "De limiet voor providerverzoeken is bereikt. De synchronisatie wordt automatisch hervat.",
       "unknown": "De repositorysynchronisatie is mislukt."
     },
-    "loadError": "De synchronisatietaken konden niet worden geladen.",
     "phases": {
       "SYNCING_ALERTS": "Beveiligingsmeldingen synchroniseren",
       "FETCHING_WORKFLOWS": "Workflows ophalen",
@@ -281,7 +283,6 @@
     "searchLoading": "Repovio wordt doorzocht.",
     "searchNavigation": "Navigatie",
     "searchNoResults": "Geen overeenkomende pagina’s, providers, repositories of workflowuitvoeringen gevonden.",
-    "searchPartialError": "Sommige resultaatgroepen konden niet worden geladen.",
     "searchPlaceholder": "Zoeken in Repovio",
     "searchProviders": "Provideraccounts",
     "searchRepositories": "Repositories",
@@ -321,7 +322,6 @@
     "namePlaceholder": "bijv. VS Code op laptop",
     "neverExpires": "Verloopt nooit",
     "neverUsed": "Nooit gebruikt",
-    "retry": "Opnieuw proberen",
     "revoke": "Intrekken",
     "revokeConfirm": "MCP-token ‘{name}’ intrekken? Dit kan niet ongedaan worden gemaakt.",
     "secretDescription": "Kopieer dit token nu. Het wordt niet opnieuw getoond.",
@@ -337,7 +337,6 @@
   "needsAttention": {
     "description": "Bekijk relevante workflowcontexten waarvan de laatste voltooide run is mislukt. Gesloten en succesvol samengevoegde wijzigingen worden automatisch verwijderd.",
     "empty": "Momenteel hebben geen workflows aandacht nodig.",
-    "loadError": "Workflows die aandacht nodig hebben konden niet worden geladen.",
     "title": "Aandacht vereist"
   },
   "settings": {
@@ -389,7 +388,6 @@
     "generalDescription": "Deze instellingen gelden voor alle gebruikers en repositories zonder eigen afwijking.",
     "issueRetention": "Bewaartermijn gesloten issues",
     "issueRetentionHelp": "Gesloten issues worden na dit aantal dagen verwijderd, tenzij de repository een eigen termijn heeft.",
-    "loadError": "De globale instellingen konden niet worden geladen.",
     "lastName": "Achternaam",
     "oidcManagedDescription": "Naam, gebruikersnaam, rol en wachtwoord worden door de identiteitsprovider beheerd. Je lokale profielfoto blijft bewerkbaar.",
     "oidcManagedTitle": "Identiteit beheerd via single sign-on",
@@ -416,7 +414,6 @@
       "httpWarning": "HTTP kan codes, referenties en claims blootstellen. Alleen gebruiken in een geïsoleerd netwerk.",
       "issuer": "Issuer-URL",
       "issuerHelp": "De waarde moet exact overeenkomen met het discovery-document.",
-      "loadError": "OIDC-instellingen konden niet worden geladen.",
       "managerGroups": "Beheerdersgroepen, één per regel",
       "observedGroups": "Groepen gezien bij geslaagde aanmeldingen",
       "providerName": "Weergavenaam provider",
@@ -441,7 +438,6 @@
     "pullRequestRetentionHelp": "Gesloten of samengevoegde pull requests worden na dit aantal dagen verwijderd, tenzij de repository een eigen termijn heeft.",
     "retention": "Bewaartermijn van workflow-runs",
     "retentionHelp": "Voltooide workflow-runs worden na dit aantal dagen verwijderd, tenzij een repository een eigen termijn heeft.",
-    "retry": "Opnieuw proberen",
     "save": "Instellingen opslaan",
     "saveError": "De globale instellingen konden niet worden opgeslagen.",
     "saved": "Globale instellingen opgeslagen.",
@@ -451,14 +447,25 @@
       "mcp": "MCP-toegang",
       "system": "Systeem",
       "apiTokens": "API-tokens",
-      "runners": "Runners"
+      "runners": "Runners",
+      "prompts": "Prompts"
     },
     "username": "Gebruikersnaam",
     "usernameConflict": "Deze gebruikersnaam is al in gebruik.",
     "usernameHelp": "Voor het wijzigen van je gebruikersnaam is je huidige wachtwoord vereist.",
     "workflowRunRetention": "Bewaartermijn workflow-runs",
     "workflowRunRetentionHelp": "Voltooide workflow-runs worden na dit aantal dagen verwijderd, tenzij de repository een eigen termijn heeft.",
-    "title": "Instellingen"
+    "title": "Instellingen",
+    "statusLabels": {
+      "title": "Statuslabels",
+      "description": "Een runner zet het label van de huidige status in repository’s met deze automatisering. Laat een naam leeg om geen label te zetten. De runner accepteert alleen namen met het ingestelde voorvoegsel, standaard repovio-.",
+      "none": "Geen label",
+      "problems": {
+        "comma": "Een labelnaam mag geen komma bevatten.",
+        "duplicate": "Een andere status gebruikt deze naam al.",
+        "length": "Gebruik maximaal 50 tekens."
+      }
+    }
   },
   "roles": {
     "MANAGER": "Repositorybeheerder",
@@ -496,7 +503,6 @@
     "empty": "Er zijn geen provideraccounts geconfigureerd.",
     "enabled": "Ingeschakeld",
     "enable": "Inschakelen",
-    "loadError": "De provideraccounts konden niet worden geladen.",
     "filterPlaceholder": "Provideraccounts filteren",
     "name": "Naam",
     "namePlaceholder": "bijv. Productie GitHub",
@@ -689,7 +695,6 @@
     "delete": "Verwijderen",
     "description": "Beheer van systeemgebruikers.",
     "empty": "Er zijn geen systeemgebruikers geconfigureerd.",
-    "loadError": "Systeemgebruikers konden niet worden geladen.",
     "title": "Gebruikers"
   },
   "workflowStatus": {
@@ -722,9 +727,7 @@
       "provider": "Provider",
       "repository": "Repository"
     },
-    "loadError": "Workflowuitvoeringen konden niet worden geladen.",
     "notAvailable": "—",
-    "repositoryFilterLoadError": "Repositoryfilteropties konden niet worden geladen.",
     "search": "Workflowuitvoeringen zoeken",
     "searchPlaceholder": "Workflows of repositories zoeken",
     "lifecycle": {
@@ -741,7 +744,8 @@
       "DISCORD": "Discord",
       "EMAIL": "E-mail",
       "GOTIFY": "Gotify",
-      "NTFY": "ntfy"
+      "NTFY": "ntfy",
+      "TELEGRAM": "Telegram"
     },
     "channels": {
       "add": "Kanaal toevoegen",
@@ -780,7 +784,9 @@
       "target": "Bestemming",
       "type": "Type",
       "updatedAt": "Bijgewerkt",
-      "workflow": "Workflow"
+      "workflow": "Workflow",
+      "deliveryMode": "Bezorging",
+      "digest": "Samenvatting"
     },
     "deliveryKinds": {
       "EVENT": "Gebeurtenis",
@@ -814,7 +820,15 @@
       "username": "Gebruikersnaam",
       "webhookUrl": "Webhook-URL",
       "workflowPattern": "Workflowpatroon",
-      "workflowPatterns": "Workflowpatronen"
+      "workflowPatterns": "Workflowpatronen",
+      "botToken": "Bottoken",
+      "botTokenHelp": "Maak in Telegram een bot met {'@'}BotFather om een token te krijgen.",
+      "chatId": "Chat-ID",
+      "chatIdHelp": "Numerieke ID van een chat met de bot of de {'@'}naam van een openbaar kanaal.",
+      "deliveryMode": "Bezorging",
+      "deliveryModeHelp": "Samenvattingen worden op het hele uur of dagelijks om 8:00 uur servertijd verzonden.",
+      "urgentSeverity": "Direct verzenden vanaf ernst",
+      "urgentSeverityHelp": "Beveiligingsmeldingen vanaf deze ernst wachten niet op de samenvatting. Gelekte geheimen zonder ernst tellen als hoog."
     },
     "events": {
       "CODE_ALERT_OPENED": "Codescanmelding geopend",
@@ -832,7 +846,12 @@
       "SECRET_ALERT_RESOLVED": "Geheimenscanmelding opgelost",
       "WORKFLOW_RUN_FAILED": "Workflow mislukt",
       "WORKFLOW_RUN_RECOVERED": "Workflow hersteld na mislukking",
-      "WORKFLOW_RUN_SUCCEEDED": "Workflow geslaagd"
+      "WORKFLOW_RUN_SUCCEEDED": "Workflow geslaagd",
+      "PACKAGE_UPDATE_AVAILABLE": "Nieuwe pakketversie beschikbaar",
+      "UPDATE_ACTION_REQUIRED": "Update vraagt om je beslissing",
+      "UPDATE_COMPLETED": "Update voltooid",
+      "WORK_ITEM_ACTION_REQUIRED": "Issue of pull request heeft je beslissing nodig",
+      "WORK_ITEM_STATUS_CHANGED": "Status van een issue of pull request automatisch gewijzigd"
     },
     "historyView": {
       "attemptNumber": "Poging {count}",
@@ -948,6 +967,43 @@
       "checking": "Beschikbaarheid van browserpush controleren…",
       "unconfigured": "Configureer Web Push (VAPID) op de server voordat je dit type selecteert.",
       "failed": "De beschikbaarheid van browserpush kon niet worden gecontroleerd."
+    },
+    "deliveryErrors": {
+      "channelDisabled": "Het kanaal is uitgeschakeld. Schakel het eerst in.",
+      "credentialsRejected": "De service heeft de inloggegevens geweigerd. Controleer het token of wachtwoord.",
+      "invalidConfiguration": "De bestemming van het kanaal is ongeldig. Vervang de configuratie.",
+      "notAllowed": "De service staat dit bericht niet toe. Controleer de rechten van het token of de bot.",
+      "rateLimited": "De service heeft te veel berichten ontvangen. Probeer het later opnieuw.",
+      "recipientNotFound": "De service heeft de ontvanger niet gevonden. Controleer de chat-ID, het topic of het adres.",
+      "rejected": "De service heeft het bericht geweigerd.",
+      "serviceError": "De service heeft een interne fout gemeld. Probeer het later opnieuw.",
+      "timeout": "De service heeft niet op tijd gereageerd.",
+      "unknown": "De bezorging is om een onbekende reden mislukt.",
+      "unreachable": "De service is niet bereikbaar. Controleer het adres en de netwerkverbinding.",
+      "noDevices": "Voor deze ontvanger is geen browser geregistreerd. Schakel eerst browsermeldingen in op een apparaat.",
+      "pushFailed": "De pushservice heeft het bericht niet geaccepteerd. Probeer het later opnieuw.",
+      "pushNotConfigured": "Browsermeldingen zijn niet ingesteld op de server.",
+      "subscriptionExpired": "De registratie van deze browser is verlopen. Schakel de browsermeldingen daar opnieuw in."
+    },
+    "deliveryModes": {
+      "DAILY": "Dagelijkse samenvatting",
+      "HOURLY": "Samenvatting per uur",
+      "IMMEDIATE": "Direct"
+    },
+    "urgentSeverities": {
+      "CRITICAL": "Kritiek",
+      "HIGH": "Hoog of hoger",
+      "MEDIUM": "Gemiddeld of hoger",
+      "LOW": "Laag of hoger",
+      "NONE": "Nooit"
+    },
+    "eventGroups": {
+      "WORKFLOW_RUNS": "Workflowuitvoeringen",
+      "PULL_REQUESTS": "Pull requests",
+      "ISSUES": "Issues",
+      "SECURITY_ALERTS": "Beveiligingsmeldingen",
+      "PACKAGE_UPDATES": "Pakketupdates",
+      "INBOX": "Inbox"
     }
   },
   "notificationDeliveryStatus": {
@@ -986,7 +1042,6 @@
     "empty": "Er worden geen repositories gevolgd.",
     "enabled": "Ingeschakeld",
     "enable": "Inschakelen",
-    "loadError": "Repositories konden niet worden geladen.",
     "neverSynced": "Nooit",
     "next": "Volgende",
     "noAvailableRepositories": "Er zijn geen repositories van deze provider beschikbaar om toe te voegen.",
@@ -1023,7 +1078,6 @@
         "GITLAB": "Maak voor dit project een webhook met Pipeline events en plak hieronder het exacte signing-token."
       },
       "lastDelivery": "Laatst geaccepteerde levering",
-      "loadError": "De webhookconfiguratie kon niet worden geladen.",
       "neverDelivered": "Nooit",
       "notConfigured": "Niet geconfigureerd",
       "providerSetup": "Providerinstelling",
@@ -1044,7 +1098,8 @@
       "showSecret": "Secret tonen",
       "status": "Configuratiestatus",
       "title": "Repositorywebhook",
-      "unavailable": "Niet beschikbaar"
+      "unavailable": "Niet beschikbaar",
+      "openProvider": "Webhooks bij de provider openen"
     }
   },
   "repositoryDetails": {
@@ -1059,7 +1114,6 @@
       "workflowRuns": "Workflowuitvoeringen"
     },
     "activityEmpty": "Geen {resource} gevonden voor deze repository.",
-    "activityLoadError": "{resource} konden niet worden geladen.",
     "settings": "Repository-instellingen",
     "syncStatus": {
       "activeJob": "Actieve synchronisatie: {scopes}",
@@ -1094,7 +1148,6 @@
     "filterPlaceholder": "bijv. build-*",
     "generalDescription": "Configureer bewaartermijn en toegang voor deze gevolgde repository.",
     "issueRetention": "Bewaartermijn gesloten issues (dagen)",
-    "loadError": "Repository-instellingen konden niet worden geladen.",
     "memberPlaceholder": "Selecteer een gebruiker",
     "members": "Leden",
     "membersDescription": "Geef gebruikers alleen-lezen- of repositorybeheertoegang.",
@@ -1124,7 +1177,21 @@
     "navigation": "Repositorynavigatie",
     "general": "Algemeen",
     "webhook": "Webhook",
-    "settingsNavigation": "Onderdelen van repository-instellingen"
+    "settingsNavigation": "Onderdelen van repository-instellingen",
+    "automationTab": "Updates en automatisering",
+    "automation": {
+      "title": "Automatisering",
+      "description": "Een runner in je netwerk voert deze stappen uit. Repovio zelf blijft alleen-lezen.",
+      "merges": "Goedgekeurde pull requests samenvoegen",
+      "mergesDescription": "Geldt voor goedkeuringen vanaf nu. De runner voegt alleen de goedgekeurde commit samen nadat alle controles zijn geslaagd.",
+      "agent": "Goedgekeurde issues door een agent laten plannen",
+      "agentDescription": "Geldt voor goedkeuringen vanaf nu. De agent draait in een geïsoleerde omgeving en de runner publiceert het plan op een eigen branch en als reactie bij de issue.",
+      "agentProject": "Vul eerst het project in onder ‘Coding-agent’. Tot die tijd kunnen issues niet worden goedgekeurd.",
+      "agentTimeLimit": "Tijdslimiet per taak in minuten",
+      "agentSave": "Tijdslimiet opslaan",
+      "labels": "Status als label tonen",
+      "labelsDescription": "Geldt voor statuswijzigingen vanaf nu. De runner heeft een token nodig met het recht om labels te wijzigen."
+    }
   },
   "securityAlerts": {
     "code": "Codescans",
@@ -1151,7 +1218,6 @@
       "DEPENDENCY": "Afhankelijkheidsmeldingen",
       "SECRET": "Geheimenscanmeldingen"
     },
-    "loadError": "De beveiligingsmeldingen konden niet worden geladen.",
     "open": "Open meldingen",
     "openSummary": "Open beveiligingsmeldingen",
     "search": "Meldingen zoeken",
@@ -1293,7 +1359,6 @@
     "name": "Tokennaam",
     "neverExpires": "Verloopt nooit",
     "neverUsed": "Nooit gebruikt",
-    "retry": "Opnieuw proberen",
     "revoke": "Intrekken",
     "secretDescription": "Kopieer dit token nu. Het wordt niet opnieuw getoond.",
     "secretTitle": "Token gemaakt",
@@ -1308,7 +1373,6 @@
     "createTitle": "API-token maken",
     "createDescription": "Kies wat het token mag lezen.",
     "createError": "Het token kon niet worden gemaakt. Controleer de vervaldatum en je toegang tot de repositories.",
-    "loadError": "API-tokens konden niet worden geladen.",
     "empty": "Je hebt geen API-tokens.",
     "namePlaceholder": "bijv. statusscript",
     "permissions": "Rechten",
@@ -1339,7 +1403,6 @@
   },
   "runners": {
     "createToken": "Token maken",
-    "retry": "Opnieuw proberen",
     "revoke": "Intrekken",
     "repositories": "Repositories",
     "active": "Actief",
@@ -1360,7 +1423,869 @@
     "neverSeen": "Nog geen contact",
     "createdAt": "Toegevoegd {date}",
     "revokeDescription": "Runner ‘{name}’ intrekken? Al zijn tokens werken dan niet meer en zijn repositories komen weer beschikbaar.",
-    "loadError": "Runners konden niet worden geladen.",
     "createDescription": "Kies een naam en de repositories waartoe deze runner toegang heeft."
+  },
+  "packageUpdates": {
+    "title": "Pakketupdates",
+    "search": "Pakketten zoeken",
+    "loadError": "De pakketupdates konden niet worden geladen.",
+    "summary": "Beschikbare updates",
+    "available": "Beschikbaar",
+    "major": "Major",
+    "security": "Beveiligingsupdates",
+    "securityOnly": "Alleen beveiligingsupdates",
+    "securityBadge": "Beveiliging",
+    "securityHint": "Deze update verhelpt een openstaande kwetsbaarheid.",
+    "repositories": "Gecontroleerde repositories",
+    "empty": "Geen overeenkomende pakketupdates.",
+    "noInventoryTitle": "Nog geen pakketgegevens",
+    "noInventoryDescription": "Er heeft nog geen runner pakketten voor je repositories gemeld.",
+    "outdatedTitle": "Verouderde gegevens",
+    "outdatedDescription": "De laatste controle is meer dan 48 uur oud: {repositories}.",
+    "clearRepository": "Alle repositories tonen",
+    "columns": {
+      "currentVersion": "Huidige versie",
+      "manager": "Pakketbeheerder",
+      "manifest": "Bestand",
+      "newVersion": "Nieuwe versie",
+      "package": "Pakket",
+      "repository": "Repository",
+      "found": "Gevonden",
+      "updateType": "Type"
+    },
+    "types": {
+      "MAJOR": "Major",
+      "MINOR": "Minor",
+      "PATCH": "Patch"
+    }
+  },
+  "updateRequests": {
+    "approve": "Goedkeuren",
+    "approveBundle": "Patch- en minor-updates goedkeuren",
+    "bundleTitle": "Patch- en minor-updates goedkeuren",
+    "bundleDescription": "Alle geselecteerde updates komen in één pull request. Die wordt samengevoegd zodra alle controles slagen.",
+    "planTitle": "Updates goedkeuren",
+    "planDescription": "De runner maakt één pull request per item. Die wordt samengevoegd zodra alle controles slagen.",
+    "planMajor": "Major-update: nadat de controles zijn geslaagd, bevestig je het samenvoegen nogmaals.",
+    "plannedPullRequests": "Geplande pull requests",
+    "planError": "Deze updates konden niet worden goedgekeurd. Misschien lopen ze al of zijn ze niet meer beschikbaar.",
+    "selection": "Selectie",
+    "selected": "{count} geselecteerd",
+    "clearSelection": "Selectie wissen",
+    "approveSelection": "Selectie goedkeuren",
+    "selectUpdate": "{package} {version} selecteren",
+    "selectShown": "Alle getoonde updates selecteren",
+    "approved": "Goedgekeurde updates: {count}",
+    "selectAll": "Alles selecteren",
+    "noBundle": "Er zijn geen patch- of minor-updates voor deze repository.",
+    "confirm": "{count} updates goedkeuren",
+    "approveError": "De update kon niet worden goedgekeurd. Misschien loopt die al of is die niet meer beschikbaar.",
+    "unavailableTitle": "Goedkeuren is niet overal mogelijk",
+    "blockers": {
+      "PROVIDER_NOT_SUPPORTED": "Updates worden alleen ondersteund voor GitHub-repository's.",
+      "NOT_ENABLED": "Updates zijn niet ingeschakeld in de repository-instellingen.",
+      "NO_RUNNER": "Er is geen runner toegewezen.",
+      "NO_CHECKS": "Er is geen pull request met controles gevonden."
+    },
+    "listTitle": "Goedgekeurde updates",
+    "listDescription": "Voortgang en resultaten van de laatste goedkeuringen.",
+    "bundleName": "{count} pakketupdates",
+    "back": "Pakketupdates",
+    "state": "Status",
+    "states": {
+      "QUEUED": "Wacht op de runner",
+      "CHECKING": "Controles lopen",
+      "REPAIRING": "Reparatie loopt",
+      "NEEDS_HELP": "Hulp nodig",
+      "AI_REPAIRING": "AI-reparatie loopt",
+      "AWAITING_MERGE": "Wacht op bevestiging",
+      "MERGING": "Wordt samengevoegd",
+      "COMPLETED": "Voltooid",
+      "CANCELLED": "Geannuleerd"
+    },
+    "descriptions": {
+      "QUEUED": "De runner haalt de taak op bij het volgende contact.",
+      "CHECKING": "Repovio wacht tot alle controles van de huidige commit slagen.",
+      "REPAIRING": "Een controle is mislukt. De runner past een reparatieregel toe en de controles draaien opnieuw.",
+      "NEEDS_HELP": "De update kon niet automatisch worden voltooid. Herstel de pull request met een commit of annuleer de update.",
+      "AI_REPAIRING": "Een AI-poging werkt aan de pull request.",
+      "AWAITING_MERGE": "Alle controles zijn geslaagd. Bevestig het samenvoegen om de update te voltooien.",
+      "MERGING": "De runner voegt de pull request samen. Daarna wacht Repovio op de volgende synchronisatie.",
+      "COMPLETED": "De pull request is samengevoegd.",
+      "CANCELLED": "Er worden geen verdere stappen uitgevoerd."
+    },
+    "cancelReasons": {
+      "USER": "Geannuleerd door een gebruiker. Een bestaande pull request blijft open.",
+      "ACCESS_LOST": "De goedkeurende gebruiker beheert deze repository niet meer.",
+      "PULL_REQUEST_CLOSED": "De pull request is gesloten.",
+      "VERSION_MISMATCH": "De goedgekeurde versies komen niet meer overeen met de repository."
+    },
+    "runnerLastSeen": "Laatste contact van de runner: {date}",
+    "runnerNeverSeen": "De runner heeft nog geen contact gehad met Repovio.",
+    "pullRequest": "Pull request {number} openen",
+    "failedCheck": "Mislukte controle openen",
+    "confirmMerge": "Samenvoegen bevestigen",
+    "confirmMergeTitle": "Deze update samenvoegen?",
+    "confirmMergeDescription": "De runner voegt precies deze commit samen. Als de pull request verandert, wordt het je opnieuw gevraagd.",
+    "commit": "Commit",
+    "cancel": "Update annuleren",
+    "cancelConfirm": "Deze update annuleren? Een bestaande pull request blijft open.",
+    "close": "Sluiten",
+    "actionError": "De actie is mislukt. Misschien is de update intussen gewijzigd.",
+    "changes": "Wijzigingen",
+    "history": "Geschiedenis",
+    "decisions": {
+      "APPLY": "Goedgekeurd",
+      "MERGE": "Samenvoegen bevestigd",
+      "AI_REPAIR": "AI-reparatie goedgekeurd",
+      "CANCEL": "Geannuleerd"
+    },
+    "jobs": {
+      "APPLY": "Pull request maken",
+      "REPAIR": "Reparatie: {rule}",
+      "AI_REPAIR": "AI-reparatie",
+      "MERGE": "Pull request samenvoegen"
+    },
+    "jobStatus": {
+      "AVAILABLE": "Wacht",
+      "LEASED": "Loopt",
+      "SUCCEEDED": "Klaar",
+      "NO_CHANGE": "Geen wijziging",
+      "FAILED": "Mislukt",
+      "CANCELLED": "Geannuleerd"
+    },
+    "errors": {
+      "VERSION_MISMATCH": "De versies komen niet meer overeen.",
+      "HEAD_CHANGED": "De pull request is gewijzigd.",
+      "CHECKS_NOT_PASSED": "Vereiste controles zijn niet geslaagd.",
+      "RULE_FAILED": "De reparatie is mislukt.",
+      "TIME_LIMIT": "De tijdslimiet is bereikt.",
+      "NOT_ALLOWED": "De runner staat deze repository niet toe.",
+      "INTERNAL": "De runner meldde een interne fout."
+    },
+    "settingsTitle": "Pakketupdates",
+    "settingsDescription": "Beheerders van de repository mogen updates goedkeuren. Een aparte runner maakt de pull request, Repovio zelf leest alleen.",
+    "settingsLabel": "Updates voor deze repository toestaan",
+    "settingsError": "De instelling kon niet worden opgeslagen.",
+    "allowAiRepair": "AI-reparatie toestaan",
+    "aiRepairTitle": "Eén AI-reparatie toestaan?",
+    "aiRepairDescription": "Een programmeersessie krijgt de mislukte controles en de bestanden van deze commit en mag de pull request maximaal {minutes} minuten wijzigen. Er is maar één poging mogelijk. Daarna bevestig je het samenvoegen.",
+    "aiRepairBlockers": {
+      "ALREADY_ATTEMPTED": "De AI-poging voor deze update is al gebruikt.",
+      "NO_PULL_REQUEST": "Een AI-reparatie heeft een pull request nodig.",
+      "NO_CODING_PROJECT": "AI-reparatie is niet beschikbaar, omdat er in de repository-instellingen geen programmeerproject is gekoppeld.",
+      "AGENT_NOT_SUPPORTED": "Een AI-reparatie is niet beschikbaar, omdat alleen OpenCode wordt ondersteund. De repository gebruikt een andere agent."
+    },
+    "aiSettingsTitle": "AI-reparatie",
+    "aiSettingsDescription": "Als de reparatieregels niet helpen, kan een beheerder één poging in het gekoppelde programmeerproject toestaan.",
+    "aiTimeLimit": "Tijdslimiet in minuten",
+    "saveSettings": "AI-instellingen opslaan"
+  },
+  "codingAgent": {
+    "title": "Coding-agent",
+    "description": "De runner gebruikt deze agent en dit project voor AI-reparaties en agenttaken.",
+    "agent": "Agent",
+    "agents": {
+      "CUSTOM": "Eigen script",
+      "CLAUDE": "Claude Code",
+      "CODEX": "Codex",
+      "OPENCODE": "OpenCode"
+    },
+    "references": {
+      "OPENCODE": {
+        "label": "OpenChamber-project",
+        "help": "De naam van het project in OpenChamber en in de runnerconfiguratie."
+      },
+      "CLAUDE": {
+        "label": "Claude Code-project",
+        "help": "De naam van de map waarin Claude Code draait, niet het pad."
+      },
+      "CODEX": {
+        "label": "Codex-project",
+        "help": "De naam van de map waarin Codex draait, niet het pad."
+      },
+      "CUSTOM": {
+        "label": "Projectreferentie",
+        "help": "Een naam die je eigen script op de runner accepteert."
+      }
+    },
+    "invalid": "Gebruik letters, cijfers, punten, koppeltekens en onderstrepingstekens.",
+    "save": "Agent opslaan",
+    "error": "De agent kon niet worden opgeslagen."
+  },
+  "inbox": {
+    "title": "Inbox",
+    "kinds": {
+      "ISSUE": "Issue",
+      "PULL_REQUEST": "PR"
+    },
+    "views": {
+      "NEEDS_DECISION": "Te beslissen",
+      "IN_PROGRESS": "Bezig",
+      "FINISHED": "Afgerond"
+    },
+    "filters": {
+      "type": "Type",
+      "allTypes": "Alle typen",
+      "allRepositories": "Alle repositories"
+    },
+    "states": {
+      "NEW": "Nieuw",
+      "APPROVED": "Goedgekeurd",
+      "PLANNED": "Gepland",
+      "IN_PROGRESS": "Bezig",
+      "IN_REVIEW": "In review",
+      "DONE": "Klaar",
+      "REJECTED": "Afgewezen",
+      "FAILED": "Mislukt"
+    },
+    "packageUpdate": "Pakketupdate",
+    "empty": {
+      "NEEDS_DECISION": "Er wacht niets op je beslissing.",
+      "IN_PROGRESS": "Er is niets bezig.",
+      "FINISHED": "Er is nog niets afgerond."
+    },
+    "emptyFiltered": "Geen items voldoen aan deze filters.",
+    "clearFilters": "Filters wissen",
+    "loadMore": "Meer laden",
+    "select": "{title} selecteren",
+    "selected": "{count} geselecteerd",
+    "clearSelection": "Selectie wissen",
+    "actions": {
+      "REJECT": "Afwijzen",
+      "APPROVE": "Goedkeuren",
+      "WITHDRAW": "Goedkeuring intrekken",
+      "RECONSIDER": "Heroverwegen",
+      "APPROVE_AND_MERGE": "Goedkeuren en samenvoegen",
+      "APPROVE_AND_PLAN": "Goedkeuren en plan maken",
+      "APPROVE_PLAN": "Plan goedkeuren",
+      "REQUEST_CHANGES": "Wijzigingen vragen",
+      "RETRY": "Opnieuw starten"
+    },
+    "rejected": "Afgewezen: {count}",
+    "rejectSkipped": "Niet afgewezen omdat ze zijn gewijzigd: {count}",
+    "decisionError": "De beslissing kon niet worden opgeslagen.",
+    "decisions": {
+      "APPROVE": "Goedgekeurd",
+      "REJECT": "Afgewezen",
+      "WITHDRAW": "Goedkeuring ingetrokken",
+      "RECONSIDER": "Opnieuw ter beslissing",
+      "APPROVE_PLAN": "Plan goedgekeurd",
+      "REQUEST_CHANGES": "Wijzigingen gevraagd",
+      "RETRY": "Opnieuw gestart"
+    },
+    "reasons": {
+      "FOUND": "Gevonden",
+      "CONTENT_CHANGED": "Goedkeuring vervallen omdat de inhoud is gewijzigd",
+      "ACCESS_LOST": "Goedkeuring vervallen omdat de gebruiker geen toegang meer heeft",
+      "CLOSED": "Gesloten bij de provider",
+      "MERGED": "Samengevoegd",
+      "REOPENED": "Heropend bij de provider",
+      "CHECKS_FAILED": "Een controle is mislukt",
+      "CHECKS_MISSING": "Er verscheen binnen een uur geen controle",
+      "HEAD_CHANGED": "De branch heeft een nieuwe commit",
+      "TARGET_CHANGED": "De doelbranch is gewijzigd",
+      "CONFLICT": "De pull request heeft conflicten met de doelbranch",
+      "CHECKS_NOT_PASSED": "Niet alle controles zijn geslaagd of een vereiste review ontbreekt",
+      "NO_CHANGE": "De agent heeft geen resultaat geleverd",
+      "NOT_ALLOWED": "De runner staat deze stap niet toe",
+      "SESSION_FAILED": "De chat met de agent is mislukt",
+      "TIME_LIMIT": "De tijdslimiet is bereikt",
+      "INTERNAL": "De runner meldde een fout"
+    },
+    "details": {
+      "select": "Selecteer een item om het te lezen.",
+      "by": "door {name}",
+      "deletedUser": "Verwijderde gebruiker",
+      "assignees": "Toegewezen aan",
+      "changes": "Wijzigingen",
+      "branches": "{source} naar {target}",
+      "approveNote": "Je goedkeuring geldt alleen voor deze versie. Ze vervalt als de inhoud verandert. Zonder automatisering heeft ze geen verder effect.",
+      "packageUpdate": "Deze pull request hoort bij een pakketupdate. Beslis daar.",
+      "openPackageUpdate": "Pakketupdate openen",
+      "changedTitle": "Dit item is gewijzigd",
+      "changedDescription": "Je beslissing is niet opgeslagen. Controleer de huidige inhoud en beslis opnieuw.",
+      "history": "Geschiedenis",
+      "openInInbox": "Openen in de inbox",
+      "mergeNote": "Je goedkeuring geldt alleen voor deze versie. De runner voegt die samen zodra alle controles zijn geslaagd.",
+      "mergeFailed": "De pull request is niet samengevoegd",
+      "failed": "De laatste stap is mislukt",
+      "approvalUnavailable": "Goedkeuren is nog niet mogelijk",
+      "planNote": "Je goedkeuring geldt alleen voor deze versie. Een agent maakt een plan, waarover je daarna beslist. Er wordt nog niets uitgevoerd.",
+      "approvePlanNote": "Je goedkeuring geldt alleen voor dit plan. De agent voert het nog niet automatisch uit.",
+      "agentWaiting": "Het plan wacht op de runner.",
+      "agentWorking": "De agent werkt aan het plan. Als je de goedkeuring intrekt, stopt hij."
+    },
+    "comments": {
+      "title": "Reacties",
+      "empty": "Er zijn nog geen reacties.",
+      "truncated": "Niet alle reacties worden getoond. Lees de andere bij de provider.",
+      "UNSUPPORTED": "Reacties van deze provider worden nog niet ondersteund. Lees ze bij de provider.",
+      "RATE_LIMITED": "De provider beperkt momenteel het aantal verzoeken. Probeer het later opnieuw.",
+      "UNAVAILABLE": "De reacties konden niet worden geladen."
+    },
+    "undo": "Ongedaan maken",
+    "undoError": "Dit kan niet meer ongedaan worden gemaakt.",
+    "blockers": {
+      "DRAFT": "De pull request is een concept. Markeer hem eerst bij de provider als klaar voor review.",
+      "NO_CHECKS": "Voor deze commit zijn nog geen controles bekend. Alleen pull requests met geslaagde controles worden samengevoegd.",
+      "NO_PROJECT": "Voor deze repository is geen project van een coding-agent ingesteld. Een systeembeheerder kan het toevoegen in de repository-instellingen."
+    },
+    "changeRequest": {
+      "description": "De agent herziet het plan in dezelfde chat.",
+      "label": "Wat moet er veranderen?",
+      "submit": "Naar agent sturen"
+    },
+    "plan": {
+      "title": "Plan",
+      "revision": "Versie {revision}",
+      "select": "Versie kiezen",
+      "comment": "Reactie bij de issue",
+      "outdated": "Dit is een oudere versie. Je beslissing geldt voor de nieuwste.",
+      "earlier": "Dit plan hoort bij een eerdere goedkeuring."
+    },
+    "session": {
+      "title": "Chat met de agent",
+      "description": "Je kunt de chat alleen openen in je lokale netwerk, in het programma van de agent.",
+      "chat": "Chat-ID",
+      "copy": "Chat-ID kopiëren",
+      "lastUsed": "Laatst gebruikt",
+      "branch": "Branch"
+    }
+  },
+  "prompts": {
+    "title": "Prompts voor agents",
+    "globalDescription": "Deze teksten gelden voor nieuwe taken in alle repositories zonder eigen prompt.",
+    "repositoryDescription": "Een gewijzigde tekst geldt alleen voor nieuwe taken in deze repository.",
+    "kind": "Taak",
+    "kinds": {
+      "PLAN": "Plan maken",
+      "IMPLEMENT": "Plan uitvoeren",
+      "REQUEST_CHANGES": "Wijzigingen vragen"
+    },
+    "body": "Prompt",
+    "sources": {
+      "BUILT_IN": "Standaardtekst van Repovio",
+      "GLOBAL": "Tekst voor alle repositories",
+      "REPOSITORY": "Eigen tekst van deze repository"
+    },
+    "updated": "Gewijzigd door {user} op {date}",
+    "insert": "Placeholder invoegen",
+    "unknown": "Onbekende placeholders: {names}",
+    "missing": "De tekst moet {names} bevatten.",
+    "preview": "Voorbeeld",
+    "previewTitle": "Voorbeeld met een voorbeeldissue",
+    "previewError": "Het voorbeeld kon niet worden gemaakt.",
+    "save": "Prompt opslaan",
+    "saved": "De prompt is opgeslagen.",
+    "saveError": "De prompt kon niet worden opgeslagen.",
+    "reset": "Herstellen",
+    "resetTitle": "Gewijzigde tekst verwijderen?",
+    "resetDescription": "Daarna geldt weer de overgenomen tekst."
+  },
+  "pageErrors": {
+    "title": "Kon niet laden: {parts}",
+    "retry": "Opnieuw proberen",
+    "unavailable": "Niet beschikbaar",
+    "parts": {
+      "filterOptions": "Filteropties",
+      "repositoryFilter": "Repositoryfilter",
+      "summary": "Samenvatting",
+      "webhooks": "Webhookstatus",
+      "channelOptions": "Ontvangers en repositories",
+      "entry": "Geselecteerd item",
+      "groups": "Groepen"
+    }
+  },
+  "databaseUpdate": {
+    "title": "Database-update ontbreekt",
+    "description": "Repovio kan geen gegevens laden totdat de database is bijgewerkt. Neem contact op met een beheerder.",
+    "administratorDescription": "Repovio is bijgewerkt, maar de database niet. Gegevens kunnen pas worden geladen als de openstaande update is toegepast.",
+    "retry": "Opnieuw controleren",
+    "documentation": "Zo los je dit op"
+  },
+  "unavailable": {
+    "title": "Repovio is tijdelijk niet beschikbaar",
+    "description": "Repovio antwoordt op dit moment niet. Deze pagina blijft geopend, zodat je het zo meteen opnieuw kunt proberen.",
+    "retry": "Opnieuw proberen"
+  },
+  "tableGroups": {
+    "none": "Geen waarde",
+    "yes": "Ja",
+    "no": "Nee"
+  },
+  "docs": {
+    "open": "Documentatie over {area} openen (nieuw tabblad)",
+    "areas": {
+      "aiRepair": "AI-reparatie",
+      "apiTokens": "API-tokens",
+      "automation": "automatisering",
+      "avatar": "avatar",
+      "browserPush": "browsermeldingen",
+      "codingAgent": "de coding-agent",
+      "githubApp": "de GitHub App",
+      "guides": "hulp en rondleidingen",
+      "mcpAdministration": "MCP-beheer",
+      "mcpTokens": "MCP-toegang",
+      "members": "repositoryleden",
+      "notificationChannels": "meldingskanalen",
+      "packageUpdates": "pakketupdates",
+      "password": "wachtwoord",
+      "profile": "profiel",
+      "prompts": "prompts",
+      "providerAccounts": "provideraccounts",
+      "providerOauth": "provider-OAuth",
+      "repository": "repository-instellingen",
+      "runners": "runners",
+      "singleSignOn": "single sign-on",
+      "statusLabels": "statuslabels",
+      "systemSettings": "systeeminstellingen",
+      "userGroups": "gebruikersgroepen",
+      "users": "gebruikers en rollen",
+      "webhook": "webhook",
+      "workflowFilters": "workflowfilters"
+    }
+  },
+  "guides": {
+    "steps": {
+      "dashboard": {
+        "navigation": {
+          "title": "Navigatie",
+          "description": "Hier bereik je alle onderdelen. Getallen tonen waar iets op je wacht."
+        },
+        "search": {
+          "title": "Zoeken",
+          "description": "Vind pagina’s, acties, repository’s, issues en pull requests op één plek. Ctrl+K opent het zoeken overal."
+        },
+        "summary": {
+          "title": "Het belangrijkste eerst",
+          "description": "Deze kaarten tonen de huidige stand van je workflows. Veel ervan openen de bijbehorende lijst."
+        },
+        "period": {
+          "title": "Periode",
+          "description": "Kies de periode voor kerncijfers en grafieken."
+        },
+        "help": {
+          "title": "Hulp en instellingen",
+          "description": "Het gebruikersmenu bevat je instellingen en onder ‘Hulp’ alle rondleidingen om opnieuw af te spelen."
+        }
+      },
+      "table": {
+        "tools": {
+          "title": "Tabel aanpassen",
+          "description": "Sorteer, filter en groepeer de rijen en kies de kolommen. Repovio onthoudt je keuze in deze browser."
+        }
+      },
+      "repositories": {
+        "list": {
+          "title": "Je repository’s",
+          "description": "Deze lijst bevat alle repository’s waartoe je toegang hebt, met status en laatste synchronisatie."
+        },
+        "add": {
+          "title": "Repository toevoegen",
+          "description": "Kies een provideraccount en de repository’s die Repovio moet volgen. Repovio wijzigt niets bij de provider."
+        },
+        "row": {
+          "title": "Details openen",
+          "description": "Selecteer een rij om de repository met activiteit en instellingen te openen."
+        }
+      },
+      "settings": {
+        "tabs": {
+          "title": "Onderdelen van de instellingen",
+          "description": "Wissel tussen je profiel, je toegangstokens en andere onderdelen die voor je rol beschikbaar zijn."
+        },
+        "profile": {
+          "title": "Je profiel",
+          "description": "Wijzig de naam die anderen in Repovio zien en de gebruikersnaam waarmee je je aanmeldt."
+        },
+        "password": {
+          "title": "Wachtwoord",
+          "description": "Na het wijzigen van het wachtwoord eindigen alle andere sessies."
+        }
+      },
+      "repositoryDetails": {
+        "sync": {
+          "title": "Actualiteit van de gegevens",
+          "description": "Zie wanneer Repovio de gegevens voor het laatst heeft gesynchroniseerd en of er een synchronisatie loopt."
+        },
+        "activity": {
+          "title": "Recente activiteit",
+          "description": "De nieuwste workflows, issues en pull requests staan bij elkaar. De link boven aan elke kaart opent de gefilterde lijst."
+        },
+        "settings": {
+          "title": "Instellingen van de repository",
+          "description": "Hier stel je de webhook, pakketupdates, automatiseringen en leden van deze repository in."
+        }
+      },
+      "setup": {
+        "welcome": {
+          "title": "Welkom bij Repovio",
+          "description": "Stel in enkele stappen je eerste repository in. Je kunt altijd overslaan en later via de hulp verdergaan."
+        },
+        "provider": {
+          "title": "Provideraccount toevoegen",
+          "description": "Repovio gebruikt dit account om je repository’s bij GitHub, GitLab, Forgejo of Gitea te lezen."
+        },
+        "providerDialog": {
+          "title": "Toegang invoeren",
+          "description": "Kies de provider, vul een naam en de toegang in en sla op. Leestoegang is voldoende. Repovio bewaart de toegang versleuteld."
+        },
+        "repository": {
+          "title": "Repository toevoegen",
+          "description": "Het account is verbonden. Kies nu welke repository’s Repovio moet volgen."
+        },
+        "repositoryDialog": {
+          "title": "Repository kiezen",
+          "description": "Kies eerst het provideraccount, dan minstens één repository, en sla op."
+        },
+        "secret": {
+          "title": "Webhookgeheim opslaan",
+          "description": "Genereer een geheim en sla het op. Bij GitLab genereer je het token daar en plak je het hier. De provider moet het openbare adres van Repovio kunnen bereiken."
+        },
+        "webhook": {
+          "title": "Webhook bij de provider aanmaken",
+          "description": "Open de webhooks bij de provider in een nieuw tabblad. Kopieer het adres en het geheim van hier en kies de genoemde gebeurtenis."
+        },
+        "delivery": {
+          "title": "Eerste levering",
+          "description": "Verstuur bij de provider een testlevering of start een workflow. Repovio herkent de levering vanzelf."
+        },
+        "finished": {
+          "title": "Alles klaar",
+          "description": "Repovio volgt nu je repository en deze pagina toont de stand in één oogopslag. Geef daarna anderen toegang of stel meldingen in."
+        }
+      },
+      "inbox": {
+        "views": {
+          "title": "Drie weergaven",
+          "description": "Wissel tussen items die op je wachten en items die al beslist of in behandeling zijn."
+        },
+        "filters": {
+          "title": "Lijst beperken",
+          "description": "Toon alleen issues of pull requests, of slechts één repository."
+        },
+        "row": {
+          "title": "Item openen",
+          "description": "Kies een item om alle details te zien. Met de pijltoetsen loop je door de lijst."
+        },
+        "details": {
+          "title": "Alles voor de beslissing",
+          "description": "Hier staan de beschrijving, wijzigingen en reacties. Mag je beslissen, dan vind je hier ook de knoppen."
+        }
+      },
+      "workflowRuns": {
+        "list": {
+          "title": "Alle runs op één plek",
+          "description": "De lijst bevat de workflow-runs van alle repository’s waartoe je toegang hebt."
+        },
+        "row": {
+          "title": "Een run in detail",
+          "description": "Elke rij toont status, repository en tijden. Aan het einde van de rij open je de run bij de provider."
+        }
+      },
+      "awaitingApproval": {
+        "notice": {
+          "title": "Goedkeuring bij de provider",
+          "description": "Repovio toont wat er wacht. Goedkeuren doe je bij de provider zelf, want Repovio wijzigt daar niets."
+        },
+        "row": {
+          "title": "Controleren en goedkeuren",
+          "description": "De links aan het einde van de rij openen de bijbehorende pagina bij de provider in een nieuw tabblad."
+        }
+      },
+      "needsAttention": {
+        "list": {
+          "title": "Wat er nu mislukt",
+          "description": "Hier staat alleen wat het laatst is mislukt. Zodra een nieuwe run slaagt, verdwijnt het item vanzelf."
+        }
+      },
+      "workItems": {
+        "summary": {
+          "title": "Issues in één oogopslag",
+          "description": "Deze kaarten tellen open, toegewezen en lang ongewijzigde issues."
+        },
+        "search": {
+          "title": "Snel vinden",
+          "description": "Zoek op titel of nummer. Daarnaast beperk je de lijst op labels en datum."
+        },
+        "row": {
+          "title": "Details openen",
+          "description": "De titel opent de details in Repovio. Het einde van de rij leidt naar de provider."
+        }
+      },
+      "pullRequests": {
+        "summary": {
+          "title": "Pull requests in één oogopslag",
+          "description": "Deze kaarten tonen hoeveel pull requests open zijn en waar iets op je wacht."
+        }
+      },
+      "packageUpdates": {
+        "summary": {
+          "title": "Updates in één oogopslag",
+          "description": "Deze kaarten tonen hoeveel updates beschikbaar zijn en hoe belangrijk ze zijn."
+        },
+        "list": {
+          "title": "Beschikbare versies",
+          "description": "Elke rij vergelijkt de gebruikte versie met de nieuwe. Beveiligingsupdates staan bovenaan."
+        },
+        "approve": {
+          "title": "Meerdere goedkeuren",
+          "description": "Keur meerdere updates van een repository tegelijk goed. Een runner in je netwerk voert ze uit."
+        },
+        "requests": {
+          "title": "Lopende verzoeken",
+          "description": "Volg hier goedgekeurde updates. Kies een verzoek om de geschiedenis te zien."
+        }
+      },
+      "updateRequest": {
+        "status": {
+          "title": "Status van de update",
+          "description": "Zie wat er nu gebeurt en of iemand iets moet doen."
+        },
+        "items": {
+          "title": "Opgenomen pakketten",
+          "description": "De update wijzigt deze pakketten, elk met oude en nieuwe versie."
+        },
+        "history": {
+          "title": "Geschiedenis",
+          "description": "De geschiedenis toont wie de update heeft goedgekeurd en wat de runner heeft gedaan."
+        }
+      },
+      "jobs": {
+        "summary": {
+          "title": "Status van de synchronisatie",
+          "description": "Deze getallen tonen hoeveel repository’s wachten, synchroniseren of problemen hebben."
+        },
+        "start": {
+          "title": "Nu synchroniseren",
+          "description": "Repovio synchroniseert de gegevens vanzelf. Met deze knop start je alle synchronisaties meteen."
+        },
+        "list": {
+          "title": "Taken per repository",
+          "description": "Elke rij toont de voortgang, de volgende run en de laatste fout van een repository."
+        }
+      },
+      "alerts": {
+        "summary": {
+          "title": "Open waarschuwingen",
+          "description": "Deze kaarten tellen de open waarschuwingen per ernst."
+        },
+        "search": {
+          "title": "Gericht zoeken",
+          "description": "Zoek op een term. Daarnaast beperk je de lijst op de datum van de laatste wijziging."
+        },
+        "row": {
+          "title": "Details bekijken",
+          "description": "De titel opent de details. Repovio toont nooit geheime waarden."
+        }
+      },
+      "notifications": {
+        "push": {
+          "title": "Op dit apparaat",
+          "description": "De bel toont je nieuwste meldingen. Daar zet je ook meldingen voor deze browser aan, op elk apparaat apart."
+        },
+        "add": {
+          "title": "Kanaal instellen",
+          "description": "Een kanaal bepaalt waar Repovio welke gebeurtenissen meldt, bijvoorbeeld in een chat."
+        },
+        "list": {
+          "title": "Kanalen beheren",
+          "description": "Hier staan alle kanalen met bestemming en gebeurtenissen. Kanalen die je beheert, test of wijzig je aan het einde van de rij."
+        }
+      },
+      "notificationHistory": {
+        "list": {
+          "title": "Alle afleveringen",
+          "description": "Controleer hier of een melding is aangekomen of waarom ze is mislukt."
+        },
+        "row": {
+          "title": "Pogingen bekijken",
+          "description": "Het oog aan het einde van de rij toont elke afleverpoging."
+        }
+      },
+      "providers": {
+        "add": {
+          "title": "Account verbinden",
+          "description": "Verbind GitHub, GitLab, Forgejo of Gitea. Daarna kun je repositories van dit account toevoegen."
+        },
+        "list": {
+          "title": "Verbonden accounts",
+          "description": "Repovio leest via deze accounts alleen gegevens en wijzigt niets bij de provider."
+        },
+        "row": {
+          "title": "Pauzeren of verwijderen",
+          "description": "Aan het einde van de rij pauzeer je de synchronisatie van een account of verwijder je het."
+        }
+      },
+      "users": {
+        "list": {
+          "title": "Wie toegang heeft",
+          "description": "Bekijk alle accounts met hun rol en aanmeldmethode. Toegang tot een repository geef je in de instellingen daarvan."
+        },
+        "row": {
+          "title": "Account beheren",
+          "description": "Aan het einde van de rij beheer je de tokens van een account of verwijder je het."
+        }
+      },
+      "userGroups": {
+        "create": {
+          "title": "Groep maken",
+          "description": "Een groep geeft meerdere mensen dezelfde toegang tot repositories. Voeg na het maken de leden toe."
+        },
+        "list": {
+          "title": "Je groepen",
+          "description": "Deze lijst bevat alle groepen. Je wijst een groep toe aan een repository in de instellingen van die repository."
+        },
+        "row": {
+          "title": "Groep beheren",
+          "description": "Aan het einde van de rij wijzig je de leden, hernoem je de groep of verwijder je die."
+        }
+      },
+      "apiTokens": {
+        "create": {
+          "title": "Token maken",
+          "description": "Maak voor elk programma een eigen token. Je ziet het maar één keer, kopieer het dus meteen."
+        },
+        "list": {
+          "title": "Je tokens",
+          "description": "Hier staan je tokens. Trek een token in zodra je het niet meer nodig hebt."
+        }
+      },
+      "mcp": {
+        "create": {
+          "title": "AI-assistent verbinden",
+          "description": "Met een token kan een AI-assistent lezen wat jij in Repovio ziet. Wijzigen kan hij niets."
+        },
+        "list": {
+          "title": "Toegang controleren",
+          "description": "Zie wanneer een token voor het laatst is gebruikt en trek het zo nodig in."
+        }
+      },
+      "authentication": {
+        "enable": {
+          "title": "Centraal aanmelden",
+          "description": "Schakel hier aanmelden via je identiteitsprovider in. Lokale accounts blijven werken."
+        },
+        "callback": {
+          "title": "Adres registreren",
+          "description": "Kopieer dit adres en registreer het bij je identiteitsprovider."
+        },
+        "groups": {
+          "title": "Rollen toewijzen",
+          "description": "Bepaal welke groepen van je identiteitsprovider welke rol in Repovio krijgen."
+        }
+      },
+      "runners": {
+        "create": {
+          "title": "Runner toevoegen",
+          "description": "Een runner voert goedgekeurde updates uit in je netwerk. Kies voor welke repository’s hij zorgt."
+        },
+        "list": {
+          "title": "Werkt de runner?",
+          "description": "Het laatste contact toont of een runner nog werkt. Hier maak je ook nieuwe tokens voor hem."
+        }
+      },
+      "system": {
+        "retention": {
+          "title": "Gegevens bewaren",
+          "description": "Bepaal hoeveel dagen Repovio workflow-runs bewaart. Daaronder staan issues en pull requests."
+        },
+        "dateFormat": {
+          "title": "Datum en tijd",
+          "description": "Kies hoe Repovio datum en tijd voor iedereen toont."
+        },
+        "statusLabels": {
+          "title": "Statuslabels",
+          "description": "Een automatisering zet deze namen als labels bij de provider, zodat de status ook daar zichtbaar is."
+        },
+        "setup": {
+          "title": "Installatie voortzetten",
+          "description": "Zie wat er nog ontbreekt voor de eerste repository en start de rondleiding opnieuw."
+        }
+      },
+      "prompts": {
+        "kind": {
+          "title": "Taak kiezen",
+          "description": "Elk soort taak heeft een eigen prompt. Je wijziging geldt voor nieuwe taken in alle repositories zonder eigen prompt."
+        },
+        "placeholders": {
+          "title": "Placeholders invoegen",
+          "description": "Repovio vervangt ze door de gegevens van de goedgekeurde issue. Het voorbeeld toont het resultaat."
+        }
+      }
+    },
+    "back": "Terug",
+    "next": "Volgende",
+    "skip": "Overslaan",
+    "finish": "Voltooien",
+    "progress": "{current} van {total}",
+    "selectTarget": "Selecteer het gemarkeerde element om door te gaan.",
+    "turnOff": "Rondleidingen niet automatisch tonen",
+    "saveError": "De instelling kon niet worden opgeslagen.",
+    "waitsForCompletion": "De rondleiding gaat vanzelf verder zodra je klaar bent.",
+    "help": {
+      "title": "Hulp",
+      "description": "Kies een rondleiding. Repovio opent de bijbehorende pagina en toont je de belangrijkste functies.",
+      "list": "Rondleidingen",
+      "status": {
+        "new": "Nieuw",
+        "finished": "Voltooid",
+        "skipped": "Overgeslagen",
+        "updated": "Bijgewerkt"
+      },
+      "needsEntry": {
+        "repository-details": "Beschikbaar zodra je toegang hebt tot een repository.",
+        "update-request": "Beschikbaar zodra er een updateverzoek is waartoe je toegang hebt."
+      },
+      "entryError": "De pagina voor deze rondleiding is niet gevonden. Open de hulp opnieuw.",
+      "autoStart": "Rondleidingen automatisch tonen",
+      "autoStartDescription": "Bij het eerste bezoek aan een pagina start de bijbehorende rondleiding vanzelf.",
+      "reset": "Alle rondleidingen opnieuw tonen",
+      "resetDone": "Alle rondleidingen zijn weer nieuw."
+    },
+    "pages": {
+      "repositoryDetails": {
+        "title": "Repositorydetails",
+        "description": "Activiteit, synchronisatie en instellingen van een repository."
+      },
+      "inbox": {
+        "description": "Issues en pull requests die op een beslissing wachten."
+      },
+      "packageUpdates": {
+        "description": "Nieuwe versies van de pakketten in je repositories. Beveiligingsupdates staan bovenaan."
+      },
+      "updateRequest": {
+        "title": "Updateverzoek",
+        "description": "Status, wijzigingen en geschiedenis van een goedgekeurde update."
+      },
+      "notificationHistory": {
+        "description": "Wat Repovio heeft verstuurd, wanneer en of het is aangekomen."
+      }
+    },
+    "setup": {
+      "title": "Eerste repository instellen",
+      "description": "Verbind een provider, voeg een repository toe en stel de webhook in.",
+      "begin": "Starten",
+      "start": "Installatie starten",
+      "continue": "Installatie voortzetten",
+      "progress": "{finished} van {total} stappen klaar",
+      "steps": "Installatiestappen",
+      "done": "klaar",
+      "open": "open",
+      "conditions": {
+        "providerAccount": "Provideraccount verbonden",
+        "repository": "Repository toegevoegd",
+        "webhookConfigured": "Webhookgeheim opgeslagen",
+        "webhookReceived": "Eerste levering ontvangen"
+      },
+      "withoutWebhook": "Doorgaan zonder webhook",
+      "webhookCreated": "Webhook is aangemaakt",
+      "withoutWaiting": "Doorgaan zonder te wachten",
+      "waiting": "Wachten op de eerste levering…",
+      "problems": "Nog geen levering? Controleer of de provider je openbare adres bereikt, of het geheim exact overeenkomt en of de juiste gebeurtenis is gekozen. De provider toont het antwoord op elke levering.",
+      "addMembers": "Gebruikers beheren",
+      "addNotifications": "Meldingen instellen"
+    }
   }
 }

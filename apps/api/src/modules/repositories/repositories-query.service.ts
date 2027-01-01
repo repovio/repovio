@@ -1,18 +1,20 @@
 import { accessibleBy } from '@casl/prisma';
 import { Injectable } from '@nestjs/common';
-import { createCaslAccessibleWhere } from '@querry-kit/nest/casl';
 import { type BaseDelegateTypeMap, type QueryOptionsMap } from '@querry-kit/nest/core';
 import { resolveRepositoryAccess } from '../../casl/repository-access.js';
 
 import { CaslAbilityFactory } from '../../casl/casl-ability.factory.js';
 import { CaslAction } from '../../casl/casl-action.js';
+import { readableWhere } from '../../casl/casl-prisma.js';
 import { CaslSubject } from '../../casl/casl-subject.js';
 import { ReadableCursorQueryService } from '../../casl/readable-cursor-query.service.js';
 import type { AppAbility } from '../../casl/types.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import { providerTypeField, scalarField, type GroupFields } from '../../util/grouping/group-fields.js';
+import { queryGroups, type GroupResult } from '../../util/grouping/group-query.js';
 import type { AuthenticatedUser } from '../auth/types.js';
-import type { RepositoryQueryDto } from './dto/repository-query.dto.js';
+import type { RepositoryGroupQueryDto, RepositoryQueryDto } from './dto/repository-query.dto.js';
 
 /** Prisma delegate type map used by Query Kit for tracked repositories. */
 export interface RepositoryTypeMap extends BaseDelegateTypeMap {
@@ -30,6 +32,13 @@ export interface RepositoryTypeMap extends BaseDelegateTypeMap {
   uncheckedUpdateInput: Prisma.RepositoryUncheckedUpdateInput;
   aggregateInputType: Prisma.RepositoryAggregateArgs;
 }
+
+const groupFields: GroupFields<'repositories'> = {
+  enabled: scalarField,
+  owner: scalarField,
+  providerAccountId: { kind: 'foreignKey', label: 'providerAccount' },
+  providerType: providerTypeField,
+};
 
 /** Query Kit service that always combines repository filters with CASL access. */
 @Injectable()
@@ -49,10 +58,9 @@ export class RepositoriesQueryService extends ReadableCursorQueryService<
     private readonly abilityFactory: CaslAbilityFactory,
   ) {
     super(prisma.repository, {
+      preserveJsonWhereTypes: true,
       subject: CaslSubject.Repository,
-      accessibleWhere: createCaslAccessibleWhere<AppAbility, CaslSubject.Repository, CaslAction>({
-        action: CaslAction.Read,
-      }),
+      accessibleWhere: readableWhere,
     });
   }
 
@@ -74,7 +82,21 @@ export class RepositoriesQueryService extends ReadableCursorQueryService<
    * @returns Query Kit options with explicit relation loading and stable default sorting.
    */
   toQueryOptions(query: RepositoryQueryDto): QueryOptionsMap<RepositoryTypeMap>['query'] {
-    const { search, where, ...options } = query;
+    return {
+      ...query,
+      where: this.toWhere(query),
+      orderBy: query.orderBy ?? [{ owner: 'asc' }, { name: 'asc' }, { id: 'asc' }],
+    } as QueryOptionsMap<RepositoryTypeMap>['query'];
+  }
+
+  /**
+   * Combine the filter of a list request with its search.
+   *
+   * @param query - Validated list or group request.
+   * @returns The condition for the requested records.
+   */
+  private toWhere(query: Pick<RepositoryQueryDto, 'search' | 'where'>): Prisma.RepositoryWhereInput | undefined {
+    const { search, where } = query;
     const searchWhere: Prisma.RepositoryWhereInput | undefined = search
       ? {
           OR: [
@@ -84,12 +106,18 @@ export class RepositoriesQueryService extends ReadableCursorQueryService<
           ],
         }
       : undefined;
+    return searchWhere ? { AND: [where ?? {}, searchWhere] } : (where as Prisma.RepositoryWhereInput | undefined);
+  }
 
-    return {
-      ...options,
-      where: searchWhere ? { AND: [where ?? {}, searchWhere] } : where,
-      orderBy: query.orderBy ?? [{ owner: 'asc' }, { name: 'asc' }, { id: 'asc' }],
-    } as QueryOptionsMap<RepositoryTypeMap>['query'];
+  /**
+   * Count the readable repositories for every value of one field.
+   *
+   * @param query - Validated grouping field, filters, order, and range.
+   * @param ability - CASL ability that restricts the counted records.
+   * @returns One page of groups with the names of related records.
+   */
+  async queryGroups(query: RepositoryGroupQueryDto, ability: AppAbility): Promise<GroupResult> {
+    return queryGroups(this.prisma, { ability, fields: groupFields, query, service: this, where: this.toWhere(query) });
   }
 
   /**

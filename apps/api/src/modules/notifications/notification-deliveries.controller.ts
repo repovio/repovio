@@ -1,15 +1,22 @@
 import { Controller, Get, Query, Req } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ResourceQuery } from '@querry-kit/nest/core';
+import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
-import { ApiPaginatedResponse, ApiResourceQuery } from '../../util/resource-contract.js';
+import type { GroupResult } from '../../util/grouping/group-query.js';
+import {
+  ApiErrorResponses,
+  ApiPaginatedResponse,
+  ApiResourceQuery,
+  SchemaResponse,
+} from '../../util/resource-contract.js';
 
 import { Authenticated } from '../auth/authenticated.decorator.js';
 import type { AuthenticatedUser } from '../auth/types.js';
 import { NotificationDeliveryDto } from './dto/notification-delivery.dto.js';
-import { NotificationDeliveryQueryDto } from './dto/notification-query.dto.js';
+import { NotificationDeliveryGroupQueryDto, NotificationDeliveryQueryDto } from './dto/notification-query.dto.js';
 import { NotificationDeliveriesQueryService } from './notification-query.service.js';
-import { NotificationsService } from './notifications.service.js';
+import { notificationDeliveryHistoryInclude, NotificationsService } from './notifications.service.js';
 
 interface AuthenticatedRequest {
   user: AuthenticatedUser;
@@ -37,7 +44,6 @@ export class NotificationDeliveriesController {
    * @param request - Incoming request with the authentication or webhook context required by this endpoint.
    * @param query - Validated filters, sorting, pagination, or time-range options.
    * @returns The visible resource page and its query metadata.
-   * @throws ForbiddenException - System administrator access is required.
    */
   @Get('query')
   @ApiResourceQuery()
@@ -46,27 +52,14 @@ export class NotificationDeliveriesController {
     const ability = await this.deliveryQueries.getReadAbility(request.user);
     return ResourceQuery.query({
       ability,
-      include: {
-        attempts: {
-          include: {
-            browserPushSubscription: { select: { id: true } },
-            notificationChannel: { select: { name: true, type: true } },
-          },
-          orderBy: { createdAt: 'desc' },
-        },
-        issue: { select: { id: true, number: true, title: true, url: true } },
-        notificationChannel: { select: { id: true, name: true, type: true } },
-        pullRequest: { select: { id: true, number: true, title: true, url: true } },
-        repository: { select: { id: true, name: true, owner: true } },
-        requestedBy: { select: { id: true, username: true, firstName: true, lastName: true } },
-        workflowRun: { select: { id: true, url: true, workflowName: true } },
-      },
+      include: notificationDeliveryHistoryInclude,
       /** Maps map. */
       map: (delivery: unknown) => NotificationDeliveryDto.fromModel(delivery as never),
       query: this.deliveryQueries.toQueryOptions(query),
       schema: {
         attempts: true,
         createdAt: true,
+        dueAt: true,
         eventType: true,
         finalError: true,
         id: true,
@@ -88,6 +81,24 @@ export class NotificationDeliveriesController {
       },
       service: this.deliveryQueries,
     });
+  }
+
+  /**
+   * Count the visible notification deliveries for every value of one field.
+   *
+   * @param request - Authenticated request.
+   * @param query - Validated grouping field, filters, order, and range.
+   * @returns One page of groups with the names of related records.
+   */
+  @Get('query/group-by')
+  @ApiOperation({ summary: 'Count visible notification deliveries by the values of one field' })
+  @SchemaResponse(GroupResultSchema)
+  @ApiErrorResponses({ badRequestDescription: 'Invalid grouping query.' })
+  async groupBy(
+    @Req() request: { user: AuthenticatedUser },
+    @Query() query: NotificationDeliveryGroupQueryDto,
+  ): Promise<GroupResult> {
+    return this.deliveryQueries.queryGroups(query, await this.deliveryQueries.getReadAbility(request.user));
   }
 
   /**

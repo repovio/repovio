@@ -22,6 +22,8 @@ description: '创建第一个本地管理员并了解一次性设置。'
 
 ## 继续配置
 
+设置指南会引导系统管理员完成第一个提供商账户、仓库及其 Webhook 的设置。请参阅[设置第一个仓库](/docs/next/help#first-repository)。
+
 连接[提供商帐户](/docs/next/provider-accounts)，选择[存储库](/docs/next/repositories)，检查[同步作业](/docs/next/guide-jobs)。可以通过受保护的API创建本地用户；用户页面列出帐户并管理删除和 MCP 访问。或者为身份提供商管理的帐户配置
 [OIDC](/docs/next/authentication)。新的非管理员需要明确的存储库成员身份。
 

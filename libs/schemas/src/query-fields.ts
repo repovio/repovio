@@ -1,3 +1,10 @@
+import {
+  notificationChannelTypes,
+  notificationDeliveryModes,
+  notificationEventTypes,
+} from './api/notification-values.js';
+import { packageUpdateTypes, updateRequestStates } from './api/package-updates.js';
+
 /**
  * Explicit fields supported by public resource-query contracts. Credentials and internal model data are excluded.
  *
@@ -5,6 +12,34 @@
  * A relation must therefore lead only to records and fields that every reader of the parent record may read.
  */
 export const queryFields = {
+  PackageUpdate: {
+    id: { type: 'String', list: false, nullable: false },
+    createdAt: { type: 'DateTime', list: false, nullable: false },
+    manager: { type: 'String', list: false, nullable: false },
+    manifest: { type: 'String', list: false, nullable: false },
+    packageName: { type: 'String', list: false, nullable: false },
+    currentVersion: { type: 'String', list: false, nullable: false },
+    newVersion: { type: 'String', list: false, nullable: false },
+    updateType: { type: 'PackageUpdateType', list: false, nullable: false },
+    fixesSecurityAlert: { type: 'Boolean', list: false, nullable: true },
+    repositoryId: { type: 'String', list: false, nullable: false },
+    repository: { type: 'PackageUpdateRepository', list: false, nullable: false },
+  },
+  PackageUpdateRepository: {
+    providerAccount: { type: 'PackageUpdateProviderAccount', list: false, nullable: false },
+  },
+  PackageUpdateProviderAccount: {
+    providerType: { type: 'ProviderType', list: false, nullable: false },
+  },
+  UpdateRequest: {
+    id: { type: 'String', list: false, nullable: false },
+    createdAt: { type: 'DateTime', list: false, nullable: false },
+    finishedAt: { type: 'DateTime', list: false, nullable: true },
+    repositoryId: { type: 'String', list: false, nullable: false },
+    state: { type: 'UpdateRequestState', list: false, nullable: false },
+    stateChangedAt: { type: 'DateTime', list: false, nullable: false },
+    updateType: { type: 'PackageUpdateType', list: false, nullable: false },
+  },
   UserGroup: {
     id: { type: 'String', list: false, nullable: false },
     name: { type: 'String', list: false, nullable: false },
@@ -165,6 +200,11 @@ export const queryFields = {
       list: false,
       nullable: false,
     },
+    deliveryMode: {
+      type: 'NotificationDeliveryMode',
+      list: false,
+      nullable: false,
+    },
     recipients: {
       type: 'NotificationChannelRecipient',
       list: true,
@@ -206,6 +246,11 @@ export const queryFields = {
       type: 'NotificationDeliveryStatus',
       list: false,
       nullable: false,
+    },
+    dueAt: {
+      type: 'DateTime',
+      list: false,
+      nullable: true,
     },
     nextAttemptAt: {
       type: 'DateTime',
@@ -996,29 +1041,15 @@ export const queryFields = {
 
 /** Enum values accepted by the public resource filters. */
 export const queryEnums = {
+  PackageUpdateType: packageUpdateTypes,
+  UpdateRequestState: updateRequestStates,
   AuthProvider: ['LOCAL', 'OIDC'],
   IssueState: ['OPEN', 'CLOSED'],
-  NotificationChannelType: ['EMAIL', 'GOTIFY', 'NTFY', 'DISCORD', 'CUSTOM_APPRISE', 'BROWSER_PUSH'],
+  NotificationChannelType: notificationChannelTypes,
+  NotificationDeliveryMode: notificationDeliveryModes,
   NotificationDeliveryKind: ['EVENT', 'TEST'],
   NotificationDeliveryStatus: ['PENDING', 'DELIVERED', 'FAILED'],
-  NotificationEventType: [
-    'WORKFLOW_RUN_SUCCEEDED',
-    'WORKFLOW_RUN_FAILED',
-    'WORKFLOW_RUN_RECOVERED',
-    'PULL_REQUEST_OPENED',
-    'PULL_REQUEST_CLOSED',
-    'PULL_REQUEST_REOPENED',
-    'PULL_REQUEST_MERGED',
-    'ISSUE_OPENED',
-    'ISSUE_CLOSED',
-    'ISSUE_REOPENED',
-    'DEPENDENCY_ALERT_OPENED',
-    'DEPENDENCY_ALERT_RESOLVED',
-    'CODE_ALERT_OPENED',
-    'CODE_ALERT_RESOLVED',
-    'SECRET_ALERT_OPENED',
-    'SECRET_ALERT_RESOLVED',
-  ],
+  NotificationEventType: notificationEventTypes,
   ProviderType: ['GITHUB', 'GITLAB', 'FORGEJO', 'GITEA'],
   PullRequestState: ['OPEN', 'CLOSED', 'MERGED'],
   PullRequestWorkflowStatus: ['PENDING', 'RUNNING', 'SUCCESS', 'FAILED', 'CANCELLED', 'UNKNOWN'],

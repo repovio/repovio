@@ -5,6 +5,18 @@ const nonSquarePng = Buffer.from(
   'base64',
 );
 
+/** Default names of the status labels. */
+const statusLabels = {
+  APPROVED: 'repovio-approved',
+  DONE: 'repovio-done',
+  FAILED: 'repovio-failed',
+  IN_PROGRESS: 'repovio-in-progress',
+  IN_REVIEW: 'repovio-in-review',
+  NEW: '',
+  PLANNED: 'repovio-planned',
+  REJECTED: 'repovio-rejected',
+};
+
 /** Configure global defaults and apply the selected timestamp format across administration pages. */
 test('updates global retention and date-time formatting with visible request progress', /** Verifies updates global retention and date-time formatting with visible request progress. */ async ({
   page,
@@ -13,6 +25,7 @@ test('updates global retention and date-time formatting with visible request pro
     dateTimeFormat: 'LOCALE_MEDIUM',
     issueRetentionDays: 90,
     pullRequestRetentionDays: 90,
+    statusLabels,
     workflowRunRetentionDays: 90,
   };
   let releaseSettingsUpdate: (() => void) | undefined;
@@ -50,6 +63,7 @@ test('updates global retention and date-time formatting with visible request pro
           dateTimeFormat: 'ISO',
           issueRetentionDays: 45,
           pullRequestRetentionDays: 60,
+          statusLabels: { ...statusLabels, APPROVED: 'repovio-ready', DONE: '' },
           workflowRunRetentionDays: 30,
         });
         await settingsUpdateResponse;
@@ -84,7 +98,7 @@ test('updates global retention and date-time formatting with visible request pro
   await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'General' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'MCP access' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'System' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { exact: true, name: 'System' })).toHaveAttribute('aria-current', 'page');
   await expect
     .poll(
       /** Reads the observable state until the browser assertion settles. */ () =>
@@ -112,6 +126,17 @@ test('updates global retention and date-time formatting with visible request pro
   await expect(page.getByText('2026-09-09 13:05', { exact: true })).toBeVisible();
 
   const saveButton = page.getByRole('button', { name: 'Save settings' });
+  const approvedLabel = page.getByRole('textbox', { exact: true, name: 'Approved' });
+  await page.getByRole('textbox', { exact: true, name: 'Done' }).fill('');
+  await approvedLabel.fill('repovio-failed');
+  await expect(page.getByText('Another status already uses this name.')).toHaveCount(2);
+  for (const width of [360, 1440]) {
+    await page.setViewportSize({ height: 900, width });
+    await approvedLabel.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: testInfo.outputPath(`status-labels-${width}.png`) });
+  }
+  await approvedLabel.fill('repovio-ready');
+  await expect(page.getByText('Another status already uses this name.')).toHaveCount(0);
   await saveButton.click();
   await expect(saveButton).toBeDisabled();
   await expect(saveButton.locator('[data-slot="leadingIcon"]')).toBeVisible();
@@ -156,7 +181,7 @@ test('shows personal settings but hides global defaults from non-administrators'
   await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'General' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'MCP access' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'System' })).toHaveCount(0);
+  await expect(page.getByRole('link', { exact: true, name: 'System' })).toHaveCount(0);
   await expect(page.getByRole('spinbutton', { name: 'Workflow run retention' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Save settings' })).toHaveCount(0);
 

@@ -1,5 +1,5 @@
 <template>
-  <UCard :ui="{ body: 'space-y-4' }">
+  <UCard data-guide="api-tokens" :ui="{ body: 'space-y-4' }">
     <template #header>
       <div class="flex flex-col items-start justify-between gap-4 sm:flex-row">
         <div>
@@ -10,28 +10,22 @@
             {{ $t('apiTokens.description') }}
           </p>
         </div>
-        <UButton class="shrink-0" icon="i-lucide-plus" :label="$t('apiTokens.create')" @click="dialogOpen = true" />
+        <div class="flex shrink-0 items-center gap-2">
+          <CommonDocsLink area="apiTokens" />
+          <UButton
+            class="shrink-0"
+            data-guide="api-token-create"
+            icon="i-lucide-plus"
+            :label="$t('apiTokens.create')"
+            @click="dialogOpen = true"
+          />
+        </div>
       </div>
     </template>
 
-    <UAlert
-      v-if="loadError"
-      color="error"
-      icon="i-lucide-circle-alert"
-      variant="subtle"
-      :title="$t('apiTokens.loadError')"
-    >
-      <template #actions>
-        <UButton
-          color="error"
-          size="xs"
-          variant="soft"
-          :label="$t('apiTokens.retry')"
-          :loading="loading"
-          @click="load"
-        />
-      </template>
-    </UAlert>
+    <p v-if="loadError" class="text-sm text-muted">
+      {{ $t('pageErrors.unavailable') }}
+    </p>
     <div v-else-if="loading && tokens.length === 0" class="space-y-3">
       <USkeleton v-for="index in 2" :key="index" class="h-16 w-full" />
     </div>
@@ -66,6 +60,7 @@
 
 <script setup lang="ts">
 import { useRepovioApi } from '~/composables/api/repovio-api';
+import { usePageErrors } from '~/composables/app/page-errors';
 import { useDestructiveAction } from '~/composables/app/destructive-action';
 import { useAuthStore } from '~/store/auth';
 import type { ApiToken } from '~/types/api/resources';
@@ -118,5 +113,6 @@ async function revoke(token: ApiToken): Promise<void> {
   );
 }
 
+usePageErrors([{ failed: loadError, label: /** Names the part. */ () => t('apiTokens.title'), retry: load }]);
 onMounted(/** Loads the tokens after mounting. */ () => void load());
 </script>

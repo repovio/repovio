@@ -2,11 +2,13 @@ import type { NavigationMenuItem } from '#ui/types';
 import { computed, toValue, type MaybeRefOrGetter } from 'vue';
 
 import { useAuthStore } from '~/store/auth';
+import { canOpenPage, hasAccess } from '~/util/access';
 
-/** Optional workflow attention counters displayed only by the sidebar. */
+/** Optional attention counters displayed only by the sidebar. */
 export interface NavigationAttentionCounts {
   awaitingApproval?: MaybeRefOrGetter<number | null>;
   needsAttention?: MaybeRefOrGetter<number | null>;
+  needsDecision?: MaybeRefOrGetter<number | null>;
 }
 
 /** Search-friendly representation of a reachable application destination. */
@@ -18,7 +20,7 @@ export interface NavigationSearchItem {
 
 interface AppNavigationItem extends NavigationSearchItem {
   active: boolean;
-  badge?: { color: 'error' | 'warning'; label: number; variant: 'soft' };
+  badge?: { color: 'error' | 'primary' | 'warning'; label: number; variant: 'soft' };
 }
 
 /** Retain a destination's visible label as its accessible name when the sidebar collapses to icons. */
@@ -43,6 +45,18 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
       icon: 'i-lucide-layout-dashboard',
       label: t('layout.dashboard'),
       to: '/',
+    }),
+  );
+  const inbox = computed<AppNavigationItem>(
+    /** Derives the inbox from the current reactive dependencies. */ () => ({
+      active: isActive('/inbox'),
+      badge:
+        (toValue(attentionCounts.needsDecision) ?? 0) > 0
+          ? { color: 'primary', label: toValue(attentionCounts.needsDecision)!, variant: 'soft' }
+          : undefined,
+      icon: 'i-lucide-inbox',
+      label: t('inbox.title'),
+      to: '/inbox',
     }),
   );
   const workflowRuns = computed<AppNavigationItem[]>(
@@ -83,6 +97,14 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
       to: '/repositories',
     }),
   );
+  const updates = computed<AppNavigationItem>(
+    /** Derives package updates from the current reactive dependencies. */ () => ({
+      active: isActive('/updates'),
+      icon: 'i-lucide-package-open',
+      label: t('packageUpdates.title'),
+      to: '/updates',
+    }),
+  );
   const jobs = computed<AppNavigationItem>(
     /** Derives jobs from the current reactive dependencies. */ () => ({
       active: isActive('/jobs'),
@@ -109,7 +131,7 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
   );
   const alerts = computed<AppNavigationItem[]>(
     /** Derives alerts from the current reactive dependencies. */ () => {
-      if (!['MANAGER', 'SYSTEM_ADMIN'].includes(auth.user?.role ?? '')) return [];
+      if (!canOpenPage(auth.user?.role, '/alerts')) return [];
       return [
         {
           active: isActive('/alerts/dependencies'),
@@ -142,7 +164,8 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
   );
   const administration = computed<AppNavigationItem[]>(
     /** Derives administration from the current reactive dependencies. */ () => {
-      if (auth.user?.role !== 'SYSTEM_ADMIN') return [];
+      // Other users reach their own settings through the user menu.
+      if (!hasAccess(auth.user?.role, 'SYSTEM_ADMIN')) return [];
       return [
         {
           active: isActive('/admin/providers'),
@@ -177,6 +200,7 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
       const items: NavigationMenuItem[] = [
         { label: t('layout.overview'), type: 'label' },
         toMenuItem(dashboard.value),
+        toMenuItem(inbox.value),
         {
           'aria-label': t('layout.workflowRuns'),
           active: workflowRuns.value.some(
@@ -207,6 +231,7 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
           : []),
         { label: t('layout.operations'), type: 'label' },
         toMenuItem(repositories.value),
+        toMenuItem(updates.value),
         toMenuItem(jobs.value),
         toMenuItem(notifications.value),
       ];
@@ -222,11 +247,13 @@ export function useNavigationItems(attentionCounts: NavigationAttentionCounts = 
   const navigationSearchItems = computed<NavigationSearchItem[]>(
     /** Derives navigation search items from the current reactive dependencies. */ () => [
       dashboard.value,
+      inbox.value,
       ...workflowRuns.value,
       issues.value,
       pullRequests.value,
       ...alerts.value,
       repositories.value,
+      updates.value,
       jobs.value,
       notifications.value,
       ...administration.value,

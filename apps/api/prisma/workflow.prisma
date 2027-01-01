@@ -3,13 +3,13 @@ model Workflow {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  providerWorkflowId String       @db.VarChar(2048)
-  name               String       @db.VarChar(1024)
-  path               String?      @db.VarChar(2048)
-  kind               WorkflowKind @default(STANDARD)
+  providerWorkflowId String                 @db.VarChar(2048)
+  name               String                 @db.VarChar(1024)
+  path               String?                @db.VarChar(2048)
+  kind               WorkflowKind           @default(STANDARD)
   lifecycleState     WorkflowLifecycleState @default(UNKNOWN)
   lifecycleCheckedAt DateTime?
-  lifecycleRawState  String? @db.VarChar(1024)
+  lifecycleRawState  String?                @db.VarChar(1024)
   lastSeenAt         DateTime
 
   repositoryId String        @db.Uuid

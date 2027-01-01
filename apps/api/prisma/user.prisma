@@ -12,17 +12,23 @@ model User {
   oidcIssuer                      String?                        @db.VarChar(2048)
   oidcSubject                     String?                        @db.VarChar(512)
   role                            UserRole                       @default(VIEWER)
+  /// Whether guides start by themselves on the first visit of a page.
+  guidesAutoStart                 Boolean                        @default(true)
+  guideStates                     UserGuideState[]
   oidcAvatar                      OidcUserAvatar?
   avatar                          UserAvatar?
   apiTokens                       ApiToken[]
+  updateDecisions                 UpdateDecision[]
   mcpAccessTokens                 McpAccessToken[]
   groupMemberships                UserGroupMember[]
   repositoryMemberships           RepositoryMembership[]
   notificationChannelRecipients   NotificationChannelRecipient[]
   browserPushSubscriptions        BrowserPushSubscription[]
-  receivedNotificationAttempts NotificationDeliveryAttempt[] @relation("NotificationAttemptRecipient")
+  receivedNotificationAttempts    NotificationDeliveryAttempt[]  @relation("NotificationAttemptRecipient")
   requestedNotificationDeliveries NotificationDelivery[]         @relation("NotificationDeliveryRequester")
   oidcSessionExchanges            OidcSessionExchange[]
+  workItemDecisions               WorkItemDecision[]
+  promptTemplates                 PromptTemplate[]
 
   @@unique([oidcIssuer, oidcSubject])
   @@map("users")

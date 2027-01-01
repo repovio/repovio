@@ -17,6 +17,14 @@ rahasia yang dibuka/diselesaikan. Pilih batasan repositori untuk setiap acara. P
 semua repositori yang berlaku, bukan tidak satupun. Pola nama alur kerja hanya berlaku untuk kejadian alur kerja. Simpan
 saluran untuk mempertahankan langganannya.
 
+Anda juga dapat memilih versi paket baru, [pembaruan paket](/docs/next/package-updates) yang memerlukan keputusan atau
+sudah selesai, dan entri [kotak masuk](/docs/next/inbox) yang memerlukan keputusan atau statusnya berubah otomatis.
+Keputusan Anda sendiri dan daftar paket pertama suatu repositori tidak mengirim apa pun. Banyak versi dapat muncul
+sekaligus, jadi gunakan ringkasan untuk itu.
+
+Dialog mengelompokkan peristiwa menurut bidang. Kotak centang suatu bidang mengaktifkan atau menonaktifkan semua
+peristiwanya; filternya tetap ada.
+
 <a id="preview-matches"></a>
 
 ## Pratinjau pertandingan

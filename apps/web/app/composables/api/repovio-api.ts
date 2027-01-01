@@ -1,3 +1,5 @@
+import type { Guides, GuideState, SetupProgress } from '@repovio/schemas';
+import { maximumUpdateBundle } from '@repovio/schemas';
 import type { AxiosResponse } from 'axios';
 import { userSearchWhere } from '~/util/user-search';
 
@@ -6,6 +8,7 @@ import { apiEndpoints } from '~/types/api/endpoints';
 import type {
   ApiToken,
   ApplicationSettings,
+  AvailableWorkItemDecision,
   BrowserPushEnrollment,
   BrowserPushStatus,
   ConnectGitHubApp,
@@ -33,7 +36,11 @@ import type {
   NotificationRulePreview,
   OrganizationWebhook,
   OrganizationWebhookDraft,
+  PackageUpdate,
+  PackageUpdateOverview,
   PaginatedResource,
+  PromptKind,
+  PromptTemplate,
   ProviderAccount,
   ProviderAuthenticationOptions,
   ProviderOAuthAuthorization,
@@ -41,6 +48,7 @@ import type {
   PullRequest,
   PullRequestSummary,
   RecentNotifications,
+  RejectedWorkItems,
   Repository,
   RepositoryDetail,
   RepositoryGroup,
@@ -60,6 +68,9 @@ import type {
   UpdateApplicationSettings,
   UpdateNotificationChannel,
   UpdateProviderAccount,
+  UpdateRepositoryStatus,
+  UpdateRequest,
+  UpdateRequestDetail,
   UpdateRunner,
   User,
   UserGroup,
@@ -67,7 +78,12 @@ import type {
   WorkflowRun,
   WorkflowRunTrendBucket,
   WorkflowRunTrendQuery,
+  WorkItem,
+  WorkItemComments,
+  WorkItemDetail,
   WorkItemFilterOptions,
+  WorkItemQuery,
+  WorkItemSummary,
 } from '~/types/api/resources';
 import { useApi } from './api';
 
@@ -91,6 +107,80 @@ export function useRepovioApi() {
       connect: (input: ConnectGitHubApp): Promise<AxiosResponse<ProviderAccount>> =>
         api.post(`${apiEndpoints.githubApp}/installations`, input),
     },
+    packageUpdates: {
+      /** Lists the patch and minor updates of one repository. */
+      listBundle: (repositoryId: string): Promise<AxiosResponse<PaginatedResource<PackageUpdate>>> =>
+        api.get(apiEndpoints.packageUpdates, {
+          params: {
+            page: 1,
+            perPage: maximumUpdateBundle,
+            where: JSON.stringify({ repositoryId, updateType: { in: ['MINOR', 'PATCH'] } }),
+          },
+        }),
+      /** Fetches the counts and the state of all visible package inventories. */
+      overview: (): Promise<AxiosResponse<PackageUpdateOverview>> => api.get(`${apiEndpoints.packageUpdates}/overview`),
+    },
+    prompts: {
+      /** Lists the prompts of a repository, or those for all repositories. */
+      list: (repositoryId?: string): Promise<AxiosResponse<PromptTemplate[]>> =>
+        api.get(apiEndpoints.promptTemplates, { params: { repositoryId } }),
+      /** Shows a text with the values of an example issue. */
+      preview: (kind: PromptKind, body: string): Promise<AxiosResponse<{ prompt: string }>> =>
+        api.post(`${apiEndpoints.promptTemplates}/preview`, { body, kind }),
+      /** Removes the own text of one scope. */
+      reset: (kind: PromptKind, repositoryId?: string): Promise<AxiosResponse<void>> =>
+        api.delete(`${apiEndpoints.promptTemplates}/${kind}`, { params: { repositoryId } }),
+      /** Stores the own text of one scope. */
+      update: (kind: PromptKind, body: string, repositoryId?: string): Promise<AxiosResponse<void>> =>
+        api.put(`${apiEndpoints.promptTemplates}/${kind}`, { body }, { params: { repositoryId } }),
+    },
+    workItems: {
+      /** Reads the comments of an inbox entry from its provider. */
+      comments: (id: string): Promise<AxiosResponse<WorkItemComments>> =>
+        api.get(`${apiEndpoints.workItems}/${id}/comments`),
+      /** Decides on exactly the displayed content. */
+      decide: (
+        id: string,
+        kind: AvailableWorkItemDecision,
+        fingerprint: string,
+        comment?: string,
+      ): Promise<AxiosResponse<WorkItemDetail>> =>
+        api.post(`${apiEndpoints.workItems}/${id}/decisions`, { comment, fingerprint, kind }),
+      /** Fetches an inbox entry with its content and history. */
+      get: (id: string): Promise<AxiosResponse<WorkItemDetail>> => api.get(`${apiEndpoints.workItems}/${id}`),
+      /** Lists the first entries of an inbox view. */
+      list: (query: WorkItemQuery, perPage: number): Promise<AxiosResponse<PaginatedResource<WorkItem>>> =>
+        api.get(apiEndpoints.workItems, { params: { ...query, page: 1, perPage } }),
+      /** Rejects several entries together. */
+      reject: (ids: string[]): Promise<AxiosResponse<RejectedWorkItems>> =>
+        api.post(`${apiEndpoints.workItems}/reject`, { ids }),
+      /** Counts the entries of every inbox view. */
+      summary: (): Promise<AxiosResponse<WorkItemSummary>> => api.get(`${apiEndpoints.workItems}/summary`),
+    },
+    updateRequests: {
+      /** Allows one AI repair of the displayed commit. */
+      allowAiRepair: (id: string, headSha: string): Promise<AxiosResponse<UpdateRequestDetail>> =>
+        api.post(`${apiEndpoints.updateRequests}/${id}/ai-repair`, { headSha }),
+      /** Approves exact versions, which a runner applies in one pull request. */
+      approve: (packageUpdateIds: string[]): Promise<AxiosResponse<UpdateRequestDetail>> =>
+        api.post(apiEndpoints.updateRequests, { packageUpdateIds }),
+      /** Stops an approved update. */
+      cancel: (id: string): Promise<AxiosResponse<UpdateRequestDetail>> =>
+        api.post(`${apiEndpoints.updateRequests}/${id}/cancel`),
+      /** Confirms the merge of the displayed commit by a runner. */
+      confirmMerge: (id: string, headSha: string): Promise<AxiosResponse<UpdateRequestDetail>> =>
+        api.post(`${apiEndpoints.updateRequests}/${id}/merge`, { headSha }),
+      /** Fetches one update with its decisions and jobs. */
+      get: (id: string): Promise<AxiosResponse<UpdateRequestDetail>> => api.get(`${apiEndpoints.updateRequests}/${id}`),
+      /** Lists the latest approvals, optionally of one repository. */
+      listRecent: (repositoryId?: string): Promise<AxiosResponse<PaginatedResource<UpdateRequest>>> =>
+        api.get(apiEndpoints.updateRequests, {
+          params: { page: 1, perPage: 5, where: repositoryId ? JSON.stringify({ repositoryId }) : undefined },
+        }),
+      /** Lists the visible repositories with the reasons why updates cannot be approved. */
+      repositories: (): Promise<AxiosResponse<UpdateRepositoryStatus[]>> =>
+        api.get(`${apiEndpoints.updateRequests}/repositories`),
+    },
     dashboard: {
       /** Retrieves awaiting approval. */
       getAwaitingApproval: (): Promise<AxiosResponse<DashboardWorkflowRun[]>> =>
@@ -109,8 +199,24 @@ export function useRepovioApi() {
       getTrend: (query: WorkflowRunTrendQuery): Promise<AxiosResponse<WorkflowRunTrendBucket[]>> =>
         api.get(apiEndpoints.dashboard.trend, { params: query }),
     },
+    guides: {
+      /** Reads the results and the automatic start of the current user. */
+      get: (): Promise<AxiosResponse<Guides>> => api.get(apiEndpoints.auth.guides),
+      /** Forgets the results of all guides. */
+      reset: (): Promise<AxiosResponse<void>> => api.delete(apiEndpoints.auth.guides),
+      /** Stores the result of a guide. */
+      save: (key: string, input: Omit<GuideState, 'key'>): Promise<AxiosResponse<GuideState>> =>
+        api.put(`${apiEndpoints.auth.guides}/${key}`, input),
+      /** Reads the finished steps of the first setup. */
+      setupProgress: (): Promise<AxiosResponse<SetupProgress>> => api.get(apiEndpoints.setupProgress),
+      /** Turns the automatic start on or off. */
+      update: (autoStart: boolean): Promise<AxiosResponse<Guides>> =>
+        api.patch(apiEndpoints.auth.guides, { autoStart }),
+    },
     /** Fetches the API, database, and provider health snapshot. */
-    health: (): Promise<AxiosResponse<HealthResponse>> => api.get(apiEndpoints.health),
+    health: (): Promise<AxiosResponse<HealthResponse>> =>
+      // The health endpoint has no version in its address.
+      api.get(apiEndpoints.health, { baseURL: api.defaults.baseURL?.replace(/\/v\d+\/?$/, '') }),
     issues: {
       /** Fetches available issue filter values. */
       filterOptions: (): Promise<AxiosResponse<WorkItemFilterOptions>> =>
@@ -350,9 +456,19 @@ export function useRepovioApi() {
       update: (
         id: string,
         input: Partial<
-          Pick<Repository, 'enabled' | 'issueRetentionDays' | 'pullRequestRetentionDays' | 'workflowRunRetentionDays'>
+          Pick<
+            Repository,
+            | 'aiTimeLimitMinutes'
+            | 'codingAgent'
+            | 'codingProjectKey'
+            | 'enabled'
+            | 'issueRetentionDays'
+            | 'pullRequestRetentionDays'
+            | 'updatesEnabled'
+            | 'workflowRunRetentionDays'
+          > & { labelsEnabled: boolean }
         >,
-      ): Promise<AxiosResponse<void>> => api.patch(`${apiEndpoints.repositories}/${id}`, input),
+      ): Promise<AxiosResponse<Repository>> => api.patch(`${apiEndpoints.repositories}/${id}`, input),
       /** Creates or replaces a user role on the selected repository. */
       upsertMembership: (
         id: string,

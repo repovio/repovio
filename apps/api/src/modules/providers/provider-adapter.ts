@@ -84,6 +84,8 @@ export interface ProviderPullRequest {
   body: string | null;
   closedAt: Date | null;
   draft: boolean;
+  /** Current head commit, or null when the adapter does not bind workflow runs to it. */
+  headSha: string | null;
   labels: ProviderWorkItemLabel[];
   mergedAt: Date | null;
   number: string;
@@ -95,6 +97,22 @@ export interface ProviderPullRequest {
   targetBranch: string;
   title: string;
   url: string;
+}
+
+/** Comment on an issue or pull request, read on demand and never persisted. */
+export interface ProviderComment {
+  author: ProviderActor | null;
+  body: string;
+  createdAt: Date;
+  providerCommentId: string;
+  url: string;
+}
+
+/** Oldest comments of one issue or pull request. */
+export interface ProviderCommentResult {
+  comments: ProviderComment[];
+  /** Whether further comments exist at the provider. */
+  truncated: boolean;
 }
 
 /** Safe normalized provider alert persisted without raw provider payloads or secret values. */
@@ -311,6 +329,24 @@ export interface ProviderAdapter {
     repository: ProviderRepositoryReference,
     query: ProviderWorkItemQuery,
   ): Promise<ProviderPullRequest[]>;
+  /**
+   * Read the comments of one issue or pull request.
+   *
+   * Omission means that the adapter does not support comments.
+   *
+   * @param context - Provider account credentials and instance configuration for this request.
+   * @param repository - Repository identity and metadata required by the operation.
+   * @param number - Provider-local issue or pull request number.
+   * @returns Normalized comments, oldest first.
+   * @throws ProviderRequestError - When a provider read fails, including rate limiting; status and retry metadata are
+   * preserved.
+   * @throws TypeError - When the provider request fails at the network layer.
+   */
+  listComments?(
+    context: ProviderAccountContext,
+    repository: ProviderRepositoryReference,
+    number: string,
+  ): Promise<ProviderCommentResult>;
   /**
    * Read normalized security alerts without exposing provider payloads or secret material.
    *

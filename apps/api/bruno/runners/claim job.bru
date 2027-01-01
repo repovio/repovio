@@ -1,0 +1,25 @@
+meta {
+  name: claim job
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{host}}/api/v1/runner/jobs/claim
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{apiToken}}
+}
+
+body:json {
+  {
+    "kinds": ["APPLY", "REPAIR", "MERGE"]
+  }
+}
+
+script:post-response {
+  if (res.status === 200) bru.setEnvVar('runnerJobId', res.body.id), bru.setEnvVar('runnerLeaseId', res.body.leaseId);
+}

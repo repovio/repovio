@@ -1,0 +1,25 @@
+meta {
+  name: claim label task
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{host}}/api/v1/runner/work-item-tasks/claim
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{apiToken}}
+}
+
+body:json {
+  {
+    "kinds": ["LABEL"]
+  }
+}
+
+script:post-response {
+  if (res.status === 200) bru.setEnvVar('runnerTaskId', res.body.id), bru.setEnvVar('runnerTaskLeaseId', res.body.leaseId);
+}

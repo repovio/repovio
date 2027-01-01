@@ -152,6 +152,11 @@ test(
   /** Verify shows a load error when a schema request fails during client navigation. */ async ({ page }) => {
     test.skip(!version, 'Run against the isolated API fixture.');
     await page.goto(`/docs/${version!.id}/api-access`);
+    // An earlier click loads the whole page, and the server then reads the schema without this request.
+    await page.waitForFunction(
+      /** Tell whether links navigate in the browser. */ () =>
+        (window as Window & { useNuxtApp?: () => { isHydrating?: boolean } }).useNuxtApp?.().isHydrating === false,
+    );
     await page.route(
       `**/openapi/${version!.id}.json`,
       /** Evaluate `route.fulfill({ status: 503, body: 'Unavailable' })`. */ (route) =>

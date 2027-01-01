@@ -24,6 +24,10 @@ davon liest. Eine Wartezeit kann sich auf Webhook-Zusammenführung, Wiederholung
 Ratenbegrenzung des Anbieters beziehen. Durch wiederholtes Aktualisieren der Seite wird die geplante Zeit nicht nach
 vorne verschoben.
 
+Wenn ein Anbieter Anfragen begrenzt, pausieren alle wartenden Jobs dieses Anbieterkontos, auch die anderer Repositories.
+**Hinweise** nennt das Rate-Limit und den frühesten nächsten Versuch, **Geplant** zeigt dieselbe Zeit in der Zeitzone
+deines Browsers. Die Jobs werden automatisch fortgesetzt, und der Hinweis verschwindet, sobald das Limit endet.
+
 <a id="start-or-retry-synchronization"></a>
 
 ## Synchronisierung starten oder erneut versuchen

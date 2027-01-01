@@ -65,7 +65,7 @@ Each task is one validated commit and includes its tests. No setup is necessary.
 
 ## Phase 4: Documentation and completion
 
-- [ ] T005 Add **Rate-Limit Hold** to `GLOSSARY.md`, and describe the status and the rate limit in `guide-jobs.md` and
+- [x] T005 Add **Rate-Limit Hold** to `GLOSSARY.md`, and describe the status and the rate limit in `guide-jobs.md` and
       `repositories.md` in `apps/website/content/*/docs/next/` for all 13 languages.
       Check: website content checks.
 - [ ] T006 Run every check in [quickstart.md](quickstart.md), repair regressions in scoped commits, and commit the

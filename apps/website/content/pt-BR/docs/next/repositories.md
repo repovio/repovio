@@ -15,6 +15,11 @@ administradores do sistema. O link do provedor abre o repositório externo.
 A visão geral mostra informações gerais, retenção, última sincronização, idade dos dados, intervalo, trabalho atual e
 atividade recente. Trabalhos pendentes ou em execução mostram progresso e erros classificados sem dados sensíveis.
 
+Durante a importação, **Execuções de workflows** mostra acima da tabela se a importação está na fila, em andamento,
+pausada por um limite de requisições do provedor ou com falha. Uma importação em andamento mostra sua fase e, quando o
+total é conhecido, seu progresso. A tabela é atualizada quando a importação termina. Ela só informa que não há execuções
+disponíveis após uma importação bem-sucedida.
+
 <a id="add-and-maintain-tracking"></a>
 
 ## Adicione e mantenha o rastreamento

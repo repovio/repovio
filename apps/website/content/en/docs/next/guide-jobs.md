@@ -21,6 +21,10 @@ The scopes column identifies whether the job reads workflows, issues, pull reque
 A waiting time can reflect webhook coalescing, retry backoff, or provider rate-limit instructions; repeatedly refreshing
 the page does not move the scheduled time forward.
 
+When a provider limits requests, all waiting jobs of that provider account pause, also those of other repositories.
+**Notes** names the rate limit and the earliest next attempt, and **Scheduled** shows the same time in the time zone of
+your browser. The jobs continue automatically, and the note disappears when the limit ends.
+
 <a id="start-or-retry-synchronization"></a>
 
 ## Start or retry synchronization

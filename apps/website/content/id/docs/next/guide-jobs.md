@@ -22,6 +22,11 @@ Kolom cakupan mengidentifikasi apakah pekerjaan membaca alur kerja, masalah, per
 atau kombinasi keduanya. Waktu tunggu dapat mencerminkan penggabungan webhook, percobaan ulang, atau instruksi batas
 tarif penyedia; menyegarkan halaman berulang kali tidak memajukan waktu yang dijadwalkan.
 
+Saat penyedia membatasi permintaan, semua pekerjaan yang menunggu pada akun penyedia tersebut dijeda, termasuk milik
+repositori lain. **Catatan** menyebutkan batas laju dan percobaan berikutnya yang paling cepat, sedangkan
+**Dijadwalkan** menampilkan waktu yang sama dalam zona waktu peramban Anda. Pekerjaan dilanjutkan secara otomatis dan
+catatan hilang ketika batas berakhir.
+
 <a id="start-or-retry-synchronization"></a>
 
 ## Mulai atau coba lagi sinkronisasi

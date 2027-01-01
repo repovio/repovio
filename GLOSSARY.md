@@ -203,6 +203,10 @@ Scheduled synchronization that checks providers for updated data.
 A queued request to synchronize a Repository's selected workflows, issues, pull requests, or security alerts.
 It describes Repovio's refresh work, not a request to execute a provider workflow.
 
+**Rate-Limit Hold**:
+The period in which a provider rate limit prevents every pending Repository Sync Request of a Provider Account from
+starting. It ends at the reset time that the provider reported, and synchronization then resumes automatically.
+
 **Webhook Delivery**:
 An incoming provider event notification received by Repovio for synchronization processing.
 It is distinct from an outgoing Notification Delivery.

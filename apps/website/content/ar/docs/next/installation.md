@@ -14,6 +14,10 @@ description: 'تثبيت وإعداد الحسابات المحلية وAuthenti
 ذاتياً (Authentik أو Keycloak). الصور الخاصة تتطلب صلاحية GHCR. للتثبيتات الحالية اتبع دليل النشر وترقية PostgreSQL
 المطابق للإصدار؛ لا تستخدم وحدات PostgreSQL القديمة مع هذه الأمثلة.
 
+تستخدم قاعدة بيانات Repovio في هذه الأمثلة PostgreSQL 19. لا تبدأ حاوية قاعدة البيانات مع وحدة تخزين من PostgreSQL 17 أو
+18 ولا تنقل بياناتها. اتبع أولاً دليل [الترقية إلى PostgreSQL 19
+(بالإنجليزية)](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md).
+
 <a id="shared-compose-configuration"></a>
 
 ## الإعداد المشترك
@@ -44,7 +48,7 @@ TOKEN_ENCRYPTION_KEY=REPLACE_WITH_BASE64_32_BYTE_KEY
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -112,7 +116,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -243,7 +247,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

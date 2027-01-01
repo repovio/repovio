@@ -15,6 +15,10 @@ gehosteten Identitätsanbieter (Authentik oder Keycloak) getrennte HTTPS-Hostnam
 benötigen GHCR-Zugriff. Bestehende Installationen verwenden die zur Version passende Deployment- und
 PostgreSQL-Upgrade-Anleitung; ältere PostgreSQL-Volumes nicht mit diesen Neuinstallationsbeispielen verwenden.
 
+Die Repovio-Datenbank in diesen Beispielen verwendet PostgreSQL 19. Mit einem PostgreSQL-17- oder PostgreSQL-18-Volume
+startet der Datenbankcontainer nicht und migriert dessen Daten auch nicht. Folgen Sie zuerst der Anleitung [Upgrade auf
+PostgreSQL 19 (Englisch)](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md).
+
 <a id="shared-compose-configuration"></a>
 
 ## Gemeinsame Konfiguration
@@ -46,7 +50,7 @@ anlegen. OIDC deaktiviert lassen; weitere Konten unter Administration → Benutz
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -116,7 +120,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -248,7 +252,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

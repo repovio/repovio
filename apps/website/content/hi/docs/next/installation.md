@@ -15,6 +15,10 @@ description: 'स्थानीय खाते, Authentik, Keycloak और म
 मौजूदा स्थापना में संस्करण के अनुरूप परिनियोजन और PostgreSQL अपग्रेड निर्देश अपनाएँ; इन उदाहरणों में पुराने डेटाबेस
 वॉल्यूम दोबारा न लगाएँ।
 
+इन उदाहरणों में Repovio डेटाबेस PostgreSQL 19 का उपयोग करता है। PostgreSQL 17 या 18 वॉल्यूम के साथ डेटाबेस कंटेनर शुरू
+नहीं होता और उसका डेटा माइग्रेट भी नहीं करता। पहले [PostgreSQL 19 में अपग्रेड
+(अंग्रेज़ी)](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md) निर्देश अपनाएँ।
+
 <a id="shared-compose-configuration"></a>
 
 ## साझा विन्यास
@@ -45,7 +49,7 @@ TOKEN_ENCRYPTION_KEY=REPLACE_WITH_BASE64_32_BYTE_KEY
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -114,7 +118,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -245,7 +249,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

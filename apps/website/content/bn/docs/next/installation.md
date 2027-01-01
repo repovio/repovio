@@ -15,6 +15,10 @@ description: 'স্থানীয় অ্যাকাউন্ট, Authentik
 GHCR অনুমতি প্রয়োজন। বিদ্যমান ইনস্টলেশনে সংস্করণ অনুযায়ী ডেপ্লয়মেন্ট ও PostgreSQL আপগ্রেড নির্দেশনা মানুন; এখানে
 পুরোনো ডেটাবেস ভলিউম ব্যবহার করবেন না।
 
+এই উদাহরণগুলোতে Repovio ডেটাবেস PostgreSQL 19 ব্যবহার করে। PostgreSQL 17 বা 18 ভলিউম দিয়ে ডেটাবেস কন্টেইনার চালু হয় না
+এবং তার ডেটাও স্থানান্তর করে না। আগে [PostgreSQL 19-এ আপগ্রেড
+(ইংরেজি)](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md) নির্দেশনা অনুসরণ করুন।
+
 <a id="shared-compose-configuration"></a>
 
 ## সাধারণ কনফিগারেশন
@@ -45,7 +49,7 @@ TOKEN_ENCRYPTION_KEY=REPLACE_WITH_BASE64_32_BYTE_KEY
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -114,7 +118,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -246,7 +250,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

@@ -14,6 +14,10 @@ Diperlukan Docker Engine, Compose v2, DNS publik dan reverse proxy TLS. Gunakan 
 penyedia identitas mandiri (Authentik atau Keycloak). Image privat memerlukan akses GHCR. Instalasi lama mengikuti
 panduan penerapan dan pembaruan PostgreSQL sesuai versi; jangan gunakan volume PostgreSQL lama pada contoh ini.
 
+Basis data Repovio dalam contoh ini memakai PostgreSQL 19. Kontainer basis data tidak dapat dimulai dengan volume
+PostgreSQL 17 atau 18 dan tidak memigrasikan datanya. Ikuti dahulu panduan [Pembaruan ke PostgreSQL 19 (bahasa
+Inggris)](https://github.com/repovio/repovio/blob/main/docs/postgresql-19-upgrade.md).
+
 <a id="shared-compose-configuration"></a>
 
 ## Konfigurasi bersama
@@ -44,7 +48,7 @@ akun tambahan di Administrasi → Pengguna.
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -113,7 +117,7 @@ AUTHENTIK_SECRET_KEY=REPLACE_WITH_RANDOM_HEX_SECRET
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio
@@ -244,7 +248,7 @@ KEYCLOAK_ADMIN_PASSWORD=REPLACE_WITH_SEPARATE_RANDOM_HEX_PASSWORD
 ```yaml
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: repovio

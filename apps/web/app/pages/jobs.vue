@@ -97,19 +97,7 @@
           </div>
         </template>
         <template #progress-cell="{ row }">
-          <div v-if="row.original.status === 'RUNNING'" class="min-w-40 space-y-1.5">
-            <p class="text-xs text-muted">
-              {{ progressLabel(row.original) }}
-            </p>
-            <UProgress
-              v-if="row.original.progressTotal !== null && row.original.progressTotal > 0"
-              size="xs"
-              :aria-label="progressLabel(row.original)"
-              :max="row.original.progressTotal"
-              :model-value="row.original.progressCurrent ?? 0"
-            />
-            <UProgress v-else size="xs" :aria-label="progressLabel(row.original)" />
-          </div>
+          <ModulesJobsSyncProgress v-if="row.original.status === 'RUNNING'" :sync="row.original" />
           <span v-else class="text-sm text-muted">—</span>
         </template>
         <template #attempt-cell="{ row }">
@@ -331,13 +319,6 @@ function statusColor(status: RepositorySyncJobStatus): 'neutral' | 'info' | 'suc
   if (status === 'FAILED') return 'error';
   if (status === 'WARNING') return 'warning';
   return 'neutral';
-}
-
-/** Describe the active synchronization phase and any determinate item count. */
-function progressLabel(job: RepositorySyncJob): string {
-  const phase = job.progressPhase ? t(`jobs.phases.${job.progressPhase}`) : t('jobs.phases.LOADING_REPOSITORY');
-  if (job.progressCurrent === null || job.progressTotal === null) return phase;
-  return t('jobs.progressCount', { current: job.progressCurrent, phase, total: job.progressTotal });
 }
 
 /** Format an optional persisted job timestamp. */

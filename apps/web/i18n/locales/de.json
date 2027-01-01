@@ -259,7 +259,8 @@
       "providerAccess": "Prüfe die Leseberechtigungen der Provider-Verbindung und ob das Repository diese Sicherheitswarnungstypen bereitstellt.",
       "retry": "Schließe nach der Korrektur von Zugriff oder Funktionsverfügbarkeit diesen Dialog und versuche den Job erneut. Ein erneuter Versuch allein erteilt keinen Zugriff.",
       "providerAccounts": "Provider-Konten verwalten"
-    }
+    },
+    "retryAt": "Nächster Versuch frühestens: {time}"
   },
   "layout": {
     "toggleMetrics": "Kennzahlen ein- oder ausblenden",
@@ -738,6 +739,13 @@
       "REMOVED": "Entfernt",
       "DISABLED": "Deaktiviert",
       "checkedAt": "Zuletzt geprüft: {time}"
+    },
+    "import": {
+      "queued": "Import in der Warteschlange",
+      "running": "Import läuft",
+      "failed": "Import fehlgeschlagen",
+      "emptyActive": "Workflow-Ausführungen werden abgerufen.",
+      "emptyNever": "Es wurden noch keine Workflow-Ausführungen importiert."
     }
   },
   "notifications": {

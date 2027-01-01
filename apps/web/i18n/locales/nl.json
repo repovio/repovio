@@ -259,7 +259,8 @@
       "providerAccess": "Controleer de leesrechten van de providerverbinding en of de repository deze beveiligingsmeldingstypen beschikbaar stelt.",
       "retry": "Sluit dit dialoogvenster nadat je de toegang of beschikbaarheid hebt hersteld en probeer de taak opnieuw. Alleen opnieuw proberen verleent geen toegang.",
       "providerAccounts": "Provideraccounts beheren"
-    }
+    },
+    "retryAt": "Volgende poging op zijn vroegst: {time}"
   },
   "layout": {
     "toggleMetrics": "Kerncijfers tonen of verbergen",
@@ -738,6 +739,13 @@
       "REMOVED": "Verwijderd",
       "DISABLED": "Uitgeschakeld",
       "checkedAt": "Laatst gecontroleerd: {time}"
+    },
+    "import": {
+      "queued": "Import in de wachtrij",
+      "running": "Import wordt uitgevoerd",
+      "failed": "Import mislukt",
+      "emptyActive": "Workflowuitvoeringen worden opgehaald.",
+      "emptyNever": "Er zijn nog geen workflowuitvoeringen geïmporteerd."
     }
   },
   "notifications": {

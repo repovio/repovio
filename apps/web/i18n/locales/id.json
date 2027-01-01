@@ -259,7 +259,8 @@
       "providerAccess": "Periksa izin baca koneksi penyedia dan apakah repositori menyediakan jenis peringatan keamanan ini.",
       "retry": "Setelah memperbaiki akses atau ketersediaan fitur, tutup dialog ini dan coba lagi pekerjaannya. Mencoba ulang saja tidak memberikan akses.",
       "providerAccounts": "Kelola akun penyedia"
-    }
+    },
+    "retryAt": "Percobaan berikutnya paling cepat: {time}"
   },
   "layout": {
     "toggleMetrics": "Tampilkan atau sembunyikan metrik ringkasan",
@@ -738,6 +739,13 @@
       "REMOVED": "Dihapus",
       "DISABLED": "Dinonaktifkan",
       "checkedAt": "Terakhir diperiksa: {time}"
+    },
+    "import": {
+      "queued": "Impor dalam antrean",
+      "running": "Impor sedang berjalan",
+      "failed": "Impor gagal",
+      "emptyActive": "Eksekusi alur kerja sedang diambil.",
+      "emptyNever": "Eksekusi alur kerja belum diimpor."
     }
   },
   "notifications": {

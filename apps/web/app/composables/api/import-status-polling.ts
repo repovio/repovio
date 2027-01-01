@@ -1,6 +1,7 @@
 import { computed, watch } from 'vue';
 
 import type { RepositoryDetailContext } from '~/types/repository-detail';
+import { isSyncActive } from '../../util/sync-status';
 import { useAutoRefresh } from '../app/auto-refresh';
 
 export const activeImportIntervalMs = 5_000;
@@ -20,9 +21,7 @@ export function useImportStatusPolling(
   const interval = computed(
     /** Follow queued and running jobs closely, and notice new ones without constant requests. */ () => {
       if (!detail.repository.value) return 0;
-      return ['PENDING', 'RUNNING'].includes(detail.repository.value.syncState.status)
-        ? activeImportIntervalMs
-        : idleImportIntervalMs;
+      return isSyncActive(detail.repository.value.syncState.status) ? activeImportIntervalMs : idleImportIntervalMs;
     },
   );
   const { refresh } = useAutoRefresh(

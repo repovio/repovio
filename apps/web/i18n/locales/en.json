@@ -259,7 +259,8 @@
       "providerAccess": "Check the provider connection’s read permissions and whether the repository exposes these security alert types.",
       "retry": "After correcting access or feature availability, close this dialog and retry the job. Retrying alone does not grant access.",
       "providerAccounts": "Manage provider accounts"
-    }
+    },
+    "retryAt": "Earliest next attempt: {time}"
   },
   "layout": {
     "toggleMetrics": "Toggle summary metrics",
@@ -738,6 +739,13 @@
       "REMOVED": "Removed",
       "DISABLED": "Disabled",
       "checkedAt": "Last checked: {time}"
+    },
+    "import": {
+      "queued": "Import queued",
+      "running": "Import running",
+      "failed": "Import failed",
+      "emptyActive": "Workflow runs are being retrieved.",
+      "emptyNever": "Workflow runs have not been imported yet."
     }
   },
   "notifications": {

@@ -33,7 +33,7 @@ Each task is one validated commit and includes its tests. No setup is necessary.
       otherwise, paused while hidden, offline, or left, and without overlapping requests.
       Check: unit tests for both intervals, every pause, a failed request that keeps the last status, and ignored
       responses after a manual fetch or a change of the Repository.
-- [ ] T003 [US1] Add the shared rules in `apps/web/app/util/sync-status.ts`, extract
+- [x] T003 [US1] Add the shared rules in `apps/web/app/util/sync-status.ts`, extract
       `apps/web/app/components/modules/jobs/sync-progress.vue` from `apps/web/app/pages/jobs.vue`, and add
       `apps/web/app/components/modules/workflow-runs/import-status.vue` for the states queued, queued after an error,
       running, and failed. Compose status, empty text, and polling in

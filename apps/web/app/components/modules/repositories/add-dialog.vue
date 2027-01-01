@@ -23,9 +23,11 @@
         :title="$t('repositories.providerLoadError')"
       />
 
+      <!-- Leaving the repository search must not validate the selection and move the table under the pointer. -->
       <UForm
         :schema="localizeFormSchema(selectionSchema, $t('forms.invalidValue'))"
         :state="selection"
+        :validate-on="[]"
         @submit="submitSelection"
       >
         <UStepper ref="stepper" class="mt-4" color="neutral" size="sm" :items="stepperItems">

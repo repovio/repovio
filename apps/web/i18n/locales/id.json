@@ -1804,6 +1804,11 @@
     "retry": "Periksa lagi",
     "documentation": "Cara memperbaikinya"
   },
+  "unavailable": {
+    "title": "Repovio untuk sementara tidak tersedia",
+    "description": "Repovio saat ini tidak merespons. Halaman ini tetap terbuka sehingga Anda dapat mencoba lagi sebentar lagi.",
+    "retry": "Coba lagi"
+  },
   "tableGroups": {
     "none": "Tanpa nilai",
     "yes": "Ya",

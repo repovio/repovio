@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import { jest } from '@jest/globals';
-import { ForbiddenException, ServiceUnavailableException } from '@nestjs/common';
+import { ForbiddenException, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { WebPushError } from 'web-push';
 
 import type { PrismaService } from '../../prisma/prisma.service.js';
@@ -154,6 +154,24 @@ describe('BrowserPushService', /** Groups scenarios for BrowserPushService. */ (
     ]);
     expect(prisma.browserPushSubscription.deleteMany).not.toHaveBeenCalled();
   });
+
+  it.each([
+    [new WebPushError('secret answer', 403, {}, 'secret body', device.encryptedEndpoint), ' (403)', 'status 403'],
+    [Object.assign(new Error('secret host'), { code: 'ECONNREFUSED' }), '', 'code ECONNREFUSED'],
+    [Object.assign(new Error('secret host'), { code: 'https://secret.test' }), '', 'an unexpected error'],
+  ])(
+    'reports and logs only the status or code of a failure (%#)',
+    /** Verifies that the log helps without exposing the endpoint or the answer. */ async (failure, suffix, reason) => {
+      const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(/** Hides the log. */ () => undefined);
+      const { service, prisma } = createService();
+      prisma.browserPushSubscription.findMany.mockResolvedValue([device]);
+      sendNotification.mockRejectedValue(failure);
+      const [result] = await service.sendToUser('user-a', payload, new Set());
+      expect(result!.error).toBe(`Browser push delivery failed${suffix}.`);
+      expect(warn.mock.calls).toEqual([[`Browser push for subscription ${device.id} failed with ${reason}.`]]);
+      warn.mockRestore();
+    },
+  );
 
   /** Creates service. */
   function createService(existingUserId?: string) {

@@ -1,4 +1,4 @@
-import { Controller, ForbiddenException, Get, HttpCode, Param, Post, Query, Req } from '@nestjs/common';
+import { Controller, ForbiddenException, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, Req } from '@nestjs/common';
 import { ApiAcceptedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { GroupResultSchema } from '@repovio/schemas';
 import { ZodSerializerDto } from 'nestjs-zod';
@@ -105,7 +105,7 @@ export class RepositorySyncJobsController {
   @ApiAcceptedResponse({ type: RepositorySyncJobStartDto })
   async run(
     @Req() request: { user: AuthenticatedUser },
-    @Param('repositoryId') repositoryId: string,
+    @Param('repositoryId', ParseUUIDPipe) repositoryId: string,
   ): Promise<RepositorySyncJobStartDto> {
     this.assertAdministrator(request.user);
     return { queuedCount: await this.jobs.start(repositoryId) };

@@ -710,4 +710,38 @@ describe('GitHubActionsAdapter security alerts', /** Groups scenarios for GitHub
       { availability: 'UNAVAILABLE', kind: 'SECRET' },
     ]);
   });
+
+  it.each([400, 422])(
+    'keeps the other alert kinds when one is rejected with status %i',
+    /** Verifies that a permanent rejection concerns only its alert kind. */ async (status) => {
+      const fetchFn = jest
+        .fn()
+        .mockImplementation(/** Answers each further request with a new body. */ async () => new Response('[]'))
+        .mockResolvedValueOnce(new Response(null, { status }));
+
+      await expect(new GitHubActionsAdapter(fetchFn).listSecurityAlerts(context, repository)).resolves.toMatchObject([
+        {
+          alerts: [],
+          availability: 'UNAVAILABLE',
+          kind: 'DEPENDENCY',
+          reason: 'The provider rejected the request for this alert type.',
+        },
+        { availability: 'AVAILABLE', kind: 'CODE' },
+        { availability: 'AVAILABLE', kind: 'SECRET' },
+      ]);
+    },
+  );
+
+  it.each([401, 408, 425, 429, 500])(
+    'keeps failing for account-wide and temporary errors with status %i',
+    /** Verifies that these errors keep their retry behavior. */ async (status) => {
+      const fetchFn = jest
+        .fn()
+        .mockImplementation(/** Rejects every request. */ async () => new Response(null, { status }));
+
+      await expect(new GitHubActionsAdapter(fetchFn).listSecurityAlerts(context, repository)).rejects.toMatchObject({
+        status,
+      });
+    },
+  );
 });

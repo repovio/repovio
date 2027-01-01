@@ -1804,6 +1804,11 @@
     "retry": "Opnieuw controleren",
     "documentation": "Zo los je dit op"
   },
+  "unavailable": {
+    "title": "Repovio is tijdelijk niet beschikbaar",
+    "description": "Repovio antwoordt op dit moment niet. Deze pagina blijft geopend, zodat je het zo meteen opnieuw kunt proberen.",
+    "retry": "Opnieuw proberen"
+  },
   "tableGroups": {
     "none": "Geen waarde",
     "yes": "Ja",

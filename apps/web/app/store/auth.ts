@@ -19,11 +19,13 @@ export const useAuthStore = defineStore(
   /** Creates the shared authentication state and account lifecycle actions. */ () => {
     const accessToken = ref<string | null>(null);
     const initialized = ref(false);
+    /** Whether a stored token exists that could not be checked, for example because of a rate limit. */
+    const unavailable = ref(false);
     const user = ref<AuthenticatedUser | null>(null);
 
-    /** Restore a stored token and verify it through the current-user endpoint. */
+    /** Restore a stored token and verify it through the current-user endpoint. Repeat this after a failed check. */
     async function initialize(): Promise<void> {
-      if (initialized.value) return;
+      if (initialized.value && !unavailable.value) return;
       initialized.value = true;
       accessToken.value = import.meta.client ? window.localStorage.getItem(accessTokenStorageKey) : null;
       if (accessToken.value) await refresh();
@@ -48,13 +50,17 @@ export const useAuthStore = defineStore(
       return response.data.returnTo;
     }
 
-    /** Refresh the current user and clear an expired session. Other failures keep the token for the next visit. */
+    /** Refresh the current user and clear an expired session. Other failures keep the token for the next check. */
     async function refresh(): Promise<void> {
       try {
         user.value = (await useApi().get<AuthenticatedUser>('/auth/me')).data;
+        unavailable.value = false;
       } catch (error) {
         if (isAxiosError(error) && error.response?.status === 401) clearSession();
-        else user.value = null;
+        else {
+          user.value = null;
+          unavailable.value = true;
+        }
       }
     }
 
@@ -97,6 +103,7 @@ export const useAuthStore = defineStore(
     function setSession(session: AuthResult): void {
       accessToken.value = session.accessToken;
       user.value = session.user;
+      unavailable.value = false;
       if (import.meta.client) window.localStorage.setItem(accessTokenStorageKey, session.accessToken);
     }
 
@@ -104,6 +111,7 @@ export const useAuthStore = defineStore(
     function clearSession(): void {
       accessToken.value = null;
       user.value = null;
+      unavailable.value = false;
       if (import.meta.client) window.localStorage.removeItem(accessTokenStorageKey);
     }
 
@@ -117,6 +125,7 @@ export const useAuthStore = defineStore(
       setup,
       signIn,
       signOut,
+      unavailable,
       updatePassword,
       updateProfile,
       updateUser,

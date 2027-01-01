@@ -28,6 +28,16 @@ O login OIDC é separado das conexões do provedor OAuth. Autentica um usuário 
 GitHub, GitLab, Forgejo ou Gitea. Os nomes e senhas gerenciados por identidade devem ser alterados no provedor de
 identidade.
 
+<a id="temporarily-unavailable"></a>
+
+## O Repovio está temporariamente indisponível
+
+Se o Repovio não conseguiu verificar sua sessão, ele mostra esta mensagem no lugar da página. Você não foi desconectado. Aguarde um momento e selecione **Tentar novamente** para abrir a página.
+
+Se a mensagem continuar, a API não está em execução, não pode ser acessada pelo proxy reverso ou não consegue acessar o banco de dados. Os administradores verificam o endpoint `/api/health` e o log da API, conforme descrito em [Implantação](/docs/next/deployment).
+
+A mensagem também aparece após muitas solicitações. Cada endpoint aceita 120 solicitações por minuto do mesmo endereço e depois responde com o status `429`. Atrás de um proxy reverso, todos os usuários podem compartilhar esse limite.
+
 <a id="sign-out"></a>
 
 ## Sair

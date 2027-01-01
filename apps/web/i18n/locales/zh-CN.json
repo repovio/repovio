@@ -1804,6 +1804,11 @@
     "retry": "重新检查",
     "documentation": "如何解决"
   },
+  "unavailable": {
+    "title": "Repovio 暂时不可用",
+    "description": "Repovio 目前没有响应。此页面会保持打开，您可以稍后重试。",
+    "retry": "重试"
+  },
   "tableGroups": {
     "none": "无值",
     "yes": "是",

@@ -5,6 +5,7 @@ import { parseNotificationError } from './notification-error';
 describe('notification error presentation', /** Groups scenarios for notification error presentation. */ () => {
   it.each([
     ['Browser push delivery failed.', 'pushFailed', null],
+    ['Browser push delivery failed (403).', 'pushFailed', '403'],
     ['Browser push is not configured.', 'pushNotConfigured', null],
     ['Browser push subscription expired.', 'subscriptionExpired', null],
     ['No browser push subscriptions are registered.', 'noDevices', null],

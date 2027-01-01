@@ -25,6 +25,16 @@ returns an error; start a new sign-in attempt. OIDC never links an existing loca
 OIDC login is separate from provider OAuth connections. It authenticates a Repovio user; it does not connect GitHub,
 GitLab, Forgejo, or Gitea repositories. Identity-managed names and passwords must be changed at the identity provider.
 
+<a id="temporarily-unavailable"></a>
+
+## Repovio is temporarily unavailable
+
+If Repovio could not check your session, it shows this message instead of the page. You are not signed out. Wait a moment and select **Try again** to open the page.
+
+If the message stays, the API does not run, cannot be reached through the reverse proxy, or cannot reach its database. Administrators check the health endpoint `/api/health` and the log of the API as described in [Deployment](/docs/next/deployment).
+
+The message also appears after too many requests. Each endpoint accepts 120 requests per minute from the same address and then answers with status `429`. Behind a reverse proxy, all users can share this limit.
+
 <a id="sign-out"></a>
 
 ## Sign out

@@ -49,10 +49,10 @@ secret_scanning_alert
 Aktiviere Webhooks in der GitHub App. Nutze den öffentlichen HTTPS-Endpunkt unten; PUBLIC_URL muss auf die extern
 erreichbare Repovio-Installation zeigen. Erzeuge ein zufälliges Webhook-Geheimnis mit mindestens 16 Zeichen und
 hinterlege denselben Wert auf GitHub und in Repovio. Generiere auf GitHub einen RSA-Schlüssel und lade die PEM-Datei
-herunter. Öffne in Repovio Verwaltung, Anbieter-Konten, GitHub App. Trage App-ID, App-Slug, vollständigen privaten
-Schlüssel und Webhook-Geheimnis ein und wähle Prüfen und speichern. Die API prüft die App-Identität und verschlüsselt
-beide Geheimnisse in PostgreSQL. Sichere den Verschlüsselungsschlüssel der Installation; gespeicherte Geheimnisse werden
-nie an den Browser zurückgegeben.
+herunter. Öffne in Repovio Verwaltung, Anbieter-Konten, Anbieter hinzufügen, GitHub App. Trage App-ID, App-Slug,
+vollständigen privaten Schlüssel und Webhook-Geheimnis ein und wähle Prüfen und speichern. Die API prüft die
+App-Identität und verschlüsselt beide Geheimnisse in PostgreSQL. Sichere den Verschlüsselungsschlüssel der Installation;
+gespeicherte Geheimnisse werden nie an den Browser zurückgegeben.
 
 ```text
 https://repovio.example.com/api/v1/webhooks/github-app

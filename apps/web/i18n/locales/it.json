@@ -564,7 +564,11 @@
     "reauthorizationRequired": "Nuova autorizzazione necessaria",
     "oauthCancelled": "Autorizzazione GitLab annullata. La connessione esistente è stata mantenuta.",
     "oauthUnavailable": "Configura GitLab OAuth nell’ambiente API per autorizzare questa connessione.",
-    "actionsFor": "Azioni per {name}"
+    "actionsFor": "Azioni per {name}",
+    "back": "Indietro",
+    "chooseDescription": "Scegli come Repovio deve connettersi al provider.",
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Accedi a GitLab per concedere a Repovio l’accesso in sola lettura."
   },
   "querrykit": {
     "table": {
@@ -1277,7 +1281,6 @@
     "title": "GitHub App",
     "description": "Collega installazioni GitHub App con accesso in sola lettura.",
     "setup": "Registra la tua applicazione",
-    "setupHelp": "Crea una GitHub App con permessi di lettura per Actions, Issues e Pull requests. Configura l’URL webhook indicato sotto.",
     "appId": "ID applicazione",
     "slug": "Slug applicazione",
     "privateKey": "Chiave privata (PEM)",
@@ -1299,6 +1302,14 @@
     "states": {
       "SUSPENDED": "Sospesa",
       "REMOVED": "Rimossa"
+    },
+    "register": "Registra su GitHub",
+    "guide": {
+      "register": "Su GitHub, apri Settings → Developer settings → GitHub Apps → New GitHub App. Per un’organizzazione, parti dalle sue impostazioni. Inserisci un nome univoco e l’indirizzo di Repovio come homepage. Non serve un URL di callback.",
+      "permissions": "In Repository permissions, seleziona Read-only per Actions, Issues e Pull requests. Metadata viene aggiunto automaticamente. Per gli avvisi di sicurezza, aggiungi anche Dependabot alerts, Code scanning alerts e Secret scanning alerts.",
+      "webhook": "Attiva il webhook e inserisci l’URL webhook indicato sotto. Scegli un segreto casuale di almeno 16 caratteri e inseriscilo su GitHub e qui. Iscriviti a Workflow run, Issues e Pull request e, se ti servono, agli eventi degli avvisi.",
+      "privateKey": "Dopo la creazione, GitHub mostra l’App ID. Lo slug è l’ultima parte del link pubblico. In Private keys, scegli Generate a private key e incolla sotto l’intero contenuto del file PEM scaricato.",
+      "install": "Verifica e salva qui la configurazione. Poi installa l’applicazione su GitHub, seleziona i repository, aggiorna le installazioni e collega quella desiderata."
     }
   },
   "destructiveAction": {

@@ -74,9 +74,25 @@ for (const locale of ['en', 'de'] as const) {
         },
       );
       await page.goto('/admin/providers');
-      await page.getByRole('button', { name: 'GitHub App', exact: true }).click();
+      await expect(page.getByRole('button', { name: 'GitHub App', exact: true })).toHaveCount(0);
+      await page.getByRole('button', { name: locale === 'en' ? 'Add provider' : 'Anbieter hinzufügen' }).click();
       const dialog = page.getByRole('dialog');
+      await dialog.getByRole('button', { name: 'GitHub App', exact: true }).click();
       await expect(dialog.getByRole('heading', { name: 'GitHub App', exact: true })).toBeVisible();
+      const guide = dialog.getByRole('listitem');
+      await expect(guide).toHaveCount(5);
+      for (const [index, text] of [
+        'New GitHub App',
+        'Read-only',
+        'Workflow run',
+        'Generate a private key',
+        locale === 'en' ? 'refresh the installations' : 'aktualisiere die Installationen',
+      ].entries())
+        await expect(guide.nth(index)).toContainText(text);
+      await expect(
+        dialog.getByRole('link', { name: locale === 'en' ? 'Register on GitHub' : 'Auf GitHub registrieren' }),
+      ).toHaveAttribute('href', 'https://github.com/settings/apps/new');
+      await page.screenshot({ path: testInfo.outputPath(`github-app-guide-${locale}.png`) });
       await dialog.getByLabel(locale === 'en' ? 'App ID' : 'App-ID', { exact: true }).fill('12');
       await dialog.getByLabel(locale === 'en' ? 'App slug' : 'App-Slug', { exact: true }).fill('repovio-test');
       await dialog
@@ -89,11 +105,14 @@ for (const locale of ['en', 'de'] as const) {
       await save.click();
       await expect(save).toBeDisabled();
       await expect(save.locator('[data-slot="leadingIcon"]')).toBeVisible();
+      await expect(dialog.getByRole('button', { name: locale === 'en' ? 'Back' : 'Zurück' })).toBeDisabled();
       releaseSave?.();
       await expect(save).toBeEnabled();
       await expect(
         dialog.getByLabel(locale === 'en' ? 'Private key (PEM)' : 'Privater Schlüssel (PEM)', { exact: true }),
       ).toHaveValue('');
+      // The steps of the guide collapse after the setup.
+      await expect(guide).toHaveCount(0);
       const install = dialog.getByRole('link', {
         name: locale === 'en' ? 'Install on GitHub' : 'Auf GitHub installieren',
       });

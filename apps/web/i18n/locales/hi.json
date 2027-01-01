@@ -564,7 +564,11 @@
     "reauthorizationRequired": "दोबारा प्राधिकरण आवश्यक",
     "oauthCancelled": "GitLab प्राधिकरण रद्द किया गया। मौजूदा कनेक्शन सुरक्षित है।",
     "oauthUnavailable": "इस कनेक्शन को अधिकृत करने के लिए API परिवेश में GitLab OAuth कॉन्फ़िगर करें।",
-    "actionsFor": "{name} के लिए कार्रवाइयाँ"
+    "actionsFor": "{name} के लिए कार्रवाइयाँ",
+    "back": "वापस",
+    "chooseDescription": "चुनें कि Repovio प्रदाता से कैसे जुड़े।",
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Repovio को केवल पढ़ने की पहुँच देने के लिए GitLab में साइन इन करें।"
   },
   "querrykit": {
     "table": {
@@ -1277,7 +1281,6 @@
     "title": "GitHub App",
     "description": "GitHub App इंस्टॉलेशन को केवल पढ़ने की पहुँच के साथ जोड़ें।",
     "setup": "अपना App पंजीकृत करें",
-    "setupHelp": "केवल पढ़ने वाली Actions, Issues और Pull requests अनुमतियों के साथ अपना GitHub App बनाएँ। नीचे उसका वेबहुक URL कॉन्फ़िगर करें।",
     "appId": "App ID",
     "slug": "App स्लग",
     "privateKey": "निजी कुंजी (PEM)",
@@ -1299,6 +1302,14 @@
     "states": {
       "SUSPENDED": "निलंबित",
       "REMOVED": "हटाया गया"
+    },
+    "register": "GitHub पर पंजीकृत करें",
+    "guide": {
+      "register": "GitHub पर Settings → Developer settings → GitHub Apps → New GitHub App खोलें। संगठन के लिए उसकी सेटिंग से शुरू करें। एक अद्वितीय नाम और होमपेज के रूप में Repovio का पता भरें। कॉलबैक URL की ज़रूरत नहीं है।",
+      "permissions": "Repository permissions में Actions, Issues और Pull requests के लिए Read-only चुनें। Metadata अपने आप जुड़ जाता है। सुरक्षा अलर्ट के लिए Dependabot alerts, Code scanning alerts और Secret scanning alerts भी जोड़ें।",
+      "webhook": "वेबहुक चालू करें और नीचे दिया वेबहुक URL भरें। कम से कम 16 अक्षरों का यादृच्छिक सीक्रेट चुनें और उसे GitHub पर तथा यहाँ भरें। Workflow run, Issues और Pull request की सदस्यता लें, और ज़रूरत हो तो अलर्ट इवेंट की भी।",
+      "privateKey": "App बनाने के बाद GitHub उसका App ID दिखाता है। Slug उसके सार्वजनिक लिंक का अंतिम भाग है। Private keys में Generate a private key चुनें और डाउनलोड की गई PEM फ़ाइल की पूरी सामग्री नीचे चिपकाएँ।",
+      "install": "कॉन्फ़िगरेशन को यहाँ सत्यापित करें और सहेजें। फिर GitHub पर App इंस्टॉल करें, रिपॉज़िटरी चुनें, इंस्टॉलेशन रीफ़्रेश करें और मनचाहा इंस्टॉलेशन जोड़ें।"
     }
   },
   "destructiveAction": {

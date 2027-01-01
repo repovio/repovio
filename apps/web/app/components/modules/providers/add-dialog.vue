@@ -6,6 +6,7 @@
     :description="description"
     :dismissible="!busy"
     :title="$t('providers.addDialogTitle')"
+    :ui="{ header: 'shrink-0' }"
   >
     <template #body>
       <ModulesProvidersSetupChooser v-if="!setup" @select="setup = $event" />
@@ -63,7 +64,8 @@ const setupIcon = computed(/** Finds the logo of the chosen setup. */ () => setu
 const description = computed(
   /** Explains the current step. */ () => {
     if (!setup.value) return t('providers.chooseDescription');
-    return setup.value === 'GITHUB_APP' ? t('githubApp.description') : t('providers.connectDescription');
+    if (setup.value === 'GITHUB_APP') return t('githubApp.description');
+    return t(setup.value === 'GITLAB_OAUTH_APP' ? 'providers.oauthDescription' : 'providers.connectDescription');
   },
 );
 

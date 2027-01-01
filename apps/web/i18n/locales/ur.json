@@ -567,7 +567,8 @@
     "actionsFor": "{name} کے لیے اقدامات",
     "back": "واپس",
     "chooseDescription": "منتخب کریں کہ Repovio فراہم کنندہ سے کیسے جڑے۔",
-    "gitlabOAuthApp": "GitLab OAuth App"
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Repovio کو صرف پڑھنے کی رسائی دینے کے لیے GitLab میں سائن ان کریں۔"
   },
   "querrykit": {
     "table": {

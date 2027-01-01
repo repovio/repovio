@@ -567,7 +567,8 @@
     "actionsFor": "إجراءات {name}",
     "back": "رجوع",
     "chooseDescription": "اختر طريقة اتصال Repovio بالموفر.",
-    "gitlabOAuthApp": "GitLab OAuth App"
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "سجّل الدخول إلى GitLab لمنح Repovio صلاحية القراءة فقط."
   },
   "querrykit": {
     "table": {

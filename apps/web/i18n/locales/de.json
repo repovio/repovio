@@ -567,7 +567,8 @@
     "actionsFor": "Aktionen für {name}",
     "back": "Zurück",
     "chooseDescription": "Wähle, wie sich Repovio mit dem Anbieter verbinden soll.",
-    "gitlabOAuthApp": "GitLab OAuth App"
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Melde dich bei GitLab an, um Repovio schreibgeschützten Zugriff zu geben."
   },
   "querrykit": {
     "table": {

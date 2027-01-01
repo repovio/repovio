@@ -567,7 +567,8 @@
     "actionsFor": "Ações para {name}",
     "back": "Voltar",
     "chooseDescription": "Escolha como o Repovio deve se conectar ao provedor.",
-    "gitlabOAuthApp": "GitLab OAuth App"
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Faça login no GitLab para conceder acesso somente leitura ao Repovio."
   },
   "querrykit": {
     "table": {

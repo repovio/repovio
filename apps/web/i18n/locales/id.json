@@ -567,7 +567,8 @@
     "actionsFor": "Tindakan untuk {name}",
     "back": "Kembali",
     "chooseDescription": "Pilih cara Repovio terhubung ke penyedia.",
-    "gitlabOAuthApp": "GitLab OAuth App"
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Masuk ke GitLab untuk memberi Repovio akses hanya baca."
   },
   "querrykit": {
     "table": {

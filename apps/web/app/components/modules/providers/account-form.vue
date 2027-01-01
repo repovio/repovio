@@ -25,7 +25,7 @@
         <UInput v-model="form.displayName" class="w-full" :placeholder="$t('providers.namePlaceholder')" />
       </UFormField>
 
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-4" :class="{ 'sm:grid-cols-2': !oauthOnly }">
         <UFormField v-if="oauthAvailable && !oauthOnly" :label="$t('providers.authentication')">
           <USelect v-model="authenticationMethod" class="w-full" :items="authenticationOptions" />
         </UFormField>

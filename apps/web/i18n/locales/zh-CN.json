@@ -567,7 +567,8 @@
     "actionsFor": "{name} 的操作",
     "back": "返回",
     "chooseDescription": "选择 Repovio 连接提供商的方式。",
-    "gitlabOAuthApp": "GitLab OAuth App"
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "登录 GitLab，授予 Repovio 只读访问权限。"
   },
   "querrykit": {
     "table": {

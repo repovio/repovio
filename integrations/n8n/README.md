@@ -24,9 +24,11 @@ files from the version tag that matches your Repovio installation.
 
 ### 1. Register the runner
 
-As a system administrator, open **Settings** > **Runners** and select **Add runner**. Enter a name and assign the
-repositories. Then create a token with the permission **Report packages and apply approved updates** and copy it. The
-token is shown only once.
+As a system administrator, open **Settings** > **Runners** and select **Add runner**. Enter a name. Then create a
+token with the permission **Report packages and apply approved updates** and copy it. The token is shown only once.
+
+Assign the runner to each repository: Open the repository, select **Repository settings** > **Updates and automation**,
+choose the runner, and select **Save runner**.
 
 ### 2. Prepare the host
 

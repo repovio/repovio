@@ -15,9 +15,23 @@ versions ultérieures.
 ## Ajouter un runner
 
 1. En tant qu’administrateur système, ouvrez **Paramètres** > **Runners** et sélectionnez **Ajouter un runner**.
-2. Saisissez un nom et sélectionnez les dépôts. Chaque dépôt ne peut appartenir qu’à un seul runner.
+2. Saisissez un nom. Au départ, le runner n’a aucun dépôt.
 3. Créez un jeton avec les autorisations nécessaires et copiez-le dans le coffre de secrets du runner. Vous pouvez
    ajouter d’autres jetons plus tard avec **Créer un jeton**.
+
+<a id="assign-a-runner"></a>
+
+## Attribuer un runner à un dépôt
+
+1. En tant qu’administrateur système, ouvrez le dépôt et sélectionnez **Paramètres du dépôt** > **Mises à jour et
+   automatisation**.
+2. Sélectionnez le runner sous **Runner**, puis **Enregistrer le runner**. **Aucun runner** supprime l’attribution.
+
+Un dépôt peut avoir au maximum un runner. Si vous modifiez ou supprimez l’attribution, le runner précédent perd
+immédiatement l’accès à ce dépôt. Le travail déjà commencé est proposé au nouveau runner après dix minutes au maximum.
+
+Si un jeton est limité à des dépôts sélectionnés, il ne couvre pas les dépôts attribués plus tard. Créez un nouveau
+jeton pour ceux-ci.
 
 <a id="token-permissions"></a>
 

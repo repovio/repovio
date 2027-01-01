@@ -1183,6 +1183,15 @@
     "webhook": "Webhook",
     "settingsNavigation": "Bereiche der Repository-Einstellungen",
     "automationTab": "Updates und Automatisierung",
+    "runner": {
+      "title": "Runner",
+      "description": "Der Runner, der an diesem Repository arbeitet. Ein Repository kann höchstens einen haben.",
+      "none": "Kein Runner",
+      "revokes": "{name} verliert den Zugriff auf dieses Repository, sobald du speicherst.",
+      "save": "Runner speichern",
+      "error": "Der Runner konnte nicht zugewiesen werden. Vielleicht wurde er widerrufen.",
+      "empty": "Es gibt keinen aktiven Runner."
+    },
     "automation": {
       "title": "Automatisierung",
       "description": "Ein Runner in deinem Netzwerk führt diese Schritte aus. Repovio selbst liest nur.",
@@ -1415,7 +1424,6 @@
   "runners": {
     "createToken": "Token erstellen",
     "revoke": "Widerrufen",
-    "repositories": "Repositories",
     "active": "Aktiv",
     "revoked": "Widerrufen",
     "title": "Runner",
@@ -1425,16 +1433,14 @@
     "edit": "Bearbeiten",
     "save": "Speichern",
     "saveError": "Der Runner konnte nicht gespeichert werden.",
-    "conflict": "Ein anderer Runner verwendet bereits eines der Repositories.",
     "name": "Name",
-    "repositoriesHelp": "Jedes Repository kann zu einem Runner gehören.",
     "noRepositories": "Keine Repositories zugewiesen",
     "empty": "Es gibt keine Runner.",
     "lastSeen": "Letzter Kontakt {date}",
     "neverSeen": "Noch kein Kontakt",
     "createdAt": "Hinzugefügt {date}",
     "revokeDescription": "Runner „{name}“ widerrufen? Alle seine Tokens funktionieren dann nicht mehr und seine Repositories werden wieder frei.",
-    "createDescription": "Wähle einen Namen und die Repositories, auf die der Runner zugreifen darf."
+    "createDescription": "Wähle einen Namen. Zugewiesen wird der Runner in den Einstellungen des jeweiligen Repositorys."
   },
   "packageUpdates": {
     "title": "Paket-Updates",
@@ -2190,7 +2196,7 @@
       "runners": {
         "create": {
           "title": "Runner hinzufügen",
-          "description": "Ein Runner führt freigegebene Updates in deinem Netzwerk aus. Wähle, für welche Repositories er zuständig ist."
+          "description": "Ein Runner führt freigegebene Updates in deinem Netzwerk aus. Weise ihn danach in den Einstellungen des jeweiligen Repositorys zu."
         },
         "list": {
           "title": "Läuft der Runner?",

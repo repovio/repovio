@@ -75,12 +75,7 @@ export class RunnersService {
   async update(id: string, input: UpdateRunnerDto): Promise<RunnerDto> {
     const runner = await this.prisma.$transaction(
       /** Replaces the assignments of a runner that cannot be revoked meanwhile. */ async (transaction) => {
-        // The write locks the row, so that a parallel revocation cannot leave new assignments behind.
-        const active = await transaction.runner.updateMany({
-          data: { name: input.name },
-          where: { id, revokedAt: null },
-        });
-        if (active.count === 0) throw new NotFoundException('Runner not found.');
+        await this.lockActive(transaction, id, input.name);
         if (input.repositoryIds) {
           await this.assertAssignable(transaction, input.repositoryIds, id);
           await transaction.runnerRepository.deleteMany({
@@ -101,6 +96,39 @@ export class RunnersService {
       },
     );
     return RunnerDto.fromModel(runner);
+  }
+
+  /**
+   * Assign an active runner to a repository in place of its current one, or clear the assignment. The previous runner
+   * loses access with its next request. Repeating the same assignment changes nothing.
+   *
+   * @param repositoryId - Local identifier of the repository.
+   * @param runnerId - Runner that gets the repository, or null for none.
+   * @returns A promise that resolves when the assignment is stored.
+   * @throws NotFoundException - The repository does not exist, or the runner does not exist or is revoked.
+   */
+  async assign(repositoryId: string, runnerId: string | null): Promise<void> {
+    await this.prisma.$transaction(
+      /** Replaces the assignment without a moment in which the repository has no runner. */ async (transaction) => {
+        const repository = await transaction.repository.findUnique({
+          select: { runnerAssignment: { select: { runnerId: true } } },
+          where: { id: repositoryId },
+        });
+        if (!repository) throw new NotFoundException('Repository not found.');
+        if (!runnerId) {
+          await transaction.runnerRepository.deleteMany({ where: { repositoryId } });
+          return;
+        }
+        await this.lockActive(transaction, runnerId);
+        if (repository.runnerAssignment?.runnerId === runnerId) return;
+        // The repair rules belong to the previous runner. The next inventory reports those of the new one.
+        await transaction.runnerRepository.upsert({
+          create: { repairRules: [], repositoryId, runnerId },
+          update: { repairRules: [], runnerId },
+          where: { repositoryId },
+        });
+      },
+    );
   }
 
   /**
@@ -153,6 +181,24 @@ export class RunnersService {
         ...providerAccount,
       }),
     );
+  }
+
+  /**
+   * Lock an active runner until the transaction ends, so that a parallel revocation cannot leave new assignments behind.
+   *
+   * @param transaction - Transaction that changes the assignments of the runner.
+   * @param id - Local identifier of the runner.
+   * @param name - New name. An omitted name stays unchanged.
+   * @returns A promise that resolves when the row is locked.
+   * @throws NotFoundException - The runner does not exist or is revoked.
+   */
+  private async lockActive(transaction: Prisma.TransactionClient, id: string, name?: string): Promise<void> {
+    // Without a value to write, Prisma would only count the rows and not lock them.
+    const active = await transaction.runner.updateMany({
+      data: { name, updatedAt: new Date() },
+      where: { id, revokedAt: null },
+    });
+    if (active.count === 0) throw new NotFoundException('Runner not found.');
   }
 
   /**

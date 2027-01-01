@@ -42,7 +42,7 @@ screens. Tab links can be shared and restored with reload or browser Back/Forwar
 | General                | General retention overrides             | `/repositories/:id/settings` |
 | Webhook                | Repository webhook configuration        | `?tab=webhook`               |
 | Workflow filters       | Allow/deny workflow patterns            | `?tab=workflow-filters`      |
-| Updates and automation | What the assigned runner may do         | `?tab=automation`            |
+| Updates and automation | The assigned runner and what it may do  | `?tab=automation`            |
 | Members                | Direct user access and repository roles | `?tab=members`               |
 | Group access           | Additive local group access             | `?tab=groups`                |
 

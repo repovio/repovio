@@ -46,7 +46,7 @@ General es la selección predeterminada.
 | General                          | Plazos de retención                       | `/repositories/:id/settings` |
 | Webhook                          | Configuración del webhook del repositorio | `?tab=webhook`               |
 | Filtros de flujo                 | Patrones de permiso y exclusión           | `?tab=workflow-filters`      |
-| Actualizaciones y automatización | Lo que puede hacer el runner asignado     | `?tab=automation`            |
+| Actualizaciones y automatización | El runner asignado y lo que puede hacer   | `?tab=automation`            |
 | Miembros                         | Acceso directo de usuarios y roles        | `?tab=members`               |
 | Acceso de grupos                 | Acceso adicional de grupos locales        | `?tab=groups`                |
 

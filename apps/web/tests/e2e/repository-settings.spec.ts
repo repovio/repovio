@@ -1,4 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import type { AssignRunner, Runner } from '@repovio/schemas';
+
+import { localeMessages } from './fixtures/localization';
 import { mockRepositoryApplication, testRepository } from './fixtures/repository-detail';
 
 const tabs = ['General', 'Webhook', 'Workflow filters', 'Updates and automation', 'Members', 'Group access'];
@@ -304,5 +307,179 @@ for (const width of [360, 1440])
       await expect
         .poll(/** Read the collected changes. */ () => changes)
         .toEqual([{ mergesEnabled: true }, { agentTasksEnabled: true }, { agentTimeLimitMinutes: 60 }]);
+    },
+  );
+
+/** Describe a stored runner with the repositories that it has. */
+function runnerFixture(name: string, repositoryIds: string[] = [], overrides: Partial<Runner> = {}): Runner {
+  return {
+    createdAt: '2026-12-01T10:00:00.000Z',
+    id: `runner-${name}`,
+    lastSeenAt: null,
+    name,
+    repositories: repositoryIds.map(/** Describes one repository. */ (id) => ({ id, name: id, owner: 'team' })),
+    revokedAt: null,
+    ...overrides,
+  };
+}
+
+/** Serve the runners and store assignments like the API. */
+async function mockRunnerAssignment(page: Page, runners: Runner[]) {
+  const state = {
+    failList: false,
+    release: Promise.resolve(),
+    runners,
+    saves: [] as AssignRunner[],
+    status: 204,
+  };
+  await mockRepositoryApplication(page);
+  await page.route(
+    '**/api/v1/repositories/repository-1',
+    /** Return a repository that permits updates. */ (route) =>
+      route.fulfill({ json: { ...testRepository(), codingAgent: 'OPENCODE', updatesEnabled: true } }),
+  );
+  await page.route(
+    '**/api/v1/update-requests/repositories',
+    /** Report a missing runner from the stored assignment. */ (route) => {
+      const assigned = state.runners.some(
+        /** Finds an assignment. */ ({ repositories }) =>
+          repositories.some(/** Compares the repository. */ ({ id }) => id === 'repository-1'),
+      );
+      return route.fulfill({ json: [{ blocker: assigned ? null : 'NO_RUNNER', repositoryId: 'repository-1' }] });
+    },
+  );
+  await page.route(
+    '**/api/v1/runners',
+    /** List the runners or fail. */ (route) =>
+      state.failList ? route.fulfill({ json: {}, status: 500 }) : route.fulfill({ json: state.runners }),
+  );
+  await page.route(
+    '**/api/v1/repositories/repository-1/runner',
+    /** Move the repository to the requested runner. */ async (route) => {
+      const input = route.request().postDataJSON() as AssignRunner;
+      state.saves.push(input);
+      await state.release;
+      if (state.status === 204)
+        state.runners = state.runners.map(
+          /** Keeps the other repositories of each runner. */ (runner) => ({
+            ...runner,
+            repositories: [
+              ...runner.repositories.filter(/** Removes the repository. */ ({ id }) => id !== 'repository-1'),
+              ...(runner.id === input.runnerId ? [{ id: 'repository-1', name: 'repository-1', owner: 'team' }] : []),
+            ],
+          }),
+        );
+      return route.fulfill({ status: state.status });
+    },
+  );
+  return state;
+}
+
+test(
+  'assigns, changes, and clears the runner of a repository',
+  /** Exercise every change with its warning and loading state. */ async ({ page }) => {
+    const state = await mockRunnerAssignment(page, [
+      runnerFixture('Builder', ['repository-2'], { lastSeenAt: '2026-12-02T10:00:00.000Z' }),
+      runnerFixture('Spare'),
+      runnerFixture('Old', [], { revokedAt: '2026-12-02T10:00:00.000Z' }),
+    ]);
+    await page.goto('/repositories/repository-1/settings?tab=automation');
+    const select = page.getByRole('combobox', { name: 'Runner' });
+    const save = page.getByRole('button', { name: 'Save runner' });
+    await expect(select).toHaveText('No runner');
+    await expect(save).toBeDisabled();
+    await expect(page.getByText('No runner is assigned.')).toBeVisible();
+
+    await select.click();
+    await expect(page.getByRole('option')).toHaveText(['No runner', 'Builder', 'Spare']);
+    await page.getByRole('option', { name: 'Builder' }).click();
+    await expect(page.getByText(/Last contact .*2026/)).toBeVisible();
+    await expect(page.getByText(/loses access/)).toHaveCount(0);
+    let release!: () => void;
+    state.release = new Promise<void>(
+      /** Retains the resolver so that the test controls the response. */ (resolve) => {
+        release = resolve;
+      },
+    );
+    await save.click();
+    await expect(save).toBeDisabled();
+    await expect(save.locator('.animate-spin')).toBeVisible();
+    await expect(select).toBeDisabled();
+    release();
+    await expect(select).toBeEnabled();
+    await expect(select).toHaveText('Builder');
+    await expect(page.getByText('No runner is assigned.')).toHaveCount(0);
+
+    await select.click();
+    await page.getByRole('option', { name: 'Spare' }).click();
+    await expect(page.getByText('No contact yet')).toBeVisible();
+    await expect(page.getByText('Builder loses access to this repository as soon as you save.')).toBeVisible();
+    await save.click();
+    await expect(page.getByText(/loses access/)).toHaveCount(0);
+    await expect(select).toHaveText('Spare');
+
+    await select.click();
+    await page.getByRole('option', { name: 'No runner' }).click();
+    await expect(page.getByText('Spare loses access to this repository as soon as you save.')).toBeVisible();
+    await save.click();
+    await expect(page.getByText('No runner is assigned.')).toBeVisible();
+    await expect(save).toBeDisabled();
+    expect(state.saves).toEqual([{ runnerId: 'runner-Builder' }, { runnerId: 'runner-Spare' }, { runnerId: null }]);
+  },
+);
+
+test(
+  'explains missing runners and failed assignments',
+  /** Verify loading errors, the empty state, and a kept selection. */ async ({ page }) => {
+    const state = await mockRunnerAssignment(page, []);
+    state.failList = true;
+    await page.goto('/repositories/repository-1/settings?tab=automation');
+    await expect(page.getByText('Could not load: Runner')).toBeVisible();
+    state.failList = false;
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(page.getByText('No active runner exists.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Add runner' })).toHaveAttribute('href', '/admin/settings/runners');
+
+    state.runners = [runnerFixture('Builder', ['repository-1']), runnerFixture('Spare')];
+    await page.reload();
+    const select = page.getByRole('combobox', { name: 'Runner' });
+    await expect(select).toHaveText('Builder');
+    await select.click();
+    await page.getByRole('option', { name: 'Spare' }).click();
+    state.status = 404;
+    await page.getByRole('button', { name: 'Save runner' }).click();
+    await expect(page.getByText('The runner could not be assigned. It may have been revoked.')).toBeVisible();
+    await expect(select).toHaveText('Spare');
+    await expect(page.getByText('Builder loses access to this repository as soon as you save.')).toBeVisible();
+  },
+);
+
+for (const { code, width } of [
+  { code: 'en', width: 390 },
+  { code: 'de', width: 1440 },
+  { code: 'ar', width: 390 },
+])
+  test(
+    `fits the runner card in ${code} at ${width} pixels`,
+    /** Verify long names, the warning, and the text direction. */ async ({ page }, testInfo) => {
+      const messages = localeMessages(code).repositoryDetails.runner;
+      const name = 'A-very-long-runner-name-without-spaces-that-has-to-wrap-in-narrow-windows';
+      await page.setViewportSize({ height: 900, width });
+      await mockRunnerAssignment(page, [runnerFixture(name, ['repository-1']), runnerFixture('Spare')]);
+      await page
+        .context()
+        .addCookies([{ name: 'repovio-locale', url: testInfo.project.use.baseURL as string, value: code }]);
+      await page.goto('/repositories/repository-1/settings?tab=automation');
+      await expect(page.locator('html')).toHaveAttribute('dir', code === 'ar' ? 'rtl' : 'ltr');
+      await page.getByRole('combobox', { name: messages.title }).click();
+      await page.getByRole('option', { name: messages.none }).click();
+      await expect(page.getByText(messages.revokes.replace('{name}', name))).toBeVisible();
+      expect(
+        await page.evaluate(
+          /** Compares the content with the window width. */ () =>
+            document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        ),
+      ).toBe(true);
+      await page.screenshot({ path: testInfo.outputPath('runner.png') });
     },
   );

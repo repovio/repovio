@@ -39,14 +39,14 @@ Pengaturan repositori memiliki enam tab sekunder. Setiap bagian memakai lebar ya
 pada layar sempit. Tautan tab dapat dibagikan dan dipulihkan dengan muat ulang atau Kembali/Maju. Umum dipilih secara
 default.
 
-| Bagian                    | Tujuan                            | Alamat                       |
-| ------------------------- | --------------------------------- | ---------------------------- |
-| Umum                      | Masa retensi                      | `/repositories/:id/settings` |
-| Webhook                   | Konfigurasi webhook repositori    | `?tab=webhook`               |
-| Filter alur kerja         | Pola izin dan penolakan           | `?tab=workflow-filters`      |
-| Pembaruan dan otomatisasi | Hal yang boleh dilakukan runner   | `?tab=automation`            |
-| Anggota                   | Akses pengguna langsung dan peran | `?tab=members`               |
-| Akses grup                | Akses tambahan grup lokal         | `?tab=groups`                |
+| Bagian                    | Tujuan                             | Alamat                       |
+| ------------------------- | ---------------------------------- | ---------------------------- |
+| Umum                      | Masa retensi                       | `/repositories/:id/settings` |
+| Webhook                   | Konfigurasi webhook repositori     | `?tab=webhook`               |
+| Filter alur kerja         | Pola izin dan penolakan            | `?tab=workflow-filters`      |
+| Pembaruan dan otomatisasi | Runner yang ditetapkan dan izinnya | `?tab=automation`            |
+| Anggota                   | Akses pengguna langsung dan peran  | `?tab=members`               |
+| Akses grup                | Akses tambahan grup lokal          | `?tab=groups`                |
 
 Isian yang belum disimpan dan permintaan tertunda tetap tersimpan saat berpindah tab dalam kunjungan yang sama. Meninggalkan pengaturan atau membuka repositori lain menghapus draf, termasuk rahasia webhook yang dibuat. Gunakan tindakan simpan atau penetapan pada bagian terkait untuk menyimpan perubahan.
 

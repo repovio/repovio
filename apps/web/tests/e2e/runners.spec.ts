@@ -33,16 +33,6 @@ async function mockRunners(page: Page, initial: Runner[] = []) {
     tokens: [] as CreateApiToken[],
   };
   await page.route(
-    /\/api\/v1\/repositories(?:\?|$)/,
-    /** Offers two repositories. */ (route) =>
-      route.fulfill({
-        json: {
-          items: repositories,
-          meta: { hasNextPage: false, hasPrevPage: false, itemCount: 2, page: 1, pageCount: 1, perPage: 100 },
-        },
-      }),
-  );
-  await page.route(
     /\/api\/v1\/api-tokens$/,
     /** Creates a token for the runner. */ (route) => {
       const input = route.request().postDataJSON() as CreateApiToken;
@@ -85,12 +75,10 @@ async function mockRunners(page: Page, initial: Runner[] = []) {
       state.saves.push(input);
       await state.release;
       if (state.status !== 200) return route.fulfill({ status: state.status, json: {} });
-      const runner = runnerFixture({
-        name: input.name,
-        repositories: repositories.filter(
-          /** Assigns the selected repositories. */ ({ id }) => input.repositoryIds.includes(id),
-        ),
-      });
+      const runner =
+        method === 'POST'
+          ? runnerFixture({ name: input.name, repositories: [] })
+          : { ...state.runners[0]!, name: input.name };
       state.runners = [runner];
       return route.fulfill({ json: runner, status: method === 'POST' ? 201 : 200 });
     },
@@ -116,9 +104,8 @@ test(
     const submit = dialog.getByRole('button', { name: 'Add runner' });
     await expect(submit).toBeDisabled();
     await dialog.getByRole('textbox', { name: 'Name' }).fill(' Builder ');
-    await dialog.getByRole('button', { name: 'Repositories' }).click();
-    await page.getByRole('option', { name: 'acme/website' }).click();
-    await page.keyboard.press('Escape');
+    await expect(dialog.getByRole('button', { name: 'Repositories' })).toHaveCount(0);
+    await expect(dialog).toContainText('You assign the runner in the settings of each repository.');
     await submit.click();
     await expect(submit).toBeDisabled();
     release();
@@ -143,19 +130,21 @@ test(
       },
     ]);
 
+    const list = page.getByRole('list', { name: 'Runners' });
+    await expect(list).toContainText('No repositories assigned');
+    state.runners = [runnerFixture({ repositories })];
+    await page.reload();
+    await expect(list).toContainText('acme/website, acme/api');
     await page.getByRole('button', { name: 'Edit' }).click();
     const editDialog = page.getByRole('dialog', { name: 'Edit runner' });
     await expect(editDialog.getByRole('textbox', { name: 'Name' })).toHaveValue('Builder');
-    await editDialog.getByRole('button', { name: 'Repositories' }).click();
-    await page.getByRole('option', { name: 'acme/api' }).click();
-    await page.keyboard.press('Escape');
+    await expect(editDialog.getByRole('button', { name: 'Repositories' })).toHaveCount(0);
+    await editDialog.getByRole('textbox', { name: 'Name' }).fill('Renamed');
     await editDialog.getByRole('button', { name: 'Save' }).click();
     await expect(editDialog).toBeHidden();
-    await expect(page.getByRole('list', { name: 'Runners' })).toContainText('acme/website, acme/api');
-    expect(state.saves).toEqual([
-      { name: 'Builder', repositoryIds: [repositories[0]!.id] },
-      { name: 'Builder', repositoryIds: repositories.map(/** Projects the identifier. */ ({ id }) => id) },
-    ]);
+    await expect(list).toContainText('Renamed');
+    await expect(list).toContainText('acme/website, acme/api');
+    expect(state.saves).toEqual([{ name: 'Builder' }, { name: 'Renamed' }]);
 
     await page.getByRole('button', { name: 'Revoke' }).click();
     const confirmation = page.getByRole('dialog', { name: 'Confirm removal' });
@@ -167,7 +156,7 @@ test(
 );
 
 test(
-  'explains conflicts and recovers from errors',
+  'recovers from errors',
   /** Verifies visible errors without losing input. */ async ({ page }) => {
     await mockLocalization(page, { role: 'SYSTEM_ADMIN' });
     const state = await mockRunners(page);
@@ -181,9 +170,6 @@ test(
     await page.getByRole('button', { name: 'Add runner' }).click();
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('textbox', { name: 'Name' }).fill('Builder');
-    state.status = 409;
-    await dialog.getByRole('button', { name: 'Add runner' }).click();
-    await expect(dialog.getByText('Another runner already uses one of the repositories.')).toBeVisible();
     state.status = 500;
     await dialog.getByRole('button', { name: 'Add runner' }).click();
     await expect(dialog.getByText('The runner could not be saved.')).toBeVisible();

@@ -39,10 +39,10 @@ Each task is one validated commit and includes its tests. No setup or shared fou
 
 ## Phase 3: Documentation and completion
 
-- [ ] T004 Update `runners.md` and `repositories.md` in `apps/website/content/*/docs/next/` for all 13 languages, and the
+- [x] T004 Update `runners.md` and `repositories.md` in `apps/website/content/*/docs/next/` for all 13 languages, and the
       setup step in `integrations/n8n/README.md`.
       Check: website content checks.
-- [ ] T005 Run every check in [quickstart.md](quickstart.md), repair regressions in scoped commits, and commit one minor
+- [x] T005 Run every check in [quickstart.md](quickstart.md), repair regressions in scoped commits, and commit one minor
       changeset for `repovio` and one patch changeset for `@repovio/website` in `.changeset/`.
 
 ## Dependencies

@@ -27,7 +27,7 @@ Each task is one validated commit and includes its tests. No setup is necessary.
 
 **Independent test**: Move a mocked Synchronization through all states with the page open.
 
-- [ ] T002 [US1] Add `refreshSyncState` to `apps/web/app/composables/api/repository-detail.ts` and its context type in
+- [x] T002 [US1] Add `refreshSyncState` to `apps/web/app/composables/api/repository-detail.ts` and its context type in
       `apps/web/app/types/repository-detail.ts`, and add the polling in
       `apps/web/app/composables/api/import-status-polling.ts`: 5 seconds while a Synchronization is active and 30 seconds
       otherwise, paused while hidden, offline, or left, and without overlapping requests.

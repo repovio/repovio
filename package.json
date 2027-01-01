@@ -27,7 +27,7 @@
     "version-packages": "changeset version",
     "branding:check": "node scripts/check-branding.mjs",
     "documentation:check": "node scripts/check-documentation.mjs",
-    "test:guidelines": "node --test scripts/check-documentation.test.mjs scripts/format.test.mjs scripts/check-api-tsdoc.test.mjs",
+    "test:guidelines": "node --test scripts/check-documentation.test.mjs scripts/format.test.mjs scripts/check-api-tsdoc.test.mjs scripts/predecessor-migrations.test.mjs",
     "test:ci": "node --test scripts/ci-areas.test.mjs scripts/released-packages.test.mjs"
   },
   "devDependencies": {

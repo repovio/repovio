@@ -564,7 +564,11 @@
     "reauthorizationRequired": "Otorisasi ulang diperlukan",
     "oauthCancelled": "Otorisasi GitLab dibatalkan. Koneksi yang ada dipertahankan.",
     "oauthUnavailable": "Konfigurasikan GitLab OAuth di lingkungan API untuk mengotorisasi koneksi ini.",
-    "actionsFor": "Tindakan untuk {name}"
+    "actionsFor": "Tindakan untuk {name}",
+    "back": "Kembali",
+    "chooseDescription": "Pilih cara Repovio terhubung ke penyedia.",
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Masuk ke GitLab untuk memberi Repovio akses hanya baca."
   },
   "querrykit": {
     "table": {
@@ -1277,7 +1281,6 @@
     "title": "GitHub App",
     "description": "Hubungkan instalasi GitHub App dengan akses hanya baca.",
     "setup": "Daftarkan aplikasi Anda",
-    "setupHelp": "Buat GitHub App Anda sendiri dengan izin hanya baca untuk Actions, Issues, dan Pull requests. Konfigurasikan URL webhook-nya di bawah ini.",
     "appId": "ID aplikasi",
     "slug": "Slug aplikasi",
     "privateKey": "Kunci privat (PEM)",
@@ -1299,6 +1302,14 @@
     "states": {
       "SUSPENDED": "Ditangguhkan",
       "REMOVED": "Dihapus"
+    },
+    "register": "Daftarkan di GitHub",
+    "guide": {
+      "register": "Di GitHub, buka Settings → Developer settings → GitHub Apps → New GitHub App. Untuk organisasi, mulai dari pengaturannya. Masukkan nama unik dan alamat Repovio sebagai halaman beranda. URL callback tidak diperlukan.",
+      "permissions": "Di Repository permissions, pilih Read-only untuk Actions, Issues, dan Pull requests. Metadata ditambahkan secara otomatis. Untuk peringatan keamanan, tambahkan juga Dependabot alerts, Code scanning alerts, dan Secret scanning alerts.",
+      "webhook": "Aktifkan webhook dan masukkan URL webhook di bawah. Pilih rahasia acak minimal 16 karakter dan masukkan di GitHub serta di sini. Berlanggananlah ke Workflow run, Issues, dan Pull request, serta ke peristiwa peringatan jika diperlukan.",
+      "privateKey": "Setelah aplikasi dibuat, GitHub menampilkan App ID. Slug adalah bagian terakhir dari tautan publiknya. Di Private keys, pilih Generate a private key dan tempelkan seluruh isi berkas PEM yang diunduh di bawah.",
+      "install": "Verifikasi dan simpan konfigurasi di sini. Lalu instal aplikasi di GitHub, pilih repositori, segarkan instalasi, dan hubungkan yang Anda inginkan."
     }
   },
   "destructiveAction": {

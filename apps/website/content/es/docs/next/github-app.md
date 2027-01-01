@@ -48,9 +48,10 @@ secret_scanning_alert
 
 Activa los webhooks y usa el endpoint HTTPS público siguiente. PUBLIC_URL debe señalar a tu instalación accesible
 externamente. Genera un secreto aleatorio de al menos 16 caracteres y configura el mismo valor en GitHub y Repovio.
-Genera una clave privada RSA en GitHub y descarga el archivo PEM. En Administración, Cuentas de proveedor, GitHub App,
-introduce ID, slug, clave completa y secreto; verifica y guarda. La API valida la identidad y cifra ambos secretos en
-PostgreSQL. Protege la clave de cifrado de la instalación; los secretos guardados nunca vuelven al navegador.
+Genera una clave privada RSA en GitHub y descarga el archivo PEM. En Administración, Cuentas de proveedor, Añadir
+proveedor, GitHub App, introduce ID, slug, clave completa y secreto; verifica y guarda. La API valida la identidad y
+cifra ambos secretos en PostgreSQL. Protege la clave de cifrado de la instalación; los secretos guardados nunca vuelven
+al navegador.
 
 ```text
 https://repovio.example.com/api/v1/webhooks/github-app

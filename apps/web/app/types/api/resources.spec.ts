@@ -118,6 +118,20 @@ describe(
     );
 
     it(
+      'accepts the empty token field of the form for OAuth and drops it',
+      /** Verifies that the hidden token field does not block the authorization. */ () => {
+        expect(
+          providerOAuthFormSchema.parse({
+            accessToken: '',
+            baseUrl: '',
+            displayName: 'Team GitLab',
+            providerType: 'GITLAB',
+          }),
+        ).toEqual({ baseUrl: '', displayName: 'Team GitLab', providerType: 'GITLAB' });
+      },
+    );
+
+    it(
       'requires a base URL when a Gitea personal access token is configured',
       /** Verifies requires a base URL when a Gitea personal access token is configured. */ () => {
         expect(

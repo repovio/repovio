@@ -71,12 +71,12 @@ Daftarkan aplikasi OAuth GitLab rahasia dengan URL callback yang tepat dan cakup
 rahasia klien di lingkungan API. Hanya instans GitLab yang dikonfigurasi yang dapat menggunakan aplikasi ini; instans
 lain memerlukan konfigurasi penerapan yang sesuai.
 
-Untuk Akun Penyedia baru, pilih **Tambah penyedia**, GitLab dan OAuth, lalu selesaikan persetujuan. Pada koneksi GitLab
-yang sudah ada, pilih **Hubungkan dengan GitLab OAuth** untuk mengonversinya tanpa mengganti koneksi. Koneksi OAuth
-terkelola menyediakan **Otorisasi ulang**. Konversi mengikat ID numerik pengguna GitLab; otorisasi berikutnya harus
-menggunakan pengguna GitLab yang sama meskipun nama penggunanya berubah. ID, nama saat ini, status aktif Akun Penyedia,
-Repositori yang dilacak, keanggotaan, konfigurasi, dan riwayat tetap dipertahankan. Pembatalan atau kegagalan
-persetujuan tidak mengubah koneksi yang ada.
+Untuk Akun Penyedia baru, pilih **Tambahkan penyedia** dan **GitLab OAuth App**, lalu selesaikan persetujuan. Pada
+koneksi GitLab yang sudah ada, pilih **Hubungkan dengan GitLab OAuth** untuk mengonversinya tanpa mengganti koneksi.
+Koneksi OAuth terkelola menyediakan **Otorisasi ulang**. Konversi mengikat ID numerik pengguna GitLab; otorisasi
+berikutnya harus menggunakan pengguna GitLab yang sama meskipun nama penggunanya berubah. ID, nama saat ini, status
+aktif Akun Penyedia, Repositori yang dilacak, keanggotaan, konfigurasi, dan riwayat tetap dipertahankan. Pembatalan atau
+kegagalan persetujuan tidak mengubah koneksi yang ada.
 
 Koneksi yang belum menyimpan metadata penyegaran memerlukan satu otorisasi baru. Repovio tidak dapat membedakan token
 OAuth lama ini dari PAT, sehingga peningkatan tidak otomatis mengubah label atau mengonversinya.

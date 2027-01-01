@@ -72,12 +72,13 @@ Registrieren Sie eine vertrauliche GitLab-OAuth-Anwendung mit der oben angegeben
 Leseberechtigungen. Bewahren Sie das Client-Geheimnis in der API-Umgebung auf. Diese Anwendung kann nur die
 konfigurierte GitLab-Instanz verwenden; eine andere Instanz benötigt eine dazu passende Bereitstellungskonfiguration.
 
-Wählen Sie für ein neues Anbieter-Konto **Anbieter hinzufügen**, GitLab und OAuth und schließen Sie die Zustimmung ab.
-Wählen Sie bei einer bestehenden GitLab-Verbindung **Mit GitLab OAuth verbinden**, um sie direkt umzustellen. Verwaltete
-OAuth-Verbindungen bieten **Erneut autorisieren** an. Die Umstellung bindet die numerische GitLab-Benutzer-ID; spätere
-Autorisierungen müssen denselben GitLab-Benutzer verwenden, auch wenn sich sein Benutzername ändert. ID, aktueller Name
-und Aktivierungszustand des Anbieter-Kontos sowie verfolgte Repositories, Mitgliedschaften, Konfiguration und Verlauf
-bleiben erhalten. Ein Abbruch oder eine fehlgeschlagene Zustimmung verändert die bestehende Verbindung nicht.
+Wählen Sie für ein neues Anbieter-Konto **Anbieter hinzufügen** und **GitLab OAuth App** und schließen Sie die
+Zustimmung ab. Wählen Sie bei einer bestehenden GitLab-Verbindung **Mit GitLab OAuth verbinden**, um sie direkt
+umzustellen. Verwaltete OAuth-Verbindungen bieten **Erneut autorisieren** an. Die Umstellung bindet die numerische
+GitLab-Benutzer-ID; spätere Autorisierungen müssen denselben GitLab-Benutzer verwenden, auch wenn sich sein Benutzername
+ändert. ID, aktueller Name und Aktivierungszustand des Anbieter-Kontos sowie verfolgte Repositories, Mitgliedschaften,
+Konfiguration und Verlauf bleiben erhalten. Ein Abbruch oder eine fehlgeschlagene Zustimmung verändert die bestehende
+Verbindung nicht.
 
 Bestehende Verbindungen ohne gespeicherte Aktualisierungsmetadaten benötigen eine neue Autorisierung. Repovio kann diese
 älteren OAuth-Tokens nicht von PATs unterscheiden; ein Upgrade kennzeichnet sie daher nicht automatisch neu und stellt

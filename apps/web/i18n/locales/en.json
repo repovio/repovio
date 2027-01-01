@@ -564,7 +564,11 @@
     "reauthorizationRequired": "Reauthorization required",
     "oauthCancelled": "GitLab authorization cancelled. Existing connection preserved.",
     "oauthUnavailable": "Configure GitLab OAuth in the API environment to authorize this connection.",
-    "actionsFor": "Actions for {name}"
+    "actionsFor": "Actions for {name}",
+    "back": "Back",
+    "chooseDescription": "Choose how Repovio should connect to the provider.",
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Sign in to GitLab to grant Repovio read-only access."
   },
   "querrykit": {
     "table": {
@@ -1277,7 +1281,6 @@
     "title": "GitHub App",
     "description": "Connect GitHub App installations with read-only access.",
     "setup": "Register your App",
-    "setupHelp": "Create your own GitHub App with read-only Actions, Issues and Pull requests permissions. Configure its webhook URL below.",
     "appId": "App ID",
     "slug": "App slug",
     "privateKey": "Private key (PEM)",
@@ -1299,6 +1302,14 @@
     "states": {
       "SUSPENDED": "Suspended",
       "REMOVED": "Removed"
+    },
+    "register": "Register on GitHub",
+    "guide": {
+      "register": "On GitHub, open Settings → Developer settings → GitHub Apps → New GitHub App. For an organization, start in its settings. Enter a unique name and the address of Repovio as the homepage. A callback URL is not needed.",
+      "permissions": "Under Repository permissions, select Read-only for Actions, Issues, and Pull requests. Metadata is added automatically. For security alerts, also add Dependabot alerts, Code scanning alerts, and Secret scanning alerts.",
+      "webhook": "Activate the webhook and enter the webhook URL below. Choose a random secret with at least 16 characters and enter it on GitHub and here. Subscribe to Workflow run, Issues, and Pull request, and to the alert events if you need them.",
+      "privateKey": "After you create the App, GitHub shows its App ID. The slug is the last part of its public link. Under Private keys, choose Generate a private key and paste the whole content of the downloaded PEM file below.",
+      "install": "Verify and save the configuration here. Then install the App on GitHub, select the repositories, refresh the installations, and connect the one you want."
     }
   },
   "destructiveAction": {

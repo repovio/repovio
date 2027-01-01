@@ -564,7 +564,11 @@
     "reauthorizationRequired": "دوبارہ اختیار دینا ضروری ہے",
     "oauthCancelled": "GitLab کی اجازت منسوخ کر دی گئی۔ موجودہ کنکشن برقرار ہے۔",
     "oauthUnavailable": "اس کنکشن کو اختیار دینے کے لیے API کے ماحول میں GitLab OAuth ترتیب دیں۔",
-    "actionsFor": "{name} کے لیے اقدامات"
+    "actionsFor": "{name} کے لیے اقدامات",
+    "back": "واپس",
+    "chooseDescription": "منتخب کریں کہ Repovio فراہم کنندہ سے کیسے جڑے۔",
+    "gitlabOAuthApp": "GitLab OAuth App",
+    "oauthDescription": "Repovio کو صرف پڑھنے کی رسائی دینے کے لیے GitLab میں سائن ان کریں۔"
   },
   "querrykit": {
     "table": {
@@ -1277,7 +1281,6 @@
     "title": "GitHub App",
     "description": "GitHub App تنصیبات کو صرف پڑھنے کی رسائی کے ساتھ جوڑیں۔",
     "setup": "اپنی ایپ رجسٹر کریں",
-    "setupHelp": "Actions، Issues اور Pull requests کی صرف پڑھنے کی اجازتوں کے ساتھ اپنی GitHub App بنائیں۔ اس کا ویب ہک URL نیچے ترتیب دیں۔",
     "appId": "ایپ ID",
     "slug": "ایپ کا مختصر نام",
     "privateKey": "نجی کلید (PEM)",
@@ -1299,6 +1302,14 @@
     "states": {
       "SUSPENDED": "معطل",
       "REMOVED": "ہٹایا گیا"
+    },
+    "register": "GitHub پر رجسٹر کریں",
+    "guide": {
+      "register": "GitHub پر Settings پھر Developer settings پھر GitHub Apps پھر New GitHub App کھولیں۔ تنظیم کے لیے اس کی ترتیبات سے شروع کریں۔ ایک منفرد نام اور ہوم پیج کے طور پر Repovio کا پتہ درج کریں۔ کال بیک URL کی ضرورت نہیں۔",
+      "permissions": "Repository permissions میں Actions، Issues اور Pull requests کے لیے Read-only منتخب کریں۔ Metadata خود بخود شامل ہو جاتا ہے۔ سیکیورٹی الرٹس کے لیے Dependabot alerts، Code scanning alerts اور Secret scanning alerts بھی شامل کریں۔",
+      "webhook": "ویب ہک فعال کریں اور نیچے دیا گیا ویب ہک URL درج کریں۔ کم از کم 16 حروف کا اتفاقی راز چنیں اور اسے GitHub پر اور یہاں درج کریں۔ Workflow run، Issues اور Pull request کو سبسکرائب کریں، اور ضرورت ہو تو الرٹ کے واقعات کو بھی۔",
+      "privateKey": "ایپ بنانے کے بعد GitHub اس کا App ID دکھاتا ہے۔ Slug اس کے عوامی لنک کا آخری حصہ ہے۔ Private keys میں Generate a private key منتخب کریں اور ڈاؤن لوڈ کی گئی PEM فائل کا پورا مواد نیچے چسپاں کریں۔",
+      "install": "یہاں ترتیب کو جانچ کر محفوظ کریں۔ پھر GitHub پر ایپ نصب کریں، ریپوزٹریز منتخب کریں، تنصیبات تازہ کریں اور مطلوبہ تنصیب جوڑیں۔"
     }
   },
   "destructiveAction": {

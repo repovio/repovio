@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { testRepository } from './fixtures/repository-detail';
-import { mockWorkspace } from './fixtures/workspace';
+import { expectNoHorizontalOverflow, mockWorkspace } from './fixtures/workspace';
 
 const emptyPage = {
   items: [],
@@ -1197,6 +1197,49 @@ for (const path of ['/updates', '/updates?repositoryId=repository-1', '/issues',
         ),
       ).toBe(0);
       await page.screenshot({ path: testInfo.outputPath('bottom.png') });
+    },
+  );
+}
+
+for (const section of ['security-alerts', 'issues', 'pull-requests', 'workflow-runs']) {
+  test(
+    `keeps the embedded ${section} table usable without data at 360 pixels`,
+    /** Scroll the page content instead of squeezing the table below the repository controls. */ async (
+      { page },
+      testInfo,
+    ) => {
+      await page.setViewportSize({ height: 568, width: 360 });
+      await mockWorkspace(page, { role: 'MANAGER' });
+      await page.goto(`/repositories/repository-1/${section}`);
+      const content = page.locator('[data-page-content]');
+      const table = content.locator('[data-guide="table"]');
+      const footer = content.locator('footer');
+      await expect(footer).toBeVisible();
+      await expect(content.locator('[aria-busy="true"]')).toHaveCount(0);
+      /** Measures the table together with its footer. */
+      const areaHeight = async (): Promise<number> => {
+        const tableBox = (await table.boundingBox())!;
+        const footerBox = (await footer.boundingBox())!;
+        return footerBox.y + footerBox.height - tableBox.y;
+      };
+      expect(await areaHeight()).toBeGreaterThanOrEqual(256);
+      await page.screenshot({ path: testInfo.outputPath('top.png') });
+
+      await footer.scrollIntoViewIfNeeded();
+      await expect(table.locator('thead')).toBeInViewport({ ratio: 0.1 });
+      await expect(footer).toBeInViewport({ ratio: 1 });
+      await expectNoHorizontalOverflow(page);
+      await page.screenshot({ path: testInfo.outputPath('bottom.png') });
+
+      // The sheet of a guide adds bottom padding, which must not take height from the table.
+      await page.evaluate(
+        /** Reserves the space of a guide sheet like the guide player. */ () => {
+          document.documentElement.style.setProperty('--guide-sheet-height', '200px');
+          document.documentElement.toggleAttribute('data-guide-sheet', true);
+        },
+      );
+      await expect(content).toHaveCSS('padding-bottom', '216px');
+      expect(await areaHeight()).toBeGreaterThanOrEqual(256);
     },
   );
 }

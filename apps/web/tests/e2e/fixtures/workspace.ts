@@ -179,7 +179,10 @@ const responses: Record<string, unknown> = {
   'security-alerts/filter-options': {
     availability: [],
     ecosystems: [],
+    manifests: [],
     packages: [],
+    paths: [],
+    repositories: [],
     rules: [],
     scanners: [],
     secretProviders: [],

@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.1.0
+
+### Minor Changes
+
+- ba5730f: Assign, change, and clear the runner of a repository in the repository settings. Adding a runner now asks only for its
+  name, and existing assignments stay. Fix a revoked runner keeping a repository when it was assigned at the same time.
+- 90bbf0b: Start every provider account setup from **Add provider**. The dialog now offers GitHub, GitLab, Forgejo, Gitea, GitHub
+  App, and GitLab OAuth App, and the GitHub App setup includes a short guide. New accounts can be connected through OAuth
+  again.
+
+### Patch Changes
+
+- 3b14c97: Give the auto-refresh browser scenarios enough time to pause the page clock on a busy host.
+- c78f4de: Keep tables in repository sections usable on short screens: the section scrolls instead of squeezing the table.
+- 2700977: Run the web browser scenarios in a fixed time zone so their expected local times no longer depend on the host.
+- 8419e99: Keep tables usable on small screens: summary metrics shrink first, then the whole page scrolls instead of hiding the table.
+- fe6098f: Keep the first repository selection after searching in the **Add repositories** dialog. Leaving the search field no longer
+  shows a validation error that moved the table and discarded the click.
+- f5413b1: Wait for the webhook metadata request in the repository settings browser scenario instead of checking for it once.
+- 3ec95c6: Update Prettier to 3.10.3 and apply its formatting to the workspace.
+- 4bf9f4b: Update the organization webhook browser scenario to open repository settings through the repositories table link.
+- cdf8974: Use PostgreSQL 19 in the handbook's Compose examples and link the upgrade guide for older database volumes.
+- 4a642af: Wait for the label menu to close before the work-item filter browser scenario dismisses the filter popover.
+
 ## 3.0.0
 
 ### Major Changes

@@ -1,5 +1,16 @@
 # @repovio/website
 
+## 0.3.1
+
+### Patch Changes
+
+- ba5730f: Describe how to assign a runner in the repository settings and that adding a runner needs only a name.
+- 90bbf0b: Start every provider account setup from **Add provider**. The dialog now offers GitHub, GitLab, Forgejo, Gitea, GitHub
+  App, and GitLab OAuth App, and the GitHub App setup includes a short guide. New accounts can be connected through OAuth
+  again.
+- 3ec95c6: Update Prettier to 3.10.3 and apply its formatting to the workspace.
+- cdf8974: Use PostgreSQL 19 in the handbook's Compose examples and link the upgrade guide for older database volumes.
+
 ## 0.3.0
 
 ### Minor Changes

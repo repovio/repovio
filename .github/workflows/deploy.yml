@@ -120,7 +120,6 @@ jobs:
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/repovio-api:${{ steps.version.outputs.value }}
-            ghcr.io/${{ github.repository_owner }}/repovio-api:latest
 
       - name: Build and push web image
         if: steps.image-inputs.outputs.ready == 'true'
@@ -131,7 +130,6 @@ jobs:
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/repovio-web:${{ steps.version.outputs.value }}
-            ghcr.io/${{ github.repository_owner }}/repovio-web:latest
 
   smoke-release:
     name: Smoke test release images

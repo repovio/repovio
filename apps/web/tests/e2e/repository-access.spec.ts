@@ -53,11 +53,14 @@ test(
       .getByRole('link', { name: 'Webhook', exact: true })
       .click();
     await expect(page.getByRole('heading', { name: 'Repository webhook', exact: true })).toBeVisible();
-    expect(
-      requests.some(
-        /** Confirm metadata was loaded only on Settings entry. */ (url) => url.includes('webhook-configurations'),
-      ),
-    ).toBe(true);
+    await expect
+      .poll(
+        /** Wait for the metadata request, which can follow the visible heading. */ () =>
+          requests.some(
+            /** Confirm metadata was loaded only on Settings entry. */ (url) => url.includes('webhook-configurations'),
+          ),
+      )
+      .toBe(true);
   },
 );
 

@@ -4,10 +4,10 @@
       {{ t('skipContent') }}
     </a>
     <header class="sticky top-0 z-40 border-b border-default bg-default/90 backdrop-blur-xl">
-      <div class="page-width flex h-20 items-center gap-2 sm:gap-6 2xl:flex 2xl:gap-8">
+      <div class="page-width flex h-(--site-header-height) items-center gap-2 sm:gap-6">
         <BrandMark />
         <ProductNavigation :links="links" />
-        <div class="ms-auto flex items-center gap-2 sm:gap-3">
+        <div class="ms-auto flex items-center gap-1 sm:gap-2">
           <UButton
             icon="i-lucide-search"
             color="neutral"
@@ -17,13 +17,6 @@
             :disabled="!hydrated"
             @click="searchOpen = true"
           />
-          <UButton
-            class="hidden whitespace-nowrap 2xl:inline-flex"
-            trailing-icon="i-lucide-arrow-right"
-            :to="localePath(docPath(stableDocVersion, 'installation'))"
-          >
-            {{ t('getStarted') }}
-          </UButton>
           <ModeSwitch />
           <LanguageSwitch />
           <UButton
@@ -37,10 +30,16 @@
             :to="safeUrl(config.brandRepositoryUrl)"
           />
           <UButton
+            class="ms-2 hidden whitespace-nowrap xl:inline-flex"
+            :to="localePath(docPath(stableDocVersion, 'installation'))"
+          >
+            {{ t('getStarted') }}
+          </UButton>
+          <UButton
             icon="i-lucide-menu"
             color="neutral"
             variant="ghost"
-            class="2xl:hidden"
+            class="xl:hidden"
             data-testid="mobile-navigation-open"
             :aria-label="t('navigation')"
             :disabled="!hydrated"
@@ -52,77 +51,106 @@
     <main id="main">
       <slot />
     </main>
-    <footer class="border-t border-default bg-muted/25 py-12">
+    <footer class="border-t border-default bg-muted py-14">
       <div class="page-width">
-        <div class="flex flex-col justify-between gap-8 sm:flex-row">
+        <div class="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div>
             <BrandMark />
             <p class="mt-4 max-w-xs text-sm leading-6 text-muted">
               {{ t('footerLine') }}
             </p>
           </div>
-          <div class="grid grid-cols-2 gap-x-10 gap-y-3 text-sm">
-            <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/features')">
-              {{ t('features') }}
-            </NuxtLink>
-            <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/integrations')">
-              {{ t('product_integrations') }}
-            </NuxtLink>
-            <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/self-hosting')">
-              {{ t('product_selfHosting') }}
-            </NuxtLink>
-            <NuxtLink
-              class="text-muted hover:text-highlighted"
-              :to="localePath(docPath(stableDocVersion, 'installation'))"
-            >
-              {{ t('getStarted') }}
-            </NuxtLink>
-            <a
-              href="https://github.com/repovio/repovio"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-muted hover:text-highlighted"
-            >
-              {{ t('websiteSource') }}
-            </a>
-            <NuxtLink v-if="docsLink" class="text-muted hover:text-highlighted" :to="docsLink">
-              {{ t('docs') }}
-            </NuxtLink>
-            <a
-              href="https://buymeacoffee.com/tobiaswaelde"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-muted hover:text-highlighted"
-            >
-              {{ t('support') }}
-            </a>
-            <a
-              v-if="safeUrl(config.brandRepositoryUrl)"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-muted hover:text-highlighted"
-              :href="safeUrl(config.brandRepositoryUrl)"
-            >
-              {{ t('sourceCode') }}
-            </a>
-            <a
-              href="https://github.com/repovio/repovio/security/advisories/new"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-muted hover:text-highlighted"
-            >
-              {{ t('security') }}
-            </a>
-            <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/imprint')">
-              {{ t('imprint') }}
-            </NuxtLink>
-            <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/privacy-policy')">
-              {{ t('privacyPolicy') }}
-            </NuxtLink>
+          <div class="grid grid-cols-2 gap-x-6 gap-y-8 text-sm wrap-break-word hyphens-auto sm:grid-cols-4">
+            <ul class="space-y-3">
+              <li>
+                <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/features')">
+                  {{ t('features') }}
+                </NuxtLink>
+              </li>
+              <li>
+                <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/integrations')">
+                  {{ t('product_integrations') }}
+                </NuxtLink>
+              </li>
+              <li>
+                <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/self-hosting')">
+                  {{ t('product_selfHosting') }}
+                </NuxtLink>
+              </li>
+            </ul>
+            <ul class="space-y-3">
+              <li>
+                <NuxtLink
+                  class="text-muted hover:text-highlighted"
+                  :to="localePath(docPath(stableDocVersion, 'installation'))"
+                >
+                  {{ t('getStarted') }}
+                </NuxtLink>
+              </li>
+              <li v-if="docsLink">
+                <NuxtLink class="text-muted hover:text-highlighted" :to="docsLink">
+                  {{ t('docs') }}
+                </NuxtLink>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/repovio/repovio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-muted hover:text-highlighted"
+                >
+                  {{ t('websiteSource') }}
+                </a>
+              </li>
+            </ul>
+            <ul class="space-y-3">
+              <li v-if="safeUrl(config.brandRepositoryUrl)">
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-muted hover:text-highlighted"
+                  :href="safeUrl(config.brandRepositoryUrl)"
+                >
+                  {{ t('sourceCode') }}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/repovio/repovio/security/advisories/new"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-muted hover:text-highlighted"
+                >
+                  {{ t('security') }}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://buymeacoffee.com/tobiaswaelde"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-muted hover:text-highlighted"
+                >
+                  {{ t('support') }}
+                </a>
+              </li>
+            </ul>
+            <ul class="space-y-3">
+              <li>
+                <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/imprint')">
+                  {{ t('imprint') }}
+                </NuxtLink>
+              </li>
+              <li>
+                <NuxtLink class="text-muted hover:text-highlighted" :to="localePath('/privacy-policy')">
+                  {{ t('privacyPolicy') }}
+                </NuxtLink>
+              </li>
+            </ul>
           </div>
         </div>
         <div
-          class="mt-10 flex flex-col gap-3 border-t border-default pt-6 text-xs text-dimmed sm:flex-row sm:items-center sm:justify-between"
+          class="mt-10 flex flex-col gap-3 border-t border-default pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
         >
           <div>
             {{ t('builtWith') }}

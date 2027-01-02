@@ -17,6 +17,29 @@ pnpm --filter @repovio/website test:e2e
 pnpm --filter @repovio/website test:api-reference
 ```
 
+## Visual design
+
+The website shares its identity with the application. Keep these decisions when adding pages:
+
+- **Signature:** the commit graph from the logo, with thick round lanes and ring-shaped nodes. The landing page joins one
+  lane per provider into the dashboard screenshot (`landing/branch-graph.vue`). Feature lists and the MCP flow reuse the
+  `.lane-entry` and `.lane-node` styles. The mint color marks only the tip of a branch; red and amber nodes stand for
+  failed and waiting runs. The graph draws once on load and stays still with reduced motion.
+- **Color:** `app/assets/css/brand.css` is the palette shared with the application. The website adds the navy-tinted `ink`
+  neutrals in `main.css`. Use Nuxt UI tokens such as `text-toned` and `border-default` so both color modes work.
+- **Type:** IBM Plex Sans for text and JetBrains Mono for code, as in the application. Fontsource packages bundle both, so
+  visitors never contact a font service. Other scripts use system fonts. The licenses are in `public/OFL-*.txt`.
+- **Titles:** `.hero-title` on the landing page, `.page-title` for other H1 headings, and `.section-title` for sections.
+- **Layout:** left-aligned text, sections separated by rules, and 12 px corners on screenshots. Do not wrap content in
+  cards by default, and avoid uppercase labels above headings. The full navigation appears from 1280 px.
+- **Handbook:** `--site-header-height` and `--docs-toolbar-height` drive all sticky offsets and heading scroll positions.
+
+Operators can still override color, radius, and font through `NUXT_PUBLIC_THEME_PRIMARY`, `NUXT_PUBLIC_THEME_NEUTRAL`,
+`NUXT_PUBLIC_THEME_RADIUS`, and `NUXT_PUBLIC_THEME_FONT_FAMILY`. The default neutral palette is `ink`, and the default
+radius is `0.25rem`. `tests/e2e/visual-design.spec.ts` covers header fit in every language, the dark band, and fonts.
+
+Every handbook slug needs a translated label in all `i18n/locales/*.json` files; without one, the sidebar shows the slug.
+
 ## Independent releases and deployment
 
 Add a root `.changeset/*.md` entry for `@repovio/website` when changing the website or published documentation. Add `repovio`

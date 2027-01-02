@@ -1,7 +1,11 @@
 <template>
-  <ProseA :href="localizedHref" v-bind="$attrs">
+  <ProseA v-if="href" :href="localizedHref" v-bind="$attrs">
     <slot />
   </ProseA>
+  <!-- Bookmark targets have no destination; ProseA would render them as focusable, invisible buttons. -->
+  <a v-else v-bind="$attrs">
+    <slot />
+  </a>
 </template>
 
 <script setup lang="ts">

@@ -46,7 +46,7 @@
   "docsPageMissing": "یہ صفحہ منتخب ورژن میں دستیاب نہیں ہے۔ اس کا جائزہ دکھا رہا ہے۔",
   "footerLine": "آپ کے ذخیرے ایک واضح نظارہ۔",
   "metaDescription": "Repovio ورک فلو رن، مسائل، پل کی درخواستیں اور سیکیورٹی الرٹس کو خود میزبان، صرف پڑھنے کے لیے ڈیش بورڈ میں لاتا ہے۔",
-  "badge": "خود میزبان · صرف پڑھنے کے لیے",
+  "badge": "خود میزبان اور صرف پڑھنے کے لیے",
   "heroA": "آپ کے ذخیرے",
   "heroB": "توجہ میں",
   "heroDescription": "ورک فلو چلتا ہے، مسائل، پل کی درخواستیں اور سیکورٹی الرٹس۔ GitHub، GitLab، Forgejo اور Gitea میں آپ کی توجہ کی ضرورت کو دیکھنے کے لیے ایک جگہ۔",
@@ -188,5 +188,13 @@
   "releaseNotesDescription": "Repovio ایپلیکیشن کی شائع شدہ ریلیز میں تبدیلیاں۔",
   "releaseNotesEnglish": "ریلیز کی تفصیلات انگریزی میں دستیاب ہیں۔",
   "releaseNotesEmpty": "ابھی تک کوئی ریلیز شائع نہیں ہوئی۔",
-  "releaseNotesVersions": "ریلیز"
+  "releaseNotesVersions": "ریلیز",
+  "help": "مدد اور گائیڈز",
+  "postgresql-18-upgrade": "PostgreSQL 17 سے 18 پر منتقلی",
+  "inbox": "ان باکس",
+  "agent-plans": "ایجنٹ کے منصوبے",
+  "package-updates": "پیکیج اپ ڈیٹس",
+  "github-app": "GitHub App کی ترتیب",
+  "api-tokens": "API ٹوکنز",
+  "runners": "رنرز"
 }

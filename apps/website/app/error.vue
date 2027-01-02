@@ -3,10 +3,10 @@
     <div class="flex min-h-screen items-center justify-center bg-default px-6">
       <div class="max-w-lg text-center">
         <BrandMark class="mb-8 justify-center" />
-        <p class="eyebrow mb-4">
+        <p class="mb-4 font-mono text-sm text-muted">
           {{ error.statusCode }}
         </p>
-        <h1 class="text-4xl font-bold tracking-tight">
+        <h1 class="page-title">
           {{ t('notFound') }}
         </h1>
         <p class="mt-5 leading-7 text-muted">

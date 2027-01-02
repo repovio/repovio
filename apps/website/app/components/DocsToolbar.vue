@@ -1,9 +1,9 @@
 <template>
   <div
     data-testid="docs-toolbar"
-    class="docs-toolbar sticky top-20 z-30 border-b border-default bg-default/95 backdrop-blur-xl"
+    class="docs-toolbar sticky top-(--site-header-height) z-30 border-b border-default bg-default/95 backdrop-blur-xl"
   >
-    <div class="page-width flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2">
+    <div class="page-width flex min-h-(--docs-toolbar-height) flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <UNavigationMenu
         variant="link"
         class="min-w-0 max-w-full"
@@ -13,7 +13,7 @@
         :ui="{
           list: 'flex-wrap gap-x-3 gap-y-0 p-0',
           item: 'py-0',
-          link: 'h-10 py-0 text-xs after:bottom-0',
+          link: 'h-10 py-0 text-sm after:bottom-0',
           linkLeadingIcon: 'size-4',
           linkLabel: 'whitespace-nowrap',
         }"

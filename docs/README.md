@@ -20,8 +20,8 @@ bundled assets until a reviewed archive is published. Released versions retain t
 - [PostgreSQL 17 to 18 upgrade for earlier releases](../apps/website/content/en/docs/next/postgresql-18-upgrade.md)
 - [Interface localization](../apps/website/content/en/docs/next/localization.md)
 
-See the [website package guide](../apps/website/README.md) for translation checks, archive promotion, and independent
-website releases. Edit all supported translations together; do not rewrite published archives to match newer behavior.
+See the [website package guide](../apps/website/README.md) for translation checks, the visual design, archive promotion,
+and independent website releases. Edit all supported translations together; do not rewrite published archives to match newer behavior.
 
 ## Repository development and maintenance
 

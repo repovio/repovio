@@ -39,7 +39,6 @@
     </NuxtLink>
     <UButton
       class="w-full justify-center"
-      trailing-icon="i-lucide-arrow-right"
       :to="localePath(docPath(stableDocVersion, 'installation'))"
       @click="emit('navigate')"
     >

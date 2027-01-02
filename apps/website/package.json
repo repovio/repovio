@@ -27,6 +27,8 @@
     "docs:promote": "node scripts/promote-monorepo-docs.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
     "@iconify-json/lucide": "^1.2.170",
     "@nuxt/content": "3.17.1",
     "@nuxt/ui": "4.13.3",

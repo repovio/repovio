@@ -106,6 +106,8 @@ try {
     env: {
       ...process.env,
       CI: 'true',
+      // The copy lacks the workspace lockfile and overrides; an automatic install would write through the symlink.
+      pnpm_config_verify_deps_before_run: 'false',
       API_REFERENCE_FIXTURE_VERSION: version,
       API_REFERENCE_REAL_VERSION: realVersion,
       PLAYWRIGHT_PORT: String(port),

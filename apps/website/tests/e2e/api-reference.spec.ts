@@ -114,6 +114,36 @@ for (const locale of Object.keys(locales)) {
 }
 
 test(
+  'keeps the endpoint search disabled until the page is hydrated',
+  /** Verify early input cannot be lost on the first load or after a reload. */ async ({ page }) => {
+    test.skip(!version, 'Run against the isolated API fixture.');
+    const search = page.getByRole('textbox', { name: messages.en.apiSearch });
+    const endpoints = page.locator('section[id^="endpoint-"]');
+    for (const load of [
+      /** Open the reference for the first time. */ () =>
+        page.goto(`/docs/${version!.id}/api-reference`, { waitUntil: 'commit' }),
+      /** Reload the hydrated reference. */ () => page.reload({ waitUntil: 'commit' }),
+    ]) {
+      const scripts = Promise.withResolvers<null>();
+      await page.route(
+        '**/_nuxt/**/*.js',
+        /** Hold application scripts until the server-rendered state is verified. */ async (route) => {
+          await scripts.promise;
+          await route.continue();
+        },
+      );
+      await load();
+      await expect(search).toBeDisabled();
+      await expect(endpoints).not.toHaveCount(1);
+      scripts.resolve(null);
+      await search.fill('GET /api/v1/items');
+      await expect(endpoints).toHaveCount(1);
+      await page.unroute('**/_nuxt/**/*.js');
+    }
+  },
+);
+
+test(
   'unreleased API pages and schema downloads stay private',
   /** Verify unreleased API pages and schema downloads stay private. */ async ({ request }) => {
     for (const prefix of Object.keys(locales).map(

@@ -26,6 +26,7 @@ export function createRepositoryDetailContext(
   const refreshing = ref(false);
   const syncing = ref(false);
   let generation = 0;
+  let syncRevision = 0;
 
   /** Load the permission-filtered repository without administrator-only supporting metadata. */
   async function reload(): Promise<void> {
@@ -83,13 +84,29 @@ export function createRepositoryDetailContext(
     try {
       await api.sync(id);
       if (current !== generation || !repository.value) return;
-      repository.value.syncState.status = 'PENDING';
+      syncRevision++;
+      repository.value.syncState = {
+        ...repository.value.syncState,
+        lastError: null,
+        scopes: ['WORKFLOWS', 'ISSUES', 'PULL_REQUESTS', 'ALERTS'],
+        status: 'PENDING',
+      };
       notify('syncWorkflowRunsQueued', 'success');
     } catch {
       if (current === generation) notify('syncWorkflowRunsError', 'error');
     } finally {
       if (current === generation) syncing.value = false;
     }
+  }
+
+  /** Replace only synchronization data; responses older than the Repository or the last queued job are ignored. */
+  async function refreshSyncState(): Promise<void> {
+    if (!repository.value) return;
+    const current = generation;
+    const revision = syncRevision;
+    const { data } = await api.get(repositoryId.value);
+    if (current !== generation || revision !== syncRevision || !repository.value) return;
+    repository.value = { ...repository.value, lastSyncAt: data.lastSyncAt, syncState: data.syncState };
   }
 
   watch(repositoryId, /** Reload whenever the route identity changes. */ () => void reload(), {
@@ -113,6 +130,7 @@ export function createRepositoryDetailContext(
     handleRepositoryUpdated,
     refreshRepository,
     syncRepository,
+    refreshSyncState,
   };
 }
 

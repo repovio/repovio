@@ -16,6 +16,10 @@ The provider link opens the external repository. Old `?repository=` links redire
 Overview shows general information, retention, last synchronization/data age, interval, current job, and recent activity.
 Pending/running jobs show progress; warnings and failures include categorized safe errors.
 
+While workflow runs are imported, **Workflow runs** shows above the table whether the import is queued, running, paused
+by a provider rate limit, or failed. A running import shows its phase and, when the total is known, its progress. The
+table updates when the import ends. It states that no runs are available only after a successful import.
+
 <a id="add-and-maintain-tracking"></a>
 
 ## Add and maintain tracking

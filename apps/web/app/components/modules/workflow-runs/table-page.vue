@@ -33,8 +33,9 @@
       </div>
     </template>
 
-    <template v-if="activeDashboardPreset" #before-table>
-      <div class="mx-4 mb-4">
+    <template v-if="activeDashboardPreset || $slots['before-table']" #before-table>
+      <slot name="before-table" />
+      <div v-if="activeDashboardPreset" class="mx-4 mb-4">
         <UButton
           color="primary"
           icon="i-tabler-filter"
@@ -333,6 +334,7 @@ const {
   totalItems,
 } = workflowRunTable;
 const { refresh: refreshView, loading: refreshLoading } = useAutoRefresh(refresh, loading);
+defineExpose({ refresh: refreshView });
 if (initialDashboardPreset) {
   queryFiltering.value = initialDashboardPreset.filtering;
   page.value = 1;

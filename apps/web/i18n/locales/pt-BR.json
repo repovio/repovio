@@ -259,7 +259,9 @@
       "providerAccess": "Verifique as permissões de leitura da conexão do provedor e se o repositório disponibiliza estes tipos de alerta de segurança.",
       "retry": "Após corrigir o acesso ou a disponibilidade dos recursos, feche esta janela e tente executar a tarefa novamente. Repetir a tentativa por si só não concede acesso.",
       "providerAccounts": "Gerenciar contas de provedores"
-    }
+    },
+    "retryAt": "Próxima tentativa, no mínimo: {time}",
+    "paused": "Sincronização pausada"
   },
   "layout": {
     "toggleMetrics": "Mostrar ou ocultar indicadores",
@@ -738,6 +740,14 @@
       "REMOVED": "Removido",
       "DISABLED": "Desativado",
       "checkedAt": "Última verificação: {time}"
+    },
+    "import": {
+      "queued": "Importação na fila",
+      "running": "Importação em andamento",
+      "failed": "A importação falhou",
+      "emptyActive": "As execuções de workflow estão sendo obtidas.",
+      "emptyNever": "As execuções de workflow ainda não foram importadas.",
+      "paused": "Importação pausada"
     }
   },
   "notifications": {

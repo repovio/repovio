@@ -96,6 +96,8 @@ export const ApiRepositorySyncJobSchema = z.strictObject({
   attempt: z.number(),
   requestedAt: z.union([z.null(), z.iso.datetime({ offset: true })]),
   runAfter: z.union([z.null(), z.iso.datetime({ offset: true })]),
+  /** End of the provider rate limit that holds this pending job; always in the future. */
+  rateLimitedUntil: z.union([z.null(), z.iso.datetime({ offset: true })]),
   startedAt: z.union([z.null(), z.iso.datetime({ offset: true })]),
   progressPhase: z.union([
     z.null(),

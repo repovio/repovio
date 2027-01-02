@@ -246,6 +246,7 @@ export class RepositoriesController {
           include: {
             _count: { select: { workflowRuns: true } },
             memberships: request.user.apiToken ? false : memberInclude,
+            providerAccount: { select: { rateLimitResetAt: true } },
             securityAlertSyncStates: { select: { availability: true, kind: true } },
             syncRequest: true,
           },

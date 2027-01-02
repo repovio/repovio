@@ -15,6 +15,11 @@ Einstellungen sind nur für Systemadministratoren verfügbar. Der Anbieterlink �
 Die Übersicht zeigt allgemeine Informationen, Aufbewahrung, letzte Synchronisierung/Datenalter, Intervall, aktuellen
 Job und jüngste Aktivitäten. Ausstehende/laufende Jobs zeigen Fortschritt; Fehler werden sicher kategorisiert.
 
+Während Workflow-Ausführungen importiert werden, zeigt **Workflow-Ausführungen** über der Tabelle, ob der Import wartet,
+läuft, wegen eines Rate-Limits des Anbieters pausiert oder fehlgeschlagen ist. Ein laufender Import zeigt seine Phase
+und, wenn die Gesamtzahl bekannt ist, den Fortschritt. Die Tabelle wird aktualisiert, sobald der Import endet. Erst nach
+einem erfolgreichen Import meldet sie, dass keine Ausführungen verfügbar sind.
+
 <a id="add-and-maintain-tracking"></a>
 
 ## Tracking hinzufügen und verwalten

@@ -14,9 +14,22 @@ import { useAuthStore } from '../../store/auth';
 import { useAutoRefreshStore } from '../../store/auto-refresh';
 import { createRefreshTarget } from './auto-refresh-state';
 
-/** Register one complete view refresh; query loaders remain owners of rows, scope, and error feedback. */
-export function useAutoRefresh(run: () => Promise<unknown>, busy: MaybeRefOrGetter<boolean>) {
+/**
+ * Register one complete view refresh; query loaders remain owners of rows, scope, and error feedback.
+ *
+ * @param run - Complete refresh of the view.
+ * @param busy - Whether the view already loads data.
+ * @param interval - Delay in milliseconds that replaces the preference of the user, for data that must stay current.
+ */
+export function useAutoRefresh(
+  run: () => Promise<unknown>,
+  busy: MaybeRefOrGetter<boolean>,
+  interval?: MaybeRefOrGetter<number>,
+) {
   const preference = useAutoRefreshStore();
+  const delay = computed(
+    /** Prefer the cadence of the view over the shared preference. */ () => toValue(interval) ?? preference.interval,
+  );
   const auth = useAuthStore();
   const visibility = useDocumentVisibility();
   const online = useOnline();
@@ -26,7 +39,7 @@ export function useAutoRefresh(run: () => Promise<unknown>, busy: MaybeRefOrGett
       visibility.value === 'visible' && online.value && !!auth.accessToken,
   );
   const target = createRefreshTarget({
-    interval: /** Read the current shared cadence. */ () => preference.interval,
+    interval: /** Read the current cadence. */ () => delay.value,
     busy: /** Include every initial/query/supporting request owned by the view. */ () => toValue(busy),
     eligible: /** Read browser eligibility without opening a second status socket. */ () => eligible.value,
     run,
@@ -34,14 +47,7 @@ export function useAutoRefresh(run: () => Promise<unknown>, busy: MaybeRefOrGett
       pending.value = value;
     },
   });
-  const stop = watch(
-    [
-      /** Observe cadence changes. */ () => preference.interval,
-      /** Observe independent query work. */ () => toValue(busy),
-      eligible,
-    ],
-    target.sync,
-  );
+  const stop = watch([delay, /** Observe independent query work. */ () => toValue(busy), eligible], target.sync);
   onMounted(target.activate);
   onActivated(target.activate);
   onDeactivated(target.deactivate);

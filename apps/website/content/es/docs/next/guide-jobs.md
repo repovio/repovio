@@ -24,6 +24,11 @@ La columna de alcances identifica si el trabajo lee flujos de trabajo, problemas
 seguridad o una combinación. Un tiempo de espera puede reflejar la fusión de webhooks, reintentos retrasados ​​o
 instrucciones de límite de velocidad del proveedor; Actualizar la página repetidamente no adelanta el tiempo programado.
 
+Cuando un proveedor limita las solicitudes, se pausan todos los trabajos en espera de esa cuenta de proveedor, también
+los de otros repositorios. **Notas** indica el límite de solicitudes y el próximo intento más temprano, y **Programado**
+muestra la misma hora en la zona horaria del navegador. Los trabajos continúan automáticamente y la nota desaparece
+cuando termina el límite.
+
 <a id="start-or-retry-synchronization"></a>
 
 ## Iniciar o reintentar la sincronización

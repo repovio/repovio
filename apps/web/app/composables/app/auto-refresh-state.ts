@@ -28,7 +28,8 @@ export function writeRefreshInterval(storage: Pick<Storage, 'setItem'>, value: R
 
 /** Inputs owned by the view and browser; the scheduler owns only deadlines and operation lifetime. */
 export interface RefreshTargetOptions {
-  interval: () => RefreshInterval;
+  /** Delay in milliseconds after the previous read; zero disables automatic work. */
+  interval: () => number;
   busy: () => boolean;
   eligible: () => boolean;
   run: () => Promise<unknown>;

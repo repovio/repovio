@@ -369,3 +369,57 @@ for (const locale of ['en', 'de'] as const) {
     );
   }
 }
+
+for (const [timezoneId, time] of [
+  ['America/New_York', 'Jan 1, 2027, 07:30'],
+  ['Asia/Tokyo', 'Jan 1, 2027, 21:30'],
+] as const) {
+  test.describe(
+    `rate limit in ${timezoneId}`,
+    /** Use the timezone of the browser. */ () => {
+      test.use({ timezoneId });
+      test(
+        'explains held jobs and clears the explanation when the hold expires',
+        /** Checks holds with and without an error, and a job that failed after its last attempt. */ async (
+          { page },
+          testInfo,
+        ) => {
+          const pending = { ...jobs[1], attempt: 1, runAfter: '2027-01-01T12:00:00.000Z', status: 'PENDING' };
+          const lastError = 'Provider rate limit reached.';
+          let rateLimitedUntil: string | null = '2027-01-01T12:30:00.000Z';
+          await mockJobsPage(page);
+          await page.route(
+            /\/api\/v1\/jobs\/repository-sync(?:\?.*)?$/,
+            /** Return the current hold of the mocked provider account. */ (route) =>
+              route.fulfill({
+                json: {
+                  items: [
+                    { ...pending, id: 'sibling', rateLimitedUntil, repositoryName: 'sibling' },
+                    { ...pending, id: 'limited', lastError, rateLimitedUntil, repositoryName: 'limited' },
+                    { ...pending, id: 'failed', lastError, repositoryName: 'failed', status: 'FAILED' },
+                  ],
+                  meta: { itemCount: 3, pageCount: 1 },
+                },
+              }),
+          );
+          await page.goto('/jobs');
+          const reason = 'The provider rate limit was reached. Synchronization will resume automatically.';
+          for (const name of ['sibling', 'limited']) {
+            const row = page.getByRole('row').filter({ hasText: `team/${name}` });
+            await expect(row).toContainText(reason);
+            await expect(row).toContainText(`Earliest next attempt: ${time}`);
+            await expect(row.getByRole('cell', { name: time, exact: true })).toBeVisible();
+          }
+          const failed = page.getByRole('row').filter({ hasText: 'team/failed' });
+          await expect(failed).toContainText(reason);
+          await expect(failed).not.toContainText('Earliest next attempt');
+          await page.screenshot({ path: testInfo.outputPath('jobs-rate-limit.png') });
+
+          rateLimitedUntil = null;
+          await expect(page.getByText(reason)).toHaveCount(1, { timeout: 10_000 });
+          await expect(page.getByText('Earliest next attempt')).toHaveCount(0);
+        },
+      );
+    },
+  );
+}

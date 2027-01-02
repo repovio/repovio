@@ -18,4 +18,6 @@ export interface RepositoryDetailContext {
   handleRepositoryUpdated: (repository: Repository) => void;
   refreshRepository: () => Promise<void>;
   syncRepository: () => Promise<void>;
+  /** Update only the synchronization status; a failed request rejects and keeps the last known status. */
+  refreshSyncState: () => Promise<void>;
 }

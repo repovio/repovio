@@ -10,10 +10,11 @@ import { createZodDto } from '../../../util/schema-dto.js';
 import { toWire } from '../../../util/to-wire.js';
 
 import type { ProviderAccount, Repository, RepositorySyncRequest } from '../../../generated/prisma/client.js';
+import { rateLimitHold } from '../rate-limit-hold.js';
 
 /** Defines the repository sync job model contract shared by its consumers. */ export type RepositorySyncJobModel =
   Repository & {
-    providerAccount: Pick<ProviderAccount, 'displayName' | 'providerType'>;
+    providerAccount: Pick<ProviderAccount, 'displayName' | 'providerType' | 'rateLimitResetAt'>;
     syncRequest: RepositorySyncRequest | null;
     securityAlertSyncStates?: Array<{ availability: string; kind: string }>;
   };
@@ -41,6 +42,7 @@ export class RepositorySyncJobDto extends createZodDto(ApiRepositorySyncJobSchem
         progressTotal: request?.progressTotal ?? null,
         providerName: model.providerAccount.displayName,
         providerType: model.providerAccount.providerType,
+        rateLimitedUntil: rateLimitHold(request, model.providerAccount),
         repositoryName: model.name,
         repositoryOwner: model.owner,
         requestedAt: request?.requestedAt ?? null,

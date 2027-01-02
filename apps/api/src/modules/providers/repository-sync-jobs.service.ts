@@ -52,7 +52,7 @@ export class RepositorySyncJobsService {
       this.prisma.repository.count({ where }),
       this.prisma.repository.findMany({
         include: {
-          providerAccount: { select: { displayName: true, providerType: true } },
+          providerAccount: { select: { displayName: true, providerType: true, rateLimitResetAt: true } },
           securityAlertSyncStates: { select: { availability: true, kind: true } },
           syncRequest: true,
         },

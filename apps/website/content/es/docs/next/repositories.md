@@ -17,6 +17,11 @@ disponible para administradores del sistema. El enlace del proveedor abre el rep
 Resumen muestra información general, retención, última sincronización, antigüedad de los datos, intervalo, trabajo
 actual y actividad reciente. Los trabajos pendientes o en curso muestran progreso y errores clasificados sin secretos.
 
+Mientras se importan las ejecuciones, **Ejecuciones de workflows** muestra encima de la tabla si la importación está en
+cola, en curso, en pausa por un límite de solicitudes del proveedor o fallida. Una importación en curso muestra su fase
+y, si se conoce el total, su progreso. La tabla se actualiza cuando termina la importación. Solo indica que no hay
+ejecuciones disponibles después de una importación correcta.
+
 <a id="add-and-maintain-tracking"></a>
 
 ## Agregar y mantener seguimiento

@@ -97,19 +97,7 @@
           </div>
         </template>
         <template #progress-cell="{ row }">
-          <div v-if="row.original.status === 'RUNNING'" class="min-w-40 space-y-1.5">
-            <p class="text-xs text-muted">
-              {{ progressLabel(row.original) }}
-            </p>
-            <UProgress
-              v-if="row.original.progressTotal !== null && row.original.progressTotal > 0"
-              size="xs"
-              :aria-label="progressLabel(row.original)"
-              :max="row.original.progressTotal"
-              :model-value="row.original.progressCurrent ?? 0"
-            />
-            <UProgress v-else size="xs" :aria-label="progressLabel(row.original)" />
-          </div>
+          <ModulesJobsSyncProgress v-if="row.original.status === 'RUNNING'" :sync="row.original" />
           <span v-else class="text-sm text-muted">—</span>
         </template>
         <template #attempt-cell="{ row }">
@@ -119,16 +107,19 @@
           <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.requestedAt) }}</span>
         </template>
         <template #runAfter-cell="{ row }">
-          <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.runAfter) }}</span>
+          <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(scheduledTime(row.original)) }}</span>
         </template>
         <template #startedAt-cell="{ row }">
           <span class="whitespace-nowrap text-xs text-muted">{{ formatTimestamp(row.original.startedAt) }}</span>
         </template>
         <template #lastError-cell="{ row }">
           <ModulesJobsWarningDetails v-if="row.original.status === 'WARNING'" :job="row.original" />
-          <p v-else-if="row.original.lastError" class="max-w-72 whitespace-normal text-xs text-error">
-            {{ $t(`jobs.errors.${syncErrorKind(row.original.lastError)}`) }}
-          </p>
+          <ModulesJobsSyncNote
+            v-else-if="currentSyncError(row.original)"
+            class="block max-w-72 whitespace-normal text-xs"
+            :class="row.original.rateLimitedUntil ? 'text-warning' : 'text-error'"
+            :sync="row.original"
+          />
           <span v-else class="text-sm text-muted">—</span>
         </template>
         <template v-if="isAdmin" #actions-header="{ column }">
@@ -187,7 +178,7 @@ import { useDateTime } from '~/composables/use-date-time';
 import { usePendingActions } from '~/composables/use-pending-actions';
 import { useAuthStore } from '~/store/auth';
 import type { RepositorySyncJob, RepositorySyncJobStatus, RepositorySyncJobSummary } from '~/types/api/resources';
-import { syncErrorKind } from '~/util/sync-error';
+import { currentSyncError, scheduledTime } from '~/util/sync-status';
 
 const refreshIntervalMs = 5_000;
 const { t } = useI18n();
@@ -331,13 +322,6 @@ function statusColor(status: RepositorySyncJobStatus): 'neutral' | 'info' | 'suc
   if (status === 'FAILED') return 'error';
   if (status === 'WARNING') return 'warning';
   return 'neutral';
-}
-
-/** Describe the active synchronization phase and any determinate item count. */
-function progressLabel(job: RepositorySyncJob): string {
-  const phase = job.progressPhase ? t(`jobs.phases.${job.progressPhase}`) : t('jobs.phases.LOADING_REPOSITORY');
-  if (job.progressCurrent === null || job.progressTotal === null) return phase;
-  return t('jobs.progressCount', { current: job.progressCurrent, phase, total: job.progressTotal });
 }
 
 /** Format an optional persisted job timestamp. */

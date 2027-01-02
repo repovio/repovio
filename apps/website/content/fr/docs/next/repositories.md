@@ -16,6 +16,11 @@ La vue d’ensemble affiche les informations générales, la rétention, la dern
 l’intervalle, le job actuel et l’activité récente. Les jobs en attente ou en cours affichent leur progression et des
 erreurs classées sans données sensibles.
 
+Pendant l’importation, **Exécutions de workflows** indique au-dessus du tableau si l’importation est en file d’attente,
+en cours, en pause à cause d’une limite de requêtes du fournisseur ou en échec. Une importation en cours affiche sa
+phase et, si le total est connu, sa progression. Le tableau est actualisé à la fin de l’importation. Il n’indique
+qu’aucune exécution n’est disponible qu’après une importation réussie.
+
 <a id="add-and-maintain-tracking"></a>
 
 ## Ajouter et maintenir le suivi

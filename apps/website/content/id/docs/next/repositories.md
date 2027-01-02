@@ -15,6 +15,11 @@ sistem. Tautan penyedia membuka repositori eksternal.
 Ringkasan menampilkan informasi umum, retensi, sinkronisasi terakhir, usia data, interval, pekerjaan saat ini, dan
 aktivitas terbaru. Pekerjaan tertunda atau berjalan menampilkan progres dan kesalahan terklasifikasi tanpa rahasia.
 
+Saat eksekusi diimpor, **Eksekusi alur kerja** menampilkan di atas tabel apakah impor sedang dalam antrean, berjalan,
+dijeda oleh batas laju penyedia, atau gagal. Impor yang berjalan menampilkan fasenya dan, jika jumlah totalnya
+diketahui, kemajuannya. Tabel diperbarui ketika impor berakhir. Tabel baru menyatakan bahwa tidak ada eksekusi setelah
+impor berhasil.
+
 <a id="add-and-maintain-tracking"></a>
 
 ## Tambahkan dan pertahankan pelacakan

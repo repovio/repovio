@@ -26,6 +26,11 @@ de sécurité ou une combinaison. Un temps d'attente peut refléter la fusion d'
 d'interruption ou des instructions de limite de débit du fournisseur ; L'actualisation répétée de la page ne fait pas
 avancer l'heure programmée.
 
+Lorsqu’un fournisseur limite les requêtes, toutes les tâches en attente de ce compte fournisseur sont mises en pause, y
+compris celles d’autres dépôts. **Remarques** indique la limite de requêtes et la prochaine tentative au plus tôt, et
+**Planifié** affiche la même heure dans le fuseau horaire du navigateur. Les tâches reprennent automatiquement et la
+remarque disparaît lorsque la limite prend fin.
+
 <a id="start-or-retry-synchronization"></a>
 
 ## Démarrer ou réessayer la synchronisation

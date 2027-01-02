@@ -75,7 +75,10 @@ export const ApiRepositorySyncStateSchema = z.strictObject({
     z.literal('REFRESHING_CHANGE_REQUESTS'),
   ]),
   progressTotal: z.union([z.null(), z.number()]),
+  /** End of the provider rate limit that holds this pending request; always in the future. */
+  rateLimitedUntil: z.union([z.null(), z.iso.datetime({ offset: true })]),
   requestedAt: z.union([z.null(), z.iso.datetime({ offset: true })]),
+  runAfter: z.union([z.null(), z.iso.datetime({ offset: true })]),
   scopes: z.array(
     z.union([z.literal('WORKFLOWS'), z.literal('ISSUES'), z.literal('PULL_REQUESTS'), z.literal('ALERTS')]),
   ),
@@ -185,7 +188,10 @@ export const ApiRepositoryDetailSchema = ApiRepositorySchema.extend({
       z.literal('REFRESHING_CHANGE_REQUESTS'),
     ]),
     progressTotal: z.union([z.null(), z.number()]),
+    /** End of the provider rate limit that holds this pending request; always in the future. */
+    rateLimitedUntil: z.union([z.null(), z.iso.datetime({ offset: true })]),
     requestedAt: z.union([z.null(), z.iso.datetime({ offset: true })]),
+    runAfter: z.union([z.null(), z.iso.datetime({ offset: true })]),
     scopes: z.array(
       z.union([z.literal('WORKFLOWS'), z.literal('ISSUES'), z.literal('PULL_REQUESTS'), z.literal('ALERTS')]),
     ),

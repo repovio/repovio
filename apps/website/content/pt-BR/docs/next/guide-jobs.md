@@ -24,6 +24,11 @@ A coluna escopos identifica se o trabalho lê fluxos de trabalho, problemas, pul
 combinação deles. Um tempo de espera pode refletir a coalescência do webhook, a espera de novas tentativas ou instruções
 de limite de taxa do provedor; atualizar repetidamente a página não avança o horário programado.
 
+Quando um provedor limita as requisições, todas as tarefas em espera dessa conta de provedor são pausadas, inclusive as
+de outros repositórios. **Observações** informa o limite de requisições e a próxima tentativa mais cedo possível, e
+**Agendado** mostra o mesmo horário no fuso horário do navegador. As tarefas continuam automaticamente, e a observação
+desaparece quando o limite termina.
+
 <a id="start-or-retry-synchronization"></a>
 
 ## Inicie ou tente novamente a sincronização

@@ -259,7 +259,9 @@
       "providerAccess": "Comprueba los permisos de lectura de la conexión del proveedor y si el repositorio ofrece estos tipos de alerta de seguridad.",
       "retry": "Después de corregir el acceso o la disponibilidad de las funciones, cierra este diálogo y vuelve a intentar la tarea. Reintentarlo por sí solo no concede acceso.",
       "providerAccounts": "Gestionar cuentas de proveedores"
-    }
+    },
+    "retryAt": "Próximo intento como muy pronto: {time}",
+    "paused": "Sincronización en pausa"
   },
   "layout": {
     "toggleMetrics": "Mostrar u ocultar indicadores",
@@ -738,6 +740,14 @@
       "REMOVED": "Eliminado",
       "DISABLED": "Desactivado",
       "checkedAt": "Última comprobación: {time}"
+    },
+    "import": {
+      "queued": "Importación en cola",
+      "running": "Importación en curso",
+      "failed": "La importación falló",
+      "emptyActive": "Se están obteniendo las ejecuciones de flujo.",
+      "emptyNever": "Las ejecuciones de flujo aún no se han importado.",
+      "paused": "Importación en pausa"
     }
   },
   "notifications": {

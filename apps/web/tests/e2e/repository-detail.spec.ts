@@ -139,7 +139,7 @@ test(
     await expect(page.getByText('Repository data is stale')).toBeVisible();
     await expect(
       page.getByText('The provider rate limit was reached. Synchronization will resume automatically.'),
-    ).toBeVisible();
+    ).toHaveCount(0);
     await expect(page.getByText('Active synchronization: Workflows, Issues, Pull requests')).toBeVisible();
     await expect(page.getByText('Build main')).toBeVisible();
     await expect(page.getByText('Improve repository details')).toBeVisible();
@@ -158,6 +158,42 @@ test(
       )
       .toBe(true);
     await page.screenshot({ path: testInfo.outputPath('repository-detail-narrow.png'), fullPage: true });
+  },
+);
+
+test(
+  'explains a provider rate limit that holds the synchronization',
+  /** Verifies the reason and the retry time without an error of this repository. */ async ({ page }, testInfo) => {
+    await mockViewerShell(page);
+    await page.route(
+      '**/api/v1/repositories/repository-1',
+      /** Supplies the mocked response for `/api/v1/repositories/repository-1`. */ (route) =>
+        route.fulfill({
+          json: {
+            ...repository,
+            syncState: {
+              ...repository.syncState,
+              lastError: null,
+              rateLimitedUntil: '2027-01-01T12:30:00.000Z',
+              runAfter: '2027-01-01T12:00:00.000Z',
+              status: 'PENDING',
+            },
+          },
+        }),
+    );
+    await page.route(
+      /\/api\/v1\/(?:workflow-runs|issues|pull-requests|security-alerts)\?.*$/,
+      /** Supplies the mocked response for the intercepted request. */ (route) => route.fulfill({ json: emptyPage }),
+    );
+
+    await page.goto('/repositories/repository-1');
+
+    await expect(page.getByText('Synchronization paused')).toBeVisible();
+    await expect(
+      page.getByText(/The provider rate limit was reached\..* Earliest next attempt: Jan 1, 2027, 13:30/),
+    ).toBeVisible();
+    await expect(page.getByText('Latest error')).toHaveCount(0);
+    await page.screenshot({ path: testInfo.outputPath('repository-rate-limit.png') });
   },
 );
 

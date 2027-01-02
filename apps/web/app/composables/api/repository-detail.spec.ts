@@ -158,3 +158,90 @@ it(
     scope.stop();
   },
 );
+
+describe(
+  'synchronization status refresh',
+  /** Verify that only current responses change the displayed status. */ () => {
+    /** Create a loaded context whose later reads are controlled by the test. */
+    async function loadedContext(get: (id: string) => Promise<{ data: RepositoryDetail }>, id = ref('a')) {
+      const scope = effectScope();
+      const context = scope.run(
+        /** Use the mocked reads. */ () =>
+          createRepositoryDetailContext(id, { get, refresh: vi.fn(), sync: vi.fn() }, vi.fn()),
+      )!;
+      await nextTick();
+      return { context, scope };
+    }
+
+    it(
+      'replaces only synchronization data and keeps it after a failed request',
+      /** Checks the partial update and the error boundary. */ async () => {
+        const running = {
+          ...repository('a'),
+          lastSyncAt: '2027-01-01T12:00:00.000Z',
+          name: 'changed elsewhere',
+          syncState: { status: 'RUNNING' },
+        } as RepositoryDetail;
+        const get = vi
+          .fn()
+          .mockResolvedValueOnce({ data: repository('a') })
+          .mockResolvedValueOnce({ data: running })
+          .mockRejectedValueOnce(new Error('unavailable'));
+        const { context, scope } = await loadedContext(get);
+
+        await context.refreshSyncState();
+        expect(context.loading.value).toBe(false);
+        expect(context.repository.value).toMatchObject({
+          lastSyncAt: running.lastSyncAt,
+          name: 'a',
+          syncState: { status: 'RUNNING' },
+        });
+        await expect(context.refreshSyncState()).rejects.toThrow('unavailable');
+        expect(context.repository.value?.syncState.status).toBe('RUNNING');
+        expect(context.loadError.value).toBe(false);
+        scope.stop();
+      },
+    );
+
+    it(
+      'ignores a response that started before a manual start',
+      /** Checks that an outdated idle state cannot hide the queued job. */ async () => {
+        const outdated = deferred<{ data: RepositoryDetail }>();
+        const get = vi
+          .fn()
+          .mockResolvedValueOnce({ data: repository('a') })
+          .mockReturnValueOnce(outdated.promise);
+        const { context, scope } = await loadedContext(get);
+
+        const pending = context.refreshSyncState();
+        await context.syncRepository();
+        outdated.resolve({ data: repository('a') });
+        await pending;
+        expect(context.repository.value?.syncState).toMatchObject({ lastError: null, status: 'PENDING' });
+        scope.stop();
+      },
+    );
+
+    it(
+      'ignores a response of the previous repository',
+      /** Checks the route identity. */ async () => {
+        const id = ref('a');
+        const outdated = deferred<{ data: RepositoryDetail }>();
+        const get = vi
+          .fn()
+          .mockResolvedValueOnce({ data: repository('a') })
+          .mockReturnValueOnce(outdated.promise)
+          .mockResolvedValueOnce({ data: repository('b') });
+        const { context, scope } = await loadedContext(get, id);
+
+        const pending = context.refreshSyncState();
+        id.value = 'b';
+        await nextTick();
+        outdated.resolve({ data: { ...repository('a'), syncState: { status: 'RUNNING' } } as RepositoryDetail });
+        await pending;
+        expect(context.repository.value).toMatchObject({ id: 'b', syncState: { status: 'IDLE' } });
+        scope.stop();
+      },
+    );
+  },
+);

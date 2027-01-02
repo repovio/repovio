@@ -13,6 +13,7 @@
           icon="i-lucide-search"
           class="w-full"
           :placeholder="t('apiSearchPlaceholder')"
+          :disabled="!hydrated"
         />
         <p role="status" class="text-xs text-muted">
           {{ t('apiResultCount', filtered.length) }}
@@ -62,6 +63,12 @@ const props = defineProps<{ version: string }>();
 const { t } = useI18n();
 const searchId = useId();
 const search = ref('');
+const hydrated = ref(false);
+onMounted(
+  /** Enable the endpoint search once typed input reaches the filter. */ () => {
+    hydrated.value = true;
+  },
+);
 const schemaUrl = computed(
   /** Return ``/openapi/${props.version}.json`` when invoked. */ () => `/openapi/${props.version}.json`,
 );

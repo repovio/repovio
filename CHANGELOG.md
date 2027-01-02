@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.0
+
+### Minor Changes
+
+- 7eec009: Show the progress of an import on the workflow runs page of a repository. Jobs, the workflow runs page, and the repository overview explain when a provider rate limit pauses synchronization and when it continues at the earliest.
+
 ## 3.1.0
 
 ### Minor Changes

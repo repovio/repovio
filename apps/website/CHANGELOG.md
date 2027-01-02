@@ -1,5 +1,20 @@
 # @repovio/website
 
+## 0.4.0
+
+### Minor Changes
+
+- be57d57: Redesign the website and handbook around the branch graph from the logo, with the application's fonts served locally,
+  navy-tinted colors, and a full navigation from 1280 px. Translate the handbook sidebar labels that showed raw page names,
+  and stop rendering bookmark targets as focusable, invisible buttons.
+
+### Patch Changes
+
+- 7eec009: Describe the import status of workflow runs and pauses caused by provider rate limits.
+- 6fe1b4a: Keep the API reference check from replacing the locked website dependencies through its temporary copy.
+- cec5545: Keep the API reference search disabled until the page is interactive so early input is no longer lost.
+- b178252: Wait for the release notes anchor scroll to finish before the browser scenario reloads the page.
+
 ## 0.3.1
 
 ### Patch Changes

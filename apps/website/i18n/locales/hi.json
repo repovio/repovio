@@ -46,7 +46,7 @@
   "docsPageMissing": "यह पृष्ठ चयनित संस्करण में उपलब्ध नहीं है. इसका अवलोकन दिखा रहे हैं.",
   "footerLine": "आपके भंडार. एक स्पष्ट दृष्टिकोण.",
   "metaDescription": "Repovio वर्कफ़्लो रन, समस्याएँ, पुल अनुरोध और सुरक्षा अलर्ट को स्व-होस्टेड, केवल-पढ़ने के लिए डैशबोर्ड में लाता है।",
-  "badge": "स्व-होस्टेड · केवल पढ़ने के लिए",
+  "badge": "स्व-होस्टेड, केवल पढ़ने के लिए",
   "heroA": "आपके भंडार.",
   "heroB": "फोकस में.",
   "heroDescription": "वर्कफ़्लो चलता है, समस्याएँ, पुल अनुरोध और सुरक्षा अलर्ट। यह देखने के लिए एक जगह कि GitHub, GitLab, Forgejo और Gitea में आपको किस चीज़ पर ध्यान देने की ज़रूरत है।",
@@ -188,5 +188,13 @@
   "releaseNotesDescription": "Repovio एप्लिकेशन के प्रकाशित संस्करणों में बदलाव।",
   "releaseNotesEnglish": "रिलीज़ का विवरण अंग्रेज़ी में उपलब्ध है।",
   "releaseNotesEmpty": "अभी तक कोई संस्करण प्रकाशित नहीं हुआ है।",
-  "releaseNotesVersions": "संस्करण"
+  "releaseNotesVersions": "संस्करण",
+  "help": "सहायता और गाइड",
+  "postgresql-18-upgrade": "PostgreSQL 17 से 18 में अपग्रेड",
+  "inbox": "इनबॉक्स",
+  "agent-plans": "एजेंट योजनाएँ",
+  "package-updates": "पैकेज अपडेट",
+  "github-app": "GitHub App सेटअप",
+  "api-tokens": "API टोकन",
+  "runners": "रनर"
 }

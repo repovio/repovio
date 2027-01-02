@@ -1,6 +1,6 @@
 <template>
   <article class="page-width max-w-3xl py-20">
-    <h1 class="text-4xl font-semibold">
+    <h1 class="page-title">
       {{ t('privacyPolicy') }}
     </h1>
     <UAlert class="mt-8" color="warning" :title="t('legalDraftTitle')" :description="t('legalDraftText')" />

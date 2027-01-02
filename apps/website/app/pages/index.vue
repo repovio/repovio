@@ -3,35 +3,35 @@
     <LandingHero />
     <LandingPreview />
     <LandingFeatures />
-    <section class="page-width grid gap-8 py-24 lg:grid-cols-2 lg:items-center">
+    <section class="bg-brand-navy py-20 text-white sm:py-24 dark:bg-ink-950">
+      <div class="page-width grid gap-x-12 gap-y-5 lg:grid-cols-2">
+        <h2 class="section-title text-white">
+          {{ t('readOnlyTitle') }}
+        </h2>
+        <p class="max-w-xl text-lg leading-8 text-ink-200">
+          {{ t('readOnlyText') }}
+        </p>
+      </div>
+    </section>
+    <section class="page-width grid gap-x-12 gap-y-10 py-20 sm:py-28 lg:grid-cols-2">
       <div>
         <h2 class="section-title">
           {{ t('installTitle') }}
         </h2>
-        <p class="mt-6 text-base leading-8 text-muted">
+        <p class="mt-5 max-w-xl leading-7 text-toned">
           {{ t('installDescription') }}
         </p>
-        <UButton class="mt-6" trailing-icon="i-lucide-arrow-right" :to="installation">
+        <UButton class="mt-7" size="lg" :to="installation">
           {{ t('installAction') }}
         </UButton>
       </div>
-      <div class="rounded-2xl border border-default bg-muted/30 p-8">
+      <div>
         <CommandBlock
           code="docker compose pull
 docker compose up -d"
         />
-        <p class="mt-4 text-sm leading-7 text-muted">
+        <p class="mt-4 text-sm leading-6 text-muted">
           {{ t('installNote') }}
-        </p>
-      </div>
-    </section>
-    <section class="page-width pb-24">
-      <div class="rounded-2xl border border-primary/20 bg-primary/5 p-8 sm:p-12">
-        <h2 class="text-2xl font-semibold">
-          {{ t('readOnlyTitle') }}
-        </h2>
-        <p class="mt-4 max-w-3xl leading-8 text-muted">
-          {{ t('readOnlyText') }}
         </p>
       </div>
     </section>

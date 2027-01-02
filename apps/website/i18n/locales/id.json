@@ -46,7 +46,7 @@
   "docsPageMissing": "Halaman ini tidak tersedia pada versi yang dipilih. Menampilkan ikhtisarnya.",
   "footerLine": "Repositori Anda. Satu pandangan yang jelas.",
   "metaDescription": "Repovio menghadirkan alur kerja yang berjalan, masalah, permintaan penarikan, dan peringatan keamanan ke dalam dasbor yang dihosting sendiri dan hanya dapat dibaca.",
-  "badge": "DIhosting sendiri · HANYA BACA",
+  "badge": "Di-hosting sendiri dan hanya baca",
   "heroA": "Repositori Anda.",
   "heroB": "Dalam fokus.",
   "heroDescription": "Alur kerja berjalan, masalah, permintaan penarikan, dan peringatan keamanan. Satu tempat untuk melihat apa yang memerlukan perhatian Anda di GitHub, GitLab, Forgejo, dan Gitea.",
@@ -188,5 +188,13 @@
   "releaseNotesDescription": "Perubahan pada rilis aplikasi Repovio yang telah diterbitkan.",
   "releaseNotesEnglish": "Deskripsi rilis tersedia dalam bahasa Inggris.",
   "releaseNotesEmpty": "Belum ada rilis yang diterbitkan.",
-  "releaseNotesVersions": "Rilis"
+  "releaseNotesVersions": "Rilis",
+  "help": "Bantuan dan panduan",
+  "postgresql-18-upgrade": "Memutakhirkan PostgreSQL 17 ke 18",
+  "inbox": "Kotak masuk",
+  "agent-plans": "Rencana agen",
+  "package-updates": "Pembaruan paket",
+  "github-app": "Pengaturan GitHub App",
+  "api-tokens": "Token API",
+  "runners": "Runner"
 }

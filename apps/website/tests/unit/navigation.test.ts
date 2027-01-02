@@ -177,6 +177,29 @@ describe(
 
 /** Public release navigation must remain localized without modifying archived manifests. */
 describe(
+  'handbook navigation labels',
+  /** Check the sidebar titles, which fall back to the raw slug when missing. */ () => {
+    it(
+      'translates every handbook slug in every supported locale',
+      /** Compare the release manifest, including the next release, with the real locale files. */ async () => {
+        const { readFile } = await import('node:fs/promises');
+        /** Parse a JSON file relative to this test. */
+        const read = async (path: string) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
+        const registry = await read('../../content/locales.json');
+        const manifest = await read('../../content/versions.json');
+        const slugs = new Set<string>(
+          manifest.versions.flatMap(/** Collect page slugs. */ (version: { slugs: string[] }) => version.slugs),
+        );
+        for (const code of Object.keys(registry)) {
+          const messages = await read(`../../i18n/locales/${code}.json`);
+          for (const slug of slugs) expect(messages[slug], `${code}: ${slug}`).toBeTruthy();
+        }
+      },
+    );
+  },
+);
+
+describe(
   'release history interface locales',
   /** Check every declared website language. */ () => {
     it(

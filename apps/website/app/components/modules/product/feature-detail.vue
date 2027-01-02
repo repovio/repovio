@@ -1,52 +1,48 @@
 <template>
   <div>
-    <ProductHero :title="t(feature.titleKey)" :description="t(feature.descriptionKey)" :icon="feature.icon">
+    <ProductHero parent :title="t(feature.titleKey)" :description="t(feature.descriptionKey)">
       <UButton color="neutral" variant="outline" size="lg" :to="localePath(docPath(stableDocVersion, feature.docs[0]))">
         {{ t('docs') }}
       </UButton>
     </ProductHero>
-    <section class="page-width grid gap-8 py-16 lg:grid-cols-2">
-      <div>
-        <h2 class="text-2xl font-semibold">
-          {{ t('product_useCase') }}
-        </h2>
-        <p class="mt-4 leading-8 text-muted">
-          {{ t(`product_details_${feature.slug}_useCase`) }}
-        </p>
-      </div>
-      <div class="rounded-2xl border border-default bg-muted/25 p-7">
-        <h2 class="text-xl font-semibold">
-          {{ t('product_limitations') }}
-        </h2>
-        <p class="mt-4 leading-8 text-muted">
-          {{ t(`product_details_${feature.slug}_limit`) }}
-        </p>
-      </div>
-    </section>
-    <section class="page-width pb-16">
-      <ProductScreenshot v-if="feature.screenshot" :name="feature.screenshot" :alt="t(feature.titleKey)" />
+    <section class="page-width pb-16 sm:pb-20">
+      <ProductScreenshot v-if="feature.screenshot" eager :name="feature.screenshot" :alt="t(feature.titleKey)" />
       <ProductMcpFlow v-else />
     </section>
-    <section class="border-t border-default bg-muted/25 py-16">
-      <div class="page-width">
-        <h2 class="text-2xl font-semibold">
-          {{ t('product_learnMore') }}
-        </h2>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <UButton
-            v-for="slug in feature.docs"
-            :key="slug"
-            color="neutral"
-            variant="outline"
-            trailing-icon="i-lucide-arrow-right"
-            :to="localePath(docPath(stableDocVersion, slug))"
-          >
-            {{ t(slug) }}
-          </UButton>
+    <section class="border-t border-default py-16 sm:py-20">
+      <div class="page-width grid gap-x-12 gap-y-12 lg:grid-cols-3">
+        <div>
+          <h2 class="text-xl font-semibold text-highlighted">
+            {{ t('product_useCase') }}
+          </h2>
+          <p class="mt-4 leading-7 text-toned">
+            {{ t(`product_details_${feature.slug}_useCase`) }}
+          </p>
         </div>
-        <NuxtLink class="mt-8 inline-flex text-sm font-medium text-primary" :to="localePath('/features')">
-          {{ t('product_allFeatures') }}
-        </NuxtLink>
+        <div>
+          <h2 class="text-xl font-semibold text-highlighted">
+            {{ t('product_limitations') }}
+          </h2>
+          <p class="mt-4 leading-7 text-toned">
+            {{ t(`product_details_${feature.slug}_limit`) }}
+          </p>
+        </div>
+        <div>
+          <h2 class="text-xl font-semibold text-highlighted">
+            {{ t('product_learnMore') }}
+          </h2>
+          <ul class="mt-4 space-y-1">
+            <li v-for="slug in feature.docs" :key="slug">
+              <NuxtLink
+                class="inline-flex items-center gap-2 py-1 font-medium text-primary hover:underline"
+                :to="localePath(docPath(stableDocVersion, slug))"
+              >
+                <UIcon name="i-lucide-book-open" class="size-4 shrink-0" />
+                <span>{{ t(slug) }}</span>
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   </div>

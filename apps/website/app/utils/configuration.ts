@@ -17,7 +17,8 @@ const accents = [
   'pink',
   'rose',
 ];
-const neutrals = ['slate', 'gray', 'zinc', 'neutral', 'stone'];
+/** `ink` is the website's own navy-tinted scale from `main.css`; the others are Tailwind palettes. */
+const neutrals = ['ink', 'slate', 'gray', 'zinc', 'neutral', 'stone'];
 /** Validate optional presentation overrides; throw when a color, radius or font value is unsafe. */
 export function resolveTheme(
   base: { primary: string; neutral: string; radius: string; fontFamily: string },

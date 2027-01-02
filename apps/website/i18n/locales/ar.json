@@ -46,7 +46,7 @@
   "docsPageMissing": "هذه الصفحة غير متوفرة في الإصدار المحدد. عرض نظرة عامة عليه.",
   "footerLine": "المستودعات الخاصة بك. رؤية واحدة واضحة.",
   "metaDescription": "يوفر Repovio عمليات تشغيل سير العمل والمشكلات وطلبات السحب وتنبيهات الأمان إلى لوحة معلومات مستضافة ذاتيًا للقراءة فقط.",
-  "badge": "استضافة ذاتية · للقراءة فقط",
+  "badge": "استضافة ذاتية وللقراءة فقط",
   "heroA": "المستودعات الخاصة بك.",
   "heroB": "في التركيز.",
   "heroDescription": "تشغيل سير العمل والمشاكل وطلبات السحب والتنبيهات الأمنية. مكان واحد لرؤية ما يحتاج إلى اهتمامك عبر GitHub، وGitLab، وForgejo، وGitea.",
@@ -188,5 +188,13 @@
   "releaseNotesDescription": "التغييرات في إصدارات تطبيق Repovio المنشورة.",
   "releaseNotesEnglish": "أوصاف الإصدارات متاحة باللغة الإنجليزية.",
   "releaseNotesEmpty": "لم يتم نشر أي إصدارات بعد.",
-  "releaseNotesVersions": "الإصدارات"
+  "releaseNotesVersions": "الإصدارات",
+  "help": "المساعدة والأدلة",
+  "postgresql-18-upgrade": "ترقية PostgreSQL من 17 إلى 18",
+  "inbox": "صندوق الوارد",
+  "agent-plans": "خطط الوكلاء",
+  "package-updates": "تحديثات الحزم",
+  "github-app": "إعداد GitHub App",
+  "api-tokens": "رموز API",
+  "runners": "المشغّلات"
 }

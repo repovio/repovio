@@ -1,7 +1,7 @@
 <template>
   <nav
     data-testid="product-navigation"
-    class="hidden min-w-0 items-center gap-5 text-sm font-medium 2xl:flex"
+    class="hidden min-w-0 items-center gap-5 text-sm font-medium xl:flex"
     :aria-label="t('navigation')"
   >
     <UDropdownMenu :items="featureItems" :content="{ align: 'start' }">
@@ -12,7 +12,7 @@
         data-testid="features-menu"
         :label="t('features')"
         :disabled="!hydrated"
-        :class="isFeature ? 'text-primary' : 'text-muted'"
+        :class="isFeature ? 'text-primary' : 'text-toned'"
         :aria-current="isFeature ? 'true' : undefined"
       />
     </UDropdownMenu>
@@ -21,7 +21,7 @@
       :key="link.to"
       class="whitespace-nowrap transition hover:text-primary"
       :to="link.to"
-      :class="isActive(link.to) ? 'text-primary' : 'text-muted'"
+      :class="isActive(link.to) ? 'text-primary' : 'text-toned'"
       :aria-current="isActive(link.to) ? (route.path === link.to ? 'page' : 'true') : undefined"
     >
       {{ link.label }}

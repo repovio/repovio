@@ -2,6 +2,6 @@ import { version } from '../package.json';
 
 export default defineAppConfig({
   version,
-  ui: { colors: { primary: 'indigo', secondary: 'emerald', neutral: 'zinc' } },
-  theme: { radius: '0.5rem', fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif' },
+  ui: { colors: { primary: 'indigo', secondary: 'emerald', neutral: 'ink' } },
+  theme: { radius: '0.25rem', fontFamily: "'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif" },
 });

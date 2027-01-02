@@ -1,6 +1,6 @@
 <template>
-  <div class="overflow-hidden rounded-xl border border-default bg-muted/50">
-    <div class="flex items-center justify-between border-b border-default px-4 py-2.5">
+  <div class="overflow-hidden rounded-lg border border-accented bg-muted">
+    <div class="flex items-center justify-between border-b border-default py-1.5 ps-5 pe-2">
       <span class="text-xs text-muted">{{ label || t('terminal') }}</span>
       <UButton
         color="neutral"
@@ -11,7 +11,7 @@
         @click="copy(code)"
       />
     </div>
-    <CodeBlock class="p-5 font-mono text-xs leading-7 sm:text-sm" :code="code" :language="language" />
+    <CodeBlock class="p-5 font-mono text-sm leading-7" :code="code" :language="language" />
   </div>
 </template>
 

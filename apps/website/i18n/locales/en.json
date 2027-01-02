@@ -46,7 +46,7 @@
   "docsPageMissing": "This page is unavailable in the selected version. Showing its overview.",
   "footerLine": "Your repositories. One clear view.",
   "metaDescription": "Repovio brings workflow runs, issues, pull requests and security alerts into a self-hosted, read-only dashboard.",
-  "badge": "SELF-HOSTED · READ-ONLY",
+  "badge": "Self-hosted and read-only",
   "heroA": "Your repositories.",
   "heroB": "In focus.",
   "heroDescription": "Workflow runs, issues, pull requests and security alerts. One place to see what needs your attention across GitHub, GitLab, Forgejo and Gitea.",
@@ -188,5 +188,13 @@
   "releaseNotesDescription": "Changes across published Repovio application releases.",
   "releaseNotesEnglish": "Release descriptions are available in English.",
   "releaseNotesEmpty": "No releases have been published yet.",
-  "releaseNotesVersions": "Releases"
+  "releaseNotesVersions": "Releases",
+  "help": "Help and guides",
+  "postgresql-18-upgrade": "Upgrade PostgreSQL 17 to 18",
+  "inbox": "Inbox",
+  "agent-plans": "Agent plans",
+  "package-updates": "Package updates",
+  "github-app": "GitHub App setup",
+  "api-tokens": "API tokens",
+  "runners": "Runners"
 }

@@ -46,7 +46,7 @@
   "docsPageMissing": "此页面在所选版本中不可用。显示其概述。",
   "footerLine": "你的存储库。一幅清晰的景象。",
   "metaDescription": "Repovio 将工作流程运行、问题、拉取请求和安全警报引入自托管的只读仪表板中。",
-  "badge": "自托管·只读",
+  "badge": "自托管，只读",
   "heroA": "你的存储库。",
   "heroB": "焦点集中。",
   "heroDescription": "工作流运行、问题、拉取请求和安全警报。一个地方可以查看 GitHub、GitLab、Forgejo 和 Gitea 中需要注意的事项。",
@@ -188,5 +188,13 @@
   "releaseNotesDescription": "已发布的 Repovio 应用程序版本中的更改。",
   "releaseNotesEnglish": "发行说明以英语提供。",
   "releaseNotesEmpty": "尚未发布任何版本。",
-  "releaseNotesVersions": "版本"
+  "releaseNotesVersions": "版本",
+  "help": "帮助和指南",
+  "postgresql-18-upgrade": "将 PostgreSQL 17 升级至 18",
+  "inbox": "收件箱",
+  "agent-plans": "代理计划",
+  "package-updates": "软件包更新",
+  "github-app": "设置 GitHub App",
+  "api-tokens": "API 令牌",
+  "runners": "运行器"
 }

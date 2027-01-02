@@ -92,6 +92,22 @@ for (const prefix of ['', '/de']) {
       await expect(page).toHaveURL(new RegExp(`${href}$`));
       // Router history updates before smooth scrolling completes; reload only after the anchor is fully reached.
       await expect(headings.nth(1)).toBeInViewport({ ratio: 1 });
+      // The heading is visible long before it comes to rest, and a reload would restore that intermediate position.
+      await expect
+        .poll(
+          /** Measure how far the heading still is from its resting position below the sticky header. */ () =>
+            headings
+              .nth(1)
+              .evaluate(
+                /** Subtract the scroll offsets that the router applies to an anchor. */ (element) =>
+                  Math.abs(
+                    element.getBoundingClientRect().top -
+                      Number.parseFloat(getComputedStyle(element).scrollMarginTop) -
+                      Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),
+                  ),
+              ),
+        )
+        .toBeLessThanOrEqual(1);
       await page.reload();
       await expect(headings.nth(1)).toBeInViewport();
       await expect(page.getByTestId('release-notes-body')).toContainText(

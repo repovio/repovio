@@ -205,7 +205,8 @@ It describes Repovio's refresh work, not a request to execute a provider workflo
 
 **Rate-Limit Hold**:
 The period in which a provider rate limit prevents every pending Repository Sync Request of a Provider Account from
-starting. It ends at the reset time that the provider reported, and synchronization then resumes automatically.
+starting. It ends at the reset time that the provider reported, or at an estimated time if it reported none.
+Synchronization then resumes automatically.
 
 **Webhook Delivery**:
 An incoming provider event notification received by Repovio for synchronization processing.

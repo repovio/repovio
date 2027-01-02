@@ -13,7 +13,9 @@
       ]"
     >
       <aside class="hidden lg:block">
-        <div class="sticky top-40 max-h-[calc(100dvh-10rem)] overflow-y-auto px-2.5 pt-1.5">
+        <div
+          class="sticky top-(--docs-sticky-top) max-h-[calc(100dvh-var(--docs-sticky-top))] overflow-y-auto px-2.5 pt-1.5"
+        >
           <DocsNavigation :tab="tab" :slug="slug" />
         </div>
       </aside>
@@ -36,9 +38,13 @@
         <UPageHeader
           :title="page!.title"
           :description="page!.description"
-          :ui="{ title: 'text-3xl sm:text-4xl tracking-tight', description: 'text-base leading-7' }"
+          :ui="{
+            root: 'pt-0 pb-8',
+            title: 'text-3xl font-semibold tracking-tight sm:text-4xl',
+            description: 'max-w-2xl text-lg leading-8 text-toned',
+          }"
         />
-        <UPageBody>
+        <UPageBody class="docs-body mt-8">
           <ContentRenderer v-if="page" :value="page" :components="{ img: DocsImage, a: DocsLink }" />
           <ApiReference v-if="isApiReference" :version="version!.id" />
         </UPageBody>
@@ -55,7 +61,7 @@
           <div class="mt-8 grid gap-4 sm:grid-cols-2">
             <NuxtLink
               v-if="neighbors.previous"
-              class="rounded-xl border border-default p-5 hover:border-primary/40"
+              class="rounded-lg border border-default p-4 hover:border-primary/40"
               :to="neighbors.previous.to"
             >
               <p class="mb-2 text-xs text-muted">
@@ -69,7 +75,7 @@
             <div v-else />
             <NuxtLink
               v-if="neighbors.next"
-              class="rounded-xl border border-default p-5 text-end hover:border-primary/40"
+              class="rounded-lg border border-default p-4 text-end hover:border-primary/40"
               :to="neighbors.next.to"
             >
               <p class="mb-2 text-xs text-muted">
@@ -87,7 +93,7 @@
         <UContentToc
           highlight
           highlight-variant="circuit"
-          class="sticky top-40"
+          class="sticky top-(--docs-sticky-top)"
           :links="toc"
           :title="t('onThisPage')"
         />

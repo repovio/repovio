@@ -46,7 +46,7 @@
   "docsPageMissing": "Esta página não está disponível na versão selecionada. Mostrando sua visão geral.",
   "footerLine": "Seus repositórios. Uma visão clara.",
   "metaDescription": "Repovio traz execuções de fluxo de trabalho, problemas, solicitações pull e alertas de segurança em um painel auto-hospedado somente leitura.",
-  "badge": "AUTO-HOSPEDADO · SOMENTE LEITURA",
+  "badge": "Auto-hospedado e somente leitura",
   "heroA": "Seus repositórios.",
   "heroB": "Em foco.",
   "heroDescription": "Execuções de fluxo de trabalho, problemas, pull requests e alertas de segurança. Um lugar para ver o que precisa de sua atenção em GitHub, GitLab, Forgejo e Gitea.",
@@ -188,5 +188,13 @@
   "releaseNotesDescription": "Alterações nas versões publicadas do aplicativo Repovio.",
   "releaseNotesEnglish": "As descrições das versões estão disponíveis em inglês.",
   "releaseNotesEmpty": "Nenhuma versão foi publicada ainda.",
-  "releaseNotesVersions": "Versões"
+  "releaseNotesVersions": "Versões",
+  "help": "Ajuda e guias",
+  "postgresql-18-upgrade": "Atualizar PostgreSQL 17 para 18",
+  "inbox": "Caixa de entrada",
+  "agent-plans": "Planos de agentes",
+  "package-updates": "Atualizações de pacotes",
+  "github-app": "Configurar GitHub App",
+  "api-tokens": "Tokens de API",
+  "runners": "Runners"
 }

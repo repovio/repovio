@@ -556,6 +556,12 @@ importers:
 
   apps/website:
     dependencies:
+      '@fontsource-variable/ibm-plex-sans':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource-variable/jetbrains-mono':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@iconify-json/lucide':
         specifier: ^1.2.170
         version: 1.2.170
@@ -1354,6 +1360,12 @@ packages:
     resolution: {integrity: sha512-M/rz+q5wlYp4F/lb7fb6Z+BdHu8A7NDOU6EBX+JZx62VlvQkYs2l3kCM/AyyNd1pu8BEwWMgTfwC6K78FmTJGw==}
     peerDependencies:
       vue: '>=3.3.0'
+
+  '@fontsource-variable/ibm-plex-sans@6.0.2':
+    resolution: {integrity: sha512-wfWqqQ5O27vEkAUZedy5Nt50RHG07lzC+kM9fKwfjx+CUNEYEfiVmg1/2yFMyRod/EHsZnRn2RFqhFV7qvFgdw==}
+
+  '@fontsource-variable/jetbrains-mono@6.0.2':
+    resolution: {integrity: sha512-ZtMKYw/1Ls+hGmccjoLraPvM+sYCSMZx5A57ULC6aQJ+ppp1QWZGbas/7rz6a9FOJb6f/FvQBf3rKf/N90eWxw==}
 
   '@hono/node-server@2.1.6':
     resolution: {integrity: sha512-p/KH9MnfNcsm3sR6x4lNgm5j+QN4Et8srKredl9DZfXiyZ1UQ3aQ2YVpFLbqktYN5JI+DB+VZFKM2PqE5hLKjQ==}
@@ -10869,6 +10881,10 @@ snapshots:
       '@floating-ui/dom': 1.8.1
       '@floating-ui/utils': 0.2.13
       vue: 3.5.48(@typescript/typescript6@6.0.2)
+
+  '@fontsource-variable/ibm-plex-sans@6.0.2': {}
+
+  '@fontsource-variable/jetbrains-mono@6.0.2': {}
 
   '@hono/node-server@2.1.6(hono@4.13.28)':
     dependencies:

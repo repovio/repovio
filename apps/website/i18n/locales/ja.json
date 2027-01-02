@@ -46,7 +46,7 @@
   "docsPageMissing": "このページは、選択したバージョンでは使用できません。その概要を示します。",
   "footerLine": "あなたのリポジトリ。一つの明確な見解。",
   "metaDescription": "Repovio は、ワークフローの実行、問題、プル リクエスト、セキュリティ アラートを自己ホスト型の読み取り専用ダッシュボードに取り込みます。",
-  "badge": "自己ホスト型 · 読み取り専用",
+  "badge": "セルフホスト型、読み取り専用",
   "heroA": "あなたのリポジトリ。",
   "heroB": "焦点が合っています。",
   "heroDescription": "ワークフローの実行、発行、プル リクエスト、セキュリティ アラート。 GitHub、GitLab、Forgejo、Gitea の中で注意が必要なものを 1 か所で確認できます。",
@@ -188,5 +188,13 @@
   "releaseNotesDescription": "公開されたRepovioアプリケーションの各バージョンの変更内容。",
   "releaseNotesEnglish": "リリースの説明は英語で提供されます。",
   "releaseNotesEmpty": "リリースはまだ公開されていません。",
-  "releaseNotesVersions": "リリース"
+  "releaseNotesVersions": "リリース",
+  "help": "ヘルプとガイド",
+  "postgresql-18-upgrade": "PostgreSQL 17 から 18 へのアップグレード",
+  "inbox": "受信トレイ",
+  "agent-plans": "エージェントの計画",
+  "package-updates": "パッケージの更新",
+  "github-app": "GitHub App の設定",
+  "api-tokens": "API トークン",
+  "runners": "ランナー"
 }

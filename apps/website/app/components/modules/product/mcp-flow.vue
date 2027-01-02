@@ -1,17 +1,16 @@
 <template>
-  <figure class="rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-10">
-    <ol class="grid gap-6 md:grid-cols-3">
-      <li v-for="(step, index) in steps" :key="step.icon" class="rounded-xl border border-default bg-default p-6">
-        <div class="flex items-center justify-between text-primary">
-          <UIcon class="size-7" :name="step.icon" />
-          <span aria-hidden="true" class="text-sm font-mono">0{{ index + 1 }}</span>
-        </div>
-        <p class="mt-5 font-semibold">
+  <figure>
+    <ol class="grid gap-10 md:grid-cols-3 md:gap-0">
+      <li v-for="step in steps" :key="step.icon" class="flow-step flex items-center gap-5 md:block">
+        <span class="lane-node">
+          <UIcon class="size-5" :name="step.icon" />
+        </span>
+        <p class="font-semibold text-highlighted md:mt-5 md:pe-8">
           {{ t(step.key) }}
         </p>
       </li>
     </ol>
-    <figcaption class="mt-6 text-sm leading-7 text-muted">
+    <figcaption class="mt-10 max-w-2xl text-sm leading-7 text-muted">
       {{ t('product_mcpFlowNote') }}
     </figcaption>
   </figure>
@@ -25,3 +24,27 @@ const steps = [
   { icon: 'i-lucide-database', key: 'product_mcpData' },
 ];
 </script>
+
+<style scoped>
+.flow-step {
+  position: relative;
+}
+
+.flow-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block: 3rem -2.5rem;
+  inset-inline-start: 1.375rem;
+  width: 0.25rem;
+  background: var(--lane);
+}
+
+@media (min-width: 48rem) {
+  .flow-step:not(:last-child)::before {
+    inset-block: 1.375rem auto;
+    inset-inline: 3rem 0;
+    width: auto;
+    height: 0.25rem;
+  }
+}
+</style>

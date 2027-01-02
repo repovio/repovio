@@ -1,42 +1,44 @@
 <template>
   <div>
-    <ProductHero
-      icon="i-lucide-blocks"
-      :title="t('product_integrations')"
-      :description="t('product_integrationsDescription')"
-    />
-    <section class="page-width py-16">
-      <h2 class="text-2xl font-semibold">
-        {{ t('product_providers') }}
-      </h2>
-      <div class="mt-8 grid gap-6 sm:grid-cols-2">
-        <article v-for="provider in providers" :key="provider.name" class="rounded-2xl border border-default p-7">
-          <h3 class="text-xl font-semibold" dir="ltr">
-            {{ provider.name }}
-          </h3>
-          <p class="mt-4 leading-8 text-muted">
-            {{ t(provider.description) }}
-          </p>
-        </article>
+    <ProductHero :title="t('product_integrations')" :description="t('product_integrationsDescription')" />
+    <section class="border-t border-default py-16 sm:py-20">
+      <div class="page-width grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div>
+          <h2 class="section-title">
+            {{ t('product_providers') }}
+          </h2>
+          <UButton
+            class="mt-6"
+            color="neutral"
+            variant="outline"
+            :to="localePath(docPath(stableDocVersion, 'provider-accounts'))"
+          >
+            {{ t('provider-accounts') }}
+          </UButton>
+        </div>
+        <dl class="divide-y divide-default">
+          <div
+            v-for="provider in providers"
+            :key="provider.name"
+            class="grid gap-x-8 gap-y-2 py-6 first:pt-0 last:pb-0 sm:grid-cols-[8rem_minmax(0,1fr)]"
+          >
+            <dt class="text-xl font-semibold text-highlighted">
+              {{ provider.name }}
+            </dt>
+            <dd class="leading-7 text-toned">
+              {{ t(provider.description) }}
+            </dd>
+          </div>
+        </dl>
       </div>
-      <UButton
-        class="mt-8"
-        color="neutral"
-        variant="outline"
-        trailing-icon="i-lucide-arrow-right"
-        :to="localePath(docPath(stableDocVersion, 'provider-accounts'))"
-      >
-        {{ t('provider-accounts') }}
-      </UButton>
     </section>
-    <section class="border-y border-default bg-muted/25 py-16">
-      <div class="page-width grid gap-10 lg:grid-cols-2">
+    <section class="border-t border-default py-16 sm:py-20">
+      <div class="page-width grid gap-12 lg:grid-cols-2">
         <article>
-          <UIcon name="i-lucide-bell" class="size-7 text-primary" />
-          <h2 class="mt-4 text-2xl font-semibold">
+          <h2 class="section-title">
             {{ t('product_channels') }}
           </h2>
-          <p class="mt-4 leading-8 text-muted">
+          <p class="mt-4 max-w-xl leading-7 text-toned">
             {{ t('featureNotificationsText') }}
           </p>
           <UButton class="mt-6" color="neutral" variant="outline" :to="localePath('/features/notifications')">
@@ -44,11 +46,10 @@
           </UButton>
         </article>
         <article>
-          <UIcon name="i-lucide-plug" class="size-7 text-primary" />
-          <h2 class="mt-4 text-2xl font-semibold">
+          <h2 class="section-title">
             {{ t('featureMcpTitle') }}
           </h2>
-          <p class="mt-4 leading-8 text-muted">
+          <p class="mt-4 max-w-xl leading-7 text-toned">
             {{ t('product_details_mcp_limit') }}
           </p>
           <UButton class="mt-6" color="neutral" variant="outline" :to="localePath('/features/mcp')">

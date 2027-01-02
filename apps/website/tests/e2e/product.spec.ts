@@ -137,7 +137,7 @@ for (const code of ['fr', 'ru', 'bn', 'ar', 'ur']) {
     `${code}: translated header and RTL stay usable around the navigation breakpoint`,
     /** Verify the declared behavior. */ async ({ page }) => {
       await page.goto(`/${code}/features/notifications`);
-      for (const width of [390, 1535, 1536, 1600]) {
+      for (const width of [390, 1279, 1280, 1600]) {
         await page.setViewportSize({ width, height: 1000 });
         await expect
           .poll(
@@ -147,7 +147,7 @@ for (const code of ['fr', 'ru', 'bn', 'ar', 'ur']) {
                 .evaluate(/** Evaluate `body.scrollWidth <= innerWidth`. */ (body) => body.scrollWidth <= innerWidth),
           )
           .toBe(true);
-        if (width < 1536) await expect(page.getByTestId('mobile-navigation-open')).toBeVisible();
+        if (width < 1280) await expect(page.getByTestId('mobile-navigation-open')).toBeVisible();
         else await expect(page.getByTestId('features-menu')).toBeVisible();
       }
       await expect(page.locator('html')).toHaveAttribute('dir', ['ar', 'ur'].includes(code) ? 'rtl' : 'ltr');

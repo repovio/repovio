@@ -4,7 +4,11 @@
       <UPageHeader
         :title="t('releaseNotes')"
         :description="t('releaseNotesDescription')"
-        :ui="{ title: 'text-3xl sm:text-4xl tracking-tight', description: 'text-base leading-7' }"
+        :ui="{
+          root: 'pt-0 pb-8',
+          title: 'text-3xl font-semibold tracking-tight sm:text-4xl',
+          description: 'max-w-2xl text-lg leading-8 text-toned',
+        }"
       />
       <p class="mt-5 text-sm text-muted">
         {{ t('releaseNotesEnglish') }}
@@ -37,7 +41,7 @@
         v-if="headings.length"
         lang="en"
         dir="ltr"
-        class="text-left [unicode-bidi:isolate]"
+        class="docs-body text-left [unicode-bidi:isolate]"
         data-testid="release-notes-body"
       >
         <ContentRenderer :value="document" :components="{ h1: omitSourceTitle }" />
@@ -48,7 +52,7 @@
     </article>
     <aside v-if="headings.length" class="hidden xl:block" data-testid="release-desktop-toc">
       <UContentToc
-        class="sticky top-40 max-h-[calc(100dvh-11rem)] overflow-y-auto"
+        class="sticky top-(--docs-sticky-top) max-h-[calc(100dvh-var(--docs-sticky-top)-1rem)] overflow-y-auto"
         :links="headings"
         :title="t('releaseNotesVersions')"
         highlight
